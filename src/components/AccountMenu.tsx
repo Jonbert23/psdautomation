@@ -21,6 +21,10 @@ function formatExpiry(iso: string | null | undefined): string {
   return Number.isFinite(date.getTime()) ? `Renew Date ${date.toLocaleDateString()}` : "No expiry";
 }
 
+function isTrialPlan(name: string | null | undefined): boolean {
+  return String(name || "").trim().toLowerCase() === "trial";
+}
+
 export function AccountMenu({ active }: { active: boolean }) {
   const license = useLicenseStatus();
   const { logout, refresh } = useLicense();
@@ -76,6 +80,7 @@ export function AccountMenu({ active }: { active: boolean }) {
   const email = profile?.email || license.email || "";
   const planName = profile?.planName || license.planName || "No plan";
   const expiry = formatExpiry(profile?.expiresAt || license.expiresAt);
+  const trial = isTrialPlan(profile?.planName || license.planName);
 
   return (
     <SidebarMenuItem>
@@ -103,13 +108,17 @@ export function AccountMenu({ active }: { active: boolean }) {
             >
               <div className="account-card-name">{name}</div>
               {email ? <div className="account-card-email">{email}</div> : null}
-              <div className="account-card-plan">
-                <span>{planName}</span>
-                <span>{expiry}</span>
-              </div>
-              <button className="account-upgrade" type="button" onClick={() => openWindow("upgrade")}>
-                Upgrade plan
-              </button>
+              {trial ? null : (
+                <>
+                  <div className="account-card-plan">
+                    <span>{planName}</span>
+                    <span>{expiry}</span>
+                  </div>
+                  <button className="account-upgrade" type="button" onClick={() => openWindow("upgrade")}>
+                    Upgrade plan
+                  </button>
+                </>
+              )}
               <ul className="account-menu-list">
                 <li>
                   <button type="button" onClick={() => openWindow("profile")}>
