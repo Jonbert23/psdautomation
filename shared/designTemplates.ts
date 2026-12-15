@@ -37,6 +37,8 @@ export interface DesignTemplate {
    * used in place of the recipe. Text for the garment's name and number fields uses {@name} and {@number}.
    */
   snapshot?: { front: PartDesign; back: PartDesign; other: PartDesign };
+  /** From the online library: until `ready`, only its name and preview image are on this computer. */
+  cloud?: { version: number; thumbUrl: string; ready: boolean };
 }
 
 export interface TemplateType {

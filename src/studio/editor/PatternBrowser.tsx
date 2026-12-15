@@ -7,6 +7,8 @@ import type { DesignLayer, ShapeLayer, TextLayer, VectorLayer } from "@shared/de
 import { findPatterns, PATTERN_GROUPS, PATTERNS, type PatternCategory, type PatternDef } from "@shared/elements";
 import { useLibraryVersion } from "../importedLibrary";
 import { ElementThumb } from "./ElementThumb";
+import { CloudThumb, fetchAsset } from "./cloudUse";
+import { needsDownload } from "../cloudLibrary";
 
 /** How a pattern looks in its thumbnail: a few repeats, big enough to see what it is. */
 export function patternThumb(base: ShapeLayer | TextLayer | VectorLayer, def: PatternDef): DesignLayer {
@@ -42,6 +44,8 @@ interface Props {
   selectedId?: string;
   disabled?: boolean;
   onPick: (def: PatternDef) => void;
+  /** Where to say why an online pattern couldn't be downloaded. */
+  notify?: (text: string) => void;
   /** Extra props for each tile (drag and drop). */
   tileProps?: (def: PatternDef) => Record<string, unknown>;
   /** Shown first in every list (e.g. "None"). */
@@ -52,7 +56,15 @@ interface Props {
 }
 
 /** Search, categories and a grid over the whole pattern library. */
-export function PatternBrowser({ sample, background, selectedId, disabled, onPick, tileProps, lead, preview, onBack, madeFor = null, onClearMadeFor }: Props) {
+export function PatternBrowser({ sample, background, selectedId, disabled, onPick, notify, tileProps, lead, preview, onBack, madeFor = null, onClearMadeFor }: Props) {
+  // An online pattern downloads first (once); the picked definition is read afresh, with its tile.
+  const pick = (def: PatternDef) => {
+    if (!needsDownload(def.id)) return onPick(def);
+    void fetchAsset(def.id).then((problems) => {
+      if (problems.length) notify?.(problems[0]);
+      else onPick(PATTERNS.find((p) => p.id === def.id) ?? def);
+    });
+  };
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<PatternCategory | null>(null);
   const version = useLibraryVersion();
@@ -72,10 +84,12 @@ export function PatternBrowser({ sample, background, selectedId, disabled, onPic
       className={selectedId === def.id ? "add-shape el on" : "add-shape el"}
       aria-pressed={selectedId === def.id}
       title={`${def.label}: click or drag`}
-      onClick={() => onPick(def)}
+      onClick={() => pick(def)}
       {...(tileProps ? tileProps(def) : {})}
     >
-      <ElementThumb layer={patternThumb(sample(def), def)} background={background} lazy />
+      <CloudThumb id={def.id} cloud={def.cloud} background={background}>
+        <ElementThumb layer={patternThumb(sample(def), def)} background={background} lazy />
+      </CloudThumb>
       <span className="ellipsis">{def.label}</span>
     </button>
   );

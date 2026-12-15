@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { DESIGN_TEMPLATES, TEMPLATE_GROUPS, type DesignTemplate } from "@shared/designTemplates";
 import { mergeTemplates, type TemplateEdits } from "@shared/templateAdmin";
 import { api } from "../lib/api";
+import type { CloudTemplate } from "@shared/libraryCloud";
 
 /**
  * The template list everyone sees: the built-in library with this computer's admin edits on top. One shared copy,
@@ -16,7 +17,9 @@ interface State {
 let state: State = { edits: null, list: [...DESIGN_TEMPLATES], canManage: false };
 /** Templates the admin made from imported EPS/SVG designs (see importedLibrary.ts); listed before the built-in ones. */
 let imported: DesignTemplate[] = [];
-const library = () => [...imported, ...DESIGN_TEMPLATES];
+/** Templates from the online library (after the built-in ones; a built-in id keeps the built-in copy). */
+let cloud: DesignTemplate[] = [];
+const library = () => [...imported, ...DESIGN_TEMPLATES, ...cloud];
 const listeners = new Set<() => void>();
 let loading: Promise<void> | null = null;
 
@@ -31,6 +34,23 @@ export function setImportedTemplates(list: DesignTemplate[]) {
   imported = list;
   // Their groups lead the Templates panel's chips.
   for (const g of [...new Set(list.map((t) => t.group))].reverse()) if (!TEMPLATE_GROUPS.includes(g)) TEMPLATE_GROUPS.unshift(g);
+  state = { ...state, list: mergeTemplates(library(), state.edits) };
+  for (const l of listeners) l();
+}
+
+/** Called when the online catalogue loads or a template's body is downloaded. Hidden ones show only once downloaded. */
+export function setCloudTemplates(list: readonly CloudTemplate[], bodies: ReadonlyMap<string, DesignTemplate>) {
+  const builtIn = new Set([...imported, ...DESIGN_TEMPLATES].map((t) => t.id));
+  cloud = list
+    .filter((c) => !builtIn.has(c.id) && (c.status === "live" || bodies.has(c.id)))
+    .map((c) => {
+      const body = bodies.get(c.id);
+      const meta = { version: c.version, thumbUrl: c.thumbUrl, ready: !!body };
+      if (body) return { ...body, id: c.id, name: c.name, group: c.group, cloud: meta };
+      const colors = [...c.colors, "#1c1917", "#c2410c", "#44403c", "#ffffff"].slice(0, 4) as DesignTemplate["colors"];
+      return { id: c.id, name: c.name, group: c.group, colors, layers: [], cloud: meta };
+    });
+  for (const g of cloud.map((t) => t.group)) if (!TEMPLATE_GROUPS.includes(g)) TEMPLATE_GROUPS.push(g);
   state = { ...state, list: mergeTemplates(library(), state.edits) };
   for (const l of listeners) l();
 }

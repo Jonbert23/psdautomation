@@ -10,6 +10,7 @@ import type { DesignTemplate } from "@shared/designTemplates";
 import type { TemplateEdits } from "@shared/templateAdmin";
 import type { ImportedAdditions, ImportedLibrary, ImportedRemovals } from "@shared/importedLibrary";
 import type { StudioPanel } from "@shared/studio";
+import type { CloudAsset, CloudAssetKind, CloudItem, CloudItemType, LibrarySnapshot, PublishAssetInput, PublishTemplateInput } from "@shared/libraryCloud";
 
 export interface DashboardPayload extends DashboardStats {
   activity: ActivityEvent[];
@@ -78,6 +79,20 @@ export interface DesktopApi {
     library: () => Promise<ImportedLibrary>;
     add: (additions: ImportedAdditions) => Promise<ImportedLibrary>;
     remove: (removals: ImportedRemovals) => Promise<ImportedLibrary>;
+  };
+  library: {
+    /** The catalogue as last synced, what is downloaded, and the artwork of downloaded elements and patterns. */
+    catalog: () => Promise<LibrarySnapshot>;
+    /** Catch up with the online library (throws when offline). */
+    sync: () => Promise<LibrarySnapshot>;
+    /** Artwork / template bodies, downloading what is not on this computer yet. */
+    ensure: (refs: { type: CloudItemType; id: string }[]) => Promise<{ payloads: Record<string, unknown>; failed: { key: string; reason: string }[] }>;
+    publishAsset: (input: PublishAssetInput) => Promise<CloudAsset>;
+    publishTemplate: (input: PublishTemplateInput) => Promise<CloudItem>;
+    hide: (type: CloudItemType, id: string, hidden: boolean) => Promise<CloudItem>;
+    /** Items the terminal queued for publishing (scripts/library/publish.py). */
+    outbox: () => Promise<{ type: CloudItemType; id: string; kind?: CloudAssetKind; file: string }[]>;
+    clearOutbox: (done: { type: CloudItemType; id: string }[]) => Promise<void>;
   };
   studio: {
     /** The layout's presets at one size, measured (pixel size, visible area, DPI) with image data. */

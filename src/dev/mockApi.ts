@@ -12,6 +12,7 @@ import { emptyDesign, type Design } from "@shared/design";
 import { emptyTemplateEdits, type TemplateEdits } from "@shared/templateAdmin";
 import { applyImported, checkAdditions, emptyImportedLibrary, normalizeImported, type ImportedLibrary } from "@shared/importedLibrary";
 import { mockOutputs, mockPanels, mockRunDesign } from "./mockStudio";
+import { assetColors, assetMeta, emptyCatalog, itemKey, mergeCatalog, type CloudAsset, type CloudCatalog, type CloudItem, type CloudItemType, type LibrarySnapshot } from "@shared/libraryCloud";
 
 const params = new URLSearchParams(window.location.search);
 const empty = params.has("empty");
@@ -220,7 +221,111 @@ function partSvg(label: string, w: number, h: number) {
   return `data:image/svg+xml;utf8,${svg}`;
 }
 
+/**
+ * A pretend online library, in memory: what the admin publishes here is "online" for this tab. `?cloud=offline`
+ * makes sync and downloads fail as if there were no connection.
+ */
+const cloudOffline = params.get("cloud") === "offline";
+let cloudCat: CloudCatalog = { ...emptyCatalog(), admin: templateAdmin };
+const cloudFiles = new Map<string, unknown>();
+const cloudCached = new Set<string>();
+let cloudClock = Date.now();
+const cloudSnapshot = (): LibrarySnapshot => ({
+  catalog: cloudCat,
+  cached: cloudCat.items.filter((i) => cloudCached.has(itemKey(i))).map((i) => ({ type: i.type, id: i.id })),
+  payloads: Object.fromEntries([...cloudCached].filter((k) => cloudCat.items.some((i) => itemKey(i) === k && i.type === "asset" && i.kind !== "background")).map((k) => [k, cloudFiles.get(k)])),
+});
+const cloudPut = (item: CloudItem, payload: unknown) => {
+  const prev = cloudCat.items.find((i) => itemKey(i) === itemKey(item));
+  const next = { ...item, version: (prev?.version ?? 0) + 1, updatedAt: new Date((cloudClock += 1000)).toISOString() } as CloudItem;
+  cloudCat = mergeCatalog(cloudCat, [next], next.updatedAt, templateAdmin);
+  cloudFiles.set(itemKey(next), payload);
+  cloudCached.add(itemKey(next));
+  return next;
+};
+const offlineError = () => new Error("You're offline. Showing the library as last synced.");
+
+/**
+ * Dev only: put copies of a few built-in items "online" under new ids, not downloaded yet, so the download-on-first-use
+ * path can be tried in the browser (`await __mockCloud.seed()` in the console, then reopen a panel).
+ */
+(window as unknown as { __mockCloud?: unknown }).__mockCloud = {
+  async seed() {
+    const { SHAPES, PATTERNS, BACKGROUNDS } = await import("@shared/elements");
+    const { elementPayload, patternPayload, backgroundPayload } = await import("@shared/libraryCloud");
+    const { assetThumb } = await import("../studio/publishThumbs");
+    const pick = [
+      ["element", SHAPES.find((d) => d.id.startsWith("es-up-e-")) ?? SHAPES[0]],
+      ["pattern", PATTERNS.find((d) => d.id.startsWith("es-up-p-")) ?? PATTERNS[0]],
+      ["background", BACKGROUNDS.find((d) => d.id.startsWith("es-up-b-")) ?? BACKGROUNDS[0]],
+    ] as const;
+    for (const [kind, def] of pick) {
+      const id = `es-up-${kind[0]}-cloudtest-${kind}`;
+      const payload = kind === "element" ? elementPayload(def as never) : kind === "pattern" ? patternPayload(def as never) : backgroundPayload(def as never);
+      const meta = { ...(payload as object), id, label: `Online ${def.label}`, group: "Online test", category: "Online test", tags: "" } as never;
+      const item = cloudPut({ type: "asset", id, kind, label: `Online ${def.label}`, group: "Online test", tags: "", colors: assetColors(meta), meta: assetMeta(kind, meta), creature: false, sourceDesign: "", ref: "", version: 0, status: "live", thumbUrl: assetThumb(kind, def), sizeBytes: 1, planTier: "", updatedAt: "" } as CloudAsset, payload);
+      cloudCached.delete(itemKey(item));
+    }
+    // And a template, as subscribers get it: a preview image until it is opened.
+    const { ESPORTS_TEMPLATES } = await import("@shared/esportsTemplates");
+    const { templateThumb } = await import("../studio/publishThumbs");
+    const src = ESPORTS_TEMPLATES[ESPORTS_TEMPLATES.length - 1];
+    const body = { ...src, id: "cloudtest-template", name: `Online ${src.name}`, group: "Online test" };
+    const t = cloudPut({ type: "template", id: body.id, name: body.name, group: body.group, colors: body.colors, assetIds: [], ref: "", version: 0, status: "live", thumbUrl: await templateThumb(body), sizeBytes: 1, planTier: "", updatedAt: "" } as CloudItem, body);
+    cloudCached.delete(itemKey(t));
+    return cloudCat.items.length;
+  },
+};
+
 export const mockApi: DesktopApi = {
+  library: {
+    catalog: () => wait(cloudSnapshot(), 40),
+    sync: async () => {
+      if (cloudOffline) throw offlineError();
+      return wait(cloudSnapshot(), 200);
+    },
+    ensure: async (refs) => {
+      const payloads: Record<string, unknown> = {};
+      const failed: { key: string; reason: string }[] = [];
+      for (const r of refs) {
+        const key = itemKey(r);
+        if (cloudCached.has(key)) payloads[key] = cloudFiles.get(key);
+        else if (cloudOffline) failed.push({ key, reason: "You're offline, and this item isn't downloaded yet." });
+        else if (cloudFiles.has(key)) {
+          cloudCached.add(key);
+          payloads[key] = cloudFiles.get(key);
+        } else failed.push({ key, reason: "This item isn't in the online library." });
+      }
+      return wait({ payloads, failed }, cloudOffline ? 40 : 350);
+    },
+    publishAsset: async (input) => {
+      needAdmin();
+      const def = { ...(input.payload as object), id: input.id, label: input.label, group: input.group, category: input.group, tags: input.tags ?? "" } as never;
+      const item: CloudAsset = {
+        type: "asset", id: input.id, kind: input.kind, label: input.label, group: input.group, tags: input.tags ?? "", colors: assetColors(def), meta: assetMeta(input.kind, def),
+        creature: !!input.creature, sourceDesign: input.sourceDesign ?? "", ref: input.ref ?? "", version: 0, status: "live", thumbUrl: input.thumb, sizeBytes: JSON.stringify(input.payload).length, planTier: "", updatedAt: "",
+      };
+      return wait(cloudPut(item, input.payload) as CloudAsset, 250);
+    },
+    publishTemplate: async (input) => {
+      needAdmin();
+      const t = input.template;
+      const missing = input.assetIds.filter((id) => !cloudCat.items.some((i) => i.type === "asset" && i.id === id));
+      if (missing.length) throw new Error(`Publish these assets first: ${missing.slice(0, 10).join(", ")}.`);
+      const item: CloudItem = { type: "template", id: t.id, name: t.name, group: t.group, colors: t.colors, assetIds: input.assetIds, ref: input.ref ?? "", version: 0, status: "live", thumbUrl: input.thumb, sizeBytes: JSON.stringify(t).length, planTier: "", updatedAt: "" };
+      return wait(cloudPut(item, t), 250);
+    },
+    hide: async (type: CloudItemType, id, hidden) => {
+      needAdmin();
+      const prev = cloudCat.items.find((i) => i.type === type && i.id === id);
+      if (!prev) throw new Error("That library item doesn't exist.");
+      const next = { ...prev, status: hidden ? "hidden" : "live", updatedAt: new Date((cloudClock += 1000)).toISOString() } as CloudItem;
+      cloudCat = mergeCatalog(cloudCat, [next], next.updatedAt, templateAdmin);
+      return wait(next, 120);
+    },
+    outbox: () => wait([], 40),
+    clearOutbox: async () => undefined,
+  },
   dashboard: () =>
     wait({
       profileCount: profiles.length,

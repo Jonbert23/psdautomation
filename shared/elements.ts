@@ -2,6 +2,7 @@ import type { MadeForId } from "./madeFor";
 import { type DesignLayer, type PatternFade, type PatternKind, type PatternTile, type ShapeLayer, shapeLayer, type VectorGroup, type VectorLayer, vectorLayer } from "./design";
 import { ESPORTS_PATTERN_GROUPS, ESPORTS_PATTERNS, ESPORTS_SHAPE_GROUPS, ESPORTS_SHAPES } from "./esportsLibrary";
 import { UPLOADED_BACKGROUNDS, UPLOADED_PATTERNS, UPLOADED_SHAPES } from "./uploadedAssets";
+import { cloudBackgroundDef, cloudPatternDef, cloudShapeDef, promotedId, type BackgroundPayload, type CloudAsset, type CloudState, type ElementPayload, type PatternPayload } from "./libraryCloud";
 
 /**
  * SHUZEE's own element library: outlines drawn in a 0–100 square and patterns, each recolourable and
@@ -35,6 +36,8 @@ export interface ShapeDef {
   art?: { vw: number; vh: number; groups: VectorGroup[] };
   /** Added by the template admin from an imported file (stored on this computer, not built in). */
   imported?: boolean;
+  /** From the online library: downloaded when first used (see libraryCloud.ts). */
+  cloud?: CloudState;
 }
 
 export const SHAPES: ShapeDef[] = [...ESPORTS_SHAPES, ...UPLOADED_SHAPES];
@@ -50,6 +53,8 @@ export interface BackgroundDef {
   /** In the design's artboard frame, so it lands where it sat in the design. */
   art: { vw: number; vh: number; groups: VectorGroup[] };
   imported?: boolean;
+  /** From the online library: `art` is a placeholder until it is downloaded. */
+  cloud?: CloudState;
 }
 
 export const BACKGROUNDS: BackgroundDef[] = [...UPLOADED_BACKGROUNDS];
@@ -72,6 +77,8 @@ export interface PatternDef {
   fade?: PatternFade;
   /** Added by the template admin from an imported file (stored on this computer, not built in). */
   imported?: boolean;
+  /** From the online library: its tile is downloaded when first used. */
+  cloud?: CloudState;
 }
 
 /** Every pattern in the library. */
@@ -141,9 +148,16 @@ export function subscribeLibrary(listener: () => void): () => void {
 /** Uploaded items already built in (shared/uploadedAssets.ts): this computer's copy is not listed again. */
 const BUILT_IN_UPLOADS = new Set<string>([...UPLOADED_SHAPES, ...UPLOADED_BACKGROUNDS, ...UPLOADED_PATTERNS].map((x) => x.from));
 
-function replaceImported<T extends { id: string; imported?: boolean }>(list: T[], next: T[]): T[] {
+/** An imported item already in the library (built in, or published online) is not listed twice. */
+function promoted(kind: "element" | "background" | "pattern", list: readonly { id: string }[], x: { id: string }): boolean {
+  if (BUILT_IN_UPLOADS.has(x.id)) return true;
+  const id = promotedId(kind, x.id);
+  return list.some((y) => y.id === id);
+}
+
+function replaceImported<T extends { id: string; imported?: boolean }>(list: T[], next: T[], kind: "element" | "background" | "pattern"): T[] {
   for (let i = list.length - 1; i >= 0; i--) if (list[i].imported) list.splice(i, 1);
-  const own = next.filter((x) => !BUILT_IN_UPLOADS.has(x.id));
+  const own = next.filter((x) => !promoted(kind, list, x));
   list.unshift(...own.map((x) => ({ ...x, imported: true })));
   return own;
 }
@@ -154,13 +168,54 @@ function addGroups(groups: string[], names: string[]): void {
 
 /** Puts this computer's imported elements, patterns and backgrounds into the library (first, in their own groups). */
 export function installImported(shapes: ShapeDef[], patterns: PatternDef[], backgrounds: BackgroundDef[] = []): void {
-  const ownShapes = replaceImported(SHAPES, shapes);
-  const ownPatterns = replaceImported(PATTERNS, patterns);
-  const ownBackgrounds = replaceImported(BACKGROUNDS, backgrounds);
+  lastImported = { shapes, patterns, backgrounds };
+  const ownShapes = replaceImported(SHAPES, shapes, "element");
+  const ownPatterns = replaceImported(PATTERNS, patterns, "pattern");
+  replaceImported(BACKGROUNDS, backgrounds, "background");
   addGroups(SHAPE_GROUPS, ownShapes.map((s) => s.group));
   addGroups(PATTERN_GROUPS, ownPatterns.map((p) => p.category));
   // Only groups that still hold something: the built-in backgrounds' groups, then this computer's.
-  BACKGROUND_GROUPS.splice(0, BACKGROUND_GROUPS.length, ...new Set([...ownBackgrounds, ...UPLOADED_BACKGROUNDS].map((b) => b.group)));
+  BACKGROUND_GROUPS.splice(0, BACKGROUND_GROUPS.length, ...new Set(BACKGROUNDS.map((b) => b.group)));
+  libraryVersion++;
+  for (const l of libraryListeners) l();
+}
+
+let lastImported: { shapes: ShapeDef[]; patterns: PatternDef[]; backgrounds: BackgroundDef[] } = { shapes: [], patterns: [], backgrounds: [] };
+
+/**
+ * Puts the online library's assets into the panels, after the built-in ones (an id already built in keeps the built-in
+ * copy). `payloads` holds the artwork already on this computer; the rest show their preview image until used. Hidden
+ * items stay only where they are already on this computer, so designs that use them keep working.
+ */
+export function installCloud(assets: readonly CloudAsset[], payloads: ReadonlyMap<string, unknown>): void {
+  for (const list of [SHAPES, BACKGROUNDS, PATTERNS] as { cloud?: CloudState }[][]) {
+    for (let i = list.length - 1; i >= 0; i--) if (list[i].cloud) list.splice(i, 1);
+  }
+  const taken = new Set([...SHAPES, ...BACKGROUNDS, ...PATTERNS].map((x) => x.id));
+  for (const a of assets) {
+    if (taken.has(a.id)) continue;
+    const p = payloads.get(a.id) ?? null;
+    if (a.status === "hidden" && !p) continue;
+    if (a.kind === "element") SHAPES.push(cloudShapeDef(a, p as ElementPayload | null));
+    else if (a.kind === "background") BACKGROUNDS.push(cloudBackgroundDef(a, p as BackgroundPayload | null));
+    else PATTERNS.push(cloudPatternDef(a, p as PatternPayload | null));
+  }
+  for (const g of SHAPES.map((s) => s.group)) if (!SHAPE_GROUPS.includes(g)) SHAPE_GROUPS.push(g);
+  for (const g of PATTERNS.map((p) => p.category)) if (!PATTERN_GROUPS.includes(g)) PATTERN_GROUPS.push(g);
+  // Imported items that are now published online are listed once, as the online copy.
+  installImported(lastImported.shapes, lastImported.patterns, lastImported.backgrounds);
+}
+
+/** Fill in a library item's artwork once it is downloaded, keeping its place in the panels. */
+export function fillCloud(asset: CloudAsset, payload: unknown): void {
+  const swap = <T extends { id: string }>(list: T[], next: T) => {
+    const i = list.findIndex((x) => x.id === next.id);
+    if (i >= 0) list[i] = next;
+    else list.push(next);
+  };
+  if (asset.kind === "element") swap(SHAPES, cloudShapeDef(asset, payload as ElementPayload));
+  else if (asset.kind === "background") swap(BACKGROUNDS, cloudBackgroundDef(asset, payload as BackgroundPayload));
+  else swap(PATTERNS, cloudPatternDef(asset, payload as PatternPayload));
   libraryVersion++;
   for (const l of libraryListeners) l();
 }

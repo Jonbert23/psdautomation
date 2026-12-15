@@ -8,6 +8,7 @@ import { useLibraryVersion } from "../importedLibrary";
 import { renderArtwork } from "@shared/render";
 import { isEdited, useTemplates } from "../templates";
 import { Popover } from "./Popover";
+import { useCloudLibrary } from "../cloudLibrary";
 
 const W = 120;
 const H = 160;
@@ -15,7 +16,7 @@ const SAMPLE = { name: { key: "name", label: "Name" }, number: { key: "number", 
 const VALUES = { name: "SANTOS", number: "23" };
 
 /** One side of the template, on an upright panel, drawn by the same renderer as the editor and export. */
-function TemplateThumb({ t, role }: { t: DesignTemplate; role: "front" | "back" }) {
+export function TemplateThumb({ t, role }: { t: DesignTemplate; role: "front" | "back" }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [visible, setVisible] = useState(typeof IntersectionObserver === "undefined");
   useEffect(() => {
@@ -101,6 +102,8 @@ export function TemplateBrowser({
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<string | null>(null);
   const { list: templates, canManage, edits } = useTemplates();
+  // Online templates: their previews, and which are downloading.
+  const cloud = useCloudLibrary();
   // Templates made from imported designs join the list when they load.
   useLibraryVersion();
   const manage = canManage ? admin : undefined;
@@ -146,11 +149,19 @@ export function TemplateBrowser({
       <div className="tpl-grid">
         {results.map((t) => (
           <div key={t.id} className="tpl-item">
-            <button type="button" className="tpl-card" title={t.name} aria-label={`${t.name}, front and back`} onClick={() => onPick(t)}>
-              <span className="tpl-pair">
-                <TemplateThumb t={t} role="front" />
-                <TemplateThumb t={t} role="back" />
-              </span>
+            <button type="button" className="tpl-card" title={t.name} aria-label={`${t.name}, front and back`} aria-busy={cloud.pending.has(t.id) || undefined} onClick={() => onPick(t)}>
+              {t.cloud && !t.cloud.ready ? (
+                // An online template shows its published preview until it is downloaded (on first use).
+                <span className="tpl-pair cloud" style={{ background: t.colors[0] }}>
+                  {t.cloud.thumbUrl ? <img src={t.cloud.thumbUrl} alt="" loading="lazy" decoding="async" draggable={false} /> : null}
+                  {cloud.pending.has(t.id) ? <span className="cloud-spin" aria-hidden="true" /> : null}
+                </span>
+              ) : (
+                <span className="tpl-pair">
+                  <TemplateThumb t={t} role="front" />
+                  <TemplateThumb t={t} role="back" />
+                </span>
+              )}
               <span className="tpl-name">
                 <span className="ellipsis">{t.name}</span>
                 {manage && isEdited(t.id) ? <span className="tpl-tag">Edited</span> : null}

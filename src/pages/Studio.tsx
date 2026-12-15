@@ -25,6 +25,7 @@ import {
 import { rotationFromPointer, snapBox, snapTargets, type SnapGuide } from "@shared/snap";
 import { type Design, type DesignLayer, type FieldValues, type PartDesign, type TextLayer, type VectorLayer, fontFamily, fontWeight, imageLayer, sampleFieldValues, textLayer, validateDesign, vectorLayer } from "@shared/design";
 import { applyTemplate, mainParts } from "@shared/designTemplates";
+import { prepareTemplate, startCloudLibrary } from "../studio/cloudLibrary";
 import { templateFromDraft } from "@shared/templateAdmin";
 import { templateActions, templateById } from "../studio/templates";
 import { backdropIndex, isPartBackground, isPartTexture, libraryPatternFor, PATTERNS } from "@shared/elements";
@@ -112,6 +113,10 @@ export function StudioPage() {
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const { confirm, toast } = useFeedback();
+  // The online library: the catalogue as last synced, then what's new (once per app run).
+  useEffect(() => {
+    void startCloudLibrary();
+  }, []);
   const h = useHistory(null);
   const design = h.design;
   const [profile, setProfile] = useState<GarmentProfile | null>(null);
@@ -732,6 +737,33 @@ export function StudioPage() {
     setEditingText(false);
   }
 
+  /** Put a dragged library item where it was dropped (after its download, for an online item). */
+  const dropLayer = (layer: DesignLayer | null, hit: ReturnType<typeof hitAt>, pt: { x: number; y: number }) => {
+    if (!design) return;
+    if (!hit || !layer) {
+      if (layer) setNotice({ text: "Drop it on one of the garment's parts." });
+      return;
+    }
+    const { panel } = hit.placed;
+    const pw = { w: panel.bounds.w, h: panel.bounds.h };
+    const box = layerBox(layer, pw, panel.refBounds);
+    box.x = pt.x - hit.placed.x - box.w / 2;
+    box.y = pt.y - hit.placed.y - box.h / 2;
+    if (isPartBackground(layer)) {
+      // A background covers the part it lands on, wherever it was dropped.
+      addLayer(layer as DesignLayer, panel.partId);
+      return;
+    }
+    if (isPartTexture(layer)) {
+      // A texture fills the part it lands on, in a colour that shows on that part.
+      const def = PATTERNS.find((d) => d.id === (layer as { patternId?: string }).patternId);
+      const fitted = def ? libraryPatternFor(def, partDesign(design!, panel.partId).background) : null;
+      addLayer((fitted ? { ...layer, fill2: fitted.fill2, opacity: fitted.opacity } : layer) as DesignLayer, panel.partId);
+      return;
+    }
+    addLayer({ ...layer, ...boxToLayer(box, layer.sizing, pw, panel.refBounds) } as DesignLayer, panel.partId);
+  };
+
   function hitAt(e: { clientX: number; clientY: number }): (Selection & { placed: Placed; layer: DesignLayer | null }) | null {
     if (!design) return null;
     const pt = toDoc(e);
@@ -1218,7 +1250,13 @@ export function StudioPage() {
     },
     pickImage,
     addImage,
-    pickTemplate: (t) => setAskTemplate(t),
+    notify: (text) => setNotice({ text }),
+    // An online template (and the library items it uses) downloads first; then the "which parts?" question.
+    pickTemplate: (t) =>
+      void prepareTemplate(t).then(({ template, problem }) => {
+        if (template) setAskTemplate(template);
+        else setNotice({ text: problem ?? "This template couldn't be opened." });
+      }),
     openMenu: (x, y) => setMenu({ x, y }),
     parts: placed.map(({ panel }) => ({ id: panel.partId, name: panel.name })),
     selectPart: (partId) => setSel({ partId, layerId: null }),
@@ -1474,30 +1512,14 @@ export function StudioPage() {
               if (!e.dataTransfer.types.includes(STUDIO_DRAG)) return;
               e.preventDefault();
               const hit = hitAt(e);
-              const layer = takeDragged();
-              if (!hit || !layer) {
-                if (layer) setNotice({ text: "Drop it on one of the garment's parts." });
-                return;
-              }
-              const { panel } = hit.placed;
-              const pw = { w: panel.bounds.w, h: panel.bounds.h };
-              const box = layerBox(layer, pw, panel.refBounds);
               const pt = toDoc(e);
-              box.x = pt.x - hit.placed.x - box.w / 2;
-              box.y = pt.y - hit.placed.y - box.h / 2;
-              if (isPartBackground(layer)) {
-                // A background covers the part it lands on, wherever it was dropped.
-                addLayer(layer as DesignLayer, panel.partId);
+              const dragged = takeDragged();
+              // An online item may still be downloading: place it when it arrives (null: it couldn't be had).
+              if (dragged instanceof Promise) {
+                void dragged.then((layer) => layer && dropLayer(layer, hit, pt));
                 return;
               }
-              if (isPartTexture(layer)) {
-                // A texture fills the part it lands on, in a colour that shows on that part.
-                const def = PATTERNS.find((d) => d.id === (layer as { patternId?: string }).patternId);
-                const fitted = def ? libraryPatternFor(def, partDesign(design!, panel.partId).background) : null;
-                addLayer((fitted ? { ...layer, fill2: fitted.fill2, opacity: fitted.opacity } : layer) as DesignLayer, panel.partId);
-                return;
-              }
-              addLayer({ ...layer, ...boxToLayer(box, layer.sizing, pw, panel.refBounds) } as DesignLayer, panel.partId);
+              dropLayer(dragged, hit, pt);
             }}
             onContextMenu={(e) => {
               e.preventDefault();

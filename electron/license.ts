@@ -293,6 +293,22 @@ export class LicenseService {
     return invokeFunction(this.authedClient(token), name, data, timeoutMs);
   }
 
+  /** Upload a file as the signed-in account: public files return their URL, private ones the URI for signed links. */
+  async uploadFile(access: "public" | "private", name: string, bytes: Uint8Array, contentType: string): Promise<string> {
+    const token = this.store.getToken();
+    if (!token) throw new Error("Sign in required.");
+    const client = this.authedClient(token);
+    const file = new File([new Uint8Array(bytes)], name, { type: contentType });
+    if (access === "public") {
+      const r = (await client.integrations.Core.UploadFile({ file })) as { file_url?: string };
+      if (!r?.file_url) throw new Error("The preview image didn't upload. Try again.");
+      return r.file_url;
+    }
+    const r = (await client.integrations.Core.UploadPrivateFile({ file })) as { file_uri?: string };
+    if (!r?.file_uri) throw new Error("The artwork didn't upload. Try again.");
+    return r.file_uri;
+  }
+
   private async invokeBilling(name: string, data: Record<string, unknown>): Promise<Record<string, unknown>> {
     const token = this.store.getToken();
     if (!token) throw new Error("Sign in required.");

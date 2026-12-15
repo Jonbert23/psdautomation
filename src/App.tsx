@@ -10,6 +10,7 @@ import { ProfileEditorPage } from "./pages/ProfileEditor";
 import { OrdersPage } from "./pages/Orders";
 import { DesignsPage } from "./pages/Designs";
 import { ImportDesignsPage } from "./pages/ImportDesigns";
+import { PublishLibraryPage } from "./pages/PublishLibrary";
 import { StudioPage } from "./pages/Studio";
 import { OrderEditorPage } from "./pages/OrderEditor";
 import { JobsPage } from "./pages/Jobs";
@@ -45,6 +46,7 @@ export default function App() {
                 <Route path="/account" element={<UserProfilePage />} />
                 <Route path="/settings" element={<SettingsPage />} />
                 <Route path="/import" element={<ImportDesignsPage />} />
+                <Route path="/publish" element={<PublishLibraryPage />} />
                 <Route path="/profiles" element={<LegacyLayout />} />
                 <Route path="/profiles/:id" element={<LegacyLayout />} />
                 <Route path="/jobs" element={<Navigate to="/runs" replace />} />

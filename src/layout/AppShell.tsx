@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { ClipboardList, FileUp, History, Home, LayoutTemplate, LifeBuoy, Palette, Settings, type LucideIcon } from "lucide-react";
+import { ClipboardList, CloudUpload, FileUp, History, Home, LayoutTemplate, LifeBuoy, Palette, Settings, type LucideIcon } from "lucide-react";
 import { AccountMenu } from "../components/AccountMenu";
 import { UpdateBanner } from "../components/UpdateBanner";
 import { Brand } from "../components/BrandMark";
@@ -22,7 +22,10 @@ const WORK: NavItem[] = [
 ];
 
 /** Only for the template admin account (the main process checks again on every change). */
-const ADMIN: NavItem[] = [{ to: "/import", label: "Import designs", icon: FileUp }];
+const ADMIN: NavItem[] = [
+  { to: "/import", label: "Import designs", icon: FileUp },
+  { to: "/publish", label: "Online library", icon: CloudUpload },
+];
 
 const HELP: NavItem[] = [
   { to: "/support", label: "Tutorials", icon: LifeBuoy },

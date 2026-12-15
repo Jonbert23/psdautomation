@@ -96,7 +96,8 @@ export default defineConfig({
         },
       },
     ]),
-    renderer(),
+    // Not in tests: it swaps Node's built-in modules for Electron renderer shims, which tests of main-process code can't use.
+    ...(process.env.VITEST ? [] : [renderer()]),
   ],
   resolve: {
     alias: {

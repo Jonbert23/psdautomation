@@ -43,6 +43,8 @@ export interface Editor {
   settle: () => void;
   setBox: (patch: Partial<Rect>) => void;
   add: (layer: DesignLayer, partId?: string) => void;
+  /** A short message at the bottom of the canvas (e.g. why an online item couldn't be downloaded). */
+  notify: (text: string) => void;
   remove: () => void;
   duplicate: () => void;
   arrange: (dir: Arrange) => void;

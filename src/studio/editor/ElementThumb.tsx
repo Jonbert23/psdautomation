@@ -41,7 +41,7 @@ export function ElementThumb({ layer, background = null, size = 64, lazy = false
 }
 
 /** A centred box, at most 80% of the tile each way, of the given width / height ratio. */
-function fitBox(ratio: number) {
+export function fitBox(ratio: number) {
   const r = Number.isFinite(ratio) && ratio > 0 ? ratio : 1;
   const w = r >= 1 ? 0.8 : 0.8 * r;
   const h = r >= 1 ? 0.8 / r : 0.8;

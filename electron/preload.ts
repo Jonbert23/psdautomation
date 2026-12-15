@@ -43,6 +43,16 @@ contextBridge.exposeInMainWorld("api", {
     add: (additions: unknown) => ipcRenderer.invoke("imports:add", additions),
     remove: (removals: unknown) => ipcRenderer.invoke("imports:remove", removals),
   },
+  library: {
+    catalog: () => ipcRenderer.invoke("library:catalog"),
+    sync: () => ipcRenderer.invoke("library:sync"),
+    ensure: (refs: unknown) => ipcRenderer.invoke("library:ensure", refs),
+    publishAsset: (input: unknown) => ipcRenderer.invoke("library:publishAsset", input),
+    publishTemplate: (input: unknown) => ipcRenderer.invoke("library:publishTemplate", input),
+    hide: (type: string, id: string, hidden: boolean) => ipcRenderer.invoke("library:hide", type, id, hidden),
+    outbox: () => ipcRenderer.invoke("library:outbox"),
+    clearOutbox: (done: unknown) => ipcRenderer.invoke("library:clearOutbox", done),
+  },
   studio: {
     panels: (profile: unknown, sizeId: string, referenceSizeId: string) =>
       ipcRenderer.invoke("studio:panels", profile, sizeId, referenceSizeId),

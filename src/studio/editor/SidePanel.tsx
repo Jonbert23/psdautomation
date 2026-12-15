@@ -24,6 +24,8 @@ import { libraryElement, libraryPatternFor, PATTERNS, SHAPE_GROUPS, SHAPES, type
 import { useLibraryVersion } from "../importedLibrary";
 import { PatternBrowser } from "./PatternBrowser";
 import { dragProps } from "./dnd";
+import { addWhenReady, cloudDragProps, CloudThumb } from "./cloudUse";
+import { CloudLibraryStatus } from "./CloudLibraryStatus";
 import { ElementThumb } from "./ElementThumb";
 import { SliderField } from "./Popover";
 import type { ColorTarget, Editor, PanelTab } from "./types";
@@ -92,6 +94,7 @@ function DesignTab({ ed }: { ed: Editor }) {
     <>
       <MadeForPicker value={ed.madeFor} onChange={ed.setMadeFor} />
       {DESIGN_TEMPLATES.length ? <p className="cv-hint">Start from a finished look. Pick one, then choose the parts it goes on; press Ctrl+Z to undo.</p> : null}
+      <CloudLibraryStatus />
       <TemplateBrowser onPick={ed.pickTemplate} madeFor={ed.madeFor} onClearMadeFor={() => ed.setMadeFor(null)} admin={ed.templateAdmin} />
     </>
   );
@@ -131,6 +134,7 @@ function ElementsTab({ ed }: { ed: Editor }) {
     <>
       <MadeForPicker value={ed.madeFor} onChange={ed.setMadeFor} />
       <Hint ed={ed} />
+      <CloudLibraryStatus />
       <BrowseBar query={query} onQuery={setQuery} placeholder={`Search ${shapes.length} elements`} searchLabel="Search elements" groups={groups} group={group} onGroup={setGroup} groupLabel="Element category" />
       {searching ? (
         <p className="cv-hint" role="status">
@@ -142,10 +146,13 @@ function ElementsTab({ ed }: { ed: Editor }) {
           <h3 className="cv-sub">{g}</h3>
           <div className="add-grid">
             {visible.filter((def) => def.group === g).map((def) => {
-              const make = () => libraryElement(def, ed.refAspect);
+              // Read afresh: an online element's artwork replaces its entry when it downloads.
+              const make = () => libraryElement(SHAPES.find((s) => s.id === def.id) ?? def, ed.refAspect);
               return (
-                <button key={def.id} type="button" disabled={disabled} className="add-shape el" onClick={() => ed.add(make())} {...dragProps(make)} title={`${def.label} — click or drag`}>
-                  <ElementThumb layer={make()} aspect={ed.refAspect} />
+                <button key={def.id} type="button" disabled={disabled} className="add-shape el" onClick={() => void addWhenReady(def.id, make, ed.add, ed.notify)} {...cloudDragProps(def.id, make, ed.notify)} title={`${def.label} — click or drag`}>
+                  <CloudThumb id={def.id} cloud={def.cloud}>
+                    <ElementThumb layer={make()} aspect={ed.refAspect} />
+                  </CloudThumb>
                   {def.label}
                 </button>
               );
@@ -176,6 +183,7 @@ function BackgroundsTab({ ed }: { ed: Editor }) {
     <>
       <Hint ed={ed} />
       <p className="cv-hint">Artwork for a whole part, added behind your text and logos. Change its colours after adding.</p>
+      <CloudLibraryStatus />
       <BrowseBar query={query} onQuery={setQuery} placeholder={`Search ${BACKGROUNDS.length} backgrounds`} searchLabel="Search backgrounds" groups={groups} group={group} onGroup={setGroup} groupLabel="Background category" />
       {searching ? (
         <p className="cv-hint" role="status">
@@ -187,10 +195,12 @@ function BackgroundsTab({ ed }: { ed: Editor }) {
           <h3 className="cv-sub">{g}</h3>
           <div className="add-grid bg-grid">
             {visible.filter((def) => def.group === g).map((def) => {
-              const make = () => libraryBackground(def);
+              const make = () => libraryBackground(BACKGROUNDS.find((b) => b.id === def.id) ?? def);
               return (
-                <button key={def.id} type="button" disabled={disabled} className="add-shape el" onClick={() => ed.add(make())} {...dragProps(make)} title={`${def.label} — click or drag`}>
-                  <ElementThumb layer={make()} background={partBg} lazy />
+                <button key={def.id} type="button" disabled={disabled} className="add-shape el" onClick={() => void addWhenReady(def.id, make, ed.add, ed.notify)} {...cloudDragProps(def.id, make, ed.notify)} title={`${def.label} — click or drag`}>
+                  <CloudThumb id={def.id} cloud={def.cloud} background={partBg}>
+                    <ElementThumb layer={make()} background={partBg} lazy />
+                  </CloudThumb>
                   {def.label}
                 </button>
               );
@@ -227,7 +237,8 @@ function PatternsTab({ ed }: { ed: Editor }) {
         background={partBg ?? "#f5f5f4"}
         disabled={disabled}
         onPick={(def) => ed.add(make(def))}
-        tileProps={(def) => dragProps(() => make(def))}
+        notify={ed.notify}
+        tileProps={(def) => cloudDragProps(def.id, () => make(PATTERNS.find((p) => p.id === def.id) ?? def), ed.notify)}
         madeFor={ed.madeFor}
         onClearMadeFor={() => ed.setMadeFor(null)}
       />
@@ -945,6 +956,7 @@ function PatternTab({ ed }: { ed: Editor }) {
         background={thumbBg}
         selectedId={l.patternId}
         onPick={pick}
+        notify={ed.notify}
         madeFor={ed.madeFor}
         onClearMadeFor={() => ed.setMadeFor(null)}
         lead={

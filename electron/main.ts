@@ -24,6 +24,8 @@ import { PLANS } from "../shared/plans";
 import type { GarmentProfile, ProductionOrder, PublicCatalogProfile } from "../shared/types";
 import { ProfileSync } from "./profileSync";
 import { SupportVideos } from "./supportVideos";
+import { LibraryCloud } from "./libraryCloud";
+import type { CloudCatalog, CloudItemType, PublishAssetInput, PublishTemplateInput } from "../shared/libraryCloud";
 import { installUpdate, startAutoUpdate } from "./updates";
 import type { AuthStatus } from "../shared/licenseGrant";
 
@@ -32,10 +34,15 @@ protocol.registerSchemesAsPrivileged([
     scheme: "app-video",
     privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: true },
   },
+  {
+    scheme: "app-library",
+    privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true },
+  },
 ]);
 
 let store: WorkspaceStore;
 let imported: ImportedLibraryStore;
+let library: LibraryCloud;
 let license: LicenseService;
 let profileSync: ProfileSync;
 let supportVideos: SupportVideos;
@@ -204,6 +211,21 @@ function registerIpc() {
   ipcMain.handle("templates:reset", (_e, id: string) => (templateAdmin(), store.resetTemplate(id)));
   // Imported EPS/SVG designs (elements, patterns, templates): everyone reads them; only the template admin adds or removes.
   ipcMain.handle("imports:library", () => imported.get());
+
+  // The online library: previews are served as app-library://thumb/<type>/<id>?v=<version> (cached for offline use).
+  const forRenderer = (cat: CloudCatalog) => ({
+    catalog: { ...cat, items: cat.items.map((i) => (i.thumbUrl ? { ...i, thumbUrl: `app-library://thumb/${i.type}/${encodeURIComponent(i.id)}?v=${i.version}` } : i)) },
+    cached: library.cached(),
+    payloads: library.cachedPayloads(),
+  });
+  ipcMain.handle("library:catalog", () => forRenderer(library.catalog()));
+  ipcMain.handle("library:sync", async () => forRenderer(await library.sync()));
+  ipcMain.handle("library:ensure", (_e, refs: { type: CloudItemType; id: string }[]) => library.ensure(Array.isArray(refs) ? refs.slice(0, 500) : []));
+  ipcMain.handle("library:publishAsset", (_e, input: PublishAssetInput) => (templateAdmin(), library.publishAsset(input)));
+  ipcMain.handle("library:publishTemplate", (_e, input: PublishTemplateInput) => (templateAdmin(), library.publishTemplate(input)));
+  ipcMain.handle("library:hide", (_e, type: CloudItemType, id: string, hidden: boolean) => (templateAdmin(), library.setHidden(type, id, hidden)));
+  ipcMain.handle("library:outbox", () => library.outbox());
+  ipcMain.handle("library:clearOutbox", (_e, done: { type: CloudItemType; id: string }[]) => (templateAdmin(), library.clearOutbox(done)));
   ipcMain.handle("imports:add", (_e, additions: ImportedAdditions) => (templateAdmin(), imported.add(additions)));
   ipcMain.handle("imports:remove", (_e, removals: ImportedRemovals) => (templateAdmin(), imported.remove(removals)));
   ipcMain.handle("studio:panels", (_e, profile: GarmentProfile, sizeId: string, referenceSizeId: string) =>
@@ -344,6 +366,23 @@ app.whenReady().then(() => {
   license = new LicenseService(new LicenseStore(userData));
   profileSync = new ProfileSync(store, license, userData);
   supportVideos = new SupportVideos(userData, license);
+  library = new LibraryCloud(userData, {
+    call: (name, data, timeoutMs) => license.callFunction(name, data, timeoutMs),
+    upload: (access, name, bytes, type) => license.uploadFile(access, name, bytes, type),
+    fetch: (url) => net.fetch(url),
+  });
+  protocol.handle("app-library", async (request) => {
+    try {
+      const u = new URL(request.url);
+      const [type, id] = u.pathname.replace(/^\/+/, "").split("/").map(decodeURIComponent);
+      if (u.hostname !== "thumb" || (type !== "asset" && type !== "template")) return new Response("Not found", { status: 404 });
+      const img = await library.thumb(type, id);
+      if (!img) return new Response("Not found", { status: 404 });
+      return new Response(Buffer.from(img.bytes), { headers: { "Content-Type": img.type, "Cache-Control": "max-age=31536000, immutable" } });
+    } catch {
+      return new Response("Not found", { status: 404 });
+    }
+  });
   protocol.handle("app-video", (request) => {
     try {
       const id = decodeURIComponent(new URL(request.url).pathname.replace(/^\/+/, ""));
