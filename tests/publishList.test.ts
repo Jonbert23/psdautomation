@@ -30,6 +30,12 @@ describe("online library publish list", () => {
     expect([rb.state, rb.queued]).toEqual(["hidden", true]);
   });
 
+  it("an item listed online but with no stored file counts as not online, so it can be published again", () => {
+    const a = rows.find((r) => r.type === "asset")!;
+    const cat: CloudCatalog = { ...emptyCatalog(), items: [{ type: "asset", id: a.id, kind: a.kind, version: 2, status: "live", storage: "none" } as never] };
+    expect(publishRows(cat, emptyImportedLibrary(), []).find((r) => r.key === a.key)!.state).toBe("new");
+  });
+
   it("publishes assets before templates and adds the assets a template needs", () => {
     const t = rows.find((r) => r.type === "template" && r.template!.assetIds.length > 0);
     expect(t, "an original that uses uploaded assets").toBeTruthy();

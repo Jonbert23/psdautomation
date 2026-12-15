@@ -20,6 +20,8 @@ interface CloudBase {
   sizeBytes: number;
   planTier: string;
   updatedAt: string;
+  /** Admin view only: where the file is kept ("drive", "database", "upload"), or "none" when the record lost it. */
+  storage?: string;
 }
 
 export interface CloudAsset extends CloudBase {

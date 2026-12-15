@@ -21,10 +21,32 @@ function canvas(w: number, h: number) {
   return { c, ctx: c.getContext("2d")! };
 }
 
-const encode = (c: HTMLCanvasElement) => {
-  const webp = c.toDataURL("image/webp", 0.86);
-  return webp.startsWith("data:image/webp") ? webp : c.toDataURL("image/png");
-};
+/** Base44 refuses a record field much over ~17,000 characters, so a preview must fit in this many. */
+export const THUMB_BUDGET = 16_000;
+const QUALITIES = [0.86, 0.74, 0.62, 0.5, 0.4];
+
+/**
+ * The canvas as a data URL that fits THUMB_BUDGET: lower webp quality first, then a smaller copy, until it fits.
+ * Busy artwork (grunge, halftone, two-sided templates) needs it; simple shapes stay at full quality.
+ */
+export function encode(c: HTMLCanvasElement, budget = THUMB_BUDGET): string {
+  let src = c;
+  for (let round = 0; round < 6; round += 1) {
+    for (const q of QUALITIES) {
+      const webp = src.toDataURL("image/webp", q);
+      const url = webp.startsWith("data:image/webp") ? webp : src.toDataURL("image/jpeg", q);
+      if (url.length <= budget) return url;
+    }
+    const next = document.createElement("canvas");
+    next.width = Math.max(16, Math.round(src.width * 0.8));
+    next.height = Math.max(16, Math.round(src.height * 0.8));
+    const ctx = next.getContext("2d")!;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(src, 0, 0, next.width, next.height);
+    src = next;
+  }
+  return "";
+}
 
 /** An element, background or pattern, as its panel card shows it (patterns on a light swatch). */
 export function assetThumb(kind: CloudAssetKind, def: ShapeDef | BackgroundDef | PatternDef): string {

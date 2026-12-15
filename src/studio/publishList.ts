@@ -64,7 +64,7 @@ export function publishRows(
     const key = itemKey(r);
     if (rows.has(key)) return;
     const o = online.get(key);
-    rows.set(key, { ...r, key, state: !o ? "new" : o.status === "hidden" ? "hidden" : "online", version: o?.version ?? 0, queued: queued.has(key) });
+    rows.set(key, { ...r, key, state: !o || o.storage === "none" ? "new" : o.status === "hidden" ? "hidden" : "online", version: o?.version ?? 0, queued: queued.has(key) });
   };
 
   // Saved from Import designs on this computer.
