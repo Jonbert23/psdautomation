@@ -1,0 +1,74 @@
+{
+ "id": "O011",
+ "name": "Violet Bolt Surge",
+ "template": "es-violet-bolt-surge",
+ "created": "2026-12-15",
+ "brief": "A deep violet-black design where big violet bolts with a white hot edge strike in from both sides of the lower body, under a violet lightning frame (yoke lines and stepped side brackets with one sharp jog), violet hatch blocks above the bolts, a violet halftone and hex glow rising from the hem and white sparkles between the bolt tips.",
+ "styles": [
+  "STY-010"
+ ],
+ "techniques": [
+  "COMP-001",
+  "COMP-004",
+  "PAT-003",
+  "PAT-008",
+  "UNQ-005",
+  "COL-001",
+  "ELEM-013"
+ ],
+ "learned_from": [
+  "R058",
+  "R013",
+  "R072",
+  "R061"
+ ],
+ "assets": [
+  "es-ref-058",
+  "es-ref-017k",
+  "es-tx-d061-hex",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "R058's single-side bolt column is moved down by 0.4 so only its big top bolt and middle bolts strike in from the sides of the lower body, and mirrored; a white copy shifted up-left gives R013's hot edge. The frame is a lightning-like stepped bracket (UNQ-005 one sharp jog, as R072's lightning stripe) rather than a curve, and R061's hex mesh rises from the hem in violet.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Moving the bolt piece down so the panel crops it keeps the strongest bolt and drops the busy upper ones.",
+   "A white copy 0.005 up and 0.01 out reads as an electric hot edge on violet."
+  ],
+  "did_not_work": [
+   "The full bolt column crossed the name and number; moved down.",
+   "Long thin lightning lines (R072) framing the chest were replaced in the style pass by stepped brackets that frame the lettering more tightly.",
+   "A dark violet echo copy repeated the offset-shadow idea of a fellow design (Champagne Bolt Throne); removed."
+  ]
+ },
+ "learnings": [
+  "Stepped bracket lines frame the lettering more tightly than long diagonal stripes and suit a lightning style.",
+  "Crop a busy column piece with the panel edge by moving its box, keeping only the part you need.",
+  "Three designs in this run use R058 bolts; differentiate by where the bolts root (sides here, hem corners elsewhere) and by the frame."
+ ],
+ "technique_notes": [
+  {
+   "id": "ELEM-013",
+   "text": "O011 style pass: three copies of es-ref-017k stepped 0.075 up at 0.8/0.45/0.18 opacity read as a speed-line block fading upward."
+  },
+  {
+   "id": "UNQ-005",
+   "text": "O011: a frame line with one sharp 45-degree jog under the name reads as lightning without drawing a bolt."
+  },
+  {
+   "id": "PAT-003",
+   "text": "O011: violet hex at 0.22 plus violet halftone at 0.28, both fading up from the hem, glow under the bolts on a near-black base."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Bolts made bigger (start at y 0.40) so they own the lower half.",
+   "Lightning line frame: violet yoke lines and stepped side brackets with one sharp jog, replacing the long thin stripes.",
+   "Transition: stacked violet speed-hatch blocks (es-ref-017k) above the bolts fading upward; violet halftone and hex glow rising from the hem.",
+   "Accent: white sparkles between the bolt tips.",
+   "Dark echo copy removed (same idea as a fellow design)."
+  ]
+ }
+}

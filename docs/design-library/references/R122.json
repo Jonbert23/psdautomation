@@ -1,0 +1,173 @@
+{
+ "id": "R122",
+ "name": "Black and Red Carbon Blades",
+ "analyzed": "2026-12-14",
+ "source": {
+  "upload": "itpl_mxnc9tpt_df9mm1",
+  "uploaded_as": "Black and Red Grunge Halftone (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "aggressive-blade",
+  "moods": [
+   "aggressive",
+   "fast",
+   "bold",
+   "technical",
+   "dark"
+  ],
+  "summary": "Red and grey curved blades frame a black carbon-weave chest shield: grey shoulder wings, thin red hooks at the chest, and stacked red, dark red and white blades rising from the hem into a V."
+ },
+ "composition": {
+  "layout": [
+   "side-frames",
+   "v-yoke",
+   "hem-rise",
+   "framed-shield"
+  ],
+  "symmetry": "mirror",
+  "focal_point": "The V of red blades at the hem (meeting at about x 0.5, y 0.9) and the black shield it closes, which holds the chest badge at y 0.3.",
+  "hierarchy": [
+   "primary: the red hem V and side blades",
+   "secondary: grey shoulder wings",
+   "tertiary: carbon weave, thin red hooks and the white edge blades"
+  ],
+  "balance": "Weight at the bottom and in the shoulders, the chest left open as a shield.",
+  "flow": "Up both sides along the blades, inward to the hem V, then up through the open shield to the chest.",
+  "negative_space": "The black carbon shield (x 0.15 to 0.85, y 0.15 to 0.8) holds the name, number and chest marks.",
+  "zones": {
+   "collar": "Grey wings curving off the shoulders.",
+   "chest": "Open carbon shield; the stock badge sat here.",
+   "sides": "Red and grey blades with thin red hooks.",
+   "hem": "Stacked red, dark red and white blades forming a V."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#000000",
+    "role": "base",
+    "share": 0.5
+   },
+   {
+    "hex": "#333333",
+    "role": "texture",
+    "share": 0.16
+   },
+   {
+    "hex": "#7f7f7f",
+    "role": "secondary",
+    "share": 0.14
+   },
+   {
+    "hex": "#ff0000",
+    "role": "accent",
+    "share": 0.12
+   },
+   {
+    "hex": "#9a0000",
+    "role": "shadow",
+    "share": 0.04
+   },
+   {
+    "hex": "#ffffff",
+    "role": "highlight",
+    "share": 0.04
+   }
+  ],
+  "scheme": "neutral-plus-accent",
+  "value_structure": "dark-base",
+  "contrast": "Pure red on black is the loudest pair; white appears only as thin edge blades so it sparkles without competing.",
+  "gradients": [
+   "A stepped fade in the hem blades: red, then a dark red #9a0000 blade beside it for depth."
+  ],
+  "distribution": "Red along the sides and hem; grey at the shoulders; black and carbon in the shield."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "weave",
+   "placement": "Whole panel, under everything.",
+   "scale": "fine diagonal carbon weave with broad diagonal light bands",
+   "treatment": "Charcoal #333333 weave lines on black, about 14,000 tiny repeated pieces.",
+   "purpose": "A technical surface for the shield, readable only up close."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Red side and hem blades (not in our library)",
+   "role": "hero",
+   "geometry": "Long curved blades with sharp hooked ends, smooth Bezier sides.",
+   "placement": "Both sides from the hip up, meeting in a V at the hem.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Grey shoulder wings (not in our library)",
+   "role": "frame",
+   "geometry": "Wide curved wings with a sharp lower point.",
+   "placement": "Shoulders, down to about y 0.64.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "White and dark red edge blades (not in our library)",
+   "role": "accent",
+   "geometry": "Thin blades running alongside the red ones.",
+   "placement": "Lower sides and hem.",
+   "transform": "Mirrored."
+  }
+ ],
+ "construction": "Black base; carbon weave; diagonal black bands; grey shoulder wings; red side blades and thin red chest hooks; dark red and white edge blades at the hem; the chest badge on top (a stock-file label in the upload, not part of the design).",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Aggressive blade frame on a dark textured base",
+   "description": "Red curved blades frame a black carbon shield; the classic esports jersey structure, done with very few colours."
+  },
+  {
+   "category": "patterns",
+   "name": "Carbon fibre surface",
+   "description": "A fine diagonal weave in charcoal on black gives the shield a technical finish without adding contrast."
+  },
+  {
+   "category": "elements",
+   "name": "Hem-rising blades answering the shoulders",
+   "description": "Grey wings at the shoulders are answered by red blades rising from the hem; the two families never touch."
+  },
+  {
+   "category": "colors",
+   "name": "Split depth with one dark tint",
+   "description": "A dark red #9a0000 blade beside the pure red adds depth in two flat steps instead of a gradient."
+  },
+  {
+   "category": "composition",
+   "name": "Framed calm chest",
+   "description": "The blades and wings form an open shield; everything inside is the carbon texture only."
+  }
+ ],
+ "principles": [
+  "One loud accent colour with a darker step of the same hue gives depth while keeping the palette to two inks.",
+  "Answer shoulder shapes with hem shapes of a different colour so the frame reads as one system with two voices.",
+  "Thin white edge blades work as highlights: keep them under about 5% of the panel."
+ ],
+ "distinctive": "A clean two-ink red blade frame over carbon weave, with grey shoulder wings answered by a red hem V.",
+ "rebuild": {
+  "quality": "excellent",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The upload has a stock-file badge ('EPS BACKGROUND VECTOR') on the chest that is not part of the design. The automatic name said 'Grunge Halftone' because the weave is many tiny repeated pieces; corrected at study."
+ },
+ "tags": [
+  "upload",
+  "black",
+  "red",
+  "grey",
+  "carbon",
+  "blades",
+  "esports",
+  "v",
+  "hem"
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "id": "R125",
+ "name": "Silver and Black Scanline Zigzags",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxoifxci_rj4hiv",
+  "uploaded_as": "Silver and White Grunge Shards (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "grunge-distressed",
+  "moods": [
+   "raw",
+   "aggressive",
+   "technical",
+   "retro"
+  ],
+  "summary": "A plain silver-grey jersey whose lower half is a dense field of angular white and black zigzag strokes, worn with silver scratches; horizontal scan lines dissolve the field upward into the plain grey."
+ },
+ "composition": {
+  "layout": [
+   "hem-rise",
+   "allover-field"
+  ],
+  "symmetry": "asymmetric",
+  "focal_point": "The scan-line edge between about y 0.37 and y 0.6, where the strokes break into stripes and vanish into the grey.",
+  "hierarchy": [
+   "primary: the interlocking white and black zigzag strokes on the lower half",
+   "secondary: the horizontal scan-line fade",
+   "tertiary: silver scratches and specks over the strokes"
+  ],
+  "balance": "Bottom-heavy: the top 37 percent is plain silver, the strokes are solid below about y 0.6.",
+  "flow": "Sharp zigzags pull the eye in every direction across the hem, and the scan lines lead it up into the plain chest.",
+  "negative_space": "The whole upper body from collar to about y 0.36 is plain silver for crest, sponsor and name.",
+  "zones": {
+   "collar": "Plain silver.",
+   "chest": "Plain down to about y 0.36, then the top of the scan-line fade.",
+   "sides": "Strokes run off both edges below about y 0.42.",
+   "hem": "Solid zigzag field with scratches; front and back use different stroke arrangements."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#c9c9c9",
+    "role": "base",
+    "share": 0.72
+   },
+   {
+    "hex": "#ffffff",
+    "role": "accent",
+    "share": 0.14
+   },
+   {
+    "hex": "#000000",
+    "role": "secondary",
+    "share": 0.14
+   }
+  ],
+  "scheme": "monochrome",
+  "value_structure": "mid-base",
+  "contrast": "Strongest where white and black strokes meet; both sit an equal step from the silver base, so neither reads as background.",
+  "gradients": [
+   "Scan-line fade: about two dozen full-width horizontal silver bands over the strokes between y 0.37 and y 0.6; the bands are wide and the stroke slivers thin at the top, and the silver bands thin row by row until the strokes are solid."
+  ],
+  "distribution": "Silver over the top and in all the gaps; white and black interlocking over the lower half; silver scratches over the strokes."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "stripe",
+   "placement": "Full width, y 0.37 to 0.6.",
+   "scale": "fine: row pitch about 0.011 of the panel height",
+   "treatment": "Base-colour bands laid over the strokes, thinning downward.",
+   "purpose": "A hard-line, screen-like fade that dissolves the stroke field into the plain top."
+  },
+  {
+   "asset": null,
+   "kind": "scratch",
+   "placement": "Over the strokes only.",
+   "scale": "fine: hairline scratches and small specks",
+   "treatment": "Silver base colour, low cover.",
+   "purpose": "Distresses the strokes without adding a colour."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Black angular zigzag strokes (not in our library)",
+   "role": "hero",
+   "geometry": "Straight-sided bands of even width with sharp turns, like maze or rune strokes, separated from the white by silver gaps.",
+   "placement": "Lower half, interlocking with the white, running off the edges.",
+   "transform": "Not mirrored; the back uses a different arrangement."
+  },
+  {
+   "asset": null,
+   "label": "White angular zigzag strokes (not in our library)",
+   "role": "hero",
+   "geometry": "Wider straight-sided bands with sharp turns, under the black.",
+   "placement": "Lower half, mostly below y 0.6.",
+   "transform": "Not mirrored."
+  }
+ ],
+ "construction": "Silver base; white strokes; black strokes; silver scan-line bands over both; silver scratches and specks on top; the chest mark (a stock-file box in the upload).",
+ "techniques": [
+  {
+   "category": "patterns",
+   "name": "Scan-line fade",
+   "description": "Base-colour stripes that thin row by row dissolve a graphic field into the plain area above."
+  },
+  {
+   "category": "composition",
+   "name": "Plain top, busy bottom",
+   "description": "All graphic weight is below y 0.37, leaving the upper body for lettering."
+  },
+  {
+   "category": "elements",
+   "name": "Interlocking angular strokes",
+   "description": "Two colours of zigzag strokes interlock with base-colour gaps so the field reads as one dense graphic."
+  },
+  {
+   "category": "patterns",
+   "name": "Wear overlay in the base colour",
+   "description": "Silver scratches over the strokes make them look printed and worn."
+  },
+  {
+   "category": "colors",
+   "name": "Mid-tone base with dark and light graphics",
+   "description": "A silver base gives black and white strokes equal contrast and equal weight."
+  }
+ ],
+ "principles": [
+  "A fade built from hard horizontal stripes reads as digital and stays crisp in print.",
+  "Wear marks in the base colour distress a graphic without adding a colour.",
+  "A mid-tone base lets white and black graphics share equal weight.",
+  "Concentrating every graphic in one half gives the other half to lettering without conflict."
+ ],
+ "distinctive": "A dense zigzag stroke field that dissolves upward through scan lines instead of a gradient or halftone, in silver, white and black only.",
+ "rebuild": {
+  "quality": "excellent",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. This is the same design as R043, which was rebuilt from a JPEG; this record studies the original vector. The black rounded box on the chest is a stock-file label placeholder, not part of the design. The automatic name said 'Grunge Shards'; the strokes are zigzag bands rather than shards, so corrected at study."
+ },
+ "tags": [
+  "upload",
+  "silver",
+  "grey",
+  "white",
+  "black",
+  "zigzag",
+  "scanline",
+  "stripes",
+  "fade",
+  "grunge",
+  "scratch",
+  "hem",
+  "monochrome"
+ ]
+}

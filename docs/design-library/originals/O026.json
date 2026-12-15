@@ -1,0 +1,80 @@
+{
+ "id": "O026",
+ "name": "Blaze Arc Drift",
+ "template": "es-blaze-arc-drift",
+ "created": "2026-12-15",
+ "brief": "A light design where one rust-and-orange sweep curls into the lower corner, balanced by two thin needles at the opposite shoulder, on a faint hex texture.",
+ "styles": [
+  "STY-008"
+ ],
+ "techniques": [
+  "COMP-007",
+  "COMP-004",
+  "COL-002",
+  "PAT-001",
+  "PAT-014"
+ ],
+ "learned_from": [
+  "R094",
+  "R040",
+  "R018",
+  "R035"
+ ],
+ "assets": [
+  "es-ref-094b",
+  "es-ref-094c",
+  "es-ref-094d",
+  "es-ref-094e",
+  "es-tx-d040-hex",
+  "es-tx-d017-grunge",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "R094's navy corner and cyan inner sweep are rotated 180 degrees and pressed into the lower corner below y 0.5, recoloured as a rust and blaze-orange ladder, so the sweep curls up out of the hem instead of hanging from the top corner; two of R094's needles move to the opposite shoulder as a light counterweight (the diagonal balance of R018/R035); R040's grey hex is the texture. O003 used a straight dark field with a double line and a fan; O005 a single white-to-blue needle on navy: neither has a curved corner mass on white.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Kept below y 0.5 and rotated into the corner, the sweep leaves the whole chest white and still gives strong direction.",
+   "Two needles at the opposite shoulder are enough of a counterweight."
+  ],
+  "did_not_work": [
+   "The sweep at full height crossed the number with its strongest edge; moved to the lower corner.",
+   "A pale apricot needle across the sweep read as a stray stroke; removed.",
+   "The counterweight needles first touched the end of the team name; made smaller and pushed into the shoulder corner."
+  ]
+ },
+ "learnings": [
+  "A corner sweep turned 180 degrees into the hem corner keeps STY-008's motion with a fully calm chest.",
+  "Counterweight marks at a shoulder must stay right of x 0.77 and above y 0.18 to clear names on front and back.",
+  "A ring or orbit round the lettering cannot clear both the front name/number gap and the back number (which starts at y 0.24); frame from the sides instead.",
+  "Stroking a library piece with no fill gives a contour echo of the hero for free; shift copies up in small steps."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-007",
+   "text": "O026: two thin needles at the opposite shoulder balance a heavy hem-corner sweep; keep them above y 0.18 and outside x 0.2-0.77."
+  },
+  {
+   "id": "COL-002",
+   "text": "O026: rust #8a2a0c under blaze orange #ff5a1f gives a two-step ladder that reads as one sweep on off-white."
+  },
+  {
+   "id": "PAT-014",
+   "text": "O026: the hero sweep drawn again with a transparent fill and a 0.0075 stroke, shifted up 0.035 and 0.07, reads as motion lines leaving the sweep."
+  },
+  {
+   "id": "COMP-007",
+   "text": "O026 style pass: the counterweight needles extended into curved side rails connect the open corner to the hero."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Sweep enlarged (rust mass from y 0.47, orange band from y 0.41) so it owns the lower 45 % of the body.",
+   "Two contour echoes of the orange band: the same piece with no fill and a thin orange or rust stroke, shifted up 0.035 and 0.07, fading the sweep into the chest.",
+   "A white highlight needle (es-ref-094e at 0.85) across the sweep for a lit edge.",
+   "Curved needle rails (es-ref-094e in orange and rust) down the opposite side from the shoulder needles, framing the number.",
+   "Orange halftone rising from the hem to y 0.4 and a faint rust grunge over the hex texture."
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "R072",
+  "name": "White chevrons with red grunge lightning sides",
+  "design": 72,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/109_731694270754851913.jpg",
+    "comparison": "esport template/rebuilt/072-white-chevrons-with-red-grunge-lightning-sides.png",
+    "design_file": "scripts/art/designs_072.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "raw", "bold", "fast"],
+    "summary": "A white centre filled with a stacked repeat of distressed grey chevrons and light spikes pointing down, framed by dark red brush-grunge side panels that widen toward the hem. A thin white stripe with a lightning jog separates each red panel from the centre."
+  },
+  "composition": {
+    "layout": ["side-frames", "stacked-bands", "hem-rise"],
+    "symmetry": "mirror",
+    "focal_point": "The lightning jog in the white stripe at about y 76 on each side, the single break in otherwise straight frame lines.",
+    "hierarchy": [
+      "primary: red grunge side panels with the white lightning stripe, widening from a point at the shoulders to about 27 units at the hem",
+      "secondary: stacked grey chevron bands repeating every 13 units down the centre",
+      "tertiary: light grey spikes and their overlaps between the bands, distress specks in the bands, brush strokes in the red"
+    ],
+    "balance": "Framed and bottom-heavy: the red panels grow toward the hem, so weight increases downward on both sides.",
+    "flow": "The chevrons point down the centre line in a steady rhythm; the frame lines run diagonally down and inward, and the lightning jog adds a kick at three-fifths height.",
+    "negative_space": "The upper centre (x 25 to 75, y 10 to 50) where the red is narrow; the chevrons there are the same light greys, so a crest and wordmark sit on it in the mock-up.",
+    "zones": {
+      "collar": "Red panels narrow at the corners; chevrons begin at the top edge.",
+      "chest": "Wide white field with grey chevrons.",
+      "sides": "Dark red brush grunge, white stripe, jog at y 76.",
+      "hem": "Red panels at their widest; the chevron field narrowed between them."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#fefdfd", "role": "base", "share": 0.38 },
+      { "hex": "#460102", "role": "secondary", "share": 0.18 },
+      { "hex": "#7b0204", "role": "accent", "share": 0.08 },
+      { "hex": "#93040a", "role": "highlight", "share": 0.01 },
+      { "hex": "#e4e4e4", "role": "texture", "share": 0.16 },
+      { "hex": "#cccccc", "role": "texture", "share": 0.05 },
+      { "hex": "#b3b3b3", "role": "secondary", "share": 0.14 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Strongest at the dark red panels against the white stripe. Within the centre, contrast is soft: four light greys and white.",
+    "gradients": ["None. Inside the red, brighter red strokes (#7b0204) over dark red (#460102) at 25 deg cover about a third, with a few brighter cores, giving a brushed, uneven surface."],
+    "distribution": "Red on the outer sides, widening downward; greys in the centre in repeating horizontal chevron bands."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-072g",
+      "kind": "chevron",
+      "placement": "Centre field between the red panels, top to hem.",
+      "scale": "bold: one repeat every 13.1 units",
+      "treatment": "Mid grey #b3b3b3 chevron bands with white distress specks (es-ref-072d), over light grey spikes (es-ref-072l) and their #cccccc overlaps (es-ref-072o); mirrored.",
+      "purpose": "A rhythmic downward-pointing texture that fills the centre with movement while staying light."
+    },
+    {
+      "asset": "es-ref-072r",
+      "kind": "grunge",
+      "placement": "Red side panels.",
+      "scale": "medium brush strokes",
+      "treatment": "#7b0204 strokes at 25 deg over #460102, a few #93040a cores (es-ref-072q); strokes end inside the red, never along its edges.",
+      "purpose": "A dark, camo-like brushed surface that makes the frame read as material rather than flat colour."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-072", "label": "Red side panels", "role": "frame", "geometry": "Straight inner edge at x = a + 0.26 y, with a diagonal jog at y about 76.", "placement": "Outer sides, narrow at the top, about 27 units wide at the hem.", "transform": "Mirrored about x 50." },
+    { "asset": "es-ref-072s", "label": "White lightning stripe", "role": "line", "geometry": "A stripe about 1.6 units wide parallel to the red edge, with two parallel diagonals forming the lightning jog.", "placement": "Along the inner edge of each red panel.", "transform": "Mirrored." }
+  ],
+  "construction": "Bottom to top: white base; light grey spikes; grey overlaps; mid grey chevron bands; white distress; red panels; red brush strokes; bright cores; white lightning stripe.",
+  "techniques": [
+    { "category": "composition", "name": "Widening side frames", "description": "Side panels that start narrow at the shoulders and widen to the hem add weight low on the body and keep the chest open." },
+    { "category": "elements", "name": "Lightning jog in a frame line", "description": "A straight frame stripe breaks once into a short diagonal step, adding one sharp event to an otherwise simple frame." },
+    { "category": "patterns", "name": "Distressed chevron repeat", "description": "A vertical repeat of downward chevron bands, distressed with specks, fills the centre with rhythm while staying light." },
+    { "category": "patterns", "name": "Brushed panel grunge", "description": "Brighter brush strokes at one angle over a dark fill turn a flat side panel into a worn material." },
+    { "category": "colors", "name": "Light centre, dark accent frame", "description": "Light greys in the centre and a dark saturated red at the sides give a clear frame and a soft field." }
+  ],
+  "principles": [
+    "A single break in a straight frame line becomes a focal point without adding a new element.",
+    "Frames that widen toward the hem shift weight down and leave the chest free.",
+    "A repeating centre pattern should stay within a narrow light range so logos remain readable.",
+    "Keep texture strokes off the straight edges of a panel so the edge stays crisp."
+  ],
+  "distinctive": "A distressed grey chevron repeat down a white centre, framed by dark red brushed panels and a white stripe with a single lightning jog on each side.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Frame lines and the chevron cell are measured (red IoU 0.97). The distress in the grey bands and the red brush strokes are our own seeded marks; mid grey IoU is only 0.38 because the distress patterns differ by design. The reference's grey bands look rougher and more broken than the rebuild's."
+  },
+  "tags": ["white", "grey", "red", "chevrons", "grunge", "lightning", "side-frames", "distressed"]
+}

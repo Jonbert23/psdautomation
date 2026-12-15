@@ -1,0 +1,199 @@
+{
+  "id": "R115",
+  "name": "Teal bar-triangles with topo side panels",
+  "design": 115,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/189_1030057746039876960.jpg",
+    "comparison": "esport template/rebuilt/115-teal-bar-triangles-with-topo-side-panels.png",
+    "design_file": "scripts/art/designs_115.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": [
+      "clean",
+      "technical",
+      "calm",
+      "organic"
+    ],
+    "summary": "A white jersey that fades to teal toward the hem, covered by a field of teal bar-triangles (thin vertical bars whose ends step to form up and down triangles). A thin black chevron sits under the collar, black needles cross the shoulders over fading teal wedges, and white side panels carry a contour-line texture, edged by black strips with white outlines and dash trails."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "v-yoke",
+      "allover-field"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The black side strips with their white outlines, curving down from the shoulders at about x 25 to 33; the darkest, sharpest lines on a light jersey.",
+    "hierarchy": [
+      "primary: black strips and needles with white outlines and dash trails",
+      "secondary: teal #146a70 bar-triangle field and the teal body fade",
+      "tertiary: white side panels with topo lines, light teal wedges, thin black chevron"
+    ],
+    "balance": "Framed. Two curved black strips enclose the body field; the bar field fills the top band and returns in the lower body; the topo panels balance the sides.",
+    "flow": "The chevron and the shoulder needles point up and inward at the collar; the black strips curve down the sides; the body fade darkens toward the hem, pulling the eye down.",
+    "negative_space": "A white band from about y 28 to 45 across the body, between the collar bar field and the body bars (which fade in from y 45), is the calmest area; the lower body is a busy teal field.",
+    "zones": {
+      "collar": "Bar-triangle field across the top above an inverted V black chevron (apex at (50, 15), ends near y 31 at the sides).",
+      "chest": "White to pale teal; bar-triangles fade in from about y 45.",
+      "sides": "Light teal shoulder wedges with black needles tipping at about (33, 39); white side panels from y 39 with topo lines at the top and bottom, edged by black strips with white outlines and dash trails.",
+      "hem": "Deep teal body with bar-triangles; topo lines return in the lower side panels."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "base",
+        "share": 0.42
+      },
+      {
+        "hex": "#268e97",
+        "role": "secondary",
+        "share": 0.22
+      },
+      {
+        "hex": "#146a70",
+        "role": "accent",
+        "share": 0.16
+      },
+      {
+        "hex": "#a3d8dc",
+        "role": "highlight",
+        "share": 0.1
+      },
+      {
+        "hex": "#000000",
+        "role": "line",
+        "share": 0.1
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "light-base",
+    "contrast": "Black strips and needles on white are the strongest contrast, at the sides and shoulders. Teal bars on the teal fade lose contrast toward the hem; topo lines on white are fine and mid contrast.",
+    "gradients": [
+      "Body: teal #268e97 at opacity 0 at y 19, 0.23 at y 47, 0.64 at y 83, full at y 121; 16 nested steps, each ramped in by a line screen so the steps read smooth.",
+      "Shoulder wedges: light teal #a3d8dc full at the side edge, fading to 0 at about x 20.",
+      "Side panels: white, then light teal fading in from y 73 to y 101.",
+      "Topo texture: full above y 54, gone by y 71, back from y 93 and full from y 112; 6 opacity steps."
+    ],
+    "distribution": "Teal grows from top to bottom through the fade and the bars; white holds the upper body and the side panels; black is held to thin lines."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-115b",
+      "kind": "triangle",
+      "placement": "A band across the top above the chevron, and the body between the strips from y 45 to the hem.",
+      "scale": "medium; bars 0.4 units wide at a pitch of about 1.15 units, triangles about 10 to 15 units across",
+      "treatment": "Teal #146a70 vertical bars whose ends step to form up and down triangles; body bars fade in over 8 steps es-ref-115f0 and up.",
+      "purpose": "A crisp, technical triangle pattern made only of vertical lines, light enough to sit on white."
+    },
+    {
+      "asset": "es-ref-115t0",
+      "kind": "topo",
+      "placement": "Upper and lower parts of the white side panels.",
+      "scale": "fine; lines about 0.3 units, 16 to 19 % line cover",
+      "treatment": "Black contour lines at 0.72 opacity, fading in and out in 6 steps es-ref-115t0 and up.",
+      "purpose": "An organic counterpoint to the hard bar field, giving the side panels their own texture."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-115",
+      "label": "Black side strips, needles and white outlines",
+      "role": "frame",
+      "geometry": "A large black shape with three straight edges, a thin curved right strip tapering out at y 105, a left strip between two fitted curves, white outlines 0.6 and 0.45 units on either side of the left strip, and black needles at the shoulders tipping at about (33, 39).",
+      "placement": "x 0 to 33, y 29 to 125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-115c",
+      "label": "Black chevron under the collar",
+      "role": "line",
+      "geometry": "Thin inverted V (0.8 units thick) at slope 0.354, apex at the centre.",
+      "placement": "x 12 to 88, y 15 to 28.",
+      "transform": "Symmetric."
+    },
+    {
+      "asset": "es-ref-115w",
+      "label": "White side panels and wedges",
+      "role": "field",
+      "geometry": "Side region from a top edge rising to the black shape's top point, to the body edge; shoulder wedges between two straight lines.",
+      "placement": "x 0 to 33, y 20 to 125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-115o",
+      "label": "White outlines and dash trails",
+      "role": "accent",
+      "geometry": "Three trails of tapering dashes 1.7 units apart on smooth paths: black going down, white over the body going down, white in the side panel going up.",
+      "placement": "Along the strips, x 18 to 27, y 55 to 125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-115g00",
+      "label": "Teal body fade and side fade steps",
+      "role": "field",
+      "geometry": "Nested steps es-ref-115g00 and up (body) and es-ref-115s00 and up (side and wedge).",
+      "placement": "y 19 to 125.",
+      "transform": "None."
+    }
+  ],
+  "construction": "White base; teal body fade steps (z1); bar fade-in steps (z2); bar-triangle field (z2.9); white side panels and wedges (z3); light teal side fade (z4); topo lines (z5); white outlines and dashes (z6); black chevron (z7); black strips and needles (z7.1).",
+  "techniques": [
+    {
+      "category": "patterns",
+      "name": "Bar-built triangles",
+      "description": "Triangles drawn only with parallel vertical bars whose ends step, so the pattern is light and technical and keeps one line width."
+    },
+    {
+      "category": "colors",
+      "name": "Hem-rising gradient fade",
+      "description": "The body turns from white at the top to teal at the hem, giving weight to the bottom."
+    },
+    {
+      "category": "patterns",
+      "name": "Topo lines in side panels",
+      "description": "Contour lines fill the side panels and fade in and out, adding an organic texture beside the hard geometry."
+    },
+    {
+      "category": "elements",
+      "name": "Dash trail along a strip",
+      "description": "A trail of tapering dashes follows a curved strip, like motion streaks, and softens its end."
+    },
+    {
+      "category": "combinations",
+      "name": "Hard geometry versus organic texture",
+      "description": "A rigid bar field in the centre and free contour lines on the sides give contrast of form in one colour family."
+    },
+    {
+      "category": "elements",
+      "name": "Outlined dark strip",
+      "description": "A black strip edged by thin white outlines reads crisp against both the white and the teal fields."
+    }
+  ],
+  "principles": [
+    "Build a pattern from one line width so it stays crisp at any size.",
+    "Pair a rigid geometric field with a free organic texture in separate zones so each makes the other read clearly.",
+    "Fade textures in and out by zone to leave calm bands without hard borders.",
+    "Thin white outlines let a black strip sit on any background value."
+  ],
+  "distinctive": "Triangles made only from vertical bars, combined with topographic contour panels: the most layered mix of hard and organic textures in this range, on a light, fading base.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Black shapes are fitted (IoU 0.88), the bar field is rebuilt from 475 measured bar runs (IoU 0.74 to 0.76) and the fades match within 3 grey levels. The topo texture is our own seeded contour field with matched line cover; the reference's contours are finer and more densely packed, ours are larger loops."
+  },
+  "tags": [
+    "teal",
+    "white",
+    "black",
+    "triangles",
+    "bars",
+    "topo",
+    "contour",
+    "fade",
+    "chevron"
+  ]
+}

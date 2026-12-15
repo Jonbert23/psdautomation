@@ -3,7 +3,7 @@ export type PlanId = "month" | "half_year" | "year";
 export const MONTHLY_AMOUNT = 69900;
 
 export const PLAN_FEATURES = [
-  "Garment profiles",
+  "Garment layouts",
   "PNG presets for every size and part",
   "Layout in the app and in Photoshop",
   "Template guide layer on every job",

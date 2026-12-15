@@ -1,0 +1,47 @@
+{
+ "id": "O033",
+ "name": "Scarlet Fork Press",
+ "template": "es-scarlet-fork-press",
+ "created": "2026-12-15",
+ "brief": "A newsprint-cream halftone pop design printed in two inks: the owner's uploaded fork blades rise from the hem at both sides as a black key plate over a misregistered red plate, with a smaller red fork row (black offset) inside them, out of a red round-dot halftone that grows into a solid red hem band. A black-and-red V yoke, dot-tipped chest rails and stepped side brackets frame the lettering; uploaded grunge-halftone blocks fade up the sides, a dot haze falls from the yoke, the owner's dot screen covers the body, and red-offset diamonds sit at the shoulders.",
+ "styles": ["STY-012"],
+ "techniques": ["COMP-004", "COMP-001", "PAT-008", "PAT-007", "COL-023", "UNQ-006"],
+ "learned_from": ["R031", "R090", "R020", "R073"],
+ "assets": [
+  "es-up-e-mxob1nlu-34if4v",
+  "es-up-p-mxob2vjq-54ks5x",
+  "es-up-p-mxo8ojpg-i509pq",
+  "es-ref-073d",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "The upload's blue fork blades (White and Blue Grunge Shards) are recoloured into a print-shop key plate: black forks with a red copy shifted down-right like a misregistered second ink, plus a second, smaller copy of the same element in red set inside as a lower fork row, so one upload element becomes a two-row flame crown. R073's grey dot fade, which falls down the chest of a black-and-white tech split, is turned 180 degrees and printed in red as a hem dissolve whose round dots grow into a solid red band. R031 supplies the principle of solid black shapes overlapping a halftone field's edge and graphics at both ends of the body (dot haze at the yoke, dissolve at the hem); R090 the idea of a solid colour breaking up into dots, here upward instead of along a slash; R020 the two-ink print look with no gradients. The uploaded grunge-halftone repeat from a different upload (Black and Red Grunge Halftone) fills the side transition blocks, and the uploaded Pinstripe Arch dot screen is the all-over texture. No earlier original pairs a light newsprint base with misregistered-plate forks.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "A red copy of the black forks offset by about 0.012 reads as a misregistered second printing plate: the pop-art cue comes from layering alone, not new artwork.",
+   "Two copies of one upload element at different scales (outer black, inner red with a black offset) give the hero depth and fill the hem centre without a second motif.",
+   "es-ref-073d turned 180 degrees in red gives round dots that grow into the hem band; tiny dots behind the number bottom stay readable.",
+   "College lettering in black on cream with the app's cream outline reads strongly on front and back."
+  ],
+  "did_not_work": [
+   "es-tx-d106-dots with a size fade over the hem drew square-looking cells in the app, a grid rather than a halftone; replaced with the drawn dot piece es-ref-073d.",
+   "es-ref-073d squashed to a 0.5 x 0.5 box gave oval dots; restoring its native aspect (0.5 x 0.653) made them round.",
+   "Grunge-halftone side blocks at 0.5 opacity behind the forks were hidden; moved up to start at y 0.33 and raised to 0.75 so they show above the fork tips."
+  ]
+ },
+ "learnings": [
+  "A misregistered second-ink copy (same element, accent colour, offset down-right under the key colour) is the cheapest strong halftone-pop cue on a light base.",
+  "One upload element can be used twice at different scales as two rows of a hero; it reads as a composition, not as the upload's layout.",
+  "Drawn dot pieces beat the pattern's size fade for a big hem dissolve: dots stay round and crisp in the app.",
+  "Keep a drawn dot field at its native aspect; stretching turns dots into ovals.",
+  "With college lettering the back number spans about x 0.24-0.75; chest rails at 0.255/0.745 pass behind its outer edges, readable only thanks to the lettering's outline."
+ ],
+ "technique_notes": [
+  {"id": "COMP-004", "text": "O033: two rows of the same fork element (outer black to y 0.38 at the sides, inner red to y 0.63) rise out of a hem halftone; the outer row climbs the sides while the inner row stays below the back number."},
+  {"id": "COMP-001", "text": "O033: a black V yoke with a red parallel line above it, chest rails at x 0.255/0.745 ending in dot terminals on the hero, and short stepped side brackets give a halftone design its skeleton."},
+  {"id": "PAT-008", "text": "O033: es-ref-073d rotated 180 degrees in the accent at its native aspect makes a hem dissolve of round dots growing into a solid band; the tiniest dots may sit behind the number bottom."},
+  {"id": "PAT-007", "text": "O033: the uploaded grunge-halftone repeat (es-up-p-mxob2vjq-54ks5x) inside narrow side rects at x 0.14-0.23, faded upward at 0.75, reads as print grit above the fork tips."},
+  {"id": "COL-023", "text": "O033: black and red on newsprint cream (#f7f2e3) is enough for a full pop look when the red appears as solid, offset plate and dots."},
+  {"id": "UNQ-006", "text": "O033: the offset copy in the accent colour (not a darker shade) under a black shape reads as a misregistered print plate rather than a shadow."}
+ ]
+}

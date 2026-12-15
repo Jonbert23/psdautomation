@@ -1,0 +1,187 @@
+{
+  "id": "R012",
+  "name": "White honeycomb with black side panels",
+  "design": 12,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/004_1065382855645658620.jpg",
+    "comparison": "esport template/rebuilt/012-white-honeycomb-with-black-side-panels.png",
+    "design_file": "scripts/art/designs_012.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": [
+      "clean",
+      "technical",
+      "fast",
+      "bold"
+    ],
+    "summary": "A white shirt with angular black side panels cut entirely from straight lines, each shadowed by a blue-grey strip, a small dotted parallelogram insert at the waist and a thin shoulder bar ending in speed hatching. A light grey honeycomb fades in from mid-chest and is fullest at the hem."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "hem-rise"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The dotted black inserts at the waist (y 62-75): small, dense, high contrast, and set apart from the bigger panels by white gaps.",
+    "hierarchy": [
+      "primary: black side panels (upper panel and lower panel)",
+      "secondary: blue-grey shadow strips, the dotted insert and the shoulder bar",
+      "tertiary: the hem-rising honeycomb"
+    ],
+    "balance": "Framed and light. Black is limited to the outer 22 units of each side; the middle 56 units stay white.",
+    "flow": "Down the long diagonals of the upper panels toward the waist, a pause at the inserts, then down the lower panels to the hem. The honeycomb rises from the hem and pulls weight downward.",
+    "negative_space": "The upper chest (x 25-75, y 10-50) is plain white with no texture, the main mark area. The honeycomb only starts below about y 40.",
+    "zones": {
+      "collar": "White; the shoulder bar runs in from the side at about y 9-12 and ends in seven short hatch strokes.",
+      "chest": "Plain white.",
+      "sides": "Upper black panel with a long diagonal inner edge, a gap, a dotted parallelogram insert with 4 x 4 white dots, a gap, then the lower black panel.",
+      "hem": "Honeycomb at full strength (#d5d5d5 lines), clipped inside the white body only."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "base",
+        "share": 0.66
+      },
+      {
+        "hex": "#000000",
+        "role": "accent",
+        "share": 0.2
+      },
+      {
+        "hex": "#97abb6",
+        "role": "secondary",
+        "share": 0.07
+      },
+      {
+        "hex": "#d5d5d5",
+        "role": "texture",
+        "share": 0.07
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Black against white at the panel edges is maximal. The blue-grey strips step between them as a mid tone. The honeycomb is faint.",
+    "gradients": [
+      "The honeycomb line contrast grows linearly from nothing at y 40 to full at the hem: a hem-rising fade inside the pattern."
+    ],
+    "distribution": "White dominates the centre; black and blue-grey stay in the outer side strips; grey honeycomb sits in the lower half of the body."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d012-hex",
+      "kind": "hex",
+      "placement": "White body only, inside a clip that follows the side panels; from about y 40 to the hem.",
+      "scale": "medium, cell pitch 3 units across, 2.2 down",
+      "treatment": "Grey #d5d5d5 lines 0.28 units wide, contrast rising linearly toward the hem; plain white outside the clip.",
+      "purpose": "Adds weight and tech texture low on the body while leaving the chest clean."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-012",
+      "label": "Black side panels",
+      "role": "hero",
+      "geometry": "Straight-sided polygons with sharp corners: a big upper panel with a long inner diagonal, a parallelogram insert with vertical sides, and a lower panel with a vertical inner side and a cut to the hem.",
+      "placement": "Outer 22 units of each side, full height.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-012g",
+      "label": "Blue-grey shadow strips and shoulder bar",
+      "role": "support",
+      "geometry": "Thin straight strips running along and under the black panel edges, plus a thin bar along the shoulder.",
+      "placement": "Inner edge of each black panel; shoulder at y 9-12.",
+      "transform": "Mirrored, drawn below the black."
+    },
+    {
+      "asset": "es-ref-012h",
+      "label": "Speed hatching on the shoulder bar",
+      "role": "accent",
+      "geometry": "Seven short slanted strokes in a row.",
+      "placement": "End of the shoulder bar near x 27-34, y 9-12.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-012d",
+      "label": "White dot grid on the side insert",
+      "role": "accent",
+      "geometry": "4 x 4 round white dots in a sheared grid following the parallelogram.",
+      "placement": "On the black insert, y 62-75.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-012w",
+      "label": "Plain white margins beside the honeycomb",
+      "role": "field",
+      "geometry": "White areas outside the honeycomb clip.",
+      "placement": "Between the honeycomb and the side panels, and the upper chest.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "White base with the honeycomb fading up from the hem, plain white margins covering it outside the clip, then the blue-grey strips and shoulder bar with hatching, the black panels, and the white dots on the insert.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "All graphics stay in the outer side strips; the chest is plain white."
+    },
+    {
+      "category": "patterns",
+      "name": "Hem-rising texture fade",
+      "description": "The honeycomb starts invisible at mid-chest and reaches full strength at the hem, putting texture where it adds weight and keeping it off the marks."
+    },
+    {
+      "category": "elements",
+      "name": "Offset shadow strip",
+      "description": "A mid-tone strip runs just inside each black panel edge, like a cast shadow, stepping the contrast from black to white."
+    },
+    {
+      "category": "elements",
+      "name": "Speed hatch terminal",
+      "description": "A bar ends in a row of short slanted strokes, a classic motion mark that suggests speed with tiny ink."
+    },
+    {
+      "category": "elements",
+      "name": "Dotted insert panel",
+      "description": "A small separate panel carries a grid of dots; it breaks the long side frame and adds a technical detail."
+    },
+    {
+      "category": "colors",
+      "name": "Neutral plus one cool accent",
+      "description": "A neutral black and white palette lifted by one cool blue-grey mid tone, clean and technical."
+    },
+    {
+      "category": "unique",
+      "name": "Texture clipped to the body",
+      "description": "The honeycomb is masked to a clip that follows the side panels, so there is a clean white margin between pattern and panel."
+    }
+  ],
+  "principles": [
+    "Fade a texture up from the hem so the bottom gains weight and the chest stays clean.",
+    "A mid-tone strip beside a black edge softens the jump from black to white and suggests depth.",
+    "Break a long side frame into separate pieces with gaps, and give one piece a small detail, so the frame has rhythm.",
+    "Keep a clean margin between a pattern and a solid panel so neither edge looks crowded."
+  ],
+  "distinctive": "Everything is a straight line: angular black panels, a parallelogram dot insert and speed hatching, on white with a honeycomb that rises from the hem. A clean, sporty polo look.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "All edges are straight-line fits (rms 0.04-0.9 px). The honeycomb is our own redraw of the averaged cell. The polo collar mock-up, lettering and watermarks are not drawn."
+  },
+  "tags": [
+    "white",
+    "black",
+    "blue-grey",
+    "honeycomb",
+    "side panels",
+    "dots",
+    "hatching",
+    "polo",
+    "angular"
+  ]
+}

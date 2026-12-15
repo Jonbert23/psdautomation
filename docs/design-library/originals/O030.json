@@ -1,0 +1,46 @@
+{
+ "id": "O030",
+ "name": "Platinum Skyline Dawn",
+ "template": "es-platinum-skyline-dawn",
+ "created": "2026-12-15",
+ "brief": "A dark jewel art deco design on deep plum: a platinum sunburst rises out of the hem centre behind a stepped setback skyline that climbs from a low centre (y 0.78) to spires at the sides (y 0.37). The towers are fluted with dense platinum lines that brighten towards the sun, outlined in platinum with an amethyst inner line. A stepped double yoke, x 0.255 pillars with diamond finials, amethyst cap-bar ladders and halftone glow, faint stepped maze all over. Line-only, no colour fills.",
+ "styles": ["STY-017"],
+ "techniques": ["UNQ-015", "COMP-004", "COMP-001", "PAT-022", "PAT-008", "PAT-001", "COL-012"],
+ "learned_from": ["R082", "R107", "R056", "R065"],
+ "assets": ["rect", "ellipse", "es-tx-d053-maze", "es-tx-d106-dots"],
+ "novelty": "The deco setback skyline is new to the library: built only from straight rect lines, it descends in three steps from tall edge spires to a low centre, so the hero is a V-shaped valley rather than O022's rising pyramid; a sunburst (rays plus two half rings) rises in that valley, the deco 'dawn' poster motif. R082's dense grey strips and double lines become fluted tower fill (vertical line fields whose opacity climbs 0.35 to 0.7 towards the centre); R107's frame arms from the shoulders become straight pillars landing on the skyline; R056's hem halftone becomes an amethyst glow behind the rays; R065's hairlines that step into chevrons inspired the stepped yoke and ladder. Deep plum with platinum and amethyst: the first plum-and-metal original. O022 is light ivory with straight edge pillars and a hatched pyramid; here the base is dark, the frame steps and the hero is a valley with a sunburst.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Masking the sunburst with base-colour tower rects and drawing outlines on top makes rays appear to rise from behind the buildings without any clipping support.",
+   "Dense vertical line fields (0.0045 thick every 0.0125-0.015) read as a solid fluted mass from afar and as crisp lines up close: a bold line-only hero.",
+   "Raising flute opacity towards the centre (0.35, 0.45, 0.55, 0.7) gives a light falloff from the sun with one colour.",
+   "Skyline tops at y 0.63 under the pillars and 0.78 in the centre keep both numbers clear while the hero still owns the lower 40% and climbs the sides to y 0.37."
+  ],
+  "did_not_work": [
+   "First version filled the towers with es-tx-pinstripes-fine at 0.16: invisible on the garment, the lower body read as empty plum; replaced with drawn flute lines.",
+   "First sunburst (thin 0.004 rays at 0.3-0.6, ellipse rx 0.36) was too small and faint to be the focal point; rays now 0.006 at 0.45/0.85 and wider.",
+   "Echo steps above the skyline (same steps shifted up, risers not shifted) formed little boxes against the pillars and an amethyst bar across the sun; removed, the halftone and cap-bar ladders carry the transition instead.",
+   "Near-horizontal rays (6-20 degrees) poked out over the tower tops; fan limited to 20-160 degrees.",
+   "Pillars at x 0.27 met the back number's edge; moved out to x 0.255.",
+   "Base #1a0b22 read as black, not jewel; lifted to #251033 so the plum shows."
+  ]
+ },
+ "learnings": [
+  "To put a motif 'behind' a silhouette, draw it first, cover the silhouette with base-colour rects, then draw the outlines and fills of the silhouette on top.",
+  "An echo of a stepped outline must offset the risers too (towards the open side), or it collides with the original; when a focal motif sits in the valley, skip the echo there.",
+  "Drawn line fields beat fine stripe patterns for line-only styles: pattern tiles of pinstripes vanish at garment scale.",
+  "A dark jewel base needs to be lifted enough to read as its hue (about L 10-12%), or it reads as black next to white lettering.",
+  "On the back the number fills x 0.26-0.74; frame pillars must sit at x 0.255 or further out."
+ ],
+ "technique_notes": [
+  {"id": "UNQ-015", "text": "O030: line-only can carry a bold hero on a dark base if lines are dense: fluted towers of 0.0045 lines every ~0.013 read as solid masses from afar."},
+  {"id": "UNQ-015", "text": "O030: a stepped setback skyline built only from horizontal and vertical rect lines (platinum outline plus an amethyst inner line 0.018 inside) is a deco hero that frames the number from below and the sides."},
+  {"id": "COMP-004", "text": "O030: a busy bottom shaped as a V-valley (high at the sides, y 0.37; low in the centre, y 0.78) leaves room for both numbers and gives a centre stage for a focal motif in the valley."},
+  {"id": "COMP-001", "text": "O030: frame pillars that land on the hero's top step tie the calm chest frame to the hero; pillars at x 0.255 clear the back number."},
+  {"id": "PAT-022", "text": "O030: a sunburst of rect rays whose ends lie on an ellipse (rx 0.42, ry 0.175) with alternating 0.85/0.45 opacity reads as rays, not a fan blob; keep angles within 20-160 degrees."},
+  {"id": "PAT-008", "text": "O030: es-tx-d106-dots amethyst at 0.55 fading up from the hem shows only in the open valley (tower masks cover the rest): a glow behind the sunburst."},
+  {"id": "PAT-001", "text": "O030: es-tx-d053-maze platinum at 0.05 drawn above the masks keeps the texture continuous over the base-colour cover rects."},
+  {"id": "COL-012", "text": "O030: deep plum #251033 with platinum #d3dae4 lines and an amethyst #7c4fa3 inner line; white lettering reads cleanly with the app's plum outline."}
+ ]
+}

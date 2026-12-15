@@ -1,0 +1,83 @@
+{
+ "id": "O027",
+ "name": "Magenta Drip Cascade",
+ "template": "es-magenta-drip-cascade",
+ "created": "2026-12-15",
+ "brief": "A white design where flat magenta paint rises from the hem in tall drip columns with plum shadows and white gloss, framed by thin magenta lines (shoulder arc, chest verticals, stepped side brackets), with hatch blocks, halftone and pale grunge, and plum sparkles.",
+ "styles": [
+  "STY-021"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COL-001",
+  "PAT-008",
+  "UNQ-006",
+  "COMP-001"
+ ],
+ "learned_from": [
+  "R080",
+  "R092",
+  "R106",
+  "R007"
+ ],
+ "assets": [
+  "es-ref-080",
+  "es-ref-080h",
+  "es-ref-092c",
+  "es-tx-d106-dots",
+  "es-tx-d017-grunge",
+  "es-tx-d010-hatch"
+ ],
+ "novelty": "R080's drip hangs from the collar over the name; here it is moved down to start at y 0.65, below the back number, so it hangs from a waist band and runs off the hem, with a plum copy offset below it as a cartoon shadow (the outlined-flat idea of R007 done as an offset); R092's sparkles move from the halftone sky to flank the name; R106's halftone dots become a soft pink haze above the band. Abstract only: paint, gloss and sparkles, no characters or symbols.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Moving the drip below y 0.62 keeps the playful flat look and leaves front and back lettering on clean white.",
+   "The plum offset copy makes the drip ends read as rounded drops."
+  ],
+  "did_not_work": [
+   "The drip squashed into a 0.37-high box lost its shape; given 0.5 and let it run off the hem.",
+   "Sparkles at their native place sat on the panel edge outside the garment; scaled in to flank the name.",
+   "A plum rule above the band made the layout read like O016's tideline; removed."
+  ]
+ },
+ "learnings": [
+  "Illustrated heroes keep their character only near their native aspect; crop them by the panel edge rather than squash them.",
+  "Check fellow originals for the same hard-line-over-lower-band layout before adding a rule.",
+  "The owner's bar: a calm chest means readable lettering, not an empty body; every design needs a line skeleton, a hero that owns a large share, transition detail and an all-over texture.",
+  "A stroked ellipse much wider than the panel gives a clean shoulder arc; keep its top near y 0.055 so it clears names at x 0.2."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-004",
+   "text": "O027: a paint band starting at y 0.65 with drips cropped by the hem keeps a flat illustrated hero entirely below the back number."
+  },
+  {
+   "id": "PAT-008",
+   "text": "O027: es-tx-d106-dots in the accent at 0.14, faded upward over y 0.52-0.65, softens the hard top of a flat band on white."
+  },
+  {
+   "id": "UNQ-006",
+   "text": "O027: a darker copy of a flat drip shifted 0.015 down reads as a cartoon shadow; it shows only at drip ends and drops."
+  },
+  {
+   "id": "COMP-001",
+   "text": "O027 (owner standard): thin accent lines (arc, chest verticals at x 0.28/0.72, stepped side brackets) frame the lettering and tie the yoke to the hero."
+  },
+  {
+   "id": "PAT-008",
+   "text": "O027 style pass: halftone over the lower half plus hatch blocks fading upward bridge the hero and the calm area."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Brought up to the owner's edit: the drip is turned 180 degrees so the paint rises from the hem as tall columns reaching about y 0.63, with the plum offset copy and white gloss turned with it.",
+   "Line frame in thin magenta: a wide shoulder arc (stroked ellipse) meeting the collar, two chest verticals at x 0.28/0.72 from the arc into the drips, and stepped side brackets from the armhole (diagonal, then down at x 0.17 to y 0.62).",
+   "Diagonal hatch blocks (es-tx-d010-hatch) at both sides fading upward into the calm area, and a magenta halftone over the lower half.",
+   "Pale magenta grunge (es-tx-d017-grunge 0.07) over the whole body.",
+   "Sparkles moved to flank the number and the right shoulder."
+  ]
+ }
+}

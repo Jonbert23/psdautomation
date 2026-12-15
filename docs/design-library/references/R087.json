@@ -1,0 +1,194 @@
+{
+  "id": "R087",
+  "name": "Black chest panel with grey V on white honeycomb",
+  "design": 87,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/135_1099933909018620603.jpg",
+    "comparison": "esport template/rebuilt/087-black-chest-panel-with-grey-v-on-white-honeycomb.png",
+    "design_file": "scripts/art/designs_087.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": [
+      "bold",
+      "technical",
+      "aggressive",
+      "clean"
+    ],
+    "summary": "A white honeycomb shirt with a large black chest panel that rises into a raking yoke band toward the upper right. White needle gaps split the panel from the side blades, grey wings and a grey V sit low on the body, and a glowing honeycomb shows through the black chest."
+  },
+  "composition": {
+    "layout": [
+      "framed-shield",
+      "diagonal-sash",
+      "v-yoke"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The black chest panel. It is the largest dark mass, sits centred on the chest, and the honeycomb inside it glows strongest at about y 63, right where a number goes.",
+    "hierarchy": [
+      "primary: black chest panel with the raking yoke band running up to the upper right",
+      "secondary: black needle blades at the sides separated by white needle gaps; grey V low in the centre",
+      "tertiary: grey side wings, dark grey strips along the yoke band, honeycomb on white and on black"
+    ],
+    "balance": "Asymmetric at the top (the yoke band rakes up to the right and a needle blade enters at the upper left) and mirror-symmetric below y 42. The dark mass is centred and fills the middle and lower body; white shows at the top and in thin needle gaps.",
+    "flow": "Up and to the right along the raking yoke band, then down the vertical needle gaps on both sides to the grey V, whose arms meet at the bottom centre.",
+    "negative_space": "The white honeycomb top above the yoke band is the calm light zone. The black chest panel is a calm dark zone for the sponsor and number; its honeycomb fades out at its top and bottom.",
+    "zones": {
+      "collar": "White honeycomb, fading in from nothing at the top edge; the black yoke band rakes up to the right edge.",
+      "chest": "Black panel with a honeycomb glow centred at y 63.",
+      "sides": "Black needle blades separated from the panel by white needle gaps; grey wings with a spike, notch and bar.",
+      "hem": "Grey V with arms meeting at the bottom centre; black between."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#000000",
+        "role": "base",
+        "share": 0.55
+      },
+      {
+        "hex": "#ffffff",
+        "role": "secondary",
+        "share": 0.28
+      },
+      {
+        "hex": "#636363",
+        "role": "accent",
+        "share": 0.07
+      },
+      {
+        "hex": "#474747",
+        "role": "shadow",
+        "share": 0.04
+      },
+      {
+        "hex": "#2e2e2e",
+        "role": "line",
+        "share": 0.02
+      },
+      {
+        "hex": "#bdbdbd",
+        "role": "texture",
+        "share": 0.02
+      },
+      {
+        "hex": "#3a3a3a",
+        "role": "texture",
+        "share": 0.02
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "split-value",
+    "contrast": "Strongest at the white needle gaps and the white top against black. The greys (V, wings, strips) are mid contrast steps on black; the honeycomb lines are the weakest contrast.",
+    "gradients": [
+      "White honeycomb lines fade in a triangle profile: nothing at the top edge, strongest (grey 189) at about y 29, nothing again by y 55.",
+      "Black-panel honeycomb (#3a3a3a) peaks at about y 63 and is gone 37 units above and below, drawn as 12 opacity steps of 0.08 clipped to the chest panel."
+    ],
+    "distribution": "Black covers the centre and lower body; white the top and the needle gaps; three greys stepped from dark (yoke strips) to mid (wings) to lighter (V) as accents."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d087-hex",
+      "kind": "hex",
+      "placement": "On the white top only, in a band that fades in and out.",
+      "scale": "medium, pointy-top cells, pitch about 3.9 units, lines 0.27 units",
+      "treatment": "Grey #bdbdbd on white, triangle fade profile peaking at about y 29.",
+      "purpose": "Gives the white top a technical surface that dissolves before it reaches the collar or the yoke."
+    },
+    {
+      "asset": "es-ref-087h00",
+      "kind": "hex",
+      "placement": "Inside the black chest panel (fade steps es-ref-087h00 to h11).",
+      "scale": "medium, same cell size, its own lattice",
+      "treatment": "#3a3a3a lines on black in 12 opacity steps, peaking at y 63.",
+      "purpose": "A soft glow inside the dark panel, behind where the number sits."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-087",
+      "label": "Black chest panel, yoke band and needle blades",
+      "role": "hero",
+      "geometry": "One 23-sided outline (chest panel, raking yoke band, lower left needle) plus an upper left needle blade and a right streak with a needle tip; all straight sides.",
+      "placement": "Centre and lower body, y 2 to 125, the band raking up to the right edge.",
+      "transform": "None; asymmetric above y 42, exact mirror pairs below."
+    },
+    {
+      "asset": "es-ref-087d",
+      "label": "Grey V",
+      "role": "accent",
+      "geometry": "Two arms meeting at the bottom centre.",
+      "placement": "Lower centre, x 24 to 76, y 61 to the hem.",
+      "transform": "Mirror pair."
+    },
+    {
+      "asset": "es-ref-087c",
+      "label": "Grey side wings",
+      "role": "support",
+      "geometry": "Spike, notch and bar reaching the side edge.",
+      "placement": "Lower sides, y 77 to 121.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-087b",
+      "label": "Dark grey strips along the yoke band",
+      "role": "line",
+      "geometry": "Inset strips along the band's edges, tapering to needle points.",
+      "placement": "Along the yoke band, x 34 to 100, y 24 to 42.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: white base with the fading honeycomb band; black chest panel, yoke band and needle blades; 12 honeycomb fade steps clipped to the chest panel; dark grey yoke strips; grey wings and grey V on top. The lower body is mirrored, the top is not.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Asymmetric top over a mirrored body",
+      "description": "The yoke rakes up to one side while the body below is an exact mirror, combining motion at the shoulders with stability at the chest."
+    },
+    {
+      "category": "patterns",
+      "name": "Radial texture glow",
+      "description": "A honeycomb inside the dark chest panel is strongest behind the number and fades away above and below, lighting the panel from inside."
+    },
+    {
+      "category": "patterns",
+      "name": "Chest-centred texture fade",
+      "description": "The honeycomb on white rises from nothing and fades out again, forming a band that never touches the collar or the panel edge."
+    },
+    {
+      "category": "elements",
+      "name": "Needle gap separators",
+      "description": "Thin white gaps that taper to needles split one black mass into a panel and side blades, giving speed without new colour."
+    },
+    {
+      "category": "colors",
+      "name": "Monochrome value-only palette",
+      "description": "Three greys (#2e2e2e, #474747, #636363) step up from black as accents, so the design is fully monochrome but still layered."
+    }
+  ],
+  "principles": [
+    "Combine an asymmetric gesture at the shoulders with a mirrored lower body; the gesture adds motion and the mirror keeps the number area stable.",
+    "Fade a texture in and out as a band so it never touches a hard edge; it then reads as light, not as print.",
+    "Split a large dark field with tapering white gaps to create blades without adding a colour.",
+    "In a monochrome design, give each support shape its own grey step so layers stay distinct."
+  ],
+  "distinctive": "A fully monochrome design in which a black chest panel acts as a giant shield and two separate honeycomb lattices fade in opposite places, one on white above and one glowing inside the black.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Near-identical. Every side is a least-squares line (rms 0.02 to 0.18 px). Shapes are continued under the crest and sponsor text. Both honeycomb lattices are our own at the measured pitch and phase, with the fades approximated by opacity steps."
+  },
+  "tags": [
+    "black",
+    "white",
+    "grey",
+    "honeycomb",
+    "chest panel",
+    "monochrome",
+    "needles",
+    "V",
+    "glow"
+  ]
+}

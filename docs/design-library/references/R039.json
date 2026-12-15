@@ -1,0 +1,200 @@
+{
+  "id": "R039",
+  "name": "Green honeycomb with white horns and yellow fangs",
+  "design": 39,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/055_969470257285795260.jpg",
+    "comparison": "esport template/rebuilt/039-green-honeycomb-with-white-horns-and-yellow-fangs.png",
+    "design_file": "scripts/art/designs_039.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": [
+      "aggressive",
+      "bold",
+      "premium",
+      "organic"
+    ],
+    "summary": "A forest green jersey with a honeycomb that fades out toward the waist. White forked horns curve down from the shoulders, shaded yellow fangs rise beside them, and layered dark green chevron plates step down the lower body."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "collar-drop",
+      "v-yoke"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "Where the yellow fang tips and white horn tips meet at about y 45 to 60, about 20 to 35 units in from each side.",
+    "hierarchy": [
+      "primary: white forked horns from the shoulders",
+      "secondary: shaded yellow fangs rising from the lower sides",
+      "tertiary: dark green chevron plates and the fading honeycomb"
+    ],
+    "balance": "Framed. Horns and fangs stay in the outer 35 units each side; the centre 30 units are open green. The darkening chevron plates add weight to the lower half.",
+    "flow": "The horns curve down and in from the shoulders, the fangs sweep up and in from the lower sides; both meet near chest height and point the eye to the centre. The chevron plates then point it down.",
+    "negative_space": "The centre column from the collar to y 60 is open honeycomb (crest, club logo, sponsor); below, the darker plates and plain ground hold the number area.",
+    "zones": {
+      "collar": "Horn tops curl up and outward at the shoulders; honeycomb at full contrast.",
+      "chest": "Open honeycomb between the horns.",
+      "sides": "Horns down to y 77, a thin white claw beside each yellow fang, fangs from y 46 to 100.",
+      "hem": "Dark green chevron plates in steps, ground darkening toward the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#035f42",
+        "role": "base",
+        "share": 0.5
+      },
+      {
+        "hex": "#083f2c",
+        "role": "shadow",
+        "share": 0.2
+      },
+      {
+        "hex": "#288a6b",
+        "role": "texture",
+        "share": 0.06
+      },
+      {
+        "hex": "#f8f8f8",
+        "role": "secondary",
+        "share": 0.1
+      },
+      {
+        "hex": "#fecc52",
+        "role": "accent",
+        "share": 0.06
+      },
+      {
+        "hex": "#e69f00",
+        "role": "shadow",
+        "share": 0.02
+      },
+      {
+        "hex": "#0a3a25",
+        "role": "line",
+        "share": 0.06
+      }
+    ],
+    "scheme": "complementary",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the white horns on green. Yellow fangs are bright but warm. The honeycomb and chevron plates sit within a few value steps of the base.",
+    "gradients": [
+      "Honeycomb line contrast holds to y 46, then fades to nothing by about y 94, drawn as a solid base-colour texture rising over the lines from y 54 to 100.",
+      "Ground darkens linearly from #035f42 at about y 34 to #083f2c at the hem, drawn as a second solid texture.",
+      "Yellow fangs shade from #fecc52 at the top to #e69f00 at the tips as a colour plane, in 13 bands.",
+      "Each chevron plate darkens toward its top edge in about 10 bands."
+    ],
+    "distribution": "Green over the whole ground, darkening downward; white in the horns at the upper sides; yellow in the fangs at the mid sides; dark green plates at the lower body."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d039-hex",
+      "kind": "hex",
+      "placement": "Whole panel, strongest on the upper body.",
+      "scale": "medium: pointy-top cells 3.83 units across, rows 2.89 units; lines 0.22 units",
+      "treatment": "#288a6b lines on #035f42, tone-on-tone, fading out below the chest under a base-colour solid fade (es-tx-d039-solid).",
+      "purpose": "Gives the upper body a technical surface that dissolves before the plates."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-039",
+      "label": "White forked horns",
+      "role": "hero",
+      "geometry": "Smooth organic horn that curls outward at the top and forks into a thin claw beside the fang; dark rim about 1 px (es-ref-039r).",
+      "placement": "From the shoulders down the outer sides to y 77.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-039y",
+      "label": "Yellow fangs with shading",
+      "role": "support",
+      "geometry": "Curved tapered fangs rising to a point, shaded by 13 bands (es-ref-039y00 to es-ref-039y12) with a dark rim (es-ref-039q).",
+      "placement": "Lower mid sides, y 46 to 100, pointing up and inward.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-039u00",
+      "label": "Upper dark chevron plate",
+      "role": "field",
+      "geometry": "A chevron bounded by a curve from the side seam to its apex and a straight line down; shaded in bands (es-ref-039u00 to es-ref-039u08).",
+      "placement": "Lower body from y 62.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-039n",
+      "label": "Dark chevron line",
+      "role": "line",
+      "geometry": "A thin dark band following the chevron.",
+      "placement": "Between the upper and lower plates.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-039l00",
+      "label": "Lower chevron plate",
+      "role": "field",
+      "geometry": "A second chevron, shaded in bands (es-ref-039l00 to es-ref-039l09) down to the ground colour.",
+      "placement": "From y 84 to the hem.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "Green base with honeycomb, then two solid fade textures (base colour over the lines, darker green rising to the hem). Lower plate bands (z1 to z10), dark chevron line (z11), upper plate bands (z12 to z20). Yellow fang rim, fang and shading (z59 to z73). White horn rim and horn (z79, z80) on top.",
+  "techniques": [
+    {
+      "category": "patterns",
+      "name": "Collar-down texture fade",
+      "description": "The honeycomb is crisp at the chest and fades before the lower plates, so texture and calm share one ground."
+    },
+    {
+      "category": "colors",
+      "name": "Hem-darkening base",
+      "description": "The ground darkens toward the hem, grounding the design and making the bright horns and fangs float above."
+    },
+    {
+      "category": "elements",
+      "name": "Horn and fang silhouette",
+      "description": "White horns from above and yellow fangs from below close in on the chest like a jaw."
+    },
+    {
+      "category": "elements",
+      "name": "Stacked chevron plates",
+      "description": "Two or three chevrons stepping down the lower body, each a little darker, add depth and point downward."
+    },
+    {
+      "category": "colors",
+      "name": "Banded plane shading",
+      "description": "Flat bands following a colour plane give the fangs and plates a lit, rendered look while staying vector."
+    },
+    {
+      "category": "combinations",
+      "name": "Thin dark rim on bright shapes",
+      "description": "A 1 px dark rim around the white and yellow shapes separates them from the textured ground."
+    }
+  ],
+  "principles": [
+    "Shapes entering from both the shoulders and the hips, pointing toward each other, frame the chest like a jaw.",
+    "Darkening the ground toward the hem adds weight below and lifts the bright shapes above.",
+    "A thin dark rim keeps a bright shape crisp on a textured ground.",
+    "Fade a pattern before the area where large shaded shapes begin, so the two do not fight."
+  ],
+  "distinctive": "Green with white and yellow, combining horn shapes from above, fangs from below, and shaded chevron plates, all over a fading honeycomb.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Shapes fitted (IoU white 0.955, yellow 0.957, dark line 0.856, light plate 0.80; mean colour difference 2.3 levels). Honeycomb tile within 0.26 percent of the measured pitch. The thin claw under the sponsor text is a spline through the edges above and below. Crest, logo and sponsor are not drawn."
+  },
+  "tags": [
+    "green",
+    "white",
+    "yellow",
+    "honeycomb",
+    "horns",
+    "fangs",
+    "chevron",
+    "fade"
+  ]
+}

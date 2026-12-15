@@ -1,0 +1,115 @@
+{
+  "id": "R030",
+  "name": "Yellow pinstripes and circuit plates on honeycomb",
+  "design": 30,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/040_1126674031749222412.jpg",
+    "comparison": "esport template/rebuilt/030-yellow-pinstripes-and-circuit-plates-on-honeycomb.png",
+    "design_file": "scripts/art/designs_030.py"
+  },
+  "style": {
+    "family": "tech-hud",
+    "moods": ["technical", "futuristic", "bold", "dark"],
+    "summary": "An asymmetric black and yellow jersey: four vertical yellow stripes of mixed widths run down the left, a dark olive honeycomb covers the ground, and the right half is built of outlined yellow armour plates with dark interiors and fine circuit traces."
+  },
+  "composition": {
+    "layout": ["split-field", "corner-anchor"],
+    "symmetry": "asymmetric",
+    "focal_point": "The stacked yellow plates on the right at chest height, the brightest and most detailed area.",
+    "hierarchy": [
+      "primary: yellow armour plates with frames, bars and a steep diagonal band on the right",
+      "secondary: four vertical yellow stripes on the left (one wide bar, three thin)",
+      "tertiary: olive honeycomb on the ground and dim circuit traces inside the plates"
+    ],
+    "balance": "Asymmetric counterweight. The stripes take x 4 to 31 on the left as a light, rhythmic column; the plates take x 46 to 100 on the right as a dense mass. A dark gap of plain honeycomb between x 31 and 46 separates them.",
+    "flow": "The left stripes carry the eye straight down; the plates on the right point left with rising 17.5 degree and steep 52 degree edges, sending the eye back across the body toward the stripes.",
+    "negative_space": "The honeycomb-only strip between the stripes and the plates (x 31 to 46), full height, is the calm area.",
+    "zones": {
+      "collar": "Stripes start at the top edge; the top plate reaches the collar on the right.",
+      "chest": "Left: stripes. Right: top and middle plates with solid bars and a solid wing.",
+      "sides": "Right side is all plate mass; left side holds the thin outer stripe.",
+      "hem": "Steep yellow band growing out of a solid yellow hem block on the right; stripes run to the hem on the left."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#0a0901", "role": "base", "share": 0.5 },
+      { "hex": "#ffdd00", "role": "accent", "share": 0.3 },
+      { "hex": "#35341d", "role": "texture", "share": 0.08 },
+      { "hex": "#100f00", "role": "shadow", "share": 0.09 },
+      { "hex": "#857710", "role": "line", "share": 0.03 }
+    ],
+    "scheme": "two-tone",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at every yellow edge on near-black. Weakest in the honeycomb (#35341d on #0a0901) and the dim olive circuit traces inside the plates.",
+    "gradients": [],
+    "distribution": "Yellow in the left stripes and in the plate frames, bars and hem block on the right. Near-black elsewhere, with olive honeycomb across all open ground."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d030-honeycomb",
+      "kind": "hex",
+      "placement": "Whole panel ground, under stripes and plates.",
+      "scale": "medium: flat-top cells 40 px across and 46 px down on a 720 px panel (about 5.6 by 4.5 units)",
+      "treatment": "Thin 1.7 px olive #35341d lines on near-black, tone-on-tone, full opacity.",
+      "purpose": "Gives the black ground a technical surface that stays clearly behind the yellow."
+    },
+    {
+      "asset": "es-ref-030t",
+      "kind": "circuit",
+      "placement": "Inside the dark plate interiors only.",
+      "scale": "fine: traces 0.32 units, pads radius 0.6 units",
+      "treatment": "Dim olive #857710 runs at 0, 17.5, 45 and 90 degrees with round pads, never crossing.",
+      "purpose": "Fills the plate interiors with machine detail without competing with the yellow frames."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-030p",
+      "label": "Yellow plate frames, wing, diagonal band and hem block",
+      "role": "hero",
+      "geometry": "Outlined plates pointing left with even mitred 1.2-unit frames; edges rise at 17.5 degrees, fall steeply at 52 degrees or run vertical. Solid bars inside, a solid wing, a steep band, vent slashes and a solid hem block.",
+      "placement": "Right half, x 46 to 100, collar to hem.",
+      "transform": "None; not mirrored."
+    },
+    {
+      "asset": "es-ref-030i",
+      "label": "Dark plate interiors",
+      "role": "field",
+      "geometry": "Fills inside each plate frame, edges hidden under the yellow.",
+      "placement": "Inside the plates.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-030",
+      "label": "Yellow pinstripes and bar",
+      "role": "support",
+      "geometry": "Four vertical straight stripes: about 2, 9, 2 and 2 units wide, very slightly slanted.",
+      "placement": "Left side, x 4 to 31, full height.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Near-black base with the olive honeycomb pattern over it. Dark plate interiors (z3), circuit traces (z4), yellow plate frames and solids (z8), yellow left stripes (z10) on top.",
+  "techniques": [
+    { "category": "composition", "name": "Asymmetric stripe and mass counterweight", "description": "A light column of vertical stripes on one side balances a dense graphic mass on the other, with a calm strip between them." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "Honeycomb in a dark olive just above the base value covers the ground and stays behind every accent." },
+    { "category": "patterns", "name": "Circuit fill inside frames", "description": "Fine circuit traces with pads fill only the dark interiors of outlined plates, adding machine detail where it cannot clash with the frames." },
+    { "category": "elements", "name": "Outlined armour plates", "description": "Plates drawn as even-width frames around dark interiors, rather than solid fills, keep the yellow cover moderate and the shapes legible." },
+    { "category": "colors", "name": "Black and yellow hazard pair", "description": "Near-black with pure yellow gives the strongest value contrast available with one hue; dark olive tints of the yellow supply the textures." },
+    { "category": "elements", "name": "Mixed-width pinstripe group", "description": "One wide bar with thin stripes beside it makes a rhythm that reads as racing stripes rather than a plain pattern." }
+  ],
+  "principles": [
+    "In an asymmetric layout, balance a dense mass with a light linear element on the other side and keep a calm strip between them.",
+    "Derive texture colours from the accent hue darkened toward the base, so textures belong to the palette and stay quiet.",
+    "Outlined shapes with dark interiors carry a strong accent colour without flooding the panel with it.",
+    "Restrict edges to two or three fixed angles so a complex mechanical mass still reads as one system."
+  ],
+  "distinctive": "The only fully asymmetric, character-led design in this range: a robot-head mass on one side, racing stripes on the other, on a hazard black and yellow palette.",
+  "rebuild": {
+    "quality": "weak",
+    "own_texture": true,
+    "known_differences": "Stripes (rms 0.01 to 0.08 px) and honeycomb are measured. The reference's right half is a robot character's head with an eye emblem and faceplate glyphs, plus a small mark bottom left; neither is drawn. The right side is our own composition of the same kinds of parts (plates, bars, band, hem block, vents, traces) in the measured colours, line widths and edge angles, with yellow cover within about 0.15 of the reference per block. The hero area therefore differs in its shapes."
+  },
+  "tags": ["black", "yellow", "honeycomb", "circuit", "pinstripes", "armour plates", "asymmetric", "robot"]
+}

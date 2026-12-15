@@ -1,0 +1,133 @@
+{
+ "id": "R131",
+ "name": "Black and Maroon Tribal Eagle",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxoalcwg_kej7um",
+  "uploaded_as": "Black and Maroon Ink Splash (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "ornamental",
+  "moods": [
+   "dark",
+   "aggressive",
+   "heritage",
+   "premium"
+  ],
+  "summary": "A mirrored tribal eagle face with spread feathered wings, drawn as black tribal strokes cut through a maroon field that fills the upper two thirds; the lower third is plain black, so the eagle seems to rise out of a dark hem."
+ },
+ "composition": {
+  "layout": [
+   "collar-drop",
+   "framed-shield"
+  ],
+  "symmetry": "mirror",
+  "focal_point": "The eyes and hooked beak on the axis (eyes at x 0.33 and 0.67, y 0.13; beak x 0.45 to 0.55, y 0.12 to 0.32).",
+  "hierarchy": [
+   "primary: the eagle face (y 0.03 to 0.35)",
+   "secondary: the wing and breast feathers spreading to both edges (y 0.05 to 0.6)",
+   "tertiary: the black fringe of spikes where the maroon ends (y 0.55 to 0.7)"
+  ],
+  "balance": "Top-heavy: all colour and detail above y 0.7, plain black below.",
+  "flow": "The beak points down the axis; breast feathers converge to a point at x 0.5, y 0.57; then the eye drops into the calm black hem.",
+  "negative_space": "Plain black from y 0.7 to the hem, full width; the number on the back and the lower front sit there.",
+  "zones": {
+   "collar": "Feather crest and brow tips reach the top edge.",
+   "chest": "Eagle face and breast feathers in maroon and black.",
+   "sides": "Wing feathers run off both side edges at y 0.2 to 0.6.",
+   "hem": "Plain black; a spiky black fringe marks the boundary at y 0.6 to 0.7."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#000000",
+    "role": "base",
+    "share": 0.62
+   },
+   {
+    "hex": "#6d000d",
+    "role": "accent",
+    "share": 0.38
+   }
+  ],
+  "scheme": "two-tone",
+  "value_structure": "dark-base",
+  "contrast": "Deliberately low: maroon on black is only a few value steps apart, so the eagle reads as a dark, premium print rather than a loud graphic.",
+  "gradients": [
+   "None. The fade from colour to black is made by the tribal fringe at y 0.6 to 0.7, where black spikes take over the maroon."
+  ],
+  "distribution": "Maroon in the top two thirds behind the black strokes; black everywhere else."
+ },
+ "patterns": [],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Mirrored tribal eagle face and wings (not in our library)",
+   "role": "hero",
+   "geometry": "Black tribal strokes with smooth curves and needle tips, cut through a maroon field: brows, eye slits, a hooked beak, layered feather points.",
+   "placement": "x 0 to 1, y 0 to 0.7, mirrored on x 0.5.",
+   "transform": "Mirror on the axis; front and back identical."
+  },
+  {
+   "asset": null,
+   "label": "Hidden inverted eagle copy (black on black, not in our library)",
+   "role": "texture",
+   "geometry": "An upside-down copy of the eagle strokes, filled black on the black hem.",
+   "placement": "y 0.6 to 0.85, on the axis.",
+   "transform": "Flipped vertically; invisible in print except as hairline seams."
+  }
+ ],
+ "construction": "Black base; maroon field clipped to the upper two thirds; black tribal eagle strokes on top of the maroon; a second, flipped eagle in black on the hem (no visible effect); name and number on top.",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Smooth tribal arcs and mandala hero",
+   "description": "The eagle is ornament promoted to hero: smooth arcs with needle tips, mirrored like a crest."
+  },
+  {
+   "category": "composition",
+   "name": "Collar drop",
+   "description": "All colour mass hangs from the collar and breaks downward into feather points, leaving the hem dark."
+  },
+  {
+   "category": "colors",
+   "name": "Close-value two-tone",
+   "description": "Maroon on black at low contrast gives a dark, premium look; the design is read up close rather than from afar."
+  },
+  {
+   "category": "elements",
+   "name": "Talons and fangs closing on the chest",
+   "description": "Breast feathers and the beak converge on the axis, pointing at the centre below the face."
+  },
+  {
+   "category": "unique",
+   "name": "Implied creature face",
+   "description": "Eyes and a beak on the axis with spread feathers make the whole upper body a creature mask."
+  }
+ ],
+ "principles": [
+  "A mirrored creature face on the axis turns the whole upper body into a mask; the eyes become the focal point automatically.",
+  "Ending a coloured field with a fringe of spikes in the base colour fades it out without a gradient.",
+  "Low contrast between hero and base reads as premium and lets lettering in a third colour dominate."
+ ],
+ "distinctive": "A dark maroon-and-black tribal eagle crest across the shoulders and chest, fading through a spiky fringe into a plain black hem.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. No stock badge or lettering. The file holds a second, vertically flipped eagle filled black on the black hem; it is invisible except for anti-aliased hairlines. The automatic name said 'Ink Splash'; the shapes are a tribal eagle; corrected at study."
+ },
+ "tags": [
+  "upload",
+  "black",
+  "maroon",
+  "burgundy",
+  "eagle",
+  "tribal",
+  "mirror",
+  "crest",
+  "dark"
+ ]
+}

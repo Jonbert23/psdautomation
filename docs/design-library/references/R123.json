@@ -1,0 +1,173 @@
+{
+ "id": "R123",
+ "name": "Maroon and Gold Splatter Sash",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxoil1qn_t1itb6",
+  "uploaded_as": "Red and Gold Ink Splash (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "sweep-flow",
+  "moods": [
+   "fast",
+   "bold",
+   "raw",
+   "heritage"
+  ],
+  "summary": "A maroon body crossed by a double gold pinstripe sash running down from the top-left; the triangle above the sash is worn with black splatter and scratches, and a black side panel with a gold hairline curves down one side into a gold and black swoosh that sweeps across the hem."
+ },
+ "composition": {
+  "layout": [
+   "diagonal-sash",
+   "corner-anchor",
+   "asymmetric-sweep"
+  ],
+  "symmetry": "asymmetric",
+  "focal_point": "The gold swoosh at the lower left (x 0.13 to 0.67, y 0.7 to 1.0), the largest bright mass, where the black side panel turns into the hem sweep.",
+  "hierarchy": [
+   "primary: the gold and black hem swoosh flowing out of the black side panel",
+   "secondary: the double gold pinstripe sash from (x 0, y 0.04) to (x 1, y 0.6)",
+   "tertiary: black splatter and scratch grunge in the upper-right triangle, faint charcoal line art inside the black side panel"
+  ],
+  "balance": "Diagonal counterweight: grunge mass in the upper right against the black panel and gold swoosh in the lower left; the sash runs between them.",
+  "flow": "In at the top left along the sash, down to the right edge, then back across the hem along the swoosh into the black side panel and up it.",
+  "negative_space": "The plain maroon field below the sash (x 0.15 to 1.0, y 0.4 to 0.85) holds the number and name; the chest mark sits on the sash at about x 0.35 to 0.65, y 0.28 to 0.37.",
+  "zones": {
+   "collar": "Gold sash entering at the top left; grunge thick at the top right.",
+   "chest": "Sash crossing the chest; plain maroon below it, splatter above it on the right.",
+   "sides": "One black side panel (front left, back right) with a curved inner edge and gold hairline.",
+   "hem": "Gold swoosh with a black outline and an inner maroon strip sweeping from the side panel to about x 0.67."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#8f2224",
+    "role": "base",
+    "share": 0.78
+   },
+   {
+    "hex": "#000000",
+    "role": "secondary",
+    "share": 0.14
+   },
+   {
+    "hex": "#ffa500",
+    "role": "accent",
+    "share": 0.05
+   },
+   {
+    "hex": "#363636",
+    "role": "line",
+    "share": 0.03
+   }
+  ],
+  "scheme": "analogous",
+  "value_structure": "mid-base",
+  "contrast": "Strongest where gold meets the black outlines of the swoosh; the gold pinstripes on maroon are bright but thin; the black splatter on maroon is a medium contrast; the charcoal line art on black is nearly invisible.",
+  "gradients": [
+   "No smooth gradients; the splatter acts as a density fade, thick at the top-right corner and thinning toward the sash and the centre."
+  ],
+  "distribution": "Maroon everywhere; black in one side panel, the swoosh outlines and the splatter; gold only in two pinstripes, a hairline and the hem swoosh."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "grunge",
+   "placement": "Upper-right triangle above the sash (front), upper-left on the back.",
+   "scale": "fine to medium: specks, flecks and long hairline scratches up to about 0.2 of the panel width",
+   "treatment": "Solid black on maroon, densest at the outer corner and thinning toward the sash; a thin dark hairline closes the triangle along the sash.",
+   "purpose": "Adds raw wear to one corner so the clean sash and swoosh read as printed over a worn surface."
+  },
+  {
+   "asset": null,
+   "kind": "other",
+   "placement": "Inside the black side panel only.",
+   "scale": "medium: long arcs following the panel edge, with a few short bracket ticks and pin ends",
+   "treatment": "Charcoal #363636 hairlines on black, very low contrast.",
+   "purpose": "Gives the black panel a technical, gauge-like surface without competing with the gold."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Double gold pinstripe sash (not in our library)",
+   "role": "line",
+   "geometry": "Two straight parallel gold lines about 0.006 of the width thick, about 0.02 apart, at roughly 33 degrees below horizontal.",
+   "placement": "From the top-left corner (y 0.04) to the right edge (y 0.6), passing under the chest mark.",
+   "transform": "Mirrored on the back."
+  },
+  {
+   "asset": null,
+   "label": "Black side panel with gold edge hairline (not in our library)",
+   "role": "frame",
+   "geometry": "Tall panel with a smooth convex inner edge, widening from a point near y 0.2 to about x 0.13 at the hem; a gold hairline runs inside its black rim.",
+   "placement": "Front left edge, y 0.2 to 1.0.",
+   "transform": "On the right edge of the back."
+  },
+  {
+   "asset": null,
+   "label": "Gold hem swoosh with black outline (not in our library)",
+   "role": "hero",
+   "geometry": "A smooth curved band that leaves the side panel at about y 0.7 and sweeps down to the hem at x 0.67, outlined in black and split by a thin maroon strip, with a solid gold wedge at the root.",
+   "placement": "Lower left and hem.",
+   "transform": "Mirrored on the back."
+  }
+ ],
+ "construction": "Maroon base; black splatter and scratches clipped to the upper-right triangle; dark hairline and the double gold sash; black side panel with charcoal line art and gold hairline; gold swoosh with black outlines and a maroon inner strip; the chest mark on top (a stock-file box in the upload).",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Diagonal sash with a grunge corner",
+   "description": "One crisp double pinstripe crossing the body divides a worn corner from a clean field, a heritage sash made aggressive by the wear on one side only."
+  },
+  {
+   "category": "composition",
+   "name": "Diagonal counterweight",
+   "description": "Grunge in one top corner is balanced by the black panel and gold swoosh in the opposite bottom corner, with the sash as the axis between them."
+  },
+  {
+   "category": "patterns",
+   "name": "Grunge distributed from one edge",
+   "description": "The splatter is thick in the corner and thins toward the sash, so it reads as a deliberate spray rather than noise."
+  },
+  {
+   "category": "elements",
+   "name": "Outlined swoosh with a split strip",
+   "description": "The gold hem swoosh carries a black outline and a thin base-colour strip inside it, so one band reads as two parallel strokes."
+  },
+  {
+   "category": "colors",
+   "name": "Warm analogous pair on a mid-tone base",
+   "description": "Gold on maroon is a warm pair; black carries the structure so gold can stay thin and bright."
+  }
+ ],
+ "principles": [
+  "Wear placed on only one side of a clean line makes the line read as a boundary between two surfaces.",
+  "A diagonal sash and a counter-corner mass balance an asymmetric layout without mirroring it.",
+  "A bright accent stays premium when it is used as thin lines and one solid shape only.",
+  "Low-contrast linework inside a black panel adds detail that shows only up close."
+ ],
+ "distinctive": "A racing-livery look: a maroon field split by a double gold sash, splatter on one side of it, and a single gold swoosh pouring out of a black side panel.",
+ "rebuild": {
+  "quality": "excellent",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The black rounded box on the chest (with a short gold underline) is a stock-file label placeholder, not part of the design. The automatic name said 'Ink Splash' because the splatter is many small black pieces; corrected at study."
+ },
+ "tags": [
+  "upload",
+  "maroon",
+  "red",
+  "gold",
+  "black",
+  "sash",
+  "diagonal",
+  "pinstripe",
+  "splatter",
+  "swoosh",
+  "racing",
+  "asymmetric"
+ ]
+}

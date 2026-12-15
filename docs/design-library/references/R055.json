@@ -1,0 +1,94 @@
+{
+  "id": "R055",
+  "name": "Pink chevron fan on black cubes",
+  "design": 55,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/079_687713805646386731.jpg",
+    "comparison": "esport template/rebuilt/055-pink-chevron-fan-on-black-cubes.png",
+    "design_file": "scripts/art/designs_055.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "fast", "bold", "playful"],
+    "summary": "A white upper yoke meets a black body along a fan of stacked pink chevron slivers. Pink zigzag strokes and white blades frame the black chest, and pink striped side panels with three white stars sit at the lower sides. A fine isometric cube grid textures both the black and the white."
+  },
+  "composition": {
+    "layout": ["v-yoke", "side-frames", "split-field"],
+    "symmetry": "mirror",
+    "focal_point": "The apex of the pink chevron fan at the top centre (50, 9), where the slivers converge into a roof shape over the black chest.",
+    "hierarchy": [
+      "primary: the pink chevron fan dividing the white top (y 0 to 30) from the black body",
+      "secondary: pink zigzag strokes and white blades down both sides (x 0 to 29, y 37 to 116)",
+      "tertiary: pink striped side panels with 12 fanned black lines, and three white stars with pink centres per side"
+    ],
+    "balance": "Framed and top-heavy. The bright white yoke and pink fan sit high; pink and white frames hug both sides; the centre is black.",
+    "flow": "The fan's slivers point outward and down from the apex, leading the eye to the shoulder blades, then down the zigzags to the striped panels and stars at the hem.",
+    "negative_space": "The black chest from x 25 to 75, y 32 to 90, with only the faint cube grid, is the number and wordmark area.",
+    "zones": {
+      "collar": "White yoke with a black cube grid at 9 percent; fan apex below the collar.",
+      "chest": "Black with a white cube grid at low strength.",
+      "sides": "Pink zigzag strokes with hairpin turns, white blades.",
+      "hem": "Pink striped side panels (corner at 13.95, 92.24) with fanned black lines; three stacked stars per side."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#0c0c0c", "role": "base", "share": 0.56 },
+      { "hex": "#ffffff", "role": "secondary", "share": 0.26 },
+      { "hex": "#f20463", "role": "accent", "share": 0.18 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "split-value",
+    "contrast": "Strongest at the pink fan against the white yoke and the white blades against black. Weakest in the cube grids, white at 2.5 and 6 percent on black and black at 9 percent on white.",
+    "gradients": ["No colour gradients. The fanned black stripe lines in the side panels taper from 0.97 + 0.233 i px wide at the hem to nothing at y 63 units, which reads as a pink fade upward."],
+    "distribution": "White top fifth; black body; pink concentrated in the fan, the two zigzags and the lower side panels."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d055-cubes",
+      "kind": "cube",
+      "placement": "Whole black body.",
+      "scale": "fine: cubes 13.3 units across, rows 8.79 units, faces ruled 6 x 6 at 1.10 units",
+      "treatment": "White lines at opacity 0.06, with cube tops (es-tx-d055-cubetops) at 0.025; the white yoke carries the same lattice in black at 0.09 (es-ref-055b).",
+      "purpose": "A barely visible 3D surface that keeps the large black area from feeling empty."
+    },
+    {
+      "asset": "es-ref-055f",
+      "kind": "stripe",
+      "placement": "Pink side panels, lower sides.",
+      "scale": "fine: 12 lines about 1.4 units apart at the hem",
+      "treatment": "Black lines that fan slightly outward and taper to nothing at y 63.",
+      "purpose": "Makes the side panels read as speed and gives an upward fade inside flat pink."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-055", "label": "White top yoke", "role": "field", "geometry": "One region from the top edge down to the pink fan, straight sides and sharp corners.", "placement": "y 0 to 30.", "transform": "Mirrored about x 50." },
+    { "asset": "es-ref-055c", "label": "Pink chevron fan and zigzag", "role": "hero", "geometry": "Stacked chevron slivers converging at the top centre; a zigzag stroke of 8 straight runs, widths 4.5 to 7 px, round caps at 4 hairpins, mitres at 3 corners, needle ends.", "placement": "Fan y 9 to 30 across the width; zigzag down the sides to y 115.", "transform": "Mirrored." },
+    { "asset": "es-ref-055d", "label": "White blades", "role": "support", "geometry": "Two long, thin white blades with sharp tips.", "placement": "Sides, x 0 to 29, y 37 to 116.", "transform": "Mirrored." },
+    { "asset": "es-ref-055e", "label": "Pink striped side panel", "role": "frame", "geometry": "Panel bounded by two lines meeting at (13.95, 92.24).", "placement": "Lower outer sides, y 74 to 125.", "transform": "Mirrored." },
+    { "asset": "es-ref-055h", "label": "White stars (with es-ref-055g outlines and es-ref-055i pink centres)", "role": "accent", "geometry": "Three 5-point stars, inner radius 0.50, black outline, pink inner star at 0.42; radii growing downward 13.96 / 16.81 / 19.59 px.", "placement": "x about 7.6, y 95 to 112.", "transform": "Mirrored." }
+  ],
+  "construction": "Bottom to top: black base with white cube grid; white top with its black cube grid; pink fan and zigzag; white blades; pink side panels; black fanned stripes; star outlines, white stars, pink star centres.",
+  "techniques": [
+    { "category": "composition", "name": "Chevron fan yoke", "description": "A stack of thin chevron slivers forms the boundary between a light yoke and a dark body, so the split itself becomes the hero graphic." },
+    { "category": "composition", "name": "Framed calm chest", "description": "Pink zigzags and white blades hug both sides, leaving a black chest for the number." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "An isometric cube grid at 2.5 to 9 percent strength textures both the black body and the white yoke in the opposite ink." },
+    { "category": "elements", "name": "Stacked star accents", "description": "Three small stars of growing size stacked at the lower sides add a heritage note and lead the eye downward." },
+    { "category": "patterns", "name": "Tapering line fade", "description": "Parallel lines that thin to nothing create a fade inside a flat colour without a gradient." },
+    { "category": "colors", "name": "Neutral split plus one accent", "description": "Black and white split the panel, and one saturated pink does all the colour work at the boundaries." }
+  ],
+  "principles": [
+    "Making the boundary between two fields into the graphic saves space for a calm chest.",
+    "When a pattern spans both a light and a dark field, invert its ink so the texture stays at the same perceived strength.",
+    "A single saturated accent placed only on edges and boundaries keeps a two-tone kit bold without clutter.",
+    "Small repeated accents that grow in size create direction even when they are static."
+  ],
+  "distinctive": "The stacked pink chevron fan that forms a roof between a white yoke and black body, combined with stars, which give a sports-heritage touch to an esports layout.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes fitted to 0.6 px and the zigzag measured run by run. The cube grid is our own isometric lattice at the reference's measured pitch, not traced, so line placement within each cube may differ slightly."
+  },
+  "tags": ["pink", "black", "white", "chevron", "fan", "zigzag", "stars", "cubes", "isometric"]
+}

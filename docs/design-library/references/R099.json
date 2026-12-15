@@ -1,0 +1,136 @@
+{
+  "id": "R099",
+  "name": "Navy red and cyan arcs over grey tread",
+  "design": 99,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/159_1004795366879627792.jpg",
+    "comparison": "esport template/rebuilt/099-navy-red-and-cyan-arcs-over-grey-tread.png",
+    "design_file": "scripts/art/designs_099.py"
+  },
+  "style": {
+    "family": "sweep-flow",
+    "moods": ["fast", "bold", "bright", "technical"],
+    "summary": "A motorsport look on white: three stacked arcs (navy, red, cyan) sweep from the top right down to the lower left, a grey tyre-tread field fills the area below them and fades to white, and a motion-blurred navy staircase smears across the top left."
+  },
+  "composition": {
+    "layout": ["asymmetric-sweep", "diagonal-sash"],
+    "symmetry": "asymmetric",
+    "focal_point": "The saturated red arc band, the widest pure colour, running from the upper right shoulder to the left edge at about y 100.",
+    "hierarchy": [
+      "primary: the red arc band #fe0000 with the thin cyan band #0f8fc0 under it",
+      "secondary: the navy blade #1f2d4a above the red, ending in a sharp tip at about (35, 47)",
+      "tertiary: the grey tread field and the navy motion fade in the top left"
+    ],
+    "balance": "Diagonal counterweight. Heavy navy and red in the top right and the tread in the lower middle are balanced by the open white lower right and the soft navy smear top left.",
+    "flow": "The arcs carry the eye from the upper right shoulder down and left in one curve; the tread chevrons point along the arc and keep the motion going; the navy smear streaks left, as if left behind by speed.",
+    "negative_space": "Two calm white zones: the area between the navy smear and the arc (about x 5 to 40, y 45 to 85), and the lower right where the tread fades fully to white (below about y 100).",
+    "zones": {
+      "collar": "Navy blade and its herringbone texture across the top right; navy motion fade at the top left.",
+      "chest": "White on the left, the arc bands crossing on the right.",
+      "sides": "Asymmetric: the arcs reach the left edge low and the right edge high.",
+      "hem": "The tread fades to plain white toward the hem on the right; the arc ends hit the left edge."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.42 },
+      { "hex": "#1f2d4a", "role": "secondary", "share": 0.2 },
+      { "hex": "#fe0000", "role": "accent", "share": 0.1 },
+      { "hex": "#0f8fc0", "role": "highlight", "share": 0.03 },
+      { "hex": "#82858d", "role": "texture", "share": 0.15 },
+      { "hex": "#d3d5da", "role": "line", "share": 0.1 }
+    ],
+    "scheme": "triadic",
+    "value_structure": "light-base",
+    "contrast": "Highest where the navy blade tip and the red band sit on white. The tread is mid-grey with white lines and softens to nothing as it fades. The cyan band is a narrow separator between the red and the grey.",
+    "gradients": [
+      "Tread fade: grey #82858d under the cyan arc lightening linearly to white along the direction (0.618, 0.786), down and right; drawn as 10 stacked white steps cut by straight lines.",
+      "Navy motion fade: the navy staircase top left smeared 20 deg below horizontal over about 15 units; drawn as 12 stacked opacity steps, each the outline swept a shorter distance.",
+      "Light ground under the herringbone in the navy blade, 10 stacked white levels."
+    ],
+    "distribution": "Flag colours (navy, red, cyan) are concentrated in one curved stripe set from top right to lower left. Grey and white share the rest, and the grey dissolves into white."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-099w",
+      "kind": "chevron",
+      "placement": "Below the cyan arc, over the lower two thirds.",
+      "scale": "bold; columns 5.9 units apart, two-row repeat 21.9 units tall, chevron lines 1.4 units wide",
+      "treatment": "White chevron columns and stair bars on the grey ground es-ref-099t, with fine light echo lines es-ref-099e; the whole field fades to white by stacked white steps es-ref-099f0 to f9.",
+      "purpose": "A tyre-tread print that says motorsport, and gives the lower body texture that disappears before the hem."
+    },
+    {
+      "asset": "es-ref-099h",
+      "kind": "weave",
+      "placement": "Inside the navy blade, top right, in three strips.",
+      "scale": "fine; dashes 0.25 units thick every 0.6 to 0.75 units",
+      "treatment": "Light dashes in herringbone strips at different angles over a light ground (es-ref-099l00 to l09) inside the navy.",
+      "purpose": "Adds a carbon or fabric texture to the navy so it reads as a surface rather than a flat fill."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-099",
+      "label": "Navy arc blade",
+      "role": "hero",
+      "geometry": "Curved blade bounded by two fitted polynomial edges, widening toward the top right and ending in a sharp tip at about (35, 47).",
+      "placement": "Top right, x 35 to 100, y 0 to 47.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-099r",
+      "label": "Red arc band",
+      "role": "hero",
+      "geometry": "Wide curved band of near-constant width, curving down from the top right to the left edge.",
+      "placement": "From about (100, 11) to (0, 102).",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-099c",
+      "label": "Cyan arc band",
+      "role": "line",
+      "geometry": "Thin curved band following the red band's lower edge.",
+      "placement": "Directly under the red band.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-099t",
+      "label": "Grey tread ground with echo lines and white fade steps",
+      "role": "field",
+      "geometry": "The area below the cyan arc; helpers es-ref-099e (echo lines) and es-ref-099f0 to f9 (fade steps).",
+      "placement": "Lower two thirds, under the arcs.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-099n11",
+      "label": "Navy staircase motion fade",
+      "role": "support",
+      "geometry": "A stepped staircase outline swept sideways; 12 stacked opacity steps es-ref-099n00 to n11.",
+      "placement": "Top left, x 0 to 48, y 0 to 52.",
+      "transform": "None."
+    }
+  ],
+  "construction": "White base. Grey tread ground (z1), echo lines (z2), white chevrons and stairs (z3), then 10 white fade steps (z4 to z13). The navy motion fade steps (z14 to z25), the navy blade (z26), its light ground levels (z27 to z36) and herringbone dashes (z37). Red band (z38) and cyan band (z39) on top.",
+  "techniques": [
+    { "category": "composition", "name": "Stacked arc bands", "description": "Two or three bands of different colours share one curve and run side by side, so the curve reads as a single fast stripe." },
+    { "category": "colors", "name": "Flag-colour stripe set", "description": "Navy, red and a light blue are grouped only in the stripe set and the rest stays neutral, so the colours read as one signature." },
+    { "category": "patterns", "name": "Pattern fade to plain base", "description": "A bold pattern fades linearly to the base colour across the panel, giving texture on one end and a calm area on the other." },
+    { "category": "unique", "name": "Motion-smear staircase", "description": "A hard stepped shape is swept sideways with stacked opacity steps, so it reads as motion blur and implies speed." },
+    { "category": "patterns", "name": "Texture inside a solid shape", "description": "A fine herringbone is clipped inside the navy blade so a large solid area gains a surface." },
+    { "category": "elements", "name": "Thin separator band", "description": "A narrow cyan band sits between the red and the grey tread and keeps the two from merging." }
+  ],
+  "principles": [
+    "Bands that share one curve read as a single gesture; vary their widths so one colour leads.",
+    "A pattern that fades to the base colour gives both texture and a calm area without a hard border.",
+    "Motion blur on a hard shape adds speed without adding a new graphic; keep the blur direction consistent with the main sweep.",
+    "A thin light band between two strong fields keeps their edges clean and adds a third colour at little cost."
+  ],
+  "distinctive": "Fully asymmetric and on a white base. It borrows motorsport cues: a tyre-tread print and a motion-blurred shape, rather than blades or hex.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Arcs and tread are fitted to the pixels and match closely. The reference's motion fade top left contains lighter ghost stair lines and a softer smear; the rebuild draws one clean outline swept in 12 steps, so its steps are smoother and slightly more regular. The herringbone dashes are generated from measured angles and spacing, not traced."
+  },
+  "tags": ["navy", "red", "cyan", "white", "tyre tread", "motorsport", "arc", "motion blur", "asymmetric"]
+}

@@ -1,9 +1,18 @@
-import { app, BrowserWindow, dialog, ipcMain, net, Notification, protocol } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, net, Notification, protocol, shell } from "electron";
+import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { WorkspaceStore } from "./store";
 import { detectPhotoshop } from "./photoshop";
 import { runOrder } from "./runner";
+import { requestCancel, runDesignOrder } from "./builtinRunner";
+import { readImageAsDataUrl, studioPanels } from "./designAssets";
+import { stopRenderWorker } from "./renderWorker";
+import type { Design } from "../shared/design";
+import type { DesignTemplate } from "../shared/designTemplates";
+import { canManageTemplates } from "../shared/templateAdmin";
+import type { ImportedAdditions, ImportedRemovals } from "../shared/importedLibrary";
+import { ImportedLibraryStore } from "./importedLibrary";
 import { captureLayoutDocument, openLayoutDocument, previewLayoutSize } from "./layout";
 import { generateDesignTemplate } from "./template";
 import { LicenseStore } from "./licenseStore";
@@ -26,6 +35,7 @@ protocol.registerSchemesAsPrivileged([
 ]);
 
 let store: WorkspaceStore;
+let imported: ImportedLibraryStore;
 let license: LicenseService;
 let profileSync: ProfileSync;
 let supportVideos: SupportVideos;
@@ -99,6 +109,8 @@ function createWindow() {
   mainWindow = win;
   lockPageZoom(win);
   win.on("closed", () => {
+    // The hidden render window would otherwise keep the app running after the main window closes.
+    stopRenderWorker();
     if (mainWindow === win) mainWindow = null;
   });
 
@@ -124,6 +136,8 @@ function registerIpc() {
 
   ipcMain.handle("categories:list", () => store.listCategories());
   ipcMain.handle("categories:create", (_e, name: string) => store.addCategory(name));
+  ipcMain.handle("categories:rename", (_e, id: string, name: string) => store.renameCategory(id, name));
+  ipcMain.handle("categories:delete", (_e, id: string) => store.deleteCategory(id));
 
   ipcMain.handle("profiles:list", () => store.listProfiles());
   ipcMain.handle("profiles:get", (_e, id: string) => store.getProfile(id));
@@ -155,8 +169,47 @@ function registerIpc() {
   ipcMain.handle("jobs:get", (_e, id: string) => store.getJob(id));
   ipcMain.handle("jobs:runOrder", async (_e, orderId: string) => {
     license.assertUsable();
+    const order = store.getOrder(orderId);
+    // Orders with a Studio design use the built-in renderer; every other order runs in Photoshop as before.
+    if (order?.designId) {
+      const design = store.getDesign(order.designId);
+      if (!design) throw new Error("This order's Studio design was deleted. Pick another design on the order.");
+      return runDesignOrder(store, order, design);
+    }
     return runOrder(store, orderId);
   });
+  ipcMain.handle("jobs:cancel", (_e, jobId: string) => {
+    requestCancel(jobId);
+    const job = store.getJob(jobId);
+    if (job && job.status === "running") store.saveJob({ ...job, cancelRequested: true });
+  });
+
+  ipcMain.handle("designs:list", () => store.listDesigns());
+  ipcMain.handle("designs:get", (_e, id: string) => store.getDesign(id));
+  ipcMain.handle("designs:save", (_e, design: Design) => store.saveDesign(design));
+  ipcMain.handle("designs:delete", (_e, id: string) => store.deleteDesign(id));
+  // Design templates: everyone reads this computer's edits; only the template admin account may change them.
+  const templateAdmin = () => {
+    const s = license.status();
+    if (!s.signedIn || !canManageTemplates({ email: s.email })) throw new Error("Only the template admin account can change design templates.");
+  };
+  ipcMain.handle("templates:edits", () => store.getTemplateEdits());
+  ipcMain.handle("templates:canManage", () => {
+    const s = license.status();
+    return s.signedIn && canManageTemplates({ email: s.email });
+  });
+  ipcMain.handle("templates:save", (_e, t: DesignTemplate) => (templateAdmin(), store.saveTemplate(t)));
+  ipcMain.handle("templates:delete", (_e, id: string, name: string) => (templateAdmin(), store.deleteTemplate(id, name)));
+  ipcMain.handle("templates:restore", (_e, ids?: string[]) => (templateAdmin(), store.restoreTemplates(ids)));
+  ipcMain.handle("templates:reset", (_e, id: string) => (templateAdmin(), store.resetTemplate(id)));
+  // Imported EPS/SVG designs (elements, patterns, templates): everyone reads them; only the template admin adds or removes.
+  ipcMain.handle("imports:library", () => imported.get());
+  ipcMain.handle("imports:add", (_e, additions: ImportedAdditions) => (templateAdmin(), imported.add(additions)));
+  ipcMain.handle("imports:remove", (_e, removals: ImportedRemovals) => (templateAdmin(), imported.remove(removals)));
+  ipcMain.handle("studio:panels", (_e, profile: GarmentProfile, sizeId: string, referenceSizeId: string) =>
+    studioPanels(profile, sizeId, referenceSizeId, true),
+  );
+  ipcMain.handle("studio:image", (_e, filePath: string) => readImageAsDataUrl(filePath));
   ipcMain.handle("activity:list", () => store.listActivity());
 
   ipcMain.handle("auth:status", () => license.status());
@@ -225,6 +278,26 @@ function registerIpc() {
     return result.canceled ? null : result.filePaths[0];
   });
 
+  ipcMain.handle("system:openPath", async (_e, target: unknown) => {
+    if (typeof target !== "string" || !target.trim()) return "No path given.";
+    return shell.openPath(target);
+  });
+  ipcMain.handle("system:listPngs", (_e, folder: unknown) => {
+    if (typeof folder !== "string" || !folder.trim()) return [];
+    try {
+      return fs
+        .readdirSync(folder, { withFileTypes: true })
+        .filter((entry) => entry.isFile() && /\.png$/i.test(entry.name))
+        .map((entry) => path.join(folder, entry.name));
+    } catch {
+      return [];
+    }
+  });
+  ipcMain.handle("system:showItem", (_e, target: unknown) => {
+    if (typeof target !== "string" || !target.trim()) return;
+    shell.showItemInFolder(target);
+  });
+
   ipcMain.handle("workspace:backup", async () => {
     const result = await dialog.showSaveDialog({
       title: "Backup workspace",
@@ -267,6 +340,7 @@ app.whenReady().then(() => {
   const userData = app.getPath("userData");
   initBase44Config(userData);
   store = new WorkspaceStore(userData);
+  imported = new ImportedLibraryStore(userData);
   license = new LicenseService(new LicenseStore(userData));
   profileSync = new ProfileSync(store, license, userData);
   supportVideos = new SupportVideos(userData, license);

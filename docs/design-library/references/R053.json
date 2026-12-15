@@ -1,0 +1,124 @@
+{
+  "id": "R053",
+  "name": "Black-framed shield with orange maze panels",
+  "design": 53,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/074_1004795366872484320.jpg",
+    "comparison": "esport template/rebuilt/053-black-framed-shield-with-orange-maze-panels.png",
+    "design_file": "scripts/art/designs_053.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": ["aggressive", "technical", "bold", "futuristic"],
+    "summary": "A large white shield body with an apex at the collar, outlined in black, set inside orange-to-white gradient corners and black side panels filled with a stepped maze. The lower body is broken up by dark grunge shards over faint crossing stripes."
+  },
+  "composition": {
+    "layout": ["framed-shield", "side-frames", "v-yoke"],
+    "symmetry": "near-mirror",
+    "focal_point": "The orange bracket and fan-line blades at the shoulders (y 14 to 40), where orange, black and white meet at the sharpest contrast.",
+    "hierarchy": [
+      "primary: the white shield body (apex at 50, 5.5) with its black frame and orange gradient shoulders",
+      "secondary: black maze side panels (x 0 to 17, y 30 to 72) and orange hem stripes with white and gold hem lines",
+      "tertiary: light grey maze in the upper chest, translucent crossing stripes, grunge shards in the lower body"
+    ],
+    "balance": "Framed and top-heavy: strong orange and black at the shoulders and outer sides, white in the centre, dark grunge weight returning in the lower half.",
+    "flow": "From the collar apex the eye follows the frame down both shoulders, along the fan lines toward the centre, then down the maze panels to the angled hem stripes.",
+    "negative_space": "Upper chest inside the shield (x 25 to 75, y 12 to 50) is white with only a fading light-grey maze; this is the number and logo area.",
+    "zones": {
+      "collar": "Shield apex at the centre top, orange-to-white corners above each shoulder.",
+      "chest": "White shield field with light grey maze fading in and out from y 8 to 46.5; fan lines enter from each side.",
+      "sides": "Black frame, black maze panels, orange shoulder fades.",
+      "hem": "Grunge shards with a chevron of clear bands; orange hem stripes, a white and a gold hem line at the lower corners."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.45 },
+      { "hex": "#ff6600", "role": "accent", "share": 0.2 },
+      { "hex": "#000000", "role": "secondary", "share": 0.25 },
+      { "hex": "#cdcdcd", "role": "texture", "share": 0.07 },
+      { "hex": "#1c1c1c", "role": "texture", "share": 0.02 },
+      { "hex": "#cd9932", "role": "line", "share": 0.01 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Strongest at the black frame against white and orange at the shoulders. Weakest in the light grey maze and the 7 percent grey crossing stripes.",
+    "gradients": [
+      "Top corner: orange to white across x 8.0 to 21.7.",
+      "Shoulder panel: orange to white down y 33 to 56; the shoulder rim follows a measured linear field.",
+      "Spike: black to orange down y 67.6 to 76.5. Blade: orange at the root to black along it (x 10.7 to 20.5).",
+      "Hem corner: black to orange (tilted ramp), a hard edge at 15.8 deg, then orange back to black.",
+      "Light grey maze strength rises from 0 at y 8 to full at 37 and back to 0 at 46.5.",
+      "Fan lines: 16 lines, each one flat tone, orange darkening 6.68 percent per line.",
+      "All fades are drawn as one shared family of 12 orange opacity steps plus a solid piece, each step a region cut by a straight line."
+    ],
+    "distribution": "Orange at the four corners and in the hem stripes; black in the frame, maze panels and lower grunge; white in the shield."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d053-maze",
+      "kind": "maze",
+      "placement": "Upper chest inside the shield, y 8 to 46.5.",
+      "scale": "medium: tile 45.97 units (9 x 10 cells), cell pitch 5.1 units",
+      "treatment": "Light grey #cdcdcd, strokes 0.25 wide at 90 and 138 deg; fades in and out vertically through white opacity steps (es-ref-053w00 to w05, es-ref-053wS).",
+      "purpose": "A tech texture that gives the white chest surface without breaking the calm area."
+    },
+    {
+      "asset": "es-ref-053z",
+      "kind": "maze",
+      "placement": "Black side panels, x 0 to 17, y 30 to 72.",
+      "scale": "fine: strokes 0.193 wide at 74.2 and 23.0 deg",
+      "treatment": "Three nested diagonal-vertical-diagonal strokes per cell, black on white, clipped to the panel.",
+      "purpose": "Makes the side panels read as dense machine texture, the same language as the chest maze at a darker value."
+    },
+    {
+      "asset": "es-ref-053s",
+      "kind": "stripe",
+      "placement": "Middle band of the body, y 33 to 87, both directions.",
+      "scale": "medium: gaps 2.12 units apart, band widths growing across the panel",
+      "treatment": "7 percent black, slope 0.39; mirrored so the two sets cross darker along the centre in a V.",
+      "purpose": "A faint chevron lattice that links the shoulders to the lower body."
+    },
+    {
+      "asset": "es-ref-053d3",
+      "kind": "grunge",
+      "placement": "Lower body, y 63 to 125.",
+      "scale": "fine to medium shards, median about 0.15 square units",
+      "treatment": "Dark shards (#1c1c1c) that ramp in from light grey through opacity steps (es-ref-053d0 to d3) plus a light grey layer (es-ref-053l); a chevron of clear bands 5.9 units apart in the hem.",
+      "purpose": "Weights the lower body and gives the clean frame a worn contrast."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-053", "label": "Black shield frame", "role": "frame", "geometry": "Body edge from the apex (50, 5.5): top edges at 10.25 deg, sides at 125.9 / 57.1 / 108.9 / 100.5 deg, outer band edges parallel.", "placement": "Whole panel outline, x 0 to 50 per half.", "transform": "Mirrored about x 50." },
+    { "asset": "es-ref-053m", "label": "White corner, shoulder, panel and hem stripe", "role": "field", "geometry": "White regions inside the frame that carry the orange fades.", "placement": "Top corners, shoulders, beside the maze panels, hem stripe.", "transform": "Mirrored." },
+    { "asset": "es-ref-053oS", "label": "Orange fade family (es-ref-053o00 to o15, es-ref-053oS)", "role": "support", "geometry": "Nested regions cut by straight lines, one per opacity step.", "placement": "Shoulders and outer corners, y 0 to 100.", "transform": "Mirrored." },
+    { "asset": "es-ref-053k", "label": "Orange bracket and blade", "role": "hero", "geometry": "Angular bracket outline with a pointed blade toward the centre.", "placement": "Shoulders, x 8 to 35, y 14 to 26.", "transform": "Mirrored." },
+    { "asset": "es-ref-053c", "label": "Black blade core, fan lines and spike", "role": "support", "geometry": "16 tapered lines at slope 0.392, 0.875 apart, widths 0.84 to 0.18; a downward spike at the frame.", "placement": "Shoulders into the chest, y 15 to 80.", "transform": "Mirrored." },
+    { "asset": "es-ref-053t", "label": "Black shoulder outline and hem line", "role": "line", "geometry": "Thick black outline along the shoulder and a hem line.", "placement": "Upper sides.", "transform": "Mirrored." },
+    { "asset": "es-ref-053a", "label": "Orange hem stripe (with white es-ref-053v and gold es-ref-053y hem lines)", "role": "accent", "geometry": "Angled stripe at the lower corner with two thin lines.", "placement": "Lower sides, y 82 to 125.", "transform": "Mirrored." }
+  ],
+  "construction": "Bottom to top: white panel; light-grey maze with its white fade steps; translucent crossing stripes; grunge shards; orange bracket; black blade core and fan lines; black frame; white corner and shoulder regions; orange hem stripe; black maze side panels; orange fade steps; black outline; white and gold hem lines.",
+  "techniques": [
+    { "category": "composition", "name": "Framed calm chest", "description": "The shield body is a large white field framed in black, with all strong colour pushed to the corners and sides." },
+    { "category": "colors", "name": "Corner gradient fade", "description": "Orange corners fade into white along straight cut lines, so the accent is strongest at the edges and dissolves inward." },
+    { "category": "patterns", "name": "Same pattern, two values", "description": "One maze language appears as black in the side panels and light grey in the chest, tying frame and field together." },
+    { "category": "patterns", "name": "Mirrored crossing stripes", "description": "A translucent stripe set and its mirror cross to make a faint chevron lattice, darker where they overlap at the centre." },
+    { "category": "elements", "name": "Tapered fan lines", "description": "Parallel lines that shrink in width and step darker one by one read as a blade dissolving into speed lines." },
+    { "category": "combinations", "name": "Clean frame over grunge base", "description": "Precise black frame lines sit over a distressed lower body, so the order of the frame stands out against the noise." },
+    { "category": "unique", "name": "Opacity-step fade", "description": "All orange fades share one set of 12 opacity steps, each a region cut by a straight line." }
+  ],
+  "principles": [
+    "A thick dark outline around a light central shape turns the whole body into a crest and makes a calm chest feel intended.",
+    "Repeating a pattern at two different values links separate zones without making them identical.",
+    "Put the highest-contrast accent where the frame changes direction; corners and shoulders carry it best.",
+    "Fade a texture in and out vertically so it gives surface without reaching the number area at full strength."
+  ],
+  "distinctive": "A full shield body framed in black with both a dark and a light version of the same stepped maze, and fan-line blades breaking from the shoulders into the chest.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Frame, fades, fan lines, mazes and crossing stripes are fitted to the reference (edge rms under 0.03 units). The lower-body grunge is our own seeded shard set matched to the reference's tones, coverage and mark sizes; the reference's grunge reads as denser diagonal chevron streaks, ours as more scattered vertical marks."
+  },
+  "tags": ["orange", "black", "white", "shield", "maze", "frame", "gradient", "grunge", "fan-lines"]
+}

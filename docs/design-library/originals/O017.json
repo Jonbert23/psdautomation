@@ -1,0 +1,84 @@
+{
+ "id": "O017",
+ "name": "Rust Kilim Sash",
+ "template": "es-rust-kilim-sash",
+ "created": "2026-12-15",
+ "brief": "A dark espresso design where a broad woven kilim sash of rust zigzag rows crosses the lower body between double rust rules, with a faded row echo rising off it; a stepped kilim bracket frame and yoke line, rust diamond accents beside the number and a tonal interlace ground.",
+ "styles": [
+  "STY-015"
+ ],
+ "techniques": [
+  "COMP-007",
+  "PAT-007",
+  "PAT-024",
+  "COL-022",
+  "PAT-001",
+  "COMP-019"
+ ],
+ "learned_from": [
+  "R036",
+  "R006",
+  "R003",
+  "R117"
+ ],
+ "assets": [
+  "es-tx-d036-rowa",
+  "es-tx-d036-rowa-rings",
+  "es-tx-d036-rowb"
+ ],
+ "novelty": "R036's tribal zigzag rows leave its hem-rising fade and are woven into a rotated sash band, like a scarf or kilim strip; R006's fair-isle band idea (ornament as a strip with clean edges) is turned diagonal and kept low; R003's thin metallic rule pairs frame the band; R117's tone-on-tone lattice ground becomes R036's interlace rows at 0.02. No reference carries textile ornament on a diagonal.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Ornament confined to one framed band keeps the whole chest calm while the kit still reads as craft.",
+   "The short rule pair at the opposite shoulder balances the asymmetric sash."
+  ],
+  "did_not_work": [
+   "First version set the pattern angle to the band's rotation as well: the rows were rotated twice and ran across the band. The pattern turns with the shape; leave angle unset.",
+   "At default size the rows were tiny and the band's top edge cut a thin sliver of a row; size 2.42 gives exactly three whole rows."
+  ]
+ },
+ "learnings": [
+  "A pattern inside a rotated rect follows the rect's rotation; do not add the same angle again.",
+  "Pattern size counts relative to the box, so choose a size that gives a whole number of rows and avoid slivers at the edges.",
+  "A stepped bracket frame suits textile ornament: right-angle steps read as woven geometry.",
+  "Rotated squares (rect, rotation 45, box h = w x 0.8) make clean diamond accents in the ornament's own language."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-007",
+   "text": "A diagonal ornament band from low-left to right needs its high end below about y 0.66 so the mirrored back clears the number; a short parallel rule pair at the opposite shoulder is enough counterweight."
+  },
+  {
+   "id": "PAT-007",
+   "text": "Clipping a textile pattern into a rotated rect (h 0.13) with a darker fill underneath makes a woven strip; frame it with rule pairs to hide the clip edge."
+  },
+  {
+   "id": "PAT-024",
+   "text": "es-tx-d036-rowa plus -rings at size 2.42 in a 0.13-high box gives three clean rows."
+  },
+  {
+   "id": "COL-022",
+   "text": "Espresso #1d1714 with rust #c4562e and a light rust #e39a6a for the ring centres; cream lettering #f1e6d3."
+  },
+  {
+   "id": "COMP-019",
+   "text": "Bracket lines: vertical from the yoke at x 0.165 to y 0.33, a 0.075 step inward, then down to the hero; they frame the number without touching it, front and back."
+  },
+  {
+   "id": "PAT-024",
+   "text": "A faded echo of the ornament rows (0.35, fade up, h 0.10) above a framed band is the transition from busy hem to calm chest; keep its high end faint where it passes the back number."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Sash widened from 0.13 to 0.20 with five rows (size 1.45) and heavier double rules.",
+   "Line frame: a full-width rust yoke line at y 0.105 and stepped side brackets (down from the yoke at x 0.165, a step inward to 0.2375 at y 0.33, then straight down into the sash).",
+   "Transition: an echo band of the same zigzag rows at 0.35, fading upward off the sash.",
+   "Texture: the interlace ground raised to 0.035 panel-wide.",
+   "Accents: rust diamond trios (rotated squares, light rust centre) beside the number."
+  ]
+ }
+}

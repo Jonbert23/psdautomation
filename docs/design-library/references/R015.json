@@ -1,0 +1,194 @@
+{
+  "id": "R015",
+  "name": "Black honeycomb with red sweeps and white blades",
+  "design": 15,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/007_969470257291136526.jpg",
+    "comparison": "esport template/rebuilt/015-black-honeycomb-with-red-sweeps-and-white-blades.png",
+    "design_file": "scripts/art/designs_015.py"
+  },
+  "style": {
+    "family": "sweep-flow",
+    "moods": [
+      "aggressive",
+      "fast",
+      "dark",
+      "technical"
+    ],
+    "summary": "A black body with a glowing grey honeycomb, framed by a racing outline: a thin red line and a white line run from the shoulders around the chest like a shield, a broad red sweep curves in from each side to a point at the waist, and a red ladder with black rungs and white curves fill the lower sides."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "framed-shield"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The broad red sweeps at y 30-70 whose tips point to the waist; their glowing red honeycomb makes them the brightest masses after the white lines.",
+    "hierarchy": [
+      "primary: broad red sweeps",
+      "secondary: the thin red and white shield outline lines, the white spike and lower white curves",
+      "tertiary: the red ladder with black rungs, the honeycomb glows and fine stripes"
+    ],
+    "balance": "Framed. A shield-shaped black chest (wide at the top, narrowing to the waist) is held by red and white on both sides; the lower sides get denser with the ladder.",
+    "flow": "From the collar along the outline lines down and around the chest, along the red sweeps to their tips at the waist, then down the ladder rungs to the hem.",
+    "negative_space": "The black shield in the upper centre (x 20-80, y 8-55), only the soft honeycomb glow, holds crest, club mark and sponsor.",
+    "zones": {
+      "collar": "Red and white lines start near the collar, rise to the shoulder points and turn down: a crown-like top edge.",
+      "chest": "Black with a grey honeycomb glowing strongest at about y 51 on the axis.",
+      "sides": "White spike, broad red sweep from the side to a point at the waist, with its own fine light-red honeycomb.",
+      "hem": "Red ladder with seven black rungs thickening downward, and two white curves sweeping to the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#010101",
+        "role": "base",
+        "share": 0.58
+      },
+      {
+        "hex": "#ef2937",
+        "role": "accent",
+        "share": 0.24
+      },
+      {
+        "hex": "#fefefe",
+        "role": "secondary",
+        "share": 0.1
+      },
+      {
+        "hex": "#3a3a3a",
+        "role": "texture",
+        "share": 0.06
+      },
+      {
+        "hex": "#ff6f78",
+        "role": "highlight",
+        "share": 0.02
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "White lines on black are the strongest. Red on black is the main colour contrast. The honeycomb glows are soft.",
+    "gradients": [
+      "Grey honeycomb glow on black: white lines at alpha rising toward a centre at (axis, y 51), elliptical falloff, 9 steps of 0.06.",
+      "Light-red honeycomb glows on the sweep and on the ladder, each a Gaussian centred on its own shape, steps of 0.04.",
+      "Ladder rungs thicken from 0.3 to 1.3 units downward."
+    ],
+    "distribution": "Black centre and gaps; red in the side sweeps and ladders; white in thin lines, the spike and lower curves."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-015h1",
+      "kind": "hex",
+      "placement": "Black chest, glowing from the centre (es-ref-015h1 to h9).",
+      "scale": "fine, pitch 3.9 x 3.0 units, pointy-top",
+      "treatment": "White lines at stepped opacity, strongest at the chest centre.",
+      "purpose": "A spotlight of tech texture behind the chest marks."
+    },
+    {
+      "asset": "es-ref-015q1",
+      "kind": "hex",
+      "placement": "On the red sweep and ladder (es-ref-015q1 to q8).",
+      "scale": "finer, pitch 2.2 x 1.6 units",
+      "treatment": "White over red at stepped opacity, its own glow centre on each shape.",
+      "purpose": "Repeats the honeycomb inside the accent at a smaller scale, so the red reads as a lit material."
+    },
+    {
+      "asset": "es-ref-015s",
+      "kind": "pinstripe",
+      "placement": "All the black (es-ref-015s) and all the red (es-ref-015r).",
+      "scale": "fine, 24-26 stripes per half, widths swelling 0.2-1.6 units",
+      "treatment": "White at 0.065 on black and 0.097 on red.",
+      "purpose": "Faint vertical grain that adds speed under the honeycomb."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-015",
+      "label": "Red sweeps, outline line and ladder",
+      "role": "hero",
+      "geometry": "One outline: an even 1.06-unit red line from the shoulders round the chest that becomes the outer edge of a broad sweep ending in a sharp point at the waist; plus a ladder shape on the lower side. Smooth Bezier edges.",
+      "placement": "Outer 38 units of each side, full height.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-015w",
+      "label": "White lines, spike and curves",
+      "role": "support",
+      "geometry": "A thin white outline line inside the red, a white spike, and two white curves at the lower side.",
+      "placement": "x 6-40, full height.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-015g",
+      "label": "Black rungs across the red ladder",
+      "role": "line",
+      "geometry": "Seven horizontal bars 7.5 units apart, thickening downward.",
+      "placement": "Ladder, y 82-122.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Black base with fine light stripes, the grey honeycomb glow, the red shapes, light stripes on the red, the light-red honeycomb glows on the red, the black rungs, then the white lines and curves on top.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Shield-shaped calm body",
+      "description": "Thin lines from the shoulders curve around the chest and down, drawing a shield shape that frames the marks without filling it."
+    },
+    {
+      "category": "patterns",
+      "name": "Chest-centred texture fade",
+      "description": "The honeycomb glows strongest behind the chest and dies out toward the edges."
+    },
+    {
+      "category": "patterns",
+      "name": "Scaled texture echo in the accent",
+      "description": "The base honeycomb is repeated inside the accent shapes at a smaller pitch with its own glow, tying hero and ground together."
+    },
+    {
+      "category": "elements",
+      "name": "Ladder rungs",
+      "description": "Bars cut across a band at even spacing, thickening along it, adding a mechanical rhythm and an implied fade."
+    },
+    {
+      "category": "elements",
+      "name": "Line becomes sweep",
+      "description": "A thin outline line widens into a broad sweep and ends in a point, so the frame and the hero are one continuous shape."
+    },
+    {
+      "category": "colors",
+      "name": "Red, black and white racing palette",
+      "description": "Black base, red masses and thin white lines: the classic motorsport triad with maximum contrast."
+    },
+    {
+      "category": "unique",
+      "name": "Opacity-step fade",
+      "description": "Glows built from nested copies at stepped opacity, printing flat but reading as soft light."
+    }
+  ],
+  "principles": [
+    "Let a thin frame line grow into the hero mass so the composition reads as one gesture.",
+    "Repeat the base texture inside the accent at a smaller scale to make the two feel related.",
+    "Thin white lines on black carry more energy than large white areas; use white as line, not field.",
+    "Place glows behind the chest and on the hero only; glows everywhere cancel out."
+  ],
+  "distinctive": "Two honeycombs at different scales with separate glows, one in grey on black and one in light red on the sweeps, plus a rung ladder: dense layered texture inside a motorsport shield frame.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes fitted within 0.5 px; the red line is rebuilt as an even-width line. Honeycombs and stripes are measured redraws with stepped glows. Crest, club mark and sponsor are not drawn."
+  },
+  "tags": [
+    "black",
+    "red",
+    "white",
+    "honeycomb",
+    "glow",
+    "sweeps",
+    "ladder",
+    "racing",
+    "shield"
+  ]
+}

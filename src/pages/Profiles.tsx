@@ -1,61 +1,96 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Trash2 } from "lucide-react";
+import { FileDown, LayoutTemplate, Loader2, Palette, Plus, Search, Trash2 } from "lucide-react";
 import { profileCategoryIds } from "@shared/defaults";
-import type { Category, GarmentProfile } from "@shared/types";
-import { templateGuideReady } from "@shared/steps";
+import type { Category, GarmentProfile, ProductionOrder } from "@shared/types";
+import { profileReuseReady, templateGuideReady } from "@shared/steps";
 import { FilterTabs } from "../components/FilterTabs";
-import { FolderCard, FolderGrid } from "../components/FolderCard";
-import { PageHeader } from "../components/PageHeader";
+import { FolderCard, FolderGrid, HeroBanner } from "../components/hero";
+import { Banner, EmptyState, PageHeader, PageLoading, useFeedback } from "../components/kit";
 import { api } from "../lib/api";
+import { fileName, plural, relativeTime } from "../lib/format";
+import { designBlocker, startDesign } from "../studio/startDesign";
 
 export function ProfilesPage() {
   const navigate = useNavigate();
-  const [profiles, setProfiles] = useState<GarmentProfile[]>([]);
+  const { confirm, toast } = useFeedback();
+  const [profiles, setProfiles] = useState<GarmentProfile[] | null>(null);
+  const [orders, setOrders] = useState<ProductionOrder[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [guide, setGuide] = useState<{ path: string; skipped: number } | null>(null);
   const [guideBusyId, setGuideBusyId] = useState<string | null>(null);
 
   async function refresh() {
-    const [p, c] = await Promise.all([api().profiles.list(), api().categories.list()]);
+    const [p, c, o] = await Promise.all([api().profiles.list(), api().categories.list(), api().orders.list()]);
     setProfiles(p);
     setCategories(c);
+    setOrders(o);
   }
 
   useEffect(() => {
     refresh().catch((e: Error) => setError(e.message));
   }, []);
 
+  const list = profiles ?? [];
   const filtered = useMemo(() => {
-    return profiles.filter((p) => {
-      if (category !== "all" && !profileCategoryIds(p).includes(category)) return false;
-      const hay = `${p.name} ${p.description}`.toLowerCase();
-      return hay.includes(query.toLowerCase());
-    });
-  }, [profiles, query, category]);
+    const needle = query.trim().toLowerCase();
+    return list
+      .filter((p) => {
+        if (category !== "all" && !profileCategoryIds(p).includes(category)) return false;
+        return `${p.name} ${p.description}`.toLowerCase().includes(needle);
+      })
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  }, [list, query, category]);
 
-  async function onDelete(id: string) {
-    if (!confirm("Delete this garment profile permanently?")) return;
-    await api().profiles.delete(id);
-    await refresh();
+  async function onDelete(p: GarmentProfile) {
+    const used = orders.filter((o) => o.profileId === p.id).length;
+    const ok = await confirm({
+      title: `Delete “${p.name || "Untitled"}”?`,
+      body: (
+        <>
+          The layout and its preset assignments are removed from this PC{p.catalogImport ? "" : " and from your online account"}. Your
+          PNG files on disk are not touched.
+          {used > 0 ? (
+            <>
+              {" "}
+              <strong>{plural(used, "order")} still use this layout</strong> and cannot run until you pick another layout for them.
+            </>
+          ) : null}
+        </>
+      ),
+      confirmLabel: "Delete layout",
+      danger: true,
+    });
+    if (!ok) return;
+    try {
+      await api().profiles.delete(p.id);
+      await refresh();
+      toast(`Deleted “${p.name || "Untitled"}”.`);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
+  async function onStartDesign(profile: GarmentProfile) {
+    setError("");
+    try {
+      const d = await startDesign(profile, await api().designs.list());
+      navigate(`/designs/${d.id}`);
+    } catch (e) {
+      setError((e as Error).message);
+    }
   }
 
   async function onTemplateGuide(profile: GarmentProfile) {
-    if (!templateGuideReady(profile)) return;
     setError("");
-    setNotice("");
+    setGuide(null);
     setGuideBusyId(profile.id);
     try {
       const result = await api().template.generate(profile);
-      if (!result) return;
-      const skipped =
-        result.skipped.length > 0
-          ? ` Skipped ${result.skipped.length} field${result.skipped.length === 1 ? "" : "s"}.`
-          : "";
-      setNotice(`Template Guide saved to ${result.outputPath}.${skipped} Pick this file as the design on a production order.`);
+      if (result) setGuide({ path: result.outputPath, skipped: result.skipped.length });
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -64,67 +99,165 @@ export function ProfilesPage() {
   }
 
   const catName = (id: string) => categories.find((c) => c.id === id)?.name ?? id;
-  const catNames = (profile: GarmentProfile) => profileCategoryIds(profile).map(catName).join(", ");
+  const counts = (id: string) => (id === "all" ? list.length : list.filter((p) => profileCategoryIds(p).includes(id)).length);
 
   return (
     <>
-      <PageHeader
-        title="Layouts"
-        description="Reusable garment layouts — parts, sizes, presets, and fields."
-      />
-      {error && <div className="error-banner">{error}</div>}
-      {notice && <div className="ok-banner">{notice}</div>}
-      <div className="toolbar">
-        <input className="search" placeholder="Search layouts" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <button className="btn primary" onClick={() => navigate("/profiles/new")}>
-          New layout
-        </button>
-      </div>
-      <FilterTabs
-        value={category}
-        onChange={setCategory}
-        items={[{ id: "all", label: "All" }, ...categories.map((c) => ({ id: c.id, label: c.name }))]}
-      />
-      {filtered.length === 0 ? (
-        <div className="empty">
-          No layouts match these filters.
-          <div style={{ marginTop: 10 }}>
-            <button className="btn primary" onClick={() => navigate("/profiles/new")}>
-              Create a layout
+      <PageHeader title="Layouts" />
+      <HeroBanner
+        compact
+        art="layouts"
+        eyebrow="Set up once"
+        title="Every garment your shop makes"
+        actions={
+          <>
+            <button className="btn lg accent" type="button" onClick={() => navigate("/layouts/new")}>
+              <Plus aria-hidden="true" /> New layout
             </button>
-          </div>
-        </div>
+            <button className="btn lg on-dark" type="button" onClick={() => navigate("/")}>
+              Browse the library
+            </button>
+          </>
+        }
+      >
+        A layout holds one garment's parts, sizes, PNG presets and print fields. Every order reuses it.
+      </HeroBanner>
+      {error ? (
+        <Banner tone="error" title="Something went wrong" onClose={() => setError("")}>
+          {error}
+        </Banner>
+      ) : null}
+      {guide ? (
+        <Banner
+          tone="ok"
+          title="Template Guide created"
+          onClose={() => setGuide(null)}
+          actions={
+            <button className="btn sm" type="button" onClick={() => void api().system.showItem(guide.path)}>
+              Show in folder
+            </button>
+          }
+        >
+          <span className="mono">{fileName(guide.path)}</span> has a group for every part and a text layer for every field. Use it
+          as the starting point for your design file.
+          {guide.skipped > 0 ? ` ${plural(guide.skipped, "field")} could not be added as text and were left out.` : ""}
+        </Banner>
+      ) : null}
+
+      {profiles === null && !error ? (
+        <PageLoading label="Loading layouts" />
+      ) : list.length === 0 ? (
+        <EmptyState
+          icon={LayoutTemplate}
+          title="Create your first layout"
+          actions={
+            <>
+              <button className="btn primary" type="button" onClick={() => navigate("/layouts/new")}>
+                <Plus aria-hidden="true" /> New layout
+              </button>
+              <button className="btn" type="button" onClick={() => navigate("/")}>
+                Browse the library
+              </button>
+            </>
+          }
+        >
+          Start from scratch, or add a ready-made layout from the library on Home and adjust it.
+        </EmptyState>
       ) : (
-        <FolderGrid>
-          {filtered.map((p) => (
-            <FolderCard
-              key={p.id}
-              name={p.name || "Untitled"}
-              detail={`${catNames(p)} · ${p.parts.length} parts · ${p.sizes.length} sizes · ${p.attributes.length} fields`}
-              onOpen={() => navigate(`/profiles/${p.id}`)}
-              inside={
-                <>
-                  <button
-                    className="btn primary"
-                    type="button"
-                    disabled={guideBusyId !== null || !templateGuideReady(p)}
-                    title={
-                      templateGuideReady(p)
-                        ? "Build a PSD with part groups and field text layers"
-                        : "Finish Parts, Sizes, Presets, and Layout first"
-                    }
-                    onClick={() => onTemplateGuide(p)}
-                  >
-                    {guideBusyId === p.id ? "Generating…" : "Template Guide"}
-                  </button>
-                  <button className="btn icon-btn" type="button" aria-label="Delete" onClick={() => onDelete(p.id)}>
-                    <Trash2 size={14} />
-                  </button>
-                </>
-              }
+        <>
+          <div className="toolbar">
+            <div className="search-wrap">
+              <Search aria-hidden="true" />
+              <input
+                className="search"
+                type="search"
+                aria-label="Search layouts"
+                placeholder="Search layouts"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
+            <FilterTabs
+              value={category}
+              onChange={setCategory}
+              items={[{ id: "all", label: "All" }, ...categories.map((c) => ({ id: c.id, label: c.name }))]
+                .map((t) => ({ ...t, count: counts(t.id) }))
+                .filter((t) => t.id === "all" || t.count > 0 || t.id === category)}
             />
-          ))}
-        </FolderGrid>
+          </div>
+          {filtered.length === 0 ? (
+            <EmptyState
+              icon={Search}
+              title="No layouts match"
+              actions={
+                <button
+                  className="btn"
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setCategory("all");
+                  }}
+                >
+                  Clear filters
+                </button>
+              }
+            >
+              Try another word or category.
+            </EmptyState>
+          ) : (
+            <FolderGrid label="Layouts">
+              {filtered.map((p) => {
+                const ready = profileReuseReady(p);
+                const guideOk = templateGuideReady(p);
+                const name = p.name || "Untitled layout";
+                return (
+                  <FolderCard
+                    key={p.id}
+                    listItem
+                    onOpen={() => navigate(`/layouts/${p.id}`)}
+                    label={profileCategoryIds(p).map(catName).join(" · ") || "No category"}
+                    badge={ready ? <span className="badge ok">Ready</span> : <span className="badge warn">Needs setup</span>}
+                    title={name}
+                    detail={`${plural(p.parts.length, "part")} · ${plural(p.sizes.filter((s) => s.enabled).length, "size")} · ${plural(p.attributes.length, "field")}${p.catalogImport ? " · From library" : ""}`}
+                    meta={`Edited ${relativeTime(p.updatedAt)}`}
+                    foot={
+                      <>
+                        <button
+                          className="btn sm"
+                          type="button"
+                          disabled={Boolean(designBlocker(p))}
+                          title={designBlocker(p) || "Design on this garment's panels in Studio, without Photoshop"}
+                          onClick={() => void onStartDesign(p)}
+                        >
+                          <Palette aria-hidden="true" /> Start design
+                        </button>
+                        <button
+                          className="btn sm ghost"
+                          type="button"
+                          disabled={guideBusyId !== null || !guideOk}
+                          title={guideOk ? "Create a PSD with a group per part and a text layer per field" : "Finish parts, sizes, presets and layout first"}
+                          onClick={() => void onTemplateGuide(p)}
+                        >
+                          {guideBusyId === p.id ? <Loader2 className="spin" aria-hidden="true" /> : <FileDown aria-hidden="true" />}
+                          Template Guide
+                        </button>
+                        <button
+                          className="btn sm ghost icon-btn"
+                          type="button"
+                          aria-label={`Delete ${name}`}
+                          title="Delete layout"
+                          onClick={() => void onDelete(p)}
+                        >
+                          <Trash2 aria-hidden="true" />
+                        </button>
+                      </>
+                    }
+                  />
+                );
+              })}
+            </FolderGrid>
+          )}
+        </>
       )}
     </>
   );

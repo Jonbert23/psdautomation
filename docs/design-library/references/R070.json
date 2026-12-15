@@ -1,0 +1,174 @@
+{
+  "id": "R070",
+  "name": "White with black yoke and red angular rails",
+  "design": 70,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/106_709105903869246902.jpg",
+    "comparison": "esport template/rebuilt/070-white-with-black-yoke-and-red-angular-rails.png",
+    "design_file": "scripts/art/designs_070.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": [
+      "clean",
+      "technical",
+      "bold",
+      "fast"
+    ],
+    "summary": "A white body under a solid black top yoke with an angled lower edge. Red angular bars and diagonal blades run under the yoke, black side rails with dotted white lines run down both sides, and light grey shadow frames echo the shapes underneath."
+  },
+  "composition": {
+    "layout": [
+      "split-field",
+      "side-frames",
+      "chest-band"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The red diagonal blades and centre bar just under the yoke (y 25 to 45), where red meets black and white at sharp angles.",
+    "hierarchy": [
+      "primary: the black top yoke (y 0 to 33) with a stepped, angled lower edge",
+      "secondary: red angular bars and diagonal blades along the yoke edge, and the red rails with slashes down the sides",
+      "tertiary: black side rails with two columns of 28 white dots, and light grey shadow frames"
+    ],
+    "balance": "Top-heavy: the black yoke holds a third of the panel's weight at the top; thin rails carry weight down both sides.",
+    "flow": "The red blades slope down from the shoulders to the centre bar, then the eye follows the side rails down their stepped angles to the hem, where they kick inward.",
+    "negative_space": "The white body (x 15 to 85, y 40 to 120) is plain, a large clean area for the number; the black yoke also takes a sponsor or crest in white.",
+    "zones": {
+      "collar": "Solid black yoke.",
+      "chest": "Red bar and blades under the yoke edge; grey shadow bar below the red.",
+      "sides": "Black and red angular rails, stepping in and out, with white dot lines and grey shadow frames.",
+      "hem": "Rails kick diagonally inward at the bottom corners."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "base",
+        "share": 0.55
+      },
+      {
+        "hex": "#010101",
+        "role": "secondary",
+        "share": 0.32
+      },
+      {
+        "hex": "#fb0202",
+        "role": "accent",
+        "share": 0.08
+      },
+      {
+        "hex": "#e2e2e2",
+        "role": "shadow",
+        "share": 0.05
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "split-value",
+    "contrast": "Strongest at the black yoke against white and red against both. Weakest at the light grey shadows on white.",
+    "gradients": [
+      "None. Depth comes from a flat grey copy of the red blade and bar moved 7.19 units straight down, reading as a cast shadow."
+    ],
+    "distribution": "Black top third and thin side rails; red along the yoke edge and side rails; white body."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-070d",
+      "kind": "dot",
+      "placement": "Inside the black side rails, two columns per side.",
+      "scale": "fine: dots 0.57 units across, 0.97 units apart",
+      "treatment": "White dots, 28 per column, evenly spaced.",
+      "purpose": "A small tech detail, like a row of rivets or LEDs, that gives the thin rails texture."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-070k",
+      "label": "Black yoke and side rails",
+      "role": "field",
+      "geometry": "Straight sides only: a top yoke with a stepped angled lower edge and narrow side rails with angular steps.",
+      "placement": "Yoke y 0 to 33; rails x 0 to 15 per side down to y 121.",
+      "transform": "Mirrored about x 50."
+    },
+    {
+      "asset": "es-ref-070",
+      "label": "Red angular blades, bars and rails",
+      "role": "hero",
+      "geometry": "Diagonal blade with bar, centre bar, two rails with slashes; straight sides meeting at sharp corners.",
+      "placement": "Under the yoke edge (y 25 to 45) and down the sides (y 45 to 108).",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-070g",
+      "label": "Light grey shadow frames",
+      "role": "support",
+      "geometry": "Shadow bar (the red shape moved 7.19 units down) and three side frames.",
+      "placement": "Under the red bar and beside the rails.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-070d",
+      "label": "White dot lines in the rails",
+      "role": "accent",
+      "geometry": "Two columns of 28 dots.",
+      "placement": "x about 8.3 from y 49, and x 9.9 from y 88.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Bottom to top: white base; light grey shadow frames; black yoke and side rails; red blades, bars and rails; white dot lines.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Dark top yoke split",
+      "description": "A solid dark yoke covers the top third with an angled lower edge, splitting the panel into a dark top and light body."
+    },
+    {
+      "category": "elements",
+      "name": "Offset drop shadow",
+      "description": "A light grey copy of the red shape moved straight down reads as a cast shadow and adds depth with no gradient."
+    },
+    {
+      "category": "elements",
+      "name": "Dotted rail line",
+      "description": "Columns of small evenly spaced dots inside thin dark rails add a rivet or LED detail."
+    },
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "Thin angular rails on both sides and the yoke above enclose a large plain white body."
+    },
+    {
+      "category": "colors",
+      "name": "Red, black and white racing palette",
+      "description": "Black, white and a pure red in clear roles: black for structure, red for edges and blades, white for the field."
+    },
+    {
+      "category": "unique",
+      "name": "Motorsport rivet rails",
+      "description": "Thin black side rails stepped at angles, carrying a column of small white dots and a red rail beside them, borrow the look of a race-car livery trim."
+    }
+  ],
+  "principles": [
+    "A dark yoke with a shaped lower edge can be the main graphic on its own; the edge shape matters more than any fill.",
+    "A flat offset shadow copy gives depth to a two-tone design without adding a gradient.",
+    "Thin rails down the sides frame a light body more lightly than wide panels do.",
+    "Put the accent colour on the boundary between dark and light fields to sharpen it."
+  ],
+  "distinctive": "A clean motorsport-like layout: black yoke over white with angular red rails, dotted rivet lines and flat grey cast shadows.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Near-identical. The reference's axis sits 1 px off centre and was shifted to x 50; anti-aliasing slivers were dropped."
+  },
+  "tags": [
+    "white",
+    "black",
+    "red",
+    "yoke",
+    "rails",
+    "dots",
+    "shadow",
+    "angular"
+  ]
+}

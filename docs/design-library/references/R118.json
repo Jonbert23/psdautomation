@@ -1,0 +1,129 @@
+{
+  "id": "R118",
+  "name": "Charcoal fire shards with arrow streams",
+  "design": 118,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/202_1004795366875985298.jpg",
+    "comparison": "esport template/rebuilt/118-charcoal-fire-shards-with-arrow-streams.png",
+    "design_file": "scripts/art/designs_118.py"
+  },
+  "style": {
+    "family": "fire-energy",
+    "moods": ["aggressive", "dark", "bold", "raw"],
+    "summary": "A charcoal jersey with jagged flame shapes graded from red to amber, set on dark grey shards along the shoulders and lower sides. A horned flame emblem sits at the upper centre, streams of small grey arrow marks form a V down the body, a honeycomb glows at the top, and swelling dark pinstripes run under everything."
+  },
+  "composition": {
+    "layout": ["side-frames", "v-yoke", "center-spine"],
+    "symmetry": "mirror",
+    "focal_point": "The horned flame emblem at the upper centre (about x 35 to 65, y 18 to 62), the only warm shape on the axis.",
+    "hierarchy": [
+      "primary: red-to-amber flames (#db1316 to #e39816) on the shoulders, lower sides and the central emblem",
+      "secondary: dark grey #262626 shards under the flames, with lighter #4a4a4a inlays",
+      "tertiary: grey arrow-mark streams in a V, the top honeycomb glow and swelling pinstripes"
+    ],
+    "balance": "Framed and bottom-heavy at the sides: flames climb both sides from the hem and hang from the shoulders, the emblem anchors the top centre, and the arrow V fills the middle.",
+    "flow": "Flames lick upward and inward; the arrow streams run from the shoulders down to a V point near y 100 at the centre, drawing the eye down from the emblem through the body.",
+    "negative_space": "The charcoal area inside the arrow V, about x 35 to 65 and y 62 to 95, and the dark band either side of the emblem at chest height are the quieter zones for sponsor and number.",
+    "zones": {
+      "collar": "Honeycomb glow strongest near y 25; flame tips on the shoulders.",
+      "chest": "Horned flame emblem on the axis; arrow streams begin on the shoulder arms.",
+      "sides": "Flames on dark shards down both sides, with light grey shard inlays.",
+      "hem": "Large flames rising from the lower sides; the arrow V closes near the centre."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#121212", "role": "base", "share": 0.42 },
+      { "hex": "#262626", "role": "secondary", "share": 0.18 },
+      { "hex": "#e56c0c", "role": "accent", "share": 0.12 },
+      { "hex": "#db1316", "role": "accent", "share": 0.06 },
+      { "hex": "#e39816", "role": "highlight", "share": 0.05 },
+      { "hex": "#4a4a4a", "role": "shadow", "share": 0.05 },
+      { "hex": "#7c7c7c", "role": "texture", "share": 0.06 },
+      { "hex": "#050505", "role": "line", "share": 0.06 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Amber flame tips against charcoal are the strongest contrast; red flame bases are darker and blend toward the shards. The arrow marks and honeycomb are mid-grey on charcoal, lower contrast.",
+    "gradients": [
+      "Fire ramp inside each flame: 12 measured colours from red #db1316 to amber #e39816, drawn as straight bands across each flame's own hue gradient (long flames measured in 10-unit slabs).",
+      "Honeycomb glow: strongest at y 25, fading out by y 71."
+    ],
+    "distribution": "Warm colours sit on the outer sides and the central emblem; the centre body is grey arrows on charcoal; shards sit under the flames as a dark grey bed."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d118-swell-stripes",
+      "kind": "pinstripe",
+      "placement": "Whole background.",
+      "scale": "fine; lines every 2.05 units, widths swelling 0.4 to 1.6 units over a 20.5-unit repeat, widest either side of the centre line",
+      "treatment": "Near-black #050505 lines on charcoal #121212, tone-on-tone.",
+      "purpose": "A subtle rhythmic texture that gives the charcoal depth."
+    },
+    {
+      "asset": "es-tx-d118-hex",
+      "kind": "hex",
+      "placement": "Upper body, strongest at y 25, gone by y 71.",
+      "scale": "fine; pointy-top outlines 3.85 units across, rows 2.9 units, lines 0.3 units",
+      "treatment": "Grey #4e4e4e outlines fading downward.",
+      "purpose": "A technical glow behind the emblem and shoulders."
+    },
+    {
+      "asset": "es-ref-118b",
+      "kind": "other",
+      "placement": "Streams on the shoulder arms, a central V and side blocks, from y 22 to 112.",
+      "scale": "fine; small notched arrowheads on lattices about 0.6 x 1.3 units",
+      "treatment": "Bright #7c7c7c es-ref-118b and dim #4c4c4c es-ref-118a marks, by density.",
+      "purpose": "Arrow-mark streams that read like a carbon weave and point the V down the body."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-118",
+      "label": "Dark grey shard body and flame emblem silhouette",
+      "role": "frame",
+      "geometry": "One silhouette of shards and flames, smooth Bezier sides with sharp corners where the turn exceeds 25 deg.",
+      "placement": "x 0 to 51, y 4 to 125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-118f8",
+      "label": "Fire-graded flames",
+      "role": "hero",
+      "geometry": "8 jagged flame regions per side with licking tongues; each cut into straight colour bands es-ref-118f0 to fb along its gradient.",
+      "placement": "Shoulders, lower sides and the central horned emblem.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-118m",
+      "label": "Light grey shard inlays",
+      "role": "support",
+      "geometry": "Straight-sided shards.",
+      "placement": "Inside the dark shard body, x 6 to 61, y 41 to 125.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Charcoal base with swelling pinstripes and the fading honeycomb as textures; dim arrows (z1); bright arrows (z2); dark shard body (z3); light shard inlays (z4); 12 fire bands from red to amber (z5 to z16).",
+  "techniques": [
+    { "category": "colors", "name": "Banded fire gradient", "description": "Flames are filled with a stepped ramp from red at the base to amber at the tips, drawn as flat bands across each flame's own direction." },
+    { "category": "elements", "name": "Flames on a shard bed", "description": "Flames sit on a slightly larger dark grey shard silhouette, which gives them a shadow edge and separates them from the base." },
+    { "category": "patterns", "name": "Arrow-mark streams", "description": "Small arrowhead marks on a lattice form streams that read as weave texture and as direction at once." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "Swelling near-black pinstripes on charcoal add depth without changing the base value." },
+    { "category": "composition", "name": "Centre emblem on the axis", "description": "A symmetric emblem built from the same flames sits on the centre line at the chest, giving the design a crest-like focal point." },
+    { "category": "combinations", "name": "Three textures by zone", "description": "Honeycomb at the top, arrow streams through the middle and pinstripes everywhere are kept to their own zones and values." }
+  ],
+  "principles": [
+    "Ramp fire from a dark warm base to a light warm tip so flames look hot at their edges and grounded at their roots.",
+    "A dark bed shape slightly larger than a bright shape gives it an edge without an outline.",
+    "Small directional marks in a lattice can be both texture and arrow; set their stream angle to the layout.",
+    "Keep each background texture to its own zone and value so several can stack on a dark base."
+  ],
+  "distinctive": "The only fire design in this range: graded flames with a central horned emblem, and arrow-mark streams instead of a plain carbon or hex texture.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Flames and shards are fitted smooth curves (worst 0.6 px) and the fire ramp uses 12 measured colours in bands, so the reference's smooth gradient shows as steps up close. The pinstripes, honeycomb and arrow marks are our own tiles and marks on the measured lattices and density. The inner orange stroke under the sponsor text is continued straight to the measured centre tip; the crest and text are not drawn."
+  },
+  "tags": ["charcoal", "red", "orange", "amber", "fire", "flames", "shards", "arrows", "honeycomb", "pinstripes"]
+}

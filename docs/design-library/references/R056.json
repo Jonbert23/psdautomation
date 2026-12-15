@@ -1,0 +1,91 @@
+{
+  "id": "R056",
+  "name": "Navy chevron stack in white X lines",
+  "design": 56,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/084_646759196513820571.jpg",
+    "comparison": "esport template/rebuilt/056-navy-chevron-stack-in-white-x-lines.png",
+    "design_file": "scripts/art/designs_056.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": ["dark", "technical", "premium", "futuristic"],
+    "summary": "A black body with a stack of seven navy chevrons in the chest, navy V blades in the upper corners and nested > blades in the lower corners, all fading in and out of the black. Thin white lines cross the body in a large X, and hex-ring halftone fades in at the collar and hem."
+  },
+  "composition": {
+    "layout": ["stacked-bands", "v-yoke", "side-frames"],
+    "symmetry": "mirror",
+    "focal_point": "The chevron stack in the upper centre (x 15 to 85, y 26 to 62), whose arms brighten toward the centre line and point down at the X crossing.",
+    "hierarchy": [
+      "primary: seven stacked navy chevrons, apexes from y 51 to 77 on the centre line",
+      "secondary: white X lines framing the body, and navy corner blades (V at the upper sides, nested > at the lower sides)",
+      "tertiary: hex-ring halftone at the collar and hem, faint blade streaks"
+    ],
+    "balance": "Even and framed. The bright chevrons sit high in the centre; corner blades weigh all four corners equally on a mirrored axis.",
+    "flow": "The chevrons point down to the crossing of the white X; the X arms carry the eye out to the four corners, where the blades point back in.",
+    "negative_space": "Below the crossing (x 30 to 70, y 75 to 105) is plain black between the lower > blades, and above the chevrons the collar is only halftone.",
+    "zones": {
+      "collar": "Hex-ring halftone fading out 26 units down; white line tops at the corners.",
+      "chest": "Seven navy chevrons, fading toward the outer arm tips.",
+      "sides": "Upper navy V blades with a tip near (15, 61); white lines down the sides.",
+      "hem": "Nested > blades at the lower corners with streaks; hex rings fading in 24 units up from the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#010103", "role": "base", "share": 0.72 },
+      { "hex": "#04215e", "role": "accent", "share": 0.2 },
+      { "hex": "#ffffff", "role": "line", "share": 0.03 },
+      { "hex": "#6a70b0", "role": "texture", "share": 0.05 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the thin white lines on black. The navy shapes never exceed about 93 percent of full navy, so they glow softly rather than contrast.",
+    "gradients": [
+      "Every blue is one navy (#04215e) at a measured alpha over black. Chevron arms fade out toward their outer ends (each arm min(peak, slope times distance), peaks 0.93 down to 0.69).",
+      "Side V and > blades fade linearly with distance from their tips.",
+      "Each fade is cut into 20 even levels stacked with opacity 1/(21 - i), every cut a straight line across the fade direction.",
+      "Hex-ring halftone: ring radius shrinks linearly to nothing from the collar down and from the hem up."
+    ],
+    "distribution": "Navy in the chest chevrons and four corners; white in thin lines only; halftone only at the top and bottom edges."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d056-rings",
+      "kind": "hex",
+      "placement": "Collar band (fading out 26 units down) and hem band (fading in 24 units up), with diagonal field edges.",
+      "scale": "fine: rings 4.3 units across, rows 1.2 units, tile 21.57 units",
+      "treatment": "Flat-top hexagon rings, #6a70b0 at 0.45, two layers at 0 and 127 deg; ring radius shrinks to zero toward the chest. A black cover (es-ref-056m) masks the rings beside their fields.",
+      "purpose": "A halftone fade that adds texture at the edges of the kit and leaves the centre pure black."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-056", "label": "Navy fade levels (es-ref-056, es-ref-056L01 to L26)", "role": "hero", "geometry": "Seven chevrons with common slopes (0.738 top edge, 0.791 bottom edge), apexes 25 px apart; corner V and > blades with fitted edges.", "placement": "Chest chevrons x 15 to 85, y 26 to 62; corner blades in all four corners.", "transform": "Drawn whole; layout mirrored." },
+    { "asset": "es-ref-056w", "label": "White X lines", "role": "line", "geometry": "A tapered line (width shrinking along its length), a 1.35 px line that forms a V with its mirror, and a 1.30 px line with a mitred corner.", "placement": "From the shoulders across the body to the lower corners, crossing near (50, 70).", "transform": "Mirrored." },
+    { "asset": "es-ref-056s", "label": "Blade streaks (es-ref-056s at 0.3, es-ref-056t at 0.5)", "role": "texture", "geometry": "Thin seeded needles along the corner blade arms.", "placement": "Lower corners, in the dark gaps of the > blades.", "transform": "Mirrored." },
+    { "asset": "es-ref-056m", "label": "Black cover beside the ring fields", "role": "field", "geometry": "Black shapes bounded by diagonal lines.", "placement": "Masks the halftone outside its diagonal fields.", "transform": "Mirrored." }
+  ],
+  "construction": "Bottom to top: black base with hex-ring halftone; black cover trimming the halftone fields; navy alpha levels for chevrons and corner blades; blade streaks; white X lines on top.",
+  "techniques": [
+    { "category": "colors", "name": "Single-colour alpha glow", "description": "All blue shapes are one navy at varying opacity over black, so every fade and shape belongs to one light source." },
+    { "category": "composition", "name": "Stacked chevron chest", "description": "A stack of evenly spaced chevrons on the centre line points down and builds rhythm in the upper chest." },
+    { "category": "elements", "name": "Hairline X frame", "description": "Thin white lines cross the body in an X, framing four zones with very little ink." },
+    { "category": "patterns", "name": "Edge halftone fade", "description": "A halftone shrinks from full size at the collar and hem to nothing toward the chest, adding texture only at the edges." },
+    { "category": "unique", "name": "Opacity-step fade", "description": "Each alpha field is cut into 20 even levels stacked with opacity 1/(21 - i), so the fade is exact in flat vector." },
+    { "category": "combinations", "name": "Hairlines over soft fades", "description": "Crisp white hairlines over soft navy fades give one sharp and one blurred layer, so depth reads without extra colours." }
+  ],
+  "principles": [
+    "Using one colour at many opacities on black creates a glow that stays coherent however many shapes are added.",
+    "Hairline white lines can structure a whole dark kit while leaving almost all of it dark.",
+    "Fade shapes out toward their tips so they feel like light falling off rather than cut panels.",
+    "Keep textures at the edges of the panel when the centre must stay clean."
+  ],
+  "distinctive": "A dark, almost monochrome kit where the only colour is navy glowing out of black, organised by a seven-chevron stack and a thin white X.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes and fades measured (edge rms under 0.5 px). The hex-ring halftone is our own lattice at the reference's pitch and coverage ramp; blade streaks are seeded. Fades are 20 levels, so very slight banding may show where the reference is smooth."
+  },
+  "tags": ["navy", "black", "white", "chevrons", "x-lines", "halftone", "hex", "glow", "dark"]
+}

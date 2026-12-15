@@ -1,0 +1,142 @@
+{
+  "id": "R016",
+  "name": "Gold fade pinstripes on grey maze columns",
+  "design": 16,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/009_1087549010038744468.jpg",
+    "comparison": "esport template/rebuilt/016-gold-fade-pinstripes-on-grey-maze-columns.png",
+    "design_file": "scripts/art/designs_016.py"
+  },
+  "style": {
+    "family": "stripe-classic",
+    "moods": [
+      "premium",
+      "dark",
+      "elegant",
+      "calm"
+    ],
+    "summary": "A black shirt with three vertical columns of dark grey maze-like glyphs and four groups of triple gold pinstripes between them. The gold fades in from the collar and from the hem and is gone by the upper chest and the waist, leaving a black-and-grey middle."
+  },
+  "composition": {
+    "layout": [
+      "stacked-bands",
+      "allover-field",
+      "hem-rise",
+      "collar-drop"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The bright gold stripe ends at the top and bottom edges; the eye then settles on the black middle where the sponsor sits.",
+    "hierarchy": [
+      "primary: four triple gold pinstripe groups",
+      "secondary: three grey maze columns",
+      "tertiary: the plain black gaps between them"
+    ],
+    "balance": "Even and vertical: seven alternating strips across the width (black, gold group, maze, gold, maze, gold, maze, gold, black) with the gold weight split equally between top and bottom edges.",
+    "flow": "Vertical. The gold fades lead the eye from both hems toward the middle, where everything goes quiet.",
+    "negative_space": "Plain black gaps about 7 units wide between each maze column and gold group; the whole mid band (y 24-101) has no gold, so lettering sits on black and dim grey.",
+    "zones": {
+      "collar": "Gold stripes at full strength at the top edge, fading to nothing by about y 24.",
+      "chest": "Black with grey maze columns at x 14-28.5, 43-57 and 71.5-86.",
+      "sides": "Outer gold groups at x 8 and 92, maze column edges.",
+      "hem": "Gold returns, fading in from about y 101 to full at the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#020202",
+        "role": "base",
+        "share": 0.78
+      },
+      {
+        "hex": "#3a3a3a",
+        "role": "texture",
+        "share": 0.12
+      },
+      {
+        "hex": "#b17f4a",
+        "role": "accent",
+        "share": 0.1
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Gold on black at the hems is the only real contrast. Grey glyphs on black are low. The middle is deliberately dim.",
+    "gradients": [
+      "Each gold stripe fades linearly from full colour at the hem to nothing 23.5 units in, the same at the collar; drawn as 32 opacity steps (es-ref-016g01-g31)."
+    ],
+    "distribution": "Black everywhere, grey in three columns, gold in narrow stripes concentrated at the top and bottom 19 % of the height."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d016-maze",
+      "kind": "maze",
+      "placement": "Three vertical columns 14 units wide with straight cut edges, centres at x 21.4, 50 and 78.6.",
+      "scale": "medium, strokes 0.54 units, repeat 28.6 units down",
+      "treatment": "Dark grey #3a3a3a strokes on black, 28-30 % inked: nested frames, square spirals, curls, serpentines, combs, chevrons and triangles, turned up to 35 deg. An original pattern of the same kind as the reference.",
+      "purpose": "Gives the black a coded, glyph-like texture in clear columns so it reads as stripes from a distance."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-016",
+      "label": "Gold pinstripe groups with hem fades (es-ref-016, fade steps es-ref-016g01 to g31)",
+      "role": "hero",
+      "geometry": "Four groups of three straight vertical stripes (1.1, 2.2 and 1.1 units wide, 0.7-unit gaps), group centres at the axis +/- 14.1 and +/- 42.2 units.",
+      "placement": "Full height, visible only in the top and bottom 23.5 units.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Black base, the maze columns, then the gold pinstripe groups built as stacked opacity steps that are full at both hems and empty in the middle.",
+  "techniques": [
+    {
+      "category": "colors",
+      "name": "Hem-rising gradient fade",
+      "description": "An accent fades in from the hem (and here also from the collar), so colour frames the top and bottom and the middle stays quiet."
+    },
+    {
+      "category": "composition",
+      "name": "Alternating strip rhythm",
+      "description": "Textured columns alternate with stripe groups and plain gaps across the width, giving an even vertical rhythm."
+    },
+    {
+      "category": "patterns",
+      "name": "Glyph maze columns",
+      "description": "A dense maze of small glyph-like strokes is confined to straight-edged columns, so it reads as a striped fabric up close and as stripes far away."
+    },
+    {
+      "category": "styles",
+      "name": "Black and gold luxury",
+      "description": "Black with a muted bronze gold and nothing else reads as premium and restrained."
+    },
+    {
+      "category": "elements",
+      "name": "Triple pinstripe group",
+      "description": "Three stripes, a wide one between two narrow ones, read as one rich stripe with a tailored detail."
+    }
+  ],
+  "principles": [
+    "Fade an accent out toward the middle so lettering always sits on the calm base.",
+    "Confine a busy texture to straight-edged columns so it reads as structure, not noise.",
+    "Group thin stripes in threes (narrow, wide, narrow) to make one stripe feel crafted.",
+    "A single muted metallic on black looks premium only when it is used sparingly."
+  ],
+  "distinctive": "The double fade, gold arriving from both the collar and the hem, and the coded glyph-maze columns: a quiet luxury look with almost no shapes.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "The maze is an original pattern of the same kind, not the reference's marks (inked area within 6 %). Stripe positions and the fade are measured. Mark, crest and lettering are not drawn."
+  },
+  "tags": [
+    "black",
+    "gold",
+    "bronze",
+    "pinstripes",
+    "maze",
+    "glyph",
+    "columns",
+    "fade",
+    "luxury"
+  ]
+}

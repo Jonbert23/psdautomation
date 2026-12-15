@@ -1,0 +1,224 @@
+{
+  "id": "R009",
+  "name": "White blades and orange claws on navy hex mesh",
+  "design": 9,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/001_969470257291264815.jpg",
+    "comparison": "esport template/rebuilt/009-white-blades-and-orange-claws-on-navy-hex-mesh.png",
+    "design_file": "scripts/art/designs_009.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": [
+      "aggressive",
+      "fast",
+      "technical",
+      "bold"
+    ],
+    "summary": "A navy body with vertical bar texture and a hex mesh, cut into from both sides by large white blades with needle tips. Orange claws, rimmed in dark, sit inside the navy and point up and in toward the chest; a pair of orange shoulder claws echoes them near the collar."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "v-yoke",
+      "collar-drop"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The long orange claws just below the sponsor (y 45-80): the warmest, most saturated marks, angled in so the pair forms a V under the chest.",
+    "hierarchy": [
+      "primary: white side blades whose needle tips stab into the navy",
+      "secondary: orange claws (long chest pair, shoulder pair, small hem lines)",
+      "tertiary: navy bar texture and the hex mesh that glows lighter over the chest"
+    ],
+    "balance": "Framed. White fills the outer 15-25 units of each side and the collar corners; the navy forms a central shape like a torso or a shield that narrows toward the hem.",
+    "flow": "From the shoulders down and in: the white blade tips and orange claws all lean toward the axis, converging under the chest, then the lower blades fan out again to the hem.",
+    "negative_space": "The upper chest navy between the shoulder claws (x 25-75, y 15-45) is free of graphics except the glowing hex mesh; crest, club mark and sponsor sit there.",
+    "zones": {
+      "collar": "White wedges on both sides of a navy collar point; orange shoulder claws below them at y 9-26.",
+      "chest": "Calm navy with the hex mesh glowing lighter at y 50, sponsor area.",
+      "sides": "Stacked white blades with needle tips, separated by navy slits; long orange claws sit just inside them.",
+      "hem": "Navy narrows; small orange hook lines and grey lines echo the claws near the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#082947",
+        "role": "base",
+        "share": 0.48
+      },
+      {
+        "hex": "#0f375b",
+        "role": "texture",
+        "share": 0.08
+      },
+      {
+        "hex": "#fefefe",
+        "role": "secondary",
+        "share": 0.32
+      },
+      {
+        "hex": "#df7f0e",
+        "role": "accent",
+        "share": 0.08
+      },
+      {
+        "hex": "#2f6c9f",
+        "role": "highlight",
+        "share": 0.02
+      },
+      {
+        "hex": "#000814",
+        "role": "shadow",
+        "share": 0.02
+      }
+    ],
+    "scheme": "complementary",
+    "value_structure": "split-value",
+    "contrast": "White against navy at every blade edge is the strongest contrast. Orange against navy is the saturated contrast. Inside the navy the texture contrast is low and peaks over the chest.",
+    "gradients": [
+      "Light hex lines #2f6c9f fade as a Gaussian from the chest (axis, y 51) outward, sigma about 24 units down and 24 across; drawn as 8 nested opacity steps.",
+      "White darkens slightly toward the base colour from the shoulders to the waist (alpha 0 -> 0.13) and back to 0.06 at the hem, drawn as 20 nested bands.",
+      "Long orange claws darken down their length to #cd640d, shoulder claws are tinted lighter (#eea324)."
+    ],
+    "distribution": "Navy in the centre, white at the outer edges, orange in narrow claws placed on the navy close to the white."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d009-bars",
+      "kind": "stripe",
+      "placement": "All the navy.",
+      "scale": "medium, 20.6-unit repeat across, bars of several widths",
+      "treatment": "Lighter navy #0f375b bars on #082947, mirror symmetric about the axis.",
+      "purpose": "Vertical rhythm in the base that suggests speed and fabric panels."
+    },
+    {
+      "asset": "es-tx-d009-hex",
+      "kind": "hex",
+      "placement": "All the navy, over the bars; a lighter copy glows over the chest.",
+      "scale": "fine, column pitch 3.9 units, pointy-top",
+      "treatment": "Base-coloured lines everywhere; light #2f6c9f lines over them fading from the chest outward (es-ref-009h0-h7).",
+      "purpose": "Tech mesh texture that lights up behind the sponsor and dies away toward the edges."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-009",
+      "label": "White side blades",
+      "role": "hero",
+      "geometry": "Four large white regions with straight sides and sharp corners, ending in long needle tips; a few Bezier curves at the collar.",
+      "placement": "Outer sides full height and the collar corners.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-009o",
+      "label": "Orange claws",
+      "role": "accent",
+      "geometry": "Six thin claw shapes with straight edges and sharp tips: shoulder claws, a long chest claw pair at about 50 deg, small hook lines at the hem.",
+      "placement": "On the navy just inside the white blades, y 9-122.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-009r",
+      "label": "Dark rims round the claws",
+      "role": "line",
+      "geometry": "A 0.5-unit dark edge following every claw outline.",
+      "placement": "Under each orange claw.",
+      "transform": "Mirrored, black-navy at 0.45."
+    },
+    {
+      "asset": "es-ref-009g",
+      "label": "Light grey lines",
+      "role": "line",
+      "geometry": "Thin straight lines parallel to the blade edges.",
+      "placement": "Lower sides, y 52-120.",
+      "transform": "Mirrored, white at 0.17 toward navy."
+    },
+    {
+      "asset": "es-ref-009h0",
+      "label": "Light hex glow steps (es-ref-009h0 to es-ref-009h7)",
+      "role": "texture",
+      "geometry": "Nested clips of the hex mesh.",
+      "placement": "Centred on the chest.",
+      "transform": "Mirrored; opacity 0.03 to 0.52 inward."
+    },
+    {
+      "asset": "es-ref-009s00",
+      "label": "White shading bands (es-ref-009s00 to es-ref-009s19)",
+      "role": "support",
+      "geometry": "20 nested bands across the white.",
+      "placement": "Over the white blades, y 12-110.",
+      "transform": "Mirrored, base colour at 0.006 each, stacking to a soft shade toward the waist."
+    },
+    {
+      "asset": "es-ref-009c0",
+      "label": "Claw darkening, hem lines and shoulder tint (es-ref-009c0-c7, es-ref-009d, es-ref-009t)",
+      "role": "support",
+      "geometry": "Nested clips over the orange.",
+      "placement": "Long claws, hem lines and shoulder claws.",
+      "transform": "Mirrored, low-opacity tints."
+    }
+  ],
+  "construction": "Navy base with the bar texture, the dark hex mesh, then the light hex glow steps. Dark claw rims, the white blades, the white shading bands, the grey lines, the orange claws, and finally the tints that darken or lighten the claws.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "White blades take the outer sides and the collar corners, leaving a navy torso shape whose upper chest stays free for marks."
+    },
+    {
+      "category": "elements",
+      "name": "Needle-tip blades",
+      "description": "Large blades end in long sharp needle points that stab into the base, giving aggression with the blade mass held at the edges."
+    },
+    {
+      "category": "elements",
+      "name": "Dark-rimmed accent claws",
+      "description": "Each bright claw carries a thin dark rim, which separates it from the base and makes the colour look printed on top."
+    },
+    {
+      "category": "patterns",
+      "name": "Chest-centred texture fade",
+      "description": "A lighter copy of the hex mesh glows behind the chest and fades outward, putting the texture where the eye rests."
+    },
+    {
+      "category": "patterns",
+      "name": "Layered base texture stack",
+      "description": "A fine hex mesh is laid over a vertical bar texture in the same hue family, giving two scales of detail in the base."
+    },
+    {
+      "category": "colors",
+      "name": "Complementary accent on navy",
+      "description": "Orange against navy is a complementary pair; a small amount of orange on a large navy and white field reads strongly."
+    },
+    {
+      "category": "unique",
+      "name": "Opacity-step fade",
+      "description": "Soft fades are built as nested copies at low opacity, so the shading prints as flat steps but reads as a gradient."
+    }
+  ],
+  "principles": [
+    "Hold large light blades at the edges and point their tips inward, so their energy leads to the chest instead of out of the panel.",
+    "A thin dark rim under a bright accent lets it sit cleanly on any base without a halo.",
+    "Make texture strongest behind the chest and fade it outward; the fade itself becomes a soft spotlight.",
+    "A small complementary accent on a two-value field gives a focal point without disturbing the structure."
+  ],
+  "distinctive": "The layered depth: bar texture, a glowing hex mesh, soft shading on the white and darkening orange claws, all built from flat steps, behind a classic white-blade frame.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes fitted from the reference; the bar repeat and hex lattice are measured and redrawn. Gradients are reproduced as stepped opacity copies. Crest, club mark and sponsor are masked out."
+  },
+  "tags": [
+    "navy",
+    "white",
+    "orange",
+    "blades",
+    "claws",
+    "hex mesh",
+    "bars",
+    "glow",
+    "esports"
+  ]
+}

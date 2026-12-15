@@ -1,0 +1,180 @@
+{
+  "id": "R089",
+  "name": "Black and gold blades with honeycomb glow",
+  "design": 89,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/138_1099933909018180939.jpg",
+    "comparison": "esport template/rebuilt/089-black-and-gold-blades-with-honeycomb-glow.png",
+    "design_file": "scripts/art/designs_089.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": [
+      "premium",
+      "dark",
+      "aggressive",
+      "bold"
+    ],
+    "summary": "A black jersey with metallic gold spikes at the shoulders and long gold blades down both sides, white speed-line fans in the lower corners, and a gold honeycomb that glows up from the hem behind the black chest."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "hem-rise"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The lower centre, where the honeycomb glow is brightest just above the hem and the white fans and gold blades converge toward the bottom of the panel.",
+    "hierarchy": [
+      "primary: metallic gold side blades and shoulder spikes",
+      "secondary: white speed-line fans in the lower corners",
+      "tertiary: gold honeycomb glow rising from the hem"
+    ],
+    "balance": "Bottom-heavy and framed. The honeycomb glow and the fans weight the lower half; gold spikes break the top corners; the upper chest is plain black.",
+    "flow": "Downward and inward. Shoulder spikes point inward, the side blades narrow toward the hem, and all 20 fan edges meet at one point just below the bottom edge near x 31, so the lines draw the eye down to the lower centre.",
+    "negative_space": "The black upper chest, roughly y 10 to 45 between the blades, is the calm area for the logo; the honeycomb fades to nothing there. The number sits over the faint upper part of the glow.",
+    "zones": {
+      "collar": "Plain black with gold shoulder spikes at the corners.",
+      "chest": "Black; the honeycomb starts to show at about y 35.",
+      "sides": "Long gold blades with notch spikes, narrowing toward the hem.",
+      "hem": "Bright gold honeycomb glow centred below the hem; white fans and gold corner panels in the lower corners."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#000000",
+        "role": "base",
+        "share": 0.66
+      },
+      {
+        "hex": "#f0a000",
+        "role": "accent",
+        "share": 0.12
+      },
+      {
+        "hex": "#fff5dc",
+        "role": "highlight",
+        "share": 0.03
+      },
+      {
+        "hex": "#5a3c0a",
+        "role": "shadow",
+        "share": 0.03
+      },
+      {
+        "hex": "#efb94d",
+        "role": "texture",
+        "share": 0.1
+      },
+      {
+        "hex": "#e6e6e5",
+        "role": "secondary",
+        "share": 0.06
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Strongest where cream highlights on the gold blades and the white fans meet black. Weakest at the top of the honeycomb glow, where the lines fade into black.",
+    "gradients": [
+      "Metallic gold: each blade's fill varies along its own axis only, between base gold #f0a000, cream #fff5dc and brown #5a3c0a, drawn as the base gold under 16 cream bands (opacity steps of 0.062) and 10 brown bands (0.076), cut square to the blade axis.",
+      "Honeycomb glow: line brightness L = 189 (1 - r)^1.61 on an ellipse centred below the hem (radii about 47 x 106 units), colour #efb94d, drawn as 12 nested ellipses under black cells."
+    ],
+    "distribution": "Gold in the side blades and spikes (outer third of each side); white only in the lower corner fans; the honeycomb glow in the lower centre; black everywhere else."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-089h",
+      "kind": "hex",
+      "placement": "Body from about y 24 down, centred, glowing from below the hem (glow layers es-ref-089g00 to g11).",
+      "scale": "medium, pointy-top cells 4.5 units across, lines about 1 unit",
+      "treatment": "Black cells over a gold #efb94d radial glow, so the lines are lit gold and fade to black upward and outward.",
+      "purpose": "Gives the dark body an inner light source at the hem and a premium, armoured feel."
+    },
+    {
+      "asset": "es-ref-089s",
+      "kind": "stripe",
+      "placement": "Lower corners, behind the side blades.",
+      "scale": "bold, ten stripes with steps of about 4.5 units",
+      "treatment": "Light grey-white #e6e6e5 on black, all edges meeting at one vanishing point.",
+      "purpose": "Speed lines that converge, adding perspective and pace to the lower body."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-089",
+      "label": "Metallic gold blades and spikes (with light fades es-ref-089a00 to a15, dark fades es-ref-089d00 to d09, edges es-ref-089r)",
+      "role": "hero",
+      "geometry": "Two shoulder spikes, two side blades and a long band with a notch spike narrowing to the hem; straight sides, sharp tips.",
+      "placement": "Outer third of each side, full height.",
+      "transform": "Left half, mirrored."
+    },
+    {
+      "asset": "es-ref-089s",
+      "label": "White speed-line fans",
+      "role": "support",
+      "geometry": "Ten stripes whose edges converge to one point; edge positions form an even run.",
+      "placement": "Lower corners, y 75 to the hem.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-089k",
+      "label": "Black behind the fans",
+      "role": "field",
+      "geometry": "Plain black backing that keeps the glow out of the fans.",
+      "placement": "Lower corners.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Bottom to top: black base; 12 gold glow ellipses; black honeycomb cells over them; black backing behind the fans; base gold blades; 16 cream fade bands; 10 brown fade bands; black edge strips; white speed-line fans on top. Blades and fans are mirrored; the glow is drawn once.",
+  "techniques": [
+    {
+      "category": "colors",
+      "name": "Metallic banded gradient",
+      "description": "Gold blades shift between a base gold, a cream highlight and a brown shadow along their own axis, which reads as polished metal."
+    },
+    {
+      "category": "patterns",
+      "name": "Radial texture glow",
+      "description": "A honeycomb lit from a point below the hem fades out upward, giving the body a light source and leaving the upper chest dark."
+    },
+    {
+      "category": "elements",
+      "name": "Converging fan lines",
+      "description": "A set of stripes whose edges all meet at one point creates perspective and drives the eye toward it."
+    },
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "Gold blades frame both sides and the glow is kept low, so the upper chest stays black for the logo."
+    },
+    {
+      "category": "unique",
+      "name": "Opacity-step fade",
+      "description": "The metal shading and the glow are both built from stacked flat bands at fixed opacity steps, holding smooth tone changes in a vector file."
+    }
+  ],
+  "principles": [
+    "Shade a metallic accent only along the shape's own axis, between a highlight and a shadow of the same hue, so it reads as polished metal.",
+    "Light a texture from just outside the panel edge; it fades in naturally and leaves the opposite end calm.",
+    "Make all the lines of a fan meet at one point to give a flat design depth and a clear direction.",
+    "Pair a premium metal with plain black and one neutral; extra colours cheapen it."
+  ],
+  "distinctive": "The richest metallic rendering in this range: the gold is shaded like real metal, and the honeycomb is lit from below the hem like a lamp, while white fans add perspective.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Near-identical. Sides are least-squares lines (rms 0.03 to 0.15 px); the fan is redrawn as an even run through the measured vanishing point. The gold shading and glow are measured and approximated with 26 and 12 opacity bands."
+  },
+  "tags": [
+    "black",
+    "gold",
+    "metallic",
+    "white",
+    "honeycomb",
+    "glow",
+    "blades",
+    "fan",
+    "premium"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "R090",
+  "name": "Red sweep with halftone claw",
+  "design": 90,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/140_1081426929272533812.jpg",
+    "comparison": "esport template/rebuilt/090-red-sweep-with-halftone-claw.png",
+    "design_file": "scripts/art/designs_090.py"
+  },
+  "style": {
+    "family": "halftone-pop",
+    "moods": ["aggressive", "fast", "raw", "bold"],
+    "summary": "A black jersey with a large red sweep on the left and a white three-pronged claw slashing down beside it. Both carry a streaky halftone that dissolves them into black dots, and a dark grey slab sits behind the claw tip on the right."
+  },
+  "composition": {
+    "layout": ["asymmetric-sweep", "diagonal-sash"],
+    "symmetry": "asymmetric",
+    "focal_point": "The solid white lower prongs of the claw at about y 60 to 85, the brightest area, set between the red sweep and the dark grey slab.",
+    "hierarchy": [
+      "primary: white three-pronged claw, solid at its tips and dissolving into halftone toward the top",
+      "secondary: red sweep curving down the left side, breaking into black halftone streaks at the hem",
+      "tertiary: dark grey slab on the right; the black band of base between the red and the claw"
+    ],
+    "balance": "Heavy on the left (the red sweep fills most of the left half and the whole hem) with the claw running diagonally from the upper left centre to the lower right. The grey slab at the right edge (x 69 to 100, y 71 to 109) counterweights it.",
+    "flow": "Diagonally from the upper left down to the lower right, along the claw's prongs and the halftone streaks, which all run at about 58 deg. The red sweep's curved edge leads the same way.",
+    "negative_space": "The upper right black area, x 55 to 100 from the top to about y 70, is the calm zone for a logo; the halftone thins out there. The lower right below the slab is also plain black.",
+    "zones": {
+      "collar": "Red on the left; the claw's faint halftone top begins at the top edge; black on the right.",
+      "chest": "Claw prongs crossing the centre; red curve on the left.",
+      "sides": "Left side red; right side black with the grey slab.",
+      "hem": "Red breaking into black halftone streaks across the bottom left; black at the bottom right."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#000000", "role": "base", "share": 0.5 },
+      { "hex": "#e40001", "role": "accent", "share": 0.28 },
+      { "hex": "#ffffff", "role": "highlight", "share": 0.1 },
+      { "hex": "#b5b5b3", "role": "texture", "share": 0.05 },
+      { "hex": "#4d4d4d", "role": "shadow", "share": 0.07 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the white claw prongs against black and red. The halftone zones are mid contrast; the grey slab is low contrast on black.",
+    "gradients": [
+      "Red sweep to black: black halftone dots grow over the red toward the hem, in streaks along 58 deg, so the red breaks up rather than fading smoothly.",
+      "Claw: white at the tips, then grey #b5b5b3 dots with black dots on the same sites, thinning toward the top so the claw dissolves into black."
+    ],
+    "distribution": "Red owns the left and the hem; white and grey are confined to the claw; black fills the right and shows as a band between red and claw."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-090d",
+      "kind": "halftone",
+      "placement": "Over the red sweep, strongest at the hem (with red gaps es-ref-090e).",
+      "scale": "medium, one lattice for the page (about 1.2 units pitch), dots up to about 1.5 units across",
+      "treatment": "Black dots on red with streak noise along 58 deg; large dots merged into cells, gaps drawn as red specks.",
+      "purpose": "Dissolves the red into the black hem with a print-like, speed-streaked texture."
+    },
+    {
+      "asset": "es-ref-090g",
+      "kind": "halftone",
+      "placement": "In the claw, strongest toward its top (black dots es-ref-090b; white gaps es-ref-090h, es-ref-090w).",
+      "scale": "medium, same lattice",
+      "treatment": "Grey dots with black dots on the same sites over them; streaked along the claw direction.",
+      "purpose": "Lets the white claw fade into black through a grey step, so it looks like a slash moving out of the dark."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-090r",
+      "label": "Red sweep",
+      "role": "field",
+      "geometry": "Large curved field with a smooth convex edge.",
+      "placement": "Left half and the full hem.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-090",
+      "label": "White three-pronged claw",
+      "role": "hero",
+      "geometry": "Three curved prongs with sharp tips, smooth fitted curves, separated from the red by a black band 2 to 7 units wide.",
+      "placement": "From the top centre-left diagonally to about (75, 85).",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-090s",
+      "label": "Dark grey slab",
+      "role": "support",
+      "geometry": "Angular slab with straight sides.",
+      "placement": "Right edge, x 69 to 100, y 71 to 109, behind the claw tip.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: black base; red sweep; black halftone streaks over the red and red gap specks; dark grey slab; white claw; grey halftone in the claw; white gap specks; black halftone in the claw; white gaps on top. Nothing is mirrored.",
+  "techniques": [
+    { "category": "patterns", "name": "Streaked halftone dissolve", "description": "Halftone dots grow and shrink along streaks at one angle, so a solid shape breaks up into speed streaks rather than fading evenly." },
+    { "category": "patterns", "name": "Coverage-graded halftone", "description": "Dot size follows a measured density envelope, giving a print-style transition from colour to black." },
+    { "category": "elements", "name": "Base-colour gap band", "description": "A band of the black base separates the red and the white claw, so the two never touch and each edge stays crisp." },
+    { "category": "composition", "name": "Off-centre swirl anchor", "description": "One large curved colour field anchors one side, while the hero slashes diagonally away from it." },
+    { "category": "colors", "name": "Red-white on black triad", "description": "Black base, one saturated red field and a white hero; a dark grey slab adds a fourth value step." },
+    { "category": "unique", "name": "Two-tone halftone step", "description": "The claw fades through grey dots topped by black dots on the same sites, giving a three-value halftone ramp from white to black." }
+  ],
+  "principles": [
+    "Run halftone streaks along the direction of motion; the dots then read as speed, not just shading.",
+    "Separate two strong shapes with a strip of the base colour so their edges stay clean.",
+    "Fade a white shape into black through a grey step to avoid a harsh, dirty halftone.",
+    "A large curved colour field on one side lets the hero cut across the open side with clear space around it."
+  ],
+  "distinctive": "The halftone is streaked along the slash direction, so the claw and the red sweep look like they are moving out of the black. It is one of the few designs where halftone carries both the hero and the field.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes are fitted to within 0.8 px; the claw's sides under the lettering are continued from quadratic fits. The halftone uses the measured lattice and density envelope, but the streak pattern is our own seeded noise matched to the measured strength, so individual streaks differ. Dots under 1.5 px are left out."
+  },
+  "tags": ["black", "red", "white", "grey", "halftone", "claw", "sweep", "streaks", "asymmetric"]
+}

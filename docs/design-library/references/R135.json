@@ -1,0 +1,172 @@
+{
+ "id": "R135",
+ "name": "Black and Crimson Circuit HUD",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxo8xsjz_kotjs1",
+  "uploaded_as": "Black and Red Shards (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "tech-hud",
+  "moods": [
+   "technical",
+   "futuristic",
+   "dark",
+   "bold",
+   "aggressive"
+  ],
+  "summary": "Thick crimson circuit bands built only from 0, 45 and 90 deg segments form a stepped yoke and two hooked side columns on black, with navy parallelogram bars, crimson hairline frames, tiny '01' and '10' marks and near-black chamfered panels behind."
+ },
+ "composition": {
+  "layout": [
+   "v-yoke",
+   "side-frames",
+   "center-spine"
+  ],
+  "symmetry": "mirror",
+  "focal_point": "The stepped crimson yoke where it rises to its peak on the centre line (x 1.0, y 0.2) above the navy trapezoid.",
+  "hierarchy": [
+   "primary: thick crimson yoke band and hooked side columns",
+   "secondary: navy parallelogram bars and the navy centre spine",
+   "tertiary: crimson and navy hairline frames, tick marks, digits and near-black panels"
+  ],
+  "balance": "Even top to bottom: the yoke band is heavy across y 0.13 to 0.43 and the two hooked columns carry weight down to the hem.",
+  "flow": "Along the yoke band in a W across both halves, then down the hooked columns to the hem slats.",
+  "negative_space": "Black field between the columns (x 0.3 to 0.7, y 0.62 to 0.95) holding only hairline frames; the chest band at y 0.45 to 0.62 is interrupted by the bars, so the number sits lower.",
+  "zones": {
+   "collar": "Near-black panels and a small diagonal hatch block at x 0.25 to 0.3.",
+   "chest": "Stepped crimson yoke band with a hairline hexagon frame above it and navy bars below.",
+   "sides": "Crimson columns with 45 deg shoulders and a navy edge bar at the outer edge.",
+   "hem": "Diagonal crimson slats at the column feet; navy triangles at the corners."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#000000",
+    "role": "base",
+    "share": 0.4
+   },
+   {
+    "hex": "#0c0c0c",
+    "role": "texture",
+    "share": 0.33
+   },
+   {
+    "hex": "#b20026",
+    "role": "accent",
+    "share": 0.19
+   },
+   {
+    "hex": "#001384",
+    "role": "secondary",
+    "share": 0.08
+   }
+  ],
+  "scheme": "neutral-plus-accent",
+  "value_structure": "dark-base",
+  "contrast": "Crimson on black is the loudest pair; navy on black is deliberately low contrast, so the blue reads as a cool shadow colour; #0c0c0c panels on black are barely visible.",
+  "gradients": [
+   "None: every shape is a flat ink."
+  ],
+  "distribution": "Crimson in two big structures (yoke and columns) plus hairlines; navy in short bars, the centre spine and the outer edge bar; near-black panels fill the background."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "circuit",
+   "placement": "Whole panel, under the bands.",
+   "scale": "bold: chamfered vertical panels 0.1 to 0.2 of the panel wide",
+   "treatment": "#0c0c0c flat panels on #000000, almost invisible, with a small block of diagonal hatch slats at the collar.",
+   "purpose": "Gives the black ground a machined, layered depth without adding a colour."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Crimson stepped yoke band (not in our library)",
+   "role": "hero",
+   "geometry": "A thick band about 0.06 of the panel high, made of horizontal runs and 45 deg diagonals with chamfered ends, forming a W across front and back.",
+   "placement": "From the outer edge at y 0.13 to 0.19, stepping down to y 0.4, then up to the centre line at y 0.2.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Crimson hooked side columns (not in our library)",
+   "role": "frame",
+   "geometry": "Vertical bands with a 45 deg shoulder hook at the top and diagonal slat cuts at the foot.",
+   "placement": "x 0.05 to 0.27 and x 0.72 to 0.94, y 0.58 to 0.98.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Navy parallelogram bars and centre spine (not in our library)",
+   "role": "support",
+   "geometry": "Slanted parallelograms and a trapezoid with 45 deg sides; a straight vertical bar with pointed ends.",
+   "placement": "Bars at y 0.47 to 0.52; trapezoid at the centre line y 0.38 to 0.43; spine at x 0.94 to 1, y 0.49 to 0.87; edge bar at x 0 to 0.05.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Crimson and navy hairline frames, ticks and digits (not in our library)",
+   "role": "line",
+   "geometry": "Outline hexagon, chevrons and tall chamfered capsules, short dash ticks, small '01' and '10' marks.",
+   "placement": "Hexagon outline at x 0.6 to 1, y 0.13 to 0.4; capsules at y 0.63 to 0.94; navy lines parallel to the yoke at the top left.",
+   "transform": "Mirrored."
+  }
+ ],
+ "construction": "Black base; near-black chamfered panels and a hatch block; navy hairlines; crimson hairline frames, ticks and digits; navy bars, spine and edge bars; the thick crimson yoke band and hooked side columns on top.",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Tech HUD line system",
+   "description": "Bands, hairline frames, ticks and digits in one 45 deg vocabulary read as an interface or circuit board."
+  },
+  {
+   "category": "elements",
+   "name": "45-degree circuit bands",
+   "description": "Every thick band and thin frame uses only 0, 45 and 90 deg segments with chamfered ends, so heavy and light shapes belong to one system."
+  },
+  {
+   "category": "elements",
+   "name": "Outline instead of fill",
+   "description": "The same chamfered shapes repeat as crimson hairline outlines beside the filled bands, giving a secondary layer with almost no area."
+  },
+  {
+   "category": "colors",
+   "name": "Low-contrast cool second colour",
+   "description": "Navy on black is kept dark so it works as a cool shadow colour that supports the crimson without competing."
+  },
+  {
+   "category": "patterns",
+   "name": "Tech detail fields",
+   "description": "Near-black chamfered panels and a hatch block on black add a machined depth that shows only up close."
+  }
+ ],
+ "principles": [
+  "One fixed angle set for every shape, heavy or thin, makes a busy tech design read as one machine.",
+  "A second colour close in value to the base can add hue without adding noise.",
+  "Repeating a filled shape as a hairline outline doubles the detail while keeping the colour area small."
+ ],
+ "distinctive": "A thick crimson 45 deg circuit band forming a W yoke over both halves, with navy kept almost as dark as the black ground.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The front panel holds one half of the design: its right edge (x 1.0) is the centre line, and the back panel is its exact mirror, so the two halves meet as one symmetric piece. No stock badge or lettering in this upload apart from the template's name and number fields. The automatic name said 'Black and Red Shards'; the shapes are circuit bands and frames, not shards, so it was corrected at study."
+ },
+ "tags": [
+  "upload",
+  "black",
+  "crimson",
+  "red",
+  "navy",
+  "hud",
+  "circuit",
+  "45-degree",
+  "tech",
+  "yoke",
+  "hairline"
+ ]
+}

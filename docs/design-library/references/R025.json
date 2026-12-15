@@ -1,0 +1,136 @@
+{
+  "id": "R025",
+  "name": "Sky blue yoke and blades on black honeycomb",
+  "design": 25,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/024_969470257290941743.jpg",
+    "comparison": "esport template/rebuilt/025-sky-blue-yoke-and-blades-on-black-honeycomb.png",
+    "design_file": "scripts/art/designs_025.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "technical", "futuristic", "bold"],
+    "summary": "A black barcode-striped shirt with a sky blue yoke across the shoulders that drops down the sides as curved blades, enclosing a black honeycomb chest. A blue glow rises from the hem through the honeycomb, and grey tech plates with dark bars sit in the lower side pockets."
+  },
+  "composition": {
+    "layout": ["v-yoke", "collar-drop", "side-frames", "framed-shield", "hem-rise"],
+    "symmetry": "mirror",
+    "focal_point": "The blue glow column rising from the hem into the honeycomb chest (x 33-67, y 60-125); it is the only soft, luminous area and leads straight up to the sponsor.",
+    "hierarchy": [
+      "primary: sky blue yoke and the curved blades down the sides",
+      "secondary: the black honeycomb chest and the rising blue glow",
+      "tertiary: grey tech plates, dark blue wedges on the yoke, the barcode stripes"
+    ],
+    "balance": "Top-heavy colour with a lit bottom: blue fills the top 20 units and the side blades; the glow repeats the blue at the hem so the panel is bracketed by blue top and bottom.",
+    "flow": "Down from the blue yoke along the blades, which curve in toward the waist, then up the glow from the hem to the chest.",
+    "negative_space": "The black honeycomb chest inside the blue frame (x 25-75, y 18-60), where the honeycomb is dim grey; crest, club mark and sponsor sit there.",
+    "zones": {
+      "collar": "Sky blue yoke with a fine flat honeycomb at 8 %, two dark blue wedges and a black notch on the axis.",
+      "chest": "Black with grey honeycomb lines that get bluer and brighter lower down.",
+      "sides": "Curved sky blue blades with sharp tips, black pockets with a dim honeycomb, barcode stripes at the outer edges.",
+      "hem": "Blue glow as tapered vertical stripes filling the honeycomb cells; grey tech plates with dark bars in the lower pockets."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#030305", "role": "base", "share": 0.42 },
+      { "hex": "#131416", "role": "texture", "share": 0.08 },
+      { "hex": "#25a4e7", "role": "accent", "share": 0.3 },
+      { "hex": "#2287bd", "role": "shadow", "share": 0.04 },
+      { "hex": "#5c6469", "role": "line", "share": 0.06 },
+      { "hex": "#888385", "role": "secondary", "share": 0.07 },
+      { "hex": "#6b696b", "role": "shadow", "share": 0.03 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Sky blue against black is the main contrast at every blade edge. Grey plates on black are medium. Honeycomb lines go from dim grey at the top to bright blue in the glow.",
+    "gradients": [
+      "Blue glow: coverage rises from 0 at about y 60 to full at the hem, drawn as vertical tapered stripes 0.5 units apart whose width follows the coverage.",
+      "Honeycomb line colour shifts from grey #5c6469 to blue #2a85b6 down the chest, drawn as four bands split along the lattice."
+    ],
+    "distribution": "Blue across the top, down the sides and rising from the hem; black in the chest and pockets; grey in the plates and the honeycomb."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d025-barcode",
+      "kind": "stripe",
+      "placement": "All the black outside the blades.",
+      "scale": "fine, irregular runs (bright 0.5-1.6 units, dark 0.7-3.4 units)",
+      "treatment": "#131416 stripes on black, an own run sequence with the measured statistics, mirrored.",
+      "purpose": "A subtle barcode grain on the outer black."
+    },
+    {
+      "asset": "es-ref-025h",
+      "kind": "hex",
+      "placement": "Body inside the blades (es-ref-025h, i, j, k; dim copy es-ref-025p in the pockets).",
+      "scale": "medium, 3.95 x 2.96 units, lines 0.4 units",
+      "treatment": "Line colour shifts from grey to blue downward, in four lattice bands; dim in the pockets.",
+      "purpose": "A tech mesh that seems lit from below by the glow."
+    },
+    {
+      "asset": "es-ref-025y",
+      "kind": "hex",
+      "placement": "On the blue yoke.",
+      "scale": "fine and flatter, 3.4 x 2.05 units",
+      "treatment": "Light lines at 0.08 on blue.",
+      "purpose": "Keeps the yoke from reading as flat paint."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-025",
+      "label": "Sky blue yoke and blades",
+      "role": "hero",
+      "geometry": "A yoke across the shoulders with a notch on the axis, joined to curved blades with sharp tips down the sides; organic Bezier edges.",
+      "placement": "Top 22 units and the outer sides, full height.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-025d",
+      "label": "Dark blue wedges on the yoke",
+      "role": "support",
+      "geometry": "Two pointed wedges.",
+      "placement": "Yoke, x 10-48, y 0-28.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-025g",
+      "label": "Blue glow rising from the hem",
+      "role": "field",
+      "geometry": "Vertical tapered stripes in the honeycomb cells; straight left edge leaning slightly outward.",
+      "placement": "x 33-67, y 60-125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-025q",
+      "label": "Grey tech plates with dark bars (es-ref-025q, es-ref-025r)",
+      "role": "accent",
+      "geometry": "Curved plate shapes divided by slanted dark bars, like segmented armour.",
+      "placement": "Lower side pockets, x 13-28, y 72-125.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Black base with barcode stripes; the blue glow; the body honeycomb bands and the dim pocket honeycomb; the blue yoke and blades; the fine yoke honeycomb; the dark blue wedges; the grey plates and their dark bars.",
+  "techniques": [
+    { "category": "composition", "name": "Yoke flowing into side blades", "description": "The shoulder yoke continues down the sides as blades, making one frame that encloses the chest." },
+    { "category": "colors", "name": "Hem glow up the chest", "description": "The accent colour rises as a glow from the hem into the dark chest, repeating the top colour at the bottom and lighting the mark area from below." },
+    { "category": "patterns", "name": "Mesh lit by a glow", "description": "The honeycomb line colour shifts toward the glow colour where the glow is, so the mesh seems lit by it." },
+    { "category": "elements", "name": "Segmented tech plates", "description": "Grey plates divided by slanted bars read as armour or machine panels in the side pockets." },
+    { "category": "patterns", "name": "Barcode stripe field", "description": "Irregular vertical stripes in near-black give the outer base a grain without a visible repeat." },
+    { "category": "combinations", "name": "Blue frame, black mesh, grey plates", "description": "A saturated cool frame around a black mesh chest, with neutral grey hardware: a balanced tech palette where only one colour is saturated." }
+  ],
+  "principles": [
+    "Repeat the yoke colour at the hem as a glow, so the frame closes top and bottom without another solid shape.",
+    "Shift texture colour toward a light source to make a glow feel physical.",
+    "Join the yoke and the side blades into one shape so the chest reads as a single framed window.",
+    "Keep hardware details neutral grey so the one saturated accent stays the hero."
+  ],
+  "distinctive": "The blue glow rising through the honeycomb from the hem, lighting the mesh from below, combined with grey armour plates in the side pockets.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Shapes fitted (worst 0.6 px). The glow is drawn as tapered vertical stripes and reads more like a hard-edged column than the reference's softer glow. The barcode is our own run sequence with the measured statistics. Logo and lettering are not drawn."
+  },
+  "tags": ["black", "sky blue", "grey", "honeycomb", "glow", "yoke", "blades", "tech plates", "barcode"]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "R068",
+  "name": "Blue tribal blades with grey shoulder blades",
+  "design": 68,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/103_1004795366873146373.jpg",
+    "comparison": "esport template/rebuilt/068-blue-tribal-blades-with-grey-shoulder-blades.png",
+    "design_file": "scripts/art/designs_068.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["clean", "bright", "fast", "aggressive"],
+    "summary": "A white body with royal blue tribal blades rising from the hem on both sides, pale grey blades of the same language hanging down from the shoulders, and a soft grey diagonal halftone over the middle of the body."
+  },
+  "composition": {
+    "layout": ["side-frames", "hem-rise", "collar-drop"],
+    "symmetry": "mirror",
+    "focal_point": "The blue blade clusters at the lower sides (x 0 to 31, y 53 to 125), the only saturated colour on the kit.",
+    "hierarchy": [
+      "primary: blue tribal blades rising from the hem, flame-like with curved hooks and needle tips",
+      "secondary: pale grey blades hanging from the shoulders, pointing down toward the blue ones",
+      "tertiary: grey diagonal halftone over the body, densest in the lower middle"
+    ],
+    "balance": "Framed and slightly bottom-heavy: strong blue at the lower sides, light grey at the upper sides; the centre is white.",
+    "flow": "Grey blades point down from the shoulders and blue blades point up from the hem, so the eye travels down and up each side; their tips almost meet at about y 50.",
+    "negative_space": "The upper centre (x 25 to 75, y 0 to 40) is plain white, and the halftone stays light through the chest; space for logos and number.",
+    "zones": {
+      "collar": "White, with grey blade roots at the top corners.",
+      "chest": "White, halftone beginning faintly.",
+      "sides": "Grey blades above y 50, blue blades below.",
+      "hem": "Blue blade roots and the densest halftone between them."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#fefefe", "role": "base", "share": 0.68 },
+      { "hex": "#0000ca", "role": "accent", "share": 0.14 },
+      { "hex": "#e4e4e4", "role": "secondary", "share": 0.12 },
+      { "hex": "#f0f0f0", "role": "texture", "share": 0.06 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Strongest at blue on white. The grey blades and halftone are very soft against white.",
+    "gradients": ["Halftone fade: a 45 deg square lattice (dots 1.2 units apart diagonally) whose dot size follows a smooth cover field, in four grey tones (#f6f6f6 to #e4e4e4), denser toward the lower middle."],
+    "distribution": "Blue only in the lower sides; grey blades in the upper sides; halftone over the body centre."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-068f",
+      "kind": "halftone",
+      "placement": "Body centre from y 16 down, densest low; four tone layers es-ref-068c to es-ref-068f.",
+      "scale": "fine: dots under 1 unit, 45 deg lattice, pitch 2.4 units",
+      "treatment": "Regular discs sized by a smoothed coverage field, none under the blades; tones #f6f6f6, #f0f0f0, #eaeaea, #e4e4e4.",
+      "purpose": "Adds a soft, print-like texture to the white body and links the grey and blue blades."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-068", "label": "Blue tribal blades", "role": "hero", "geometry": "Organic flame-like blades with curved hooks and long needle tips, fitted within 0.6 px.", "placement": "Lower sides, x 0 to 31, y 53 to 125.", "transform": "Mirrored about x 50." },
+    { "asset": "es-ref-068b", "label": "Pale grey shoulder blades", "role": "support", "geometry": "Same tribal blade language, pointing down.", "placement": "Upper sides, x 0 to 33, y 0 to 51.", "transform": "Mirrored." }
+  ],
+  "construction": "Bottom to top: white base; four halftone tone layers; pale grey shoulder blades; blue blades.",
+  "techniques": [
+    { "category": "composition", "name": "Opposed blade pairs", "description": "Blades hang from the shoulders and rise from the hem on the same side, pointing at each other, framing the chest from above and below." },
+    { "category": "colors", "name": "Ghost and solid versions", "description": "The same blade language is used in a pale neutral at the top and the saturated accent at the bottom, so one shape family gives two weights." },
+    { "category": "patterns", "name": "Coverage-graded halftone", "description": "Halftone dot size follows a smooth coverage field, giving a soft cloud of texture." },
+    { "category": "styles", "name": "Smooth tribal arcs", "description": "Tribal flame blades with smooth curves and needle tips." },
+    { "category": "composition", "name": "Framed calm chest", "description": "All shapes sit in the outer thirds, so the centre stays white." }
+  ],
+  "principles": [
+    "Using one shape family at two strengths ties top and bottom together while giving a clear hierarchy.",
+    "Shapes that point at each other from opposite ends create tension that frames the space between them.",
+    "On a white kit, a soft grey texture keeps the white from feeling empty without reducing contrast for logos.",
+    "Keep the saturated accent to one zone so it reads as the hero."
+  ],
+  "distinctive": "Blue tribal blades rising from the hem answered by pale grey blades of the same language hanging from the shoulders, on white with a soft diagonal halftone.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Blades fitted within 0.6 px. The halftone dots are our own regular discs on the measured lattice, sized from a smoothed coverage field, so local dot sizes are smoother than the reference's. Dots under one unit are slightly faceted at the 0.1-unit path precision."
+  },
+  "tags": ["blue", "white", "grey", "tribal", "blades", "halftone", "clean"]
+}

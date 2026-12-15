@@ -1,0 +1,183 @@
+{
+  "id": "R093",
+  "name": "Yellow S-sweep on cell-textured navy",
+  "design": 93,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/144_844002786462805325.jpg",
+    "comparison": "esport template/rebuilt/093-yellow-s-sweep-on-cell-textured-navy.png",
+    "design_file": "scripts/art/designs_093.py"
+  },
+  "style": {
+    "family": "sweep-flow",
+    "moods": [
+      "bold",
+      "fast",
+      "organic",
+      "heritage"
+    ],
+    "summary": "A big yellow S-sweep flows from the top left down to the right edge, separating a navy upper right corner with a cell texture from a light grey lower body with white cells. Thinner navy, yellow and white blades follow the sweep's curve below it."
+  },
+  "composition": {
+    "layout": [
+      "asymmetric-sweep",
+      "split-field",
+      "corner-anchor"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The thick yellow S-sweep, the brightest and widest band, which bends from near-vertical at the top left to horizontal across the middle and down at the right edge.",
+    "hierarchy": [
+      "primary: yellow S-sweep and the two thinner yellow blades",
+      "secondary: navy upper right corner and the navy blades that follow the sweep",
+      "tertiary: cell textures (mid navy cells on dark navy, white cells on grey) and white lower bands"
+    ],
+    "balance": "Diagonal. The dark navy mass fills the upper right (about x 13 to 100, y 0 to 70); the light grey fills the lower left. The sweep and blades run between them from the top left to the lower right.",
+    "flow": "Along the S-curve from the top left, across the middle and down the right side; the parallel blades below fan out from the same curve, adding a sense of layered motion.",
+    "negative_space": "The light grey lower left (x 0 to 50, y 75 to 125) is the calm area for the number. The navy corner holds the logo area; its cells are dense at the upper left and thin toward the right.",
+    "zones": {
+      "collar": "Yellow sweep at the top left; navy cell zone across the rest.",
+      "chest": "Navy corner on the right, sweep crossing to the left side at about y 35 to 45.",
+      "sides": "Left side grey with white cells below the sweep; right side navy then white bands.",
+      "hem": "Grey lower left; navy, yellow and white blades sweeping down to the lower right."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#eeeeec",
+        "role": "base",
+        "share": 0.3
+      },
+      {
+        "hex": "#1d2c48",
+        "role": "secondary",
+        "share": 0.2
+      },
+      {
+        "hex": "#0b172e",
+        "role": "shadow",
+        "share": 0.2
+      },
+      {
+        "hex": "#fbb52c",
+        "role": "accent",
+        "share": 0.18
+      },
+      {
+        "hex": "#fdfdfd",
+        "role": "highlight",
+        "share": 0.12
+      }
+    ],
+    "scheme": "complementary",
+    "value_structure": "split-value",
+    "contrast": "Strongest where yellow meets dark navy along the sweep. The cell textures are low contrast (mid navy on dark navy, white on light grey).",
+    "gradients": [
+      "No smooth gradients. Texture density changes across each field: navy cells are dense at the upper left of the corner and thin out to plain mid navy at the right; white cells on grey are dense under the sweep (41 %) and sparse low on the left (7 %)."
+    ],
+    "distribution": "Navy gathered in the upper right corner and repeated in thin blades; yellow in one big sweep and two blades; grey and white fill the lower left and the bands at the lower right."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-093d",
+      "kind": "noise",
+      "placement": "On the dark navy zone in the upper right corner (dark zone es-ref-093c), with dark navy flecks on the mid navy beyond it (es-ref-093e).",
+      "scale": "fine, cells on a pitch of about 2.4 units",
+      "treatment": "Mid navy #1d2c48 rounded cells on dark navy #0b172e, density from 0.58 down to 0.25, pinched into irregular flecks where sparse.",
+      "purpose": "A cell or pebble texture that gives the navy corner depth and fades it into plain mid navy."
+    },
+    {
+      "asset": "es-ref-093f",
+      "kind": "noise",
+      "placement": "On the grey lower body, densest just under the sweep.",
+      "scale": "fine, same cell pitch",
+      "treatment": "White rounded cells on light grey #eeeeec, density 0.41 to 0.07.",
+      "purpose": "Repeats the corner's texture in the light field so both fields belong together."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-093",
+      "label": "Yellow S-sweep and yellow blades",
+      "role": "hero",
+      "geometry": "Thick smooth S-curve from the top left to the right edge, plus a middle blade and a lower blade tapering to points.",
+      "placement": "From the top left corner through the centre to the right edge; blades in the lower right.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-093b",
+      "label": "Mid navy corner and blades",
+      "role": "field",
+      "geometry": "Large corner field with a curved edge following the sweep; three mid navy blades.",
+      "placement": "Upper right corner and blades along the sweep.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-093e",
+      "label": "Dark navy blades and flecks",
+      "role": "support",
+      "geometry": "Two dark navy blades tapering along the sweep's curve, plus flecks.",
+      "placement": "Below the sweep, y 30 to 125.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-093g",
+      "label": "White lower bands (grey flecks es-ref-093h)",
+      "role": "support",
+      "geometry": "Two curved bands with a grunge edge.",
+      "placement": "Lower right, x 71 to 100, y 88 to 125.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: grey base; white cells on the grey; white lower bands; grey flecks on them; mid navy corner and blades; dark navy cell zone; mid navy cells on it; dark navy blades and flecks; yellow sweep and blades on top. Each lower layer runs a little under its neighbour so no seam shows.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "S-curve field split",
+      "description": "One thick S-curve divides the panel into a dark corner and a light body, and carries the motion of the whole design."
+    },
+    {
+      "category": "elements",
+      "name": "Parallel echo blades",
+      "description": "Thinner blades in the palette colours follow the main sweep's curve, layering the motion like slipstreams."
+    },
+    {
+      "category": "patterns",
+      "name": "Density-faded cell texture",
+      "description": "Rounded cells shrink and thin out across a field, so the texture fades into flat colour without a gradient."
+    },
+    {
+      "category": "patterns",
+      "name": "Same texture in both fields",
+      "description": "The same cell texture appears on the dark corner and the light body, in tone-on-tone colours, tying the split together."
+    },
+    {
+      "category": "colors",
+      "name": "Gold on navy heritage pair",
+      "description": "Warm yellow on navy, with light grey and white, gives a classic club palette with strong contrast."
+    }
+  ],
+  "principles": [
+    "Let one thick curve divide the panel and echo it with thinner curves; the echoes multiply the motion without new ideas.",
+    "Repeat one texture tone-on-tone in both halves of a split so the halves feel like one garment.",
+    "Fade a texture by thinning its marks rather than fading its colour; it stays crisp in print.",
+    "Keep the brightest colour for the dividing curve, between the darkest and lightest fields."
+  ],
+  "distinctive": "A seamless-pattern style layout with one big S-sweep and an organic pebble-cell texture in both the dark and the light fields, rather than the usual hex or halftone.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "All shapes are fitted smooth Beziers (worst 0.6 px), continued under the swatch box column by column. The cell textures are our own seeded Voronoi cells matched to the measured density, roundness and pitch. Our navy cells are rounder and more even than the reference's, which turn into rougher grunge flecks at the right of the corner."
+  },
+  "tags": [
+    "navy",
+    "yellow",
+    "gold",
+    "grey",
+    "white",
+    "S-sweep",
+    "cells",
+    "asymmetric",
+    "curves"
+  ]
+}

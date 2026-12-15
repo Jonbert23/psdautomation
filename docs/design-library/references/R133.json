@@ -1,0 +1,185 @@
+{
+ "id": "R133",
+ "name": "White and Black Ink Dragon",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxoajz8n_k8sr4e",
+  "uploaded_as": "Charcoal and Red Ink Splash (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "ornamental",
+  "moods": [
+   "aggressive",
+   "elegant",
+   "raw",
+   "bold",
+   "heritage"
+  ],
+  "summary": "A black-ink Eastern dragon coils across a white panel: the head roars at the lower chest, the body and horns sweep up toward the centre line, grey smoke ribbons climb the outer side, and a faint grey cloud-scroll ornament fills the ground."
+ },
+ "composition": {
+  "layout": [
+   "allover-field",
+   "center-spine",
+   "side-frames"
+  ],
+  "symmetry": "mirror",
+  "focal_point": "The open-jawed dragon head at about x 0.3 to 0.6, y 0.62 to 0.82, the densest black on the panel, facing out toward the side seam.",
+  "hierarchy": [
+   "primary: black ink dragon head and coiled body",
+   "secondary: grey smoke ribbons with black edge strokes",
+   "tertiary: pale grey cloud-scroll ornament and the small medallions on the centre line"
+  ],
+  "balance": "Bottom-heavy at the head and body (y 0.55 to 1), lighter at the shoulders where only smoke and ornament sit; the mirrored back puts a second head facing the other way, so the pair balances on the axis.",
+  "flow": "From the head up along the horns and the black body strokes toward the centre line, then out along the smoke ribbons to the shoulders.",
+  "negative_space": "The white upper chest between the smoke and the body (x 0.35 to 0.8, y 0.15 to 0.45) is the calmest area, broken only by the faint ornament; the stock sponsor mark sat there.",
+  "zones": {
+   "collar": "Pale cloud-scroll ornament with a small grey scroll medallion on the centre line at y 0.08 to 0.15.",
+   "chest": "White ground with faint ornament, the dragon's horns and upper body curling in from the centre line.",
+   "sides": "Grey smoke ribbons climbing the outer edge from hem to shoulder, edged with tapered black strokes.",
+   "hem": "Dragon head, claws and scaled body; a dark band with white scroll ornament along the bottom near the centre line."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "role": "base",
+    "share": 0.31
+   },
+   {
+    "hex": "#d5d5d6",
+    "role": "texture",
+    "share": 0.38
+   },
+   {
+    "hex": "#99999c",
+    "role": "secondary",
+    "share": 0.09
+   },
+   {
+    "hex": "#151414",
+    "role": "line",
+    "share": 0.22
+   }
+  ],
+  "scheme": "monochrome",
+  "value_structure": "light-base",
+  "contrast": "Black ink on white at the head is the strongest contrast; the cloud ornament in very light grey on white is the weakest and reads only as a tint.",
+  "gradients": [
+   "No true gradients: the smoke is shaded in two flat greys (#d5d5d6 and #99999c) with a black edge stroke on the shadow side, which reads as a soft turn."
+  ],
+  "distribution": "White and pale grey everywhere as ground; mid grey only in the smoke; black concentrated in the dragon (lower and centre) and as thin edge strokes on the smoke."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "ornament",
+   "placement": "Whole panel under everything; clearest at the shoulders (y 0 to 0.3) and lower outer side.",
+   "scale": "medium: cloud and scroll motifs about 0.15 to 0.25 of the panel width",
+   "treatment": "Light grey outline ornament on white, very low contrast, partly covered by the smoke and the dragon.",
+   "purpose": "Gives the open white ground an Eastern, heritage surface without competing with the black dragon."
+  },
+  {
+   "asset": null,
+   "kind": "ornament",
+   "placement": "Bottom band near the centre line (x 0.6 to 1, y 0.9 to 1).",
+   "scale": "fine scroll fill",
+   "treatment": "White scrollwork inside a black band, the inverse of the ground ornament.",
+   "purpose": "Anchors the hem with a dark weight and repeats the ornament language in reverse."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Black ink dragon head and coiled body (not in our library)",
+   "role": "hero",
+   "geometry": "Hand-inked illustration: open jaw with fangs, whiskers, swept horns, scaled body made of tapered black strokes with grey and white fills between them.",
+   "placement": "Head at x 0.3 to 0.6, y 0.62 to 0.82; body and horns curling from the head up to the centre line around y 0.3 to 0.6.",
+   "transform": "Mirrored on the back panel, so the two heads face away from each other."
+  },
+  {
+   "asset": null,
+   "label": "Grey smoke ribbons (not in our library)",
+   "role": "frame",
+   "geometry": "Wide S-curving ribbons with flame-like tips, two flat greys, a tapered black stroke on one edge.",
+   "placement": "Outer side from the hem to the shoulder (x 0 to 0.45, y 0 to 0.9) and one ribbon over the head toward the centre.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Tapered black whip strokes (not in our library)",
+   "role": "line",
+   "geometry": "Long thin strokes that swell and taper to needle ends, curving with the smoke.",
+   "placement": "Alongside the smoke ribbons and radiating off the dragon body.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Grey medallions on the centre line (not in our library)",
+   "role": "accent",
+   "geometry": "A small scroll crest at the collar and a grey oval at mid-body.",
+   "placement": "Centre line at y 0.08 to 0.15 and y 0.55 to 0.65.",
+   "transform": "Split by the axis; each panel holds half."
+  }
+ ],
+ "construction": "White base; pale grey cloud-scroll ornament over the whole panel; grey smoke ribbons in two greys with black edge strokes; the black ink dragon (body, horns, head, claws) on top with grey and white fills inside; small grey medallions on the centre line and a dark ornament band at the hem; the stock badges and sponsor wordmark on top (not part of the design).",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Illustrated creature over ornament",
+   "description": "A detailed ink dragon is the hero, set on a faint heritage ornament ground; the creature carries the aggression while the ornament sets the culture."
+  },
+  {
+   "category": "colors",
+   "name": "Monochrome value-only palette",
+   "description": "White, two greys and black only; all hierarchy comes from value, so the black dragon leads and the pale ornament recedes."
+  },
+  {
+   "category": "patterns",
+   "name": "Tone-on-tone base texture",
+   "description": "The cloud-scroll ornament is very light grey on white, visible only as a tint, so it fills the ground without fighting the hero."
+  },
+  {
+   "category": "elements",
+   "name": "Needle-tip ends on smoke strokes",
+   "description": "Every black stroke swells and tapers to a point, which turns the smoke and the dragon whiskers into fast calligraphic marks."
+  },
+  {
+   "category": "composition",
+   "name": "Mirrored heroes facing out",
+   "description": "Front and back hold mirrored dragons whose bodies meet on the centre line and whose heads face the side seams, so the axis is a spine of coils."
+  },
+  {
+   "category": "combinations",
+   "name": "Ornament ground + aggressive foreground, separated by value",
+   "description": "Pale ornament and black dragon sit at opposite ends of the value scale, so two busy layers stay readable."
+  }
+ ],
+ "principles": [
+  "A busy hero and a busy ground stay readable when they sit at opposite ends of the value scale.",
+  "Two flat greys plus a dark edge stroke on one side are enough to make a ribbon read as turning smoke.",
+  "When the hero is a detailed illustration, the palette works best reduced to one ink family so the drawing, not colour, carries the design."
+ ],
+ "distinctive": "A full hand-inked Eastern dragon in black on white, with grey smoke and a pale cloud-scroll ground; no saturated colour at all.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The front panel holds one half of the design: its right edge (x 1.0) is the centre line, and the back panel is its exact mirror, so the two halves meet as one symmetric piece. The upload carries stock mock-up marks that are not part of the design: a 'sports' wordmark, a gold trophy badge and a red lion crest at the shoulders and a large 'SPONSor.' wordmark across the chest. The red and gold in the auto colour list come only from those stock marks. The automatic name said 'Charcoal and Red Ink Splash'; there is no splash and no red in the design itself, so it was corrected at study."
+ },
+ "tags": [
+  "upload",
+  "white",
+  "black",
+  "grey",
+  "dragon",
+  "ink",
+  "illustration",
+  "ornament",
+  "smoke",
+  "eastern",
+  "monochrome"
+ ]
+}

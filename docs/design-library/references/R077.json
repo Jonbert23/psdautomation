@@ -1,0 +1,108 @@
+{
+  "id": "R077",
+  "name": "Black with red hex cloud and red-white blades",
+  "design": 77,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/121_1115696507680623229.jpg",
+    "comparison": "esport template/rebuilt/077-black-with-red-hex-cloud-and-red-white-blades.png",
+    "design_file": "scripts/art/designs_077.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "dark", "raw", "bold"],
+    "summary": "A black jersey with a red hexagon-halftone cloud over the collar, white and red blades sweeping off both shoulders, a white zigzag line under the cloud, and red and white side blades with white slats rising from a red hem. Faint grey scratches cover the black."
+  },
+  "composition": {
+    "layout": ["collar-drop", "side-frames", "hem-rise"],
+    "symmetry": "mirror",
+    "focal_point": "The red hex cloud at the collar. It is the largest area of colour, it is brightest at its centre, and the white zigzag line under it gives it a hard lower edge.",
+    "hierarchy": [
+      "primary: red hexagon halftone cloud across the top third",
+      "secondary: white and red shoulder blades and the side blade stacks with white slats",
+      "tertiary: white zigzag line, red hem corners, grey grunge scratches"
+    ],
+    "balance": "Framed top and bottom. Red weight hangs from the collar (top 33 %) and rises from the hem corners; white blades link the two down both sides, leaving the middle black.",
+    "flow": "From the collar outward along the shoulder blades, then down the side blades to the red hem; the side blades point up and inward, so the eye loops back toward the chest.",
+    "negative_space": "The black chest and belly between y 40 and 95, inside the side blades, is the calm area for logo and number. Only faint grey scratches cross it.",
+    "zones": {
+      "collar": "Red hex halftone cloud, densest and brightest at the centre, cut off at the lower edge of a white zigzag line.",
+      "chest": "Plain black with grey scratches.",
+      "sides": "Stacked white and red blades with white slats, pointing up and inward, with small red barbs.",
+      "hem": "Red fills the lower corners under the side blades."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#030202", "role": "base", "share": 0.66 },
+      { "hex": "#fd0101", "role": "accent", "share": 0.18 },
+      { "hex": "#ffffff", "role": "highlight", "share": 0.1 },
+      { "hex": "#262626", "role": "texture", "share": 0.06 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Strongest where white blades sit on black and where the white zigzag meets the red cloud. Weakest in the outer cloud, where small dim red hexagons fade into black, and in the grey scratches.",
+    "gradients": [
+      "The red cloud fades from its bright centre to black at its rim through hexagon size (each cell scaled by the square root of its red cover) and four shade steps (red at opacity 0.33, 0.55, 0.72 and 0.9). Cells below a quarter size are dropped."
+    ],
+    "distribution": "Red sits at the top (cloud) and bottom (hem corners) with red blades in between; white only as blades, slats and the zigzag line; black everywhere else."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-077h0",
+      "kind": "hex",
+      "placement": "Top third, across the whole width, not mirrored; shades h0 to h3 nest from the rim to the centre.",
+      "scale": "medium, flat-topped cells about 1.4 units across (columns every 10.5 px on a 740 px wide image)",
+      "treatment": "Solid red hexagons sized by local cover, in four opacity steps (h0 0.33, h1 0.55, h2 0.72, h3 0.9); cut at the white zigzag line; layer 2, over the scratches.",
+      "purpose": "A halftone made of hexagons reads as both a cloud and a tech mesh, giving the collar colour without a hard block."
+    },
+    {
+      "asset": "es-ref-077s",
+      "kind": "scratch",
+      "placement": "The whole panel, bottom layer.",
+      "scale": "fine, thin lines with specks",
+      "treatment": "Grey #262626 on black; direction mix about 60 % near horizontal, 23 % near vertical, 17 % diagonal.",
+      "purpose": "Keeps the large black area from looking flat and adds a worn feel."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-077",
+      "label": "Red shoulder and side blades, red hem",
+      "role": "support",
+      "geometry": "Organic curved blades with straight sides and sharp tips; the shoulder blade tip runs on along its tangents to a point.",
+      "placement": "Shoulders from y 19, sides down to the hem, red lower corners.",
+      "transform": "Left half, mirrored."
+    },
+    {
+      "asset": "es-ref-077w",
+      "label": "White blades, zigzag line and slats",
+      "role": "hero",
+      "geometry": "Thin curved shoulder blades, a sawtooth zigzag line under the cloud, side blades with a row of short parallel slats.",
+      "placement": "Shoulders, under the collar cloud at about y 26 to 33, and the sides from y 40 to 108.",
+      "transform": "Left half, mirrored."
+    }
+  ],
+  "construction": "Bottom to top: black base; grey grunge scratches; red hexagon halftone in four shade layers, cut at the zigzag line; red blades and hem; white blades, zigzag line and slats on top. The blades are mirrored; the halftone and scratches are drawn once across the whole width.",
+  "techniques": [
+    { "category": "patterns", "name": "Coverage-graded halftone", "description": "Hexagon size grows with the local colour cover, so the cloud fades from a dense centre to scattered small cells at the rim." },
+    { "category": "patterns", "name": "Hexagon halftone cloud", "description": "A halftone made of hexagons instead of dots, shaped as a soft cloud, so the screen reads as both a fade and a tech mesh." },
+    { "category": "composition", "name": "Framed calm chest", "description": "Colour gathers at the collar and the hem corners and blades frame both sides, leaving a black chest for the number." },
+    { "category": "elements", "name": "Slatted blade stack", "description": "Side blades carry a row of short parallel white slats, adding rhythm and a mechanical feel to the blade." },
+    { "category": "colors", "name": "Red-white on black triad", "description": "Black base, one saturated red and white highlights; red gives the mass, white gives the edges." },
+    { "category": "unique", "name": "Zigzag cut line under a texture", "description": "A white sawtooth line closes the bottom of the halftone cloud, giving a soft texture a hard, aggressive edge." }
+  ],
+  "principles": [
+    "Close a soft texture with one hard line so it reads as a deliberate shape rather than a smudge.",
+    "Build a halftone fade from cell size and a few opacity steps; four steps are enough to read as smooth at jersey scale.",
+    "Put colour at the collar and the hem and keep the middle dark; the number then sits in the calmest, highest-contrast place.",
+    "Use white for blade edges and red for blade mass so the blades stay readable on black while red stays the brand colour."
+  ],
+  "distinctive": "The collar is coloured by a hexagon halftone cloud rather than a solid yoke, and it is held by a white zigzag line. The side blades carry slats like vents.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Blades are fitted from the reference contours; the red shoulder blade tip, hidden under the halftone, is extended along its tangents. The hexagon halftone is read cell by cell from the reference. The grunge is our own seeded scratches with the measured direction mix; ours has fewer, longer marks than the reference's dense fine grunge."
+  },
+  "tags": ["black", "red", "white", "hexagon", "halftone", "blades", "grunge", "scratches", "slats"]
+}

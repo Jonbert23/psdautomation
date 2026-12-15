@@ -1,0 +1,174 @@
+{
+ "id": "R127",
+ "name": "Black and Orange Twill Plates",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxob4lpk_cmi4di",
+  "uploaded_as": "Black and Orange Grunge Halftone (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "geometric-panel",
+  "moods": [
+   "aggressive",
+   "bold",
+   "technical",
+   "dark"
+  ],
+  "summary": "A black body textured with a charcoal twill of diagonal bands cut by fine vertical black lines, under large charcoal shoulder plates outlined in black; orange shoulder corners and a white collar band cap the top, and orange and white outline chevrons frame black hem corners."
+ },
+ "composition": {
+  "layout": [
+   "v-yoke",
+   "side-frames",
+   "hem-rise",
+   "center-spine"
+  ],
+  "symmetry": "mirror",
+  "focal_point": "The top band: orange corners and the white collar band (y 0 to 0.14), the brightest and largest flat colour, with the plates pointing down from it to the chest at about y 0.5.",
+  "hierarchy": [
+   "primary: orange shoulder corners and the white collar band",
+   "secondary: charcoal shoulder plates with black outlines; orange and white chevron outlines at the hem corners",
+   "tertiary: charcoal twill texture and thin orange slivers along the plate edges"
+  ],
+  "balance": "Top-heavy colour with the hem corners answering it; the body between them is texture only.",
+  "flow": "From the bright collar down the plates to their points at mid chest, then down the textured body to the hem chevrons that point back up.",
+  "negative_space": "The textured body column (x 0.25 to 0.75, y 0.5 to 1.0) holds the number and name.",
+  "zones": {
+   "collar": "White band between orange shoulder corners, pointed at the centre.",
+   "chest": "Body column narrowed by the shoulder plates down to about y 0.5.",
+   "sides": "Charcoal plates from y 0.1 to 0.53, then texture.",
+   "hem": "Black corner panels framed by two orange and one white parallel chevron lines, x 0 to 0.23 per side, y 0.63 to 1.0."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#000000",
+    "role": "base",
+    "share": 0.68
+   },
+   {
+    "hex": "#333333",
+    "role": "texture",
+    "share": 0.21
+   },
+   {
+    "hex": "#ff5500",
+    "role": "accent",
+    "share": 0.08
+   },
+   {
+    "hex": "#ffffff",
+    "role": "highlight",
+    "share": 0.03
+   }
+  ],
+  "scheme": "neutral-plus-accent",
+  "value_structure": "dark-base",
+  "contrast": "Orange and white against the black outlines at the top are the strongest; the charcoal plates on the textured black are a soft step; the twill is the faintest.",
+  "gradients": [
+   "None; the twill varies in density along its diagonal bands, which gives a soft streaked shimmer without a gradient."
+  ],
+  "distribution": "Orange at the top corners, as slivers along the plates and in the hem chevrons; white in the collar band and one hem chevron line; charcoal in the plates and the texture."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "weave",
+   "placement": "Whole body, under the plates and hem panels.",
+   "scale": "fine: vertical black lines about 0.0043 of the width apart over charcoal diagonal bands about 0.1 wide",
+   "treatment": "Charcoal #333333 grunge bands running at about 45 degrees, cut by 238 thin vertical black bars on top; the diagonal runs down to the right on the front and down to the left on the back.",
+   "purpose": "A twill or denim-like technical surface that reads as fabric up close and as a dark streaked field from afar."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Charcoal shoulder plates with black outlines (not in our library)",
+   "role": "frame",
+   "geometry": "Large straight-sided plates with a stepped inner edge and a sharp lower point, plus a thin parallel charcoal strip beneath each, all with wide black outlines.",
+   "placement": "Shoulders and upper sides, x 0 to 0.33, y 0.1 to 0.53.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Orange shoulder corners and white collar band (not in our library)",
+   "role": "hero",
+   "geometry": "Flat orange fields in the top corners; a white band with a shallow downward point at the centre.",
+   "placement": "Top edge, y 0 to 0.14.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Thin orange slivers (not in our library)",
+   "role": "accent",
+   "geometry": "Narrow tapered strips along the inner edges of the plates.",
+   "placement": "x 0.25 to 0.28, y 0.1 to 0.33.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Hem corner chevron outlines (not in our library)",
+   "role": "support",
+   "geometry": "Two orange and one white parallel L-shaped chevron lines framing a black corner panel, pointing up and in.",
+   "placement": "Hem corners, x 0 to 0.23, y 0.63 to 1.0.",
+   "transform": "Mirrored."
+  }
+ ],
+ "construction": "Black base; charcoal diagonal grunge bands; vertical black hairlines over them; charcoal shoulder plates and strips with black outlines; orange corners, white collar band and orange slivers; black hem panels with orange and white chevron outlines; a full-panel black cover with a window at the chest box on top (a stock-file preview mask, not part of the design).",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Armour panels and flat colour blocking",
+   "description": "Big straight-sided outlined plates at the shoulders read as armour over a textured body."
+  },
+  {
+   "category": "patterns",
+   "name": "Twill from two crossing line systems",
+   "description": "Diagonal charcoal bands cut by fine vertical black lines make a twill-like weave with no single woven tile."
+  },
+  {
+   "category": "composition",
+   "name": "Opposed shoulder and hem graphics",
+   "description": "Plates pointing down from the shoulders and chevrons pointing up from the hem bracket a calm textured body."
+  },
+  {
+   "category": "colors",
+   "name": "Neutral structure plus one saturated accent",
+   "description": "Black and charcoal carry the layout and orange does all the colour work, with white only at the collar and one hem line."
+  },
+  {
+   "category": "elements",
+   "name": "Parallel outline chevrons",
+   "description": "Three thin parallel chevron lines in two colours frame the hem corners as one wide, open stroke."
+  }
+ ],
+ "principles": [
+  "Two simple line systems crossed at different angles build a rich fabric texture from very few shapes.",
+  "Putting the brightest colour at the collar and answering it at the hem frames the body without filling it.",
+  "Wide outlines in the base colour make large neutral plates read as separate armour pieces.",
+  "Flipping the texture direction between front and back keeps the two sides related but not identical."
+ ],
+ "distinctive": "Charcoal armour plates and a twill-textured black body under a bright orange and white collar, with the weave direction reversed on the back.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The upload's top layer is a full-panel black cover with a rounded window at the chest box, a stock-file preview mask that hides the whole design in the app; the design was studied with that layer left out. The automatic name said 'Grunge Halftone' because the texture is many small pieces; there is no halftone, so corrected at study."
+ },
+ "tags": [
+  "upload",
+  "black",
+  "orange",
+  "white",
+  "charcoal",
+  "twill",
+  "weave",
+  "plates",
+  "armour",
+  "collar",
+  "chevron",
+  "esports"
+ ]
+}

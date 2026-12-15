@@ -1,0 +1,100 @@
+{
+  "id": "R031",
+  "name": "White halftone with black claws",
+  "design": 31,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/042_1065382855645658788.jpg",
+    "comparison": "esport template/rebuilt/031-white-halftone-with-black-claws.png",
+    "design_file": "scripts/art/designs_031.py"
+  },
+  "style": {
+    "family": "halftone-pop",
+    "moods": ["clean", "aggressive", "bright", "fast"],
+    "summary": "A white jersey with black claw shapes hooking in from the shoulders, black collar arcs and black swooshes at the hips. Three grey halftone fields on one 45 degree dot grid fade from dark to light: one hangs from the collar, two rise along the sides, one grows into the hem."
+  },
+  "composition": {
+    "layout": ["side-frames", "collar-drop", "hem-rise"],
+    "symmetry": "mirror",
+    "focal_point": "The dark halftone under the collar, where dots are largest and darkest and the black shoulder claws curl in beside it.",
+    "hierarchy": [
+      "primary: black shoulder claws and hip swooshes",
+      "secondary: halftone fields, darkest at their outer edges",
+      "tertiary: thin black collar arcs and the white slit in each claw"
+    ],
+    "balance": "Even top and bottom: the black claws and chest halftone weight the top quarter, the black swooshes and hem halftone weight the bottom third. Both pinch toward the centre, making an hourglass of white between them.",
+    "flow": "Halftone dots shrink away from the collar and from the hem, so the eye moves from both ends toward the white waist band at y 48 to 65; the claws and swooshes curve inward and point there too.",
+    "negative_space": "A clean white band across the body at about y 48 to 65, wide at the centre and pinched by the swooshes, is the chest-number and sponsor area.",
+    "zones": {
+      "collar": "Black collar arcs and the top of the shoulder claws; the halftone starts darkest here.",
+      "chest": "Halftone fading from full-size dots at y 11 to tiny dots at y 46, framed by the black claws curving in.",
+      "sides": "Black swooshes curving in and out at the hips, with a halftone field behind each from y 69 to 104.",
+      "hem": "Hem halftone growing from small dots at y 91 to full-size dots at the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.6 },
+      { "hex": "#000000", "role": "secondary", "share": 0.2 },
+      { "hex": "#6b6b6b", "role": "texture", "share": 0.2 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "light-base",
+    "contrast": "Strongest at the black claw and swoosh edges on white. Within the halftone, contrast falls with the dots as they shrink and lighten.",
+    "gradients": [
+      "Chest halftone: dots fall from radius 9.7 to 2.6 px and from black to light grey between y 11 and 69 (reference px 140 to 740), drawn as 16 pieces at opacity steps of 1/16.",
+      "Side fields: radius 9.5 to 3.0 px from y 69 to 104.",
+      "Hem field: radius 3.0 to 9.0 px growing toward the hem from y 91."
+    ],
+    "distribution": "White across the waist band and between the fields; black at the shoulders and hips; grey dots in three fields at collar, sides and hem."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-031d08",
+      "kind": "halftone",
+      "placement": "Three fields: chest under the collar, both sides at the hips, and the hem (es-ref-031d01 to es-ref-031d16).",
+      "scale": "bold: a 45 degree square grid of pitch 22.1 px on a 1334 px panel (about 1.7 units); dots 0.4 to 1.3 units across",
+      "treatment": "Flat discs whose radius and darkness both fall with distance from the field's dense edge; black at 16 opacity steps. Fields have fitted organic edges and run under the black shapes.",
+      "purpose": "Carries the whole fade system; gives a printed, comic-like texture and sends the eye toward the white waist."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-031",
+      "label": "Black claws, collar arcs and hip swooshes",
+      "role": "hero",
+      "geometry": "Organic curves: a shoulder shape with a claw hooking inward, a thin collar arc, a double swoosh at the hip tapering to sharp points.",
+      "placement": "Shoulders y 0 to 30, collar arcs, hips y 50 to 100.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-031s",
+      "label": "White slit in the shoulder claw",
+      "role": "accent",
+      "geometry": "A thin tapered white cut.",
+      "placement": "Inside the shoulder claw near the top.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "White base. Halftone dot pieces from lightest to darkest tone (z1.01 to z1.16), each field cut to its fitted outline. Black claws, arcs and swooshes (z10) over the dots, white slit (z11) on top.",
+  "techniques": [
+    { "category": "patterns", "name": "Double-variable halftone fade", "description": "Dot radius and dot darkness both fall together, so the fade is smoother and lighter at its end than size alone could give." },
+    { "category": "composition", "name": "Hourglass calm waist", "description": "Graphics weight the shoulders and the hem and pinch toward the centre, leaving a white band at mid-body for the number." },
+    { "category": "elements", "name": "Shoulder claw hooks", "description": "Black shapes from the shoulders end in claws curving inward, framing the chest and adding aggression with one shape per side." },
+    { "category": "colors", "name": "Monochrome value-only palette", "description": "White, black and greys only; all hierarchy is value, which suits any team accent added later." },
+    { "category": "patterns", "name": "One grid, several fields", "description": "All three halftone fields share one dot lattice, so separate fade areas still read as one surface." }
+  ],
+  "principles": [
+    "Fade halftone by size and darkness together for a softer, cleaner end to the fade.",
+    "When graphics weight both ends of the body, let them pinch toward the middle so the calm band reads as intended.",
+    "Run several pattern fields on one shared grid so they belong together even when apart.",
+    "Let bold black shapes overlap the edge of a halftone field, so the field's edge is hidden where it would look cut."
+  ],
+  "distinctive": "The only light-base design in this range where halftone carries the whole look, with three separate fade fields and dots that change in both size and tone.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Black shapes are fitted outlines (IoU 0.969). The halftone uses the measured lattice and per-field radius and darkness profiles, quantised to 16 opacity steps; radii scaled by 0.92 so ink per band matches. Mock text, watermarks and the grey collar mock-up are not drawn; the collar opening is left white."
+  },
+  "tags": ["white", "black", "grey", "halftone", "claws", "swoosh", "monochrome", "hourglass"]
+}

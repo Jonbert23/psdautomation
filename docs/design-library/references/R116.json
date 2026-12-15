@@ -1,0 +1,176 @@
+{
+  "id": "R116",
+  "name": "Red grunge shield with slash frames",
+  "design": 116,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/190_658651514288926574.jpg",
+    "comparison": "esport template/rebuilt/116-red-grunge-shield-with-slash-frames.png",
+    "design_file": "scripts/art/designs_116.py"
+  },
+  "style": {
+    "family": "tech-hud",
+    "moods": [
+      "aggressive",
+      "raw",
+      "dark",
+      "technical"
+    ],
+    "summary": "Red and black with a scratched finish. A red top block covers the shoulders down to the chest; a black-outlined red shield band drops from it to a point at the waist and continues as two tall red spikes to the hem. Slash-stripe frame units and long stripes run diagonally down both sides, all on one 52 deg angle."
+  },
+  "composition": {
+    "layout": [
+      "split-field",
+      "framed-shield",
+      "side-frames",
+      "center-spine"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The black interior of the shield at the chest (about x 25 to 75, y 10 to 60), framed by the red band where the red top meets the black lower body.",
+    "hierarchy": [
+      "primary: red #e42027 shield band with its black outline and inner strip",
+      "secondary: red top block and the diagonal slash-stripe frames on the sides",
+      "tertiary: the two spikes to the hem, hooks, hatch lines and the grunge layer"
+    ],
+    "balance": "Split horizontally at about y 41: a red top over a black lower body. The shield straddles the split and ties the two halves together.",
+    "flow": "The shield band narrows to a point at about y 72 and the spikes carry the eye on to the hem; the side stripes all slope inward and down at the same angle, pointing to the centre line.",
+    "negative_space": "The black inside of the shield, about x 28 to 72 and y 10 to 55, is an enclosed calm area for a crest or number; the black lower centre between the spikes is a second calm area.",
+    "zones": {
+      "collar": "Red grunge top block, edges cut at 151 and 146 deg around the shield top.",
+      "chest": "Black shield interior inside the red band; the red top ends at y 41 at the sides.",
+      "sides": "Three frame units per side: two thin lines joined by an upright bar into an open frame, plus a heavier bar with a raised tab; then three long stripes below.",
+      "hem": "Two red spikes at about x 34 to 38 widening slightly to the hem; long side stripes reach the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#000000",
+        "role": "base",
+        "share": 0.55
+      },
+      {
+        "hex": "#e42027",
+        "role": "accent",
+        "share": 0.38
+      },
+      {
+        "hex": "#2b2929",
+        "role": "texture",
+        "share": 0.07
+      }
+    ],
+    "scheme": "two-tone",
+    "value_structure": "split-value",
+    "contrast": "Red against black everywhere: the strongest in the thin stripes and the shield outline. The grunge lowers contrast slightly on both colours.",
+    "gradients": [
+      "None. Flat red and black with a grunge overlay whose density rises toward the lower outer sides."
+    ],
+    "distribution": "Red is a solid block at the top and thin lines and bands below; black is the lower body and the shield interior."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-116k",
+      "kind": "scratch",
+      "placement": "Whole panel: black marks on the red, grey es-ref-116g on the black; heaviest along the lower outer sides.",
+      "scale": "fine; specks, short curved scratches, splatter clusters and a few long scratches",
+      "treatment": "Black where on red, grey #2b2929 where on black; cover 0.2 to 21 % per area following the reference's darkness map.",
+      "purpose": "Worn, scratched surface that roughens a precise line design."
+    },
+    {
+      "asset": "es-ref-116c",
+      "kind": "stripe",
+      "placement": "Both sides, from y 21 to the hem.",
+      "scale": "medium; stripes at 52.2 deg, frame units on an 11.9-unit pitch, thin lines 0.33 units, bars 0.9 units, long stripes 1.2 units",
+      "treatment": "Flat red on black.",
+      "purpose": "Repeated technical frame units that read as interface slashes."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-116",
+      "label": "Shield band, spikes, hooks and hatch",
+      "role": "hero",
+      "geometry": "Red band with outer edges at 146 and 151 deg on top, 67.6 deg sides and 39 deg lower edges to a point at y 72; an inner strip split off by a thin black channel; two spikes from the waist to the hem with a cut step; three bent hook lines and two hatch lines.",
+      "placement": "x 19 to 81, y 10 to 125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-116b",
+      "label": "Red grunge top block",
+      "role": "field",
+      "geometry": "Block from the collar to y 41, cut around the shield's black outline.",
+      "placement": "x 0 to 100, y 0 to 41.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-116c",
+      "label": "Red slash-stripe frame units",
+      "role": "support",
+      "geometry": "Three units per side, each two thin parallel lines closed by an upright bar into an open frame plus a heavier bar with a raised tab; three long stripes below, the second with a round end.",
+      "placement": "x 0 to 40, y 21 to 125.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Black base; grey grunge on the black (z1); red top (z2); slash frames (z3); shield, spikes, hooks and hatch (z4); black grunge on the red (z5).",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Horizontal split with bridging shield",
+      "description": "The panel splits into a coloured top and a dark bottom; a shield straddles the split and links them."
+    },
+    {
+      "category": "elements",
+      "name": "Open frame units",
+      "description": "Short parallel lines joined by an upright bar form open bracket shapes that repeat on a grid, an interface-like motif."
+    },
+    {
+      "category": "composition",
+      "name": "Single shared angle",
+      "description": "Every side stripe runs at 52.2 deg and the shield edges use a few snapped angles, so the line work reads as one system."
+    },
+    {
+      "category": "patterns",
+      "name": "Scratch wear overlay",
+      "description": "Scratches and specks in black on the colour and grey on the black wear the surface without changing either base."
+    },
+    {
+      "category": "elements",
+      "name": "Shield to spike continuation",
+      "description": "A shield's lower point continues into long spikes to the hem, so the crest becomes a spine for the whole body."
+    },
+    {
+      "category": "colors",
+      "name": "Strict two-colour palette",
+      "description": "Only red and black are used, with the grunge drawn in a darker tone of each; the design gets all its range from shape and line weight."
+    },
+    {
+      "category": "combinations",
+      "name": "Soft grunge versus hard geometry",
+      "description": "Clean straight technical lines are roughened by a dense scratch layer, so the design reads both engineered and worn."
+    }
+  ],
+  "principles": [
+    "A shape that straddles a colour split connects the two fields and becomes the focal point.",
+    "Repeat one small technical unit on a grid instead of drawing many different lines.",
+    "Grunge reads best when it takes a darker tone of whatever colour it lands on.",
+    "An enclosed dark area inside a bright frame is a strong, ready place for the number."
+  ],
+  "distinctive": "The combination of a precise HUD line system (open frame units on one angle) with a heavy scratched finish, and a shield that bridges a red top and a black body.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Red shapes are fitted (IoU 0.939; top 0.978, shield 0.902, stripes 0.918, spike 0.950). The grunge is our own seeded layer matched to the measured darkness per area; the reference's grunge is made of many fine long scratches and scuffs, while ours has more short chunky specks and splatter. The mock-up box is not drawn."
+  },
+  "tags": [
+    "red",
+    "black",
+    "shield",
+    "grunge",
+    "scratches",
+    "slash",
+    "stripes",
+    "hud",
+    "split"
+  ]
+}

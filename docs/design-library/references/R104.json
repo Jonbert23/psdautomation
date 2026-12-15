@@ -1,0 +1,118 @@
+{
+  "id": "R104",
+  "name": "Black graffiti side panels with dot swaths",
+  "design": 104,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/169_687713805636174883.jpg",
+    "comparison": "esport template/rebuilt/104-black-graffiti-side-panels-with-dot-swaths.png",
+    "design_file": "scripts/art/designs_104.py"
+  },
+  "style": {
+    "family": "grunge-distressed",
+    "moods": ["raw", "dark", "bold", "aggressive"],
+    "summary": "Greyscale only. A black body with a soft grey centre glow carries diagonal swaths of white and grey halftone dots. Two side panels and a collar shield are filled with angular white-and-grey graffiti cells with black specks, each zone held in a black border."
+  },
+  "composition": {
+    "layout": ["side-frames", "collar-drop", "diagonal-sash"],
+    "symmetry": "near-mirror",
+    "focal_point": "The graffiti side panels at chest height (y 34 to 125), whose white cells are the brightest and busiest area; the collar shield above the centre echoes them.",
+    "hierarchy": [
+      "primary: white and grey graffiti fill inside the side panels and collar shield",
+      "secondary: diagonal halftone dot swaths in white and grey",
+      "tertiary: soft grey centre glow on black, faint white flecks"
+    ],
+    "balance": "Framed. The heavy graffiti zones sit on both sides and at the collar; the centre is a dark glow crossed only by the dot swaths.",
+    "flow": "The halftone swaths run at 54 deg from the upper left down to the lower right, pulling the eye diagonally across the open centre between the two side panels.",
+    "negative_space": "The centre, x 27 to 73 and y 25 to 125, is a dark glowing field with sparse dots: the place for a number.",
+    "zones": {
+      "collar": "Inverted trapezoid shield from x 20 to 80 at the top narrowing to x 46 to 54 at y 23, filled with graffiti.",
+      "chest": "Centre glow with dot swaths.",
+      "sides": "Graffiti panels x 0 to 27 from a 45 deg top edge (y 34 at the side edge, y 57 at the inner edge) to the hem; two thin black notches cut into the inner edge at about y 71 and y 90.",
+      "hem": "Graffiti panels and dot swaths continue to the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#000000", "role": "base", "share": 0.55 },
+      { "hex": "#3d3d3d", "role": "shadow", "share": 0.12 },
+      { "hex": "#ffffff", "role": "accent", "share": 0.16 },
+      { "hex": "#808080", "role": "secondary", "share": 0.12 },
+      { "hex": "#a2a2a2", "role": "texture", "share": 0.05 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "dark-base",
+    "contrast": "White graffiti cells against black borders are the strongest contrast. The dot swaths step through six grey levels (82 to 255), so some swaths are bright and others almost vanish.",
+    "gradients": [
+      "Centre glow: an elliptical radial glow from black at the edges to grey #3d3d3d at the centre (radii about 37 x 44 units), drawn as 20 nested ellipses each in its band's mean grey.",
+      "Halftone swaths: dot radius changes row by row along each swath."
+    ],
+    "distribution": "White and grey are packed into the three graffiti zones; the rest of the body is black and dark grey with scattered dot swaths."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-104w",
+      "kind": "graffiti",
+      "placement": "Inside the side panels and the collar shield, within an 11 px (2.6 unit) black border.",
+      "scale": "bold; bars 3.6 to 6.5 units wide with slanted or pointed ends",
+      "treatment": "Angular cells cut at 0, 30, 45, 60 and 90 deg, separated by black gaps; filled white es-ref-104w (46 %), grey es-ref-104e (34 %), outlined (13 %) or left black; black specks es-ref-104k over the fills.",
+      "purpose": "A street-art surface that gives the side frames high energy and contrast."
+    },
+    {
+      "asset": "es-ref-104d5",
+      "kind": "halftone",
+      "placement": "16 diagonal swaths across the body, mostly in the centre and upper body.",
+      "scale": "fine to medium; dot pitch 0.9 to 2.7 units",
+      "treatment": "Rows of up to three dots stepping one pitch per row, running at 54 deg; each swath in one grey level: white es-ref-104d5, greys es-ref-104d0 to d4.",
+      "purpose": "Diagonal motion and a printed feel across the calm centre."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-104",
+      "label": "Black zone silhouettes and borders (side panels and collar shield)",
+      "role": "frame",
+      "geometry": "Straight fitted edges: side panel top edge at about 45 deg, inner edge x 27 with two thin wedge notches (apexes near x 20); collar shield sides at about 44 deg with a flat bottom at y 23.",
+      "placement": "Both sides from y 34 to the hem; collar x 20 to 80.",
+      "transform": "Side panels mirrored about x 50; shield symmetric. The graffiti inside is not mirrored."
+    },
+    {
+      "asset": "es-ref-104g19",
+      "label": "Centre glow steps",
+      "role": "field",
+      "geometry": "20 nested ellipses es-ref-104g00 to g19, centred at (50, 61).",
+      "placement": "Whole background.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-104f",
+      "label": "Faint background flecks",
+      "role": "texture",
+      "geometry": "Small white specks at 10 % opacity.",
+      "placement": "Over the background.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Black base; 20 glow ellipses (z1 to z20); faint flecks (z19); halftone swaths by grey level (z20 to z25); black zone silhouettes (z30); white graffiti cells (z31), grey cells (z32) and black specks (z33).",
+  "techniques": [
+    { "category": "composition", "name": "Framed calm chest", "description": "Busy side panels and a collar shield frame a dark centre, so the chest stays calm for a number." },
+    { "category": "colors", "name": "Radial centre glow", "description": "The base lightens in a soft ellipse at the centre, which lifts the chest and makes the dark frames read in front." },
+    { "category": "patterns", "name": "Diagonal halftone swaths", "description": "Narrow swaths of dots run at one diagonal across the calm centre, adding motion without covering it." },
+    { "category": "patterns", "name": "Pattern clipped inside a bordered zone", "description": "A loud fill is clipped inside a shape with a solid border of the base colour, which keeps its edge clean." },
+    { "category": "elements", "name": "Claw notches cut into a panel edge", "description": "Thin wedge notches bite into the side panel's straight inner edge and break its outline." },
+    { "category": "styles", "name": "Greyscale street-art", "description": "Only black, white and greys, with graffiti cells, specks and dots, for a raw urban identity that takes any team colour as a later accent." }
+  ],
+  "principles": [
+    "A loud fill needs a solid border of the base colour around it, so its silhouette stays readable.",
+    "A soft centre glow lifts the chest area and pushes dark side frames forward.",
+    "Several grey levels in one pattern give depth; a few bright swaths lead and the dim ones recede.",
+    "A diagonal pattern crossing a calm centre adds motion if it stays sparse."
+  ],
+  "distinctive": "Pure greyscale, and the frames are filled with graffiti cells rather than solid colour; the centre is lit by a radial glow.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Zone silhouettes are fitted lines (IoU 0.92), the glow is a measured fit (mean difference 12 grey levels) and the halftone swaths are on fitted lattices (blurred correlation 0.92). The graffiti is our own seeded cell fill with matched cover (white/grey/black 0.255/0.186/0.522 vs 0.268/0.203/0.485): it is more regular and banded than the reference's larger triangles and outlined shapes. The glow steps show as faint rings only at high zoom."
+  },
+  "tags": ["black", "white", "grey", "graffiti", "halftone", "glow", "street", "side panels", "monochrome"]
+}

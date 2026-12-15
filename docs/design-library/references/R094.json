@@ -1,0 +1,116 @@
+{
+  "id": "R094",
+  "name": "Blue sweeps round a navy corner",
+  "design": 94,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/148_938437641105044092.jpg",
+    "comparison": "esport template/rebuilt/094-blue-sweeps-round-a-navy-corner.png",
+    "design_file": "scripts/art/designs_094.py"
+  },
+  "style": {
+    "family": "sweep-flow",
+    "moods": ["calm", "clean", "fast", "elegant"],
+    "summary": "A royal blue jersey where mid blue and cyan sweeps curl from the top edge down round a large navy corner on the upper right, with a navy crescent at the top left of the curl and pale needles trailing down to the hem. Flat colours only, all in one blue family."
+  },
+  "composition": {
+    "layout": ["asymmetric-sweep", "corner-anchor"],
+    "symmetry": "asymmetric",
+    "focal_point": "The cyan inner sweep where it bends round the navy corner at about (45, 25). The lightest band sits against the darkest field there.",
+    "hierarchy": [
+      "primary: mid blue and cyan sweeps curving from the top edge round the navy corner to the right and bottom edges",
+      "secondary: navy corner in the upper right and navy crescent at the top left of the curl",
+      "tertiary: light cyan and pale needles tapering along the sweeps"
+    ],
+    "balance": "Right-heavy. The navy corner fills the upper right (x 45 to 100, y 0 to 70) and the sweeps fill the right and lower right; the left 30 % is plain royal blue.",
+    "flow": "From the top edge down along the sweeps, which curl round the corner and then fall in a long S to the bottom edge; the needles trail behind like motion lines.",
+    "negative_space": "The plain royal blue left third, full height, is the calm area. The navy corner is also plain and suits a logo.",
+    "zones": {
+      "collar": "Sweeps and the navy crescent start at the top edge, x 23 to 60; navy corner to the right.",
+      "chest": "Navy corner on the right with a cyan needle inside it; plain royal blue on the left.",
+      "sides": "Left side plain; right side covered by the sweeps below y 60.",
+      "hem": "Mid blue sweep and the pale needle reach the bottom edge between x 33 and 100."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#014eb7", "role": "base", "share": 0.4 },
+      { "hex": "#03265c", "role": "shadow", "share": 0.25 },
+      { "hex": "#0f82f0", "role": "secondary", "share": 0.2 },
+      { "hex": "#35c7fb", "role": "accent", "share": 0.1 },
+      { "hex": "#90e2fb", "role": "highlight", "share": 0.03 },
+      { "hex": "#c9ebf8", "role": "highlight", "share": 0.02 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "mid-base",
+    "contrast": "Strongest where the cyan and pale needles sit against navy and royal blue. The base, mid blue and navy steps are moderate; the whole design avoids white and black.",
+    "gradients": [
+      "No gradients. Six flat blue values from navy #03265c to pale #c9ebf8 are stacked as separate bands, so the sweeps read as a smooth ramp from dark to light across their width."
+    ],
+    "distribution": "Navy in the upper right corner and the top-left crescent; mid blue and cyan in bands curling round it; the lightest values only as thin needles; royal blue as the ground on the left."
+  },
+  "patterns": [],
+  "elements": [
+    {
+      "asset": "es-ref-094",
+      "label": "Mid blue wide sweep",
+      "role": "field",
+      "geometry": "Wide smooth band from the top edge curving down to the right and bottom edges.",
+      "placement": "x 30 to 100, full height.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-094b",
+      "label": "Navy corner and crescent",
+      "role": "support",
+      "geometry": "Large corner with a concave curved edge; a crescent at the top left of the curl.",
+      "placement": "Upper right, x 23 to 100, y 0 to 76.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-094c",
+      "label": "Cyan inner sweep and needle",
+      "role": "hero",
+      "geometry": "Narrower band hugging the navy corner's edge, plus a needle inside the corner.",
+      "placement": "From the top edge round the corner to the right edge.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-094d",
+      "label": "Light cyan needle",
+      "role": "accent",
+      "geometry": "Thin needle along the cyan's left edge, ending in the mid blue.",
+      "placement": "x 40 to 82, y 29 to 88.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-094e",
+      "label": "Pale needle",
+      "role": "accent",
+      "geometry": "Long thin needle in an S-curve.",
+      "placement": "From the left centre (about y 55) down to the bottom edge.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: royal blue base; navy corner and crescent; mid blue sweep; cyan sweep and needle; light cyan needle; pale needle on top. Each lower layer runs under its neighbours so no seam shows. No textures.",
+  "techniques": [
+    { "category": "colors", "name": "Single-hue value ladder", "description": "Six flat values of one blue, from navy to pale, are the whole palette; light needles give highlights without white." },
+    { "category": "composition", "name": "Curl round a dark corner", "description": "Sweeps curl round a large dark corner field, which acts as an anchor and makes the curves read as moving round it." },
+    { "category": "elements", "name": "Needle-tip line ends", "description": "The lightest values appear only as long tapering needles that trail the sweeps like motion lines." },
+    { "category": "styles", "name": "Flat untextured sweep", "description": "No textures at all: smooth flat bands carry the design, which reads clean and calm." },
+    { "category": "unique", "name": "Lightest value on the darkest edge", "description": "The cyan band hugs the navy corner's edge, putting the highest contrast exactly where the curve turns." }
+  ],
+  "principles": [
+    "A single hue in five or six flat values can carry a whole design if each value has its own role.",
+    "Anchor a set of curves with one dark field they wrap round; the field gives the curves something to move round.",
+    "Keep the lightest values thin; as needles they read as light, as large areas they would flatten the design.",
+    "Place the strongest value contrast at the turn of the curve, where the motion changes direction."
+  ],
+  "distinctive": "The calmest design in this range: flat blues only, no texture, no black or white, and a single curl round a dark corner.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Near-identical. Outlines are smooth fitted Beziers, with long edges averaged along their length to remove JPEG ripple; edges at the frame run on along their tangents and are clipped exactly."
+  },
+  "tags": ["blue", "navy", "cyan", "royal blue", "sweep", "curves", "monochrome", "flat", "needles"]
+}

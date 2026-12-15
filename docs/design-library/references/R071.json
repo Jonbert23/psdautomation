@@ -1,0 +1,103 @@
+{
+  "id": "R071",
+  "name": "Black grunge with olive cubes and white speed wedges",
+  "design": 71,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/108_932456297845297024.jpg",
+    "comparison": "esport template/rebuilt/071-black-grunge-with-olive-cubes-and-white-speed-wedges.png",
+    "design_file": "scripts/art/designs_071.py"
+  },
+  "style": {
+    "family": "grunge-distressed",
+    "moods": ["dark", "raw", "fast", "technical"],
+    "summary": "A near-black camo-grunge ground with an olive isometric striped-cube pattern fading down from the collar, long white and black speed wedges and thin olive-green speed lines streaking across at a shallow angle, and green camo outlines scattered over the lower half."
+  },
+  "composition": {
+    "layout": ["allover-field", "collar-drop"],
+    "symmetry": "asymmetric",
+    "focal_point": "The long white speed wedges (for example across y 18 to 28 and y 62 to 68), the only bright marks, cutting across the dark panel.",
+    "hierarchy": [
+      "primary: four white speed wedges crossing the panel at a shallow downward slope",
+      "secondary: black speed wedges and eight pairs of thin olive-green speed lines in the same two slopes",
+      "tertiary: olive striped-cube pattern fading out from the collar by y 53, green camo outlines in the lower half, camo ground and black smoke"
+    ],
+    "balance": "Even weight across the width with a top-to-bottom change of texture: geometric cubes above, organic camo outlines below.",
+    "flow": "Every speed mark slopes gently down to the right (two slope families, 0.104 and 0.142), so the eye is pulled across the panel from left to right like motion blur.",
+    "negative_space": "The band between the cube field and the camo outlines (y 40 to 55) is the quietest area; the mock-up places its logo and sponsor there.",
+    "zones": {
+      "collar": "Olive striped cubes at full strength.",
+      "chest": "Cubes fading out; white and black wedges cross.",
+      "sides": "Wedge tips and line ends run off both edges.",
+      "hem": "Green camo outlines, black smoke and wedges over the camo ground."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#0d0e0c", "role": "base", "share": 0.3 },
+      { "hex": "#171816", "role": "secondary", "share": 0.26 },
+      { "hex": "#020302", "role": "shadow", "share": 0.2 },
+      { "hex": "#20211f", "role": "texture", "share": 0.1 },
+      { "hex": "#31351f", "role": "texture", "share": 0.05 },
+      { "hex": "#9cab77", "role": "line", "share": 0.04 },
+      { "hex": "#fbfcf8", "role": "accent", "share": 0.05 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the white wedges on near-black. The olive-green lines and camo outlines are a medium contrast. The cube pattern and the camo ground tones are very low.",
+    "gradients": ["Cube pattern fades down from the collar: strength 26, 22, 18, 11, 7, 4 of 26 over six row bands to y 53, drawn as six opacity steps of #31351f."],
+    "distribution": "Cubes at the top; camo outlines in the lower half; speed marks across all heights; the dark camo ground everywhere."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-071h0",
+      "kind": "cube",
+      "placement": "Top of the panel to y 53, six opacity steps es-ref-071h0 to h5.",
+      "scale": "medium: cube cell 8.2 x 12.4 units",
+      "treatment": "Olive #31351f isometric cubes, each rhombic face carrying two bars along one edge; opacity 1.0 down to 0.15.",
+      "purpose": "A structured tech texture that gives the collar area a crisp pattern which fades into the grunge."
+    },
+    {
+      "asset": "es-ref-071m",
+      "kind": "camo",
+      "placement": "Whole panel ground: grey (es-ref-071m), light grey (es-ref-071n) and black (es-ref-071o) camo, black smoke (es-ref-071k) in the lower left.",
+      "scale": "bold: patches about 10 units, 60 unit repeat",
+      "treatment": "Four near-black tones in measured shares (black 22, base 29, grey 38, light grey 15 percent).",
+      "purpose": "A dark, uneven ground that reads as worn rather than flat black."
+    },
+    {
+      "asset": "es-ref-071d",
+      "kind": "camo",
+      "placement": "Lower half, y 46 to 125.",
+      "scale": "fine outlines 0.22 units round blobs of 1 to 5 units",
+      "treatment": "Olive-green outlines at 0.75, shown only where the reference's density map has them.",
+      "purpose": "Light organic texture that balances the geometric cubes at the top."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-071", "label": "White speed wedges", "role": "hero", "geometry": "Long thin wedges whose two edges come from two slope families (0.104 and 0.142), tips where the edges meet.", "placement": "Four wedges at different heights, y 18 to 107, running off the side edges.", "transform": "None; asymmetric." },
+    { "asset": "es-ref-071b", "label": "Black speed wedges", "role": "support", "geometry": "Same wedge construction in black.", "placement": "Four wedges, y 7 to 118.", "transform": "None." },
+    { "asset": "es-ref-071c", "label": "Thin green speed lines", "role": "line", "geometry": "Eight pairs of lines 0.34 units thick in the same two slopes, each running from an inner end to the panel edge.", "placement": "y 15 to 109.", "transform": "None." }
+  ],
+  "construction": "Bottom to top: camo ground tones; black smoke; olive cube opacity steps; green camo outlines; black wedges; green speed lines; white wedges on top.",
+  "techniques": [
+    { "category": "elements", "name": "Two-slope speed wedges", "description": "Each wedge's two edges come from two close families of parallels, so every wedge tapers by the same rule and all of them read as one motion." },
+    { "category": "patterns", "name": "Collar-down texture fade", "description": "A crisp cube pattern is strongest at the collar and fades out by mid chest in opacity steps." },
+    { "category": "combinations", "name": "Geometric top, organic bottom", "description": "Isometric cubes fill the top and camo outlines fill the bottom, so two texture languages share the panel without overlapping." },
+    { "category": "patterns", "name": "Low-key camo on dark base", "description": "Camo tones only a few levels apart on near black make a worn ground that never competes with the graphics." },
+    { "category": "colors", "name": "Muted accent tint in texture", "description": "An olive green used only in thin lines and outlines ties the dark grunge together; white is kept for the hero wedges." }
+  ],
+  "principles": [
+    "Deriving every speed mark from the same two slopes keeps a scattered asymmetric layout coherent.",
+    "Split two texture languages by height so each has its own zone and they do not muddy each other.",
+    "On near-black, keep ground tones within a few levels so the only real contrast belongs to the hero.",
+    "A muted accent in thin lines adds colour identity without breaking a dark mood."
+  ],
+  "distinctive": "Shallow-angle white and black speed wedges streaking over a dark camo ground, with a crisp olive cube pattern at the collar and loose green camo outlines at the hem.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Wedges, lines and the cube pattern are measured (white wedges IoU 0.87, cube field correlation 0.78 to 0.84). The camo ground, black smoke and camo outlines are our own seeded noise placed by the reference's density maps; the rebuild's camo blobs read rounder and more distinct, while the reference's ground is a streakier grunge."
+  },
+  "tags": ["black", "olive", "green", "white", "speed", "wedges", "cubes", "camo", "grunge"]
+}

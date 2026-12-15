@@ -1,0 +1,93 @@
+{
+ "id": "O021",
+ "name": "Ice Bracket Scope",
+ "template": "es-ice-bracket-scope",
+ "created": "2026-12-15",
+ "brief": "A dark navy tech design where four ice-blue corner brackets frame the chest like a camera viewfinder, linked by short HUD bar columns at mid-side, over a plus-mark grid.",
+ "styles": [
+  "STY-007"
+ ],
+ "techniques": [
+  "COMP-019",
+  "COMP-001",
+  "PAT-023",
+  "PAT-001",
+  "COL-001"
+ ],
+ "learned_from": [
+  "R073",
+  "R088",
+  "R098",
+  "R059"
+ ],
+ "assets": [
+  "es-ref-073b",
+  "es-ref-073w",
+  "es-ref-088h",
+  "es-tx-d088-plus",
+  "es-ref-073d",
+  "es-ref-028t",
+  "es-ref-028d1",
+  "es-tx-d009-hex"
+ ],
+ "novelty": "R073's two top-corner tech-line pieces (one black, one white, on a split field) become all four corners of one viewfinder: both are recoloured ice blue, scaled to 0.22 x 0.34 and the pair is repeated rotated 180 degrees at the hem. R088's white HUD bar column is shrunk into the gap at mid-side, and R088's plus marks are the tone-on-tone grid. Unlike O001 (copper circuit columns plus a collar yoke) the frame is made of corner brackets, the centre of every edge is open, and there is no yoke.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Four rotated copies of two corner pieces read as one HUD frame with the number in its sights.",
+   "One accent at full strength, HUD columns at 0.6 and the grid at 0.06 give three depth levels from one colour."
+  ],
+  "did_not_work": [
+   "First version used larger brackets (0.24 x 0.38 at y 0.07) plus a dim 0.25 echo: the solid corner wedges reached into the team name and the echo looked muddy; shrank the brackets, lifted them to the shoulder and dropped the echo.",
+   "Lower brackets at x 0.08 were cut by the garment below the armholes; moved in to x 0.13."
+  ]
+ },
+ "learnings": [
+  "Corner pieces with a solid wedge should put the wedge on the shoulder or hem corner, where it reads as a cap, not beside the lettering.",
+  "Two corner pieces plus their 180-degree turns make a four-corner frame without any new artwork.",
+  "A HUD frame should keep to one angle set: horizontal, vertical and 45-degree rotated-rect lines only.",
+  "A rail broken by a gap (and dimmer below it) reads as an interface line rather than a border."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-019",
+   "text": "O021: a bracket frame made of four corners (two pieces and their 180-degree turns) frames the chest while leaving every edge middle open."
+  },
+  {
+   "id": "COMP-001",
+   "text": "O021: frame pieces at x 0.09-0.31 top and 0.13-0.35 bottom keep the name and number clear; the inner lines stay outside x 0.2."
+  },
+  {
+   "id": "PAT-023",
+   "text": "O021: R088's HUD bar column at 0.05 x 0.25 and 0.6 opacity fills the mid-side gap between brackets as a quiet detail field."
+  },
+  {
+   "id": "PAT-001",
+   "text": "O021: es-tx-d088-plus in the accent at 0.06 on navy gives a screen grid without touching legibility."
+  },
+  {
+   "id": "COL-001",
+   "text": "O021: ice blue #9fdcff on navy #0a1220 with white lettering; the accent is light enough that thin HUD lines still read."
+  },
+  {
+   "id": "COMP-019",
+   "text": "O021 style pass: 45-degree connector lines from the corner brackets into broken rails at x 0.255 turn four separate corners into one HUD skeleton."
+  },
+  {
+   "id": "PAT-023",
+   "text": "O021 style pass: es-ref-073d turned 180 degrees, at 0.14 and 0.505 wide per half (no centre gap), is a rising dot field. At 0.3 the dots were too heavy."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Hero enlarged: hem brackets 0.27 x 0.42 from y 0.56 (were 0.22 x 0.34 from y 0.64).",
+   "Frame: an angular HUD collar line at y 0.095 with 45-degree ends, 45-degree rails from the top brackets into broken verticals at x 0.255, stepped side brackets.",
+   "Transition: es-ref-073d dot field turned to rise from the hem (0.14), es-ref-028t slanted stripes at the sides (0.25).",
+   "Texture: es-tx-d009-hex at 0.03 added under the plus grid.",
+   "Accent: mirrored es-ref-028d1 chevrons at the hem.",
+   "Tried and dropped: es-ref-059b stepped ground at the hem made a blob-like silhouette in the centre."
+  ]
+ }
+}

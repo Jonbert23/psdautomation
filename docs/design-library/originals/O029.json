@@ -1,0 +1,76 @@
+{
+ "id": "O029",
+ "name": "Terracotta Gul Rampart",
+ "template": "es-terracotta-gul-rampart",
+ "created": "2026-12-15",
+ "brief": "A warm ivory design where a terracotta blanket rises from the hem behind a kilim tooth border: a row of big diamonds whose upper halves stand as teeth (peaks y 0.62), each carrying a saffron-and-madder gul, over a madder band of tiled fair-isle lozenge rows and a saffron hem stitch chain. Two zigzag echo lines, a terracotta halftone and weft-dash blocks lift off the border; a diamond-stitch yoke, chest selvedge lines and stepped side brackets with threaded diamond beads frame the chest over a faint star lattice and grunge.",
+ "styles": [
+  "STY-015"
+ ],
+ "techniques": [
+  "COMP-004",
+  "PAT-007",
+  "PAT-008",
+  "COL-020",
+  "UNQ-003"
+ ],
+ "learned_from": [
+  "R006",
+  "R036",
+  "R008",
+  "R042"
+ ],
+ "assets": [
+  "es-ref-006db",
+  "es-tx-star-lattice",
+  "es-tx-d106-dots",
+  "es-tx-d017-grunge"
+ ],
+ "novelty": "R006's fair-isle band leaves its vertical centre spine and is tiled four times across as a horizontal madder runner low on the body; R036's idea of fading ornament out before the number becomes a tooth border with zigzag echo lines and a halftone mist, instead of a stepped opacity stack; R008's rule of repeating the hero motif pale elsewhere becomes the yoke and hem diamond stitch chains that echo the gul medallions; R042's clear margin keeps the band and guls well below the back number. O017 is dark with a diagonal kilim sash; this is light, level and hem-rising, with a sawtooth border hero. Fellow originals O028 and O030 both use stepped silhouettes, so the stepped top of the first draft was replaced with diamond teeth.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Square diamonds sunk to their centres in the hem field make a clean kilim tooth border; a gul in each tooth turns it into ornament rather than a plain zigzag.",
+   "Zigzag echo lines in two colours (saffron, terracotta) lift the border into the chest; ending the chest verticals and side brackets exactly on the echo lines joins frame and hero.",
+   "Diamond accents placed on the side bracket line read as beads threaded on a warp, which suits textile ornament.",
+   "Yoke and hem diamond chains bookend the body in the same mark as the guls."
+  ],
+  "did_not_work": [
+   "The first draft had a stepped (inverted ziggurat) blanket top with stepped echo lines; it worked, but the two fellow originals in this run also used stepped silhouettes, so it was swapped for the tooth border.",
+   "Star lattice at 0.05 on ivory read as large pale blotches; 0.035 is enough.",
+   "Grunge in madder at 0.07 put visible splinter strokes across the chest; 0.045 keeps it as wear.",
+   "A half-opacity terracotta echo line looked muddy pink on ivory; full colour at the same width is crisper.",
+   "Guls in the outer teeth (x 0.1, 0.9) were cut to slivers by the armhole cut; only the three inner teeth carry them.",
+   "The halftone box ending at y 0.68 left a clean ivory strip in the tooth valleys; it must run down to the valleys (0.72)."
+  ]
+ },
+ "learnings": [
+  "A sawtooth border from rotated squares: side = width / sqrt(2) with box h = side x 0.8 gives square diamonds; centre them on the field's top edge and only the teeth show.",
+  "Echo a zigzag with 45-degree rotated thin rects: length = hypot(w/2, rise x 1.25) in width units, centred on each tooth edge.",
+  "End frame lines on an echo line, not in mid-air near the hero edge.",
+  "es-ref-006db tiles across at 0.25 x 0.144 per copy; its side stitch columns become panel dividers, so tile seams read as woven, not broken.",
+  "Run-level check: read fellow agents' batch files before finalising; three hem-rising stepped heroes in one run would read as one idea."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-004",
+   "text": "O029: a busy hem (tooth border, fair-isle runner, stitch chain) topping out at y 0.62 still owns about 40% of the body while the ivory chest stays calm for the number."
+  },
+  {
+   "id": "PAT-007",
+   "text": "O029: fair-isle rows (es-ref-006db) confined to a madder band with saffron rules above and below; tiling the piece four times keeps it seamless across the width."
+  },
+  {
+   "id": "PAT-008",
+   "text": "O029: terracotta halftone at 0.2 faded upward over y 0.44-0.72 softens a hard sawtooth edge on a light base; the box must reach the tooth valleys."
+  },
+  {
+   "id": "COL-020",
+   "text": "O029: ivory, terracotta, saffron, madder and umber read as one warm earth family; saffron carries the line work and accents, umber the lettering."
+  },
+  {
+   "id": "UNQ-003",
+   "text": "O029: two zigzag echoes of the tooth border at 0.024 and 0.048 above it, alternating saffron and terracotta, act as the transition and as end points for the chest frame."
+  }
+ ]
+}

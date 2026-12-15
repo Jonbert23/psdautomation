@@ -1,0 +1,203 @@
+{
+  "id": "R085",
+  "name": "Orange zigzag blades with marble cracks",
+  "design": 85,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/132_1117807570029933591.jpg",
+    "comparison": "esport template/rebuilt/085-orange-zigzag-blades-with-marble-cracks.png",
+    "design_file": "scripts/art/designs_085.py"
+  },
+  "style": {
+    "family": "fire-energy",
+    "moods": [
+      "aggressive",
+      "fast",
+      "bold",
+      "dark"
+    ],
+    "summary": "A dark charcoal oval tilted across the body, wrapped by layered zigzag blades in yellow, orange, grey and black that read like flames or lightning. Orange lava-like cracks and drips run across the dark oval and over the blades."
+  },
+  "composition": {
+    "layout": [
+      "asymmetric-sweep",
+      "diagonal-sash"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The yellow and orange zigzag blades in the lower left, the largest and brightest mass, which curve up the left side toward the upper right corner.",
+    "hierarchy": [
+      "primary: yellow and orange zigzag blades wrapping round the dark oval",
+      "secondary: grey and dark grey blade layers under them and brown shading slats",
+      "tertiary: orange marble cracks and drips over the oval and blades"
+    ],
+    "balance": "Diagonal. The dark oval runs from the upper left to the lower right; heavy blade masses sit in the lower left and a thinner band in the upper right, so the weight balances across the diagonal.",
+    "flow": "Along the curve of the blades, from the lower left up the left side and over to the upper right, with sawtooth edges pointing along the direction of travel. The cracks fall downward, crossing that curve.",
+    "negative_space": "The dark oval over the upper and central chest is the calm area for logo and number, though the crack trunk crosses it near the centre.",
+    "zones": {
+      "collar": "Thin blade band across the upper right; dark ground at the upper left.",
+      "chest": "Dark oval with the main crack trunk and its branches near the centre.",
+      "sides": "Left side covered by the thick blade stack; right side dark with a thin blade at the top.",
+      "hem": "Blade stack fills the lower left and lower centre; long drips run down over it."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#211f20",
+        "role": "base",
+        "share": 0.48
+      },
+      {
+        "hex": "#f1702c",
+        "role": "accent",
+        "share": 0.15
+      },
+      {
+        "hex": "#fcd151",
+        "role": "highlight",
+        "share": 0.1
+      },
+      {
+        "hex": "#161415",
+        "role": "shadow",
+        "share": 0.06
+      },
+      {
+        "hex": "#434043",
+        "role": "secondary",
+        "share": 0.06
+      },
+      {
+        "hex": "#7c777b",
+        "role": "secondary",
+        "share": 0.05
+      },
+      {
+        "hex": "#a64d25",
+        "role": "shadow",
+        "share": 0.04
+      },
+      {
+        "hex": "#d45c2a",
+        "role": "texture",
+        "share": 0.06
+      }
+    ],
+    "scheme": "analogous",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the yellow blade edges on charcoal. The orange cracks on the dark oval are mid contrast; the grey blade layers are weak and give depth behind the warm blades.",
+    "gradients": [
+      "No smooth gradients. Each blade steps from black to dark grey to grey to orange to yellow in stacked flat layers, so the edge reads as a glowing hot rim; brown slats shade the orange."
+    ],
+    "distribution": "Warm colours wrap round the oval in a crescent concentrated at the lower left; greys sit under them; charcoal fills the oval; crack orange is scattered over both."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-085g",
+      "kind": "marble",
+      "placement": "A ragged crack trunk with branches across the centre of the oval, long tapering drips over the blades, flecks everywhere (with crack holes es-ref-085h).",
+      "scale": "bold trunk, fine flecks (about 140 on the ground, 100 on the blades)",
+      "treatment": "Crack orange #d45c2a with a dark fringe, on top of the blades.",
+      "purpose": "Reads as lava or marble veins, links the dark oval to the blade colours and adds a raw finish."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-085d",
+      "label": "Orange zigzag blades",
+      "role": "hero",
+      "geometry": "Long curved bands with sawtooth edges, straight lines meeting at sharp corners.",
+      "placement": "Round the oval; thick at the lower left, thin at the upper right.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-085f",
+      "label": "Yellow blades",
+      "role": "accent",
+      "geometry": "Narrower zigzag bands on top of the orange.",
+      "placement": "Inner and outer edges of the blade stack.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-085c",
+      "label": "Grey and dark grey blades (es-ref-085b, es-ref-085c)",
+      "role": "support",
+      "geometry": "Zigzag bands under the warm blades.",
+      "placement": "Behind the orange, offset outward.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-085e",
+      "label": "Brown shading and slats",
+      "role": "line",
+      "geometry": "Twelve slats as exact quadrilaterals in three chains, plus shading on the orange.",
+      "placement": "Inside the blade stack.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-085",
+      "label": "Black blade layer",
+      "role": "support",
+      "geometry": "Darkest zigzag layer at the bottom of the stack.",
+      "placement": "Under all other blades.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: charcoal ground; black, dark grey and grey blades; orange blades; brown shading and slats; yellow blades; orange marble cracks and drips; crack holes on top. Every piece is drawn once.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Wrapped dark oval",
+      "description": "Blades wrap round a tilted dark oval, so the calm area is a shape in its own right and the motion orbits it."
+    },
+    {
+      "category": "colors",
+      "name": "Single warm hue ladder",
+      "description": "Yellow, orange, crack orange and brown step one warm hue from light to dark, with greys for depth."
+    },
+    {
+      "category": "elements",
+      "name": "Stacked zigzag blade layers",
+      "description": "Several zigzag bands in stepped values are stacked with small offsets so the edge reads as layered flame."
+    },
+    {
+      "category": "patterns",
+      "name": "Lava crack overlay",
+      "description": "Branching crack veins with drips and flecks in a mid accent tone cross both the dark ground and the blades."
+    },
+    {
+      "category": "combinations",
+      "name": "Soft grunge versus hard geometry",
+      "description": "Ragged organic cracks are set against crisp straight-edged sawtooth blades."
+    },
+    {
+      "category": "unique",
+      "name": "Texture running across shape borders",
+      "description": "The cracks run straight over both the ground and the blades, tying the layers together as one surface."
+    }
+  ],
+  "principles": [
+    "Wrap motion round a calm shape rather than framing it straight; the calm area gains a silhouette and the motion gains a centre.",
+    "Stack zigzag bands in stepped values with small offsets to make flat shapes read as flame or glow.",
+    "Let one texture cross every layer so separate shapes read as one surface.",
+    "Order warm colours from the hottest at the edge to the darkest inside so the edge looks lit."
+  ],
+  "distinctive": "A fully asymmetric flame wrap round a tilted dark oval, with lava cracks that cut across everything. It is the only design in this range with this many flat value steps in one blade stack.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Blades and slats are fitted after clearing the cracks and continuing the bands under them (worst 0.8 px). The marble cracks are our own seeded trunk, branches, drips and flecks at the measured places and counts. Our crack trunk forms a cleaner cross-shaped branch, while the reference's is a looser lava network with more splits."
+  },
+  "tags": [
+    "charcoal",
+    "orange",
+    "yellow",
+    "grey",
+    "zigzag",
+    "flame",
+    "cracks",
+    "marble",
+    "lava",
+    "asymmetric"
+  ]
+}

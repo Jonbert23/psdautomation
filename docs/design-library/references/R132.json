@@ -1,0 +1,145 @@
+{
+ "id": "R132",
+ "name": "Green and Yellow Koru Dragon",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxoakodn_cn2c2k",
+  "uploaded_as": "Black and Yellow Ink Splash (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "ornamental",
+  "moods": [
+   "bold",
+   "organic",
+   "heritage",
+   "aggressive"
+  ],
+  "summary": "A yellow dragon with a body filled with Polynesian koru spirals climbs one side of a very dark green body, its head turned toward the chest; behind it, large koru swirls in a slightly lighter green cover the whole panel tone on tone."
+ },
+ "composition": {
+  "layout": [
+   "side-frames",
+   "corner-anchor"
+  ],
+  "symmetry": "asymmetric",
+  "focal_point": "The dragon head at x 0.2 to 0.45, y 0.1 to 0.36, with its open jaw facing the chest.",
+  "hierarchy": [
+   "primary: the yellow dragon head and body along one side (x 0 to 0.45, y 0 to 1)",
+   "secondary: the koru spirals inside the dragon body",
+   "tertiary: the tone-on-tone koru swirl field"
+  ],
+  "balance": "All bright mass down one side; the other 55 % is dark tone-on-tone ornament.",
+  "flow": "Up the body from the hem, round the coils to the head, then across the chest along the line of the jaw.",
+  "negative_space": "Dark green field at x 0.45 to 1.0 holds the sponsor and crests; the ornament there stays one value step from the base.",
+  "zones": {
+   "collar": "Dragon crest and the top of the koru field.",
+   "chest": "Dragon head on one side; tone-on-tone swirls under the sponsor area.",
+   "sides": "The dragon body runs the full height of one side.",
+   "hem": "Dragon coils and a large spiral leave the bottom edge."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#001c17",
+    "role": "base",
+    "share": 0.44
+   },
+   {
+    "hex": "#002820",
+    "role": "texture",
+    "share": 0.33
+   },
+   {
+    "hex": "#fff100",
+    "role": "accent",
+    "share": 0.19
+   },
+   {
+    "hex": "#ffffff",
+    "role": "lettering",
+    "share": 0.04
+   }
+  ],
+  "scheme": "neutral-plus-accent",
+  "value_structure": "dark-base",
+  "contrast": "Lemon yellow on near-black green is the loudest pair and carries the whole hero; the swirl field is only one small step lighter than the base.",
+  "gradients": [
+   "None. All shapes are flat."
+  ],
+  "distribution": "Yellow only in the dragon, one side; the two dark greens across the whole panel; white only in the stock sponsor marks."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "ornament",
+   "placement": "Whole panel, under the dragon.",
+   "scale": "bold: koru swirls and tribal leaf shapes up to 0.5 of the width",
+   "treatment": "One #002820 shape on the #001c17 base, tone on tone, low contrast.",
+   "purpose": "A cultural surface that ties the background to the dragon's own ornament while staying calm enough for the sponsor."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Yellow koru dragon (not in our library)",
+   "role": "hero",
+   "geometry": "Smooth tribal outline with a thick yellow rim, a dark gap, and koru spirals, leaf points and bands inside the body; open jaw with jagged teeth.",
+   "placement": "Head x 0.2 to 0.45, y 0.1 to 0.36; body x 0 to 0.35, y 0.3 to 1.0.",
+   "transform": "Back render is the mirror."
+  }
+ ],
+ "construction": "Near-black green base; tone-on-tone koru swirl field; dark green fill inside the dragon outline; yellow dragon line art on top; stock sponsor wordmark, trophy badge and lion crest over the chest.",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Heritage textile ornament",
+   "description": "Polynesian koru spirals carry both the hero's interior and the background, giving a regional, crafted identity."
+  },
+  {
+   "category": "patterns",
+   "name": "Ghost echo of the hero in the texture",
+   "description": "The background swirls repeat the spirals inside the dragon, faintly, in a near-base green."
+  },
+  {
+   "category": "composition",
+   "name": "Corner anchor with wrapping curves",
+   "description": "The dragon fills one full side; the other side is dark tone-on-tone and open for marks."
+  },
+  {
+   "category": "colors",
+   "name": "High-contrast two-ink palette",
+   "description": "Lemon yellow on a near-black green, with a second green only for texture."
+  },
+  {
+   "category": "elements",
+   "name": "Outline instead of fill",
+   "description": "The dragon is drawn as even-width yellow line work with dark gaps, so it stays bold yet open inside."
+  }
+ ],
+ "principles": [
+  "Using the same ornament inside the hero and, faintly, in the ground ties the two together and makes the hero look grown from the surface.",
+  "A near-black base with a hue (green, navy) instead of pure black makes a saturated accent look richer.",
+  "Line work with thick even outlines keeps a complex figure readable from far away."
+ ],
+ "distinctive": "A koru-filled yellow dragon climbing one side over a tone-on-tone Polynesian swirl field in near-black green.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The upload has stock-file marks that are not part of the design: a white sponsor wordmark over the dragon's head, a gold trophy badge, a white lion crest shield and a large 'SPONSor.' wordmark on the chest (about 4 % white and 0.6 % gold of the panel). The back render is the mirror of the front, marks included. The automatic name said 'Black and Yellow Ink Splash'; the base is a near-black green and the shapes are a koru dragon; corrected at study."
+ },
+ "tags": [
+  "upload",
+  "green",
+  "dark-green",
+  "yellow",
+  "dragon",
+  "koru",
+  "polynesian",
+  "maori",
+  "tribal",
+  "tone-on-tone"
+ ]
+}

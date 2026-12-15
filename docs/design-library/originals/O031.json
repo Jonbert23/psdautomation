@@ -1,0 +1,80 @@
+{
+ "id": "O031",
+ "name": "Cobalt Brush Underpass",
+ "template": "es-cobalt-brush-underpass",
+ "created": "2026-12-15",
+ "brief": "A raw-concrete street design where a black dry-brush burst erupts from the centre hem and fans up both sides over a crisp cobalt offset shadow, inside a spray-stencil line frame (broken chest verticals, angled yoke, stepped side brackets), with cobalt grunge-halftone stripes, torn grey splotches and hatch blocks rising toward the chest, scratch grunge all over, cobalt tape X marks and diamonds, and stencil lettering.",
+ "styles": [
+  "STY-013"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-001",
+  "PAT-017",
+  "PAT-008",
+  "COL-001",
+  "UNQ-006"
+ ],
+ "learned_from": [
+  "R136",
+  "R134",
+  "R116",
+  "R104",
+  "R123"
+ ],
+ "assets": [
+  "es-up-b-mxo8w2d8-o7im0c",
+  "es-up-b-mxob0b3g-1ff7bz",
+  "es-up-b-mxoipft9-zpdawn",
+  "es-up-p-mxob2vjq-54ks5x",
+  "es-ref-017k",
+  "es-tx-d081-specks"
+ ],
+ "novelty": "R136's flame-slash brush background, which runs one way across a whole dark panel, is cropped to half a panel, flipped and mirrored so its dense corner meets at the centre hem: the slashes become a symmetric brush burst rising out to the sides, in black on light concrete with a cobalt offset copy as a sprayed shadow. R134's dry-brush field and R116's slash frames become a structure instead: a spray-stencil frame of broken verticals and stepped brackets. The owner's grunge-halftone repeat (from a red-on-black upload) becomes a cobalt stripe fade only in the lower half; R104/R123's scratch and splatter wear becomes a tone-on-tone scratch layer over the whole body. Military stencil lettering ties the street read together. No earlier original uses a light concrete base with a black brush hero.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Half-panel crop plus mirror turned an asymmetric brush background into a symmetric burst with a seamless centre join; the black mass is the obvious hero and reaches y ~0.45 at the sides and ~0.53 at the centre tip.",
+   "A cobalt copy offset 0.012 right and 0.02 down reads as a sprayed shadow edge on every slash without smearing.",
+   "The owner's grunge-halftone repeat in cobalt at 0.6, faded upward over the lower half and running edge to edge, fills the light gaps between the slashes with a street-print stripe texture and has no visible box edges.",
+   "Scratch grunge at 0.08 in black keeps the chest alive while the stencil number reads cleanly."
+  ],
+  "did_not_work": [
+   "First placement (box top y 0.40) put brush tips beside the front number and the burst's V tip into the back number; moved down to 0.445.",
+   "es-tx-d106-dots as the transition read as a lilac haze at garment scale, and an ellipse holder showed its round edge; replaced by the uploaded grunge-halftone stripes over a full-width box.",
+   "Hatch blocks sat hidden behind the burst at first; moved up and in to sit just above it beside the brackets."
+  ]
+ },
+ "learnings": [
+  "An asymmetric whole-panel background can become a symmetric hero: box it to half the panel with its dense corner at the centre seam, flip it, and mirror it.",
+  "Backgrounds (es-up-b) take a box and a single fill like any one-colour element, so they can be cropped, squashed slightly and recoloured.",
+  "Full-width pattern boxes that run to the hem hide every edge; a pattern box ending mid-body shows a hard line in the light gaps of a ragged hero.",
+  "The back number (to y 0.62) is the limit for a rising hero's centre tip; check the back first when the hero points up the centre line."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-004",
+   "text": "O031: a mirrored brush burst cropped by the hem gives the lower body all the mass; keep its centre tip below y 0.53 on the front and accept the back number's outline over it."
+  },
+  {
+   "id": "COMP-001",
+   "text": "O031: stencil-broken verticals (0.075 segments, 0.012 bridges) at x 0.27/0.73 plus an angled yoke and stepped brackets give a street frame that runs behind the hero."
+  },
+  {
+   "id": "PAT-017",
+   "text": "O031: the owner's scratch-grunge background (es-up-b-mxob0b3g-1ff7bz) in black at 0.08 over a light concrete base is a wear layer that never fights the lettering."
+  },
+  {
+   "id": "PAT-008",
+   "text": "O031: the uploaded grunge-halftone repeat es-up-p-mxob2vjq-54ks5x in the accent at 0.6, faded upward over y 0.5-1.0, works better between ragged hero shapes than fine dots, which turn to haze."
+  },
+  {
+   "id": "COL-001",
+   "text": "O031: concrete, black and one cobalt: black carries the hero and lettering, cobalt only shadows, stripes and small marks."
+  },
+  {
+   "id": "UNQ-006",
+   "text": "O031: on a brush hero the accent copy shifted 0.012 x / 0.02 y reads as a spray edge on every slash; draw it under the black."
+  }
+ ]
+}

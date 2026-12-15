@@ -1,0 +1,81 @@
+{
+ "id": "O019",
+ "name": "Burgundy Hoop Terrace",
+ "template": "es-burgundy-hoop-terrace",
+ "created": "2026-12-15",
+ "brief": "A cream heritage design with burgundy rugby hoops in a width fade, from a broad pinstriped hem band to hairlines, climbing higher in two side lanes framed by double pinstripe rails, under a collar arc, with dash accents at the shoulders, a dot mist over the hem hoops and fine pinstripes all over.",
+ "styles": [
+  "STY-018"
+ ],
+ "techniques": [
+  "COMP-004",
+  "PAT-011",
+  "PAT-001",
+  "COL-022",
+  "COMP-001"
+ ],
+ "learned_from": [
+  "R111",
+  "R016",
+  "R007",
+  "R086"
+ ],
+ "assets": [
+  "es-tx-pinstripes-fine",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "Heritage stripes turned horizontal: R111's sky stripes and R016's width-modulated pinstripes become six hoops whose width and spacing shrink upward (a line-width fade, from R086's thinning stripe ends), stopping below the back number; R007's cream-and-tan heritage palette becomes cream and burgundy; the broad hem hoop carries cream pinstripes as a tonal fabric detail.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "A width fade in the hoops gives classic stripes a modern, graphic rhythm while the upper body stays clear.",
+   "Pinstripes inside the widest hoop make it read as fabric, not a flat block."
+  ],
+  "did_not_work": [
+   "Body pinstripes at 0.07 were close to busy on the light base; 0.05 is enough."
+  ]
+ },
+ "learnings": [
+  "Hoops make a heritage stripe design that never crosses the number: keep the top hoop below y 0.66.",
+  "A panel-wide texture (no box, no shape) also reaches the sleeves, so the kit reads as one fabric.",
+  "Stripe designs get their frame from the stripes themselves: lanes of hoops with rails at their edges.",
+  "The back number spans about x 0.25-0.77; side lanes must end by x 0.235."
+ ],
+ "technique_notes": [
+  {
+   "id": "PAT-011",
+   "text": "Hoop heights 0.115, 0.05, 0.026, 0.013, 0.006, 0.003 with gaps 0.03 down to 0.013: halving each step reads as a clean width fade."
+  },
+  {
+   "id": "COMP-004",
+   "text": "All hoops sit in y 0.67-1.0, so front and back lettering stay on plain pinstriped cream."
+  },
+  {
+   "id": "PAT-001",
+   "text": "es-tx-pinstripes-fine at 0.05 on cream, and cream pinstripes at 0.16 inside the burgundy hem hoop."
+  },
+  {
+   "id": "COL-022",
+   "text": "Cream #f3ecdc with burgundy #7a1f33 and deep burgundy lettering #5a1426."
+  },
+  {
+   "id": "PAT-011",
+   "text": "A second width fade in the side lanes (0.03 down to 0.002 from y 0.60 to 0.38) carries the hoop rhythm up beside the number."
+  },
+  {
+   "id": "COMP-001",
+   "text": "Lane rails at x 0.235 (0.004) and 0.223 (0.002) frame the chest; keep them outside the back number's x 0.25."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Hero enlarged: in two side lanes (x 0-0.235) the hoops keep climbing in a second width fade up to y 0.38, so the stripes frame the number.",
+   "Line frame: double burgundy pinstripe rails along the lane edges from the collar to the hem, and a burgundy shoulder arc.",
+   "Transition: a burgundy dot mist (0.10, fading up) above the centre hoops.",
+   "Accents: three short dash bars at the top of each lane, continuing the hoop rhythm.",
+   "The inner rail was moved to the outer side of the lane so the back number's left edge stays clear."
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "id": "O012",
+ "name": "Graphite Bolt Ladder",
+ "template": "es-graphite-bolt-ladder",
+ "created": "2026-12-15",
+ "brief": "A stealth black design with a grey ladder frame (yoke line, rails with rungs, stepped side brackets) round a carbon chest, and two bold olive-grey bolts with a crisp shadow rising from the hem over value-ladder bars.",
+ "styles": [
+  "STY-005"
+ ],
+ "techniques": [
+  "COMP-001",
+  "COL-005",
+  "PAT-013",
+  "PAT-002",
+  "PAT-003",
+  "UNQ-006",
+  "UNQ-013",
+  "PAT-005"
+ ],
+ "learned_from": [
+  "R022",
+  "R024",
+  "R045",
+  "R058"
+ ],
+ "assets": [
+  "es-ref-058",
+  "es-tx-d024-stripes",
+  "es-tx-d024-hex",
+  "es-ref-022c",
+  "es-tx-d061-grunge",
+  "es-tx-d010-hatch",
+  "es-tx-d039-solid"
+ ],
+ "novelty": "R058's edge bolt column is mirrored, widened and cut by the panel so only its big top bolt shows, rising from the hem below the back number; it gets one crisp dark shadow (UNQ-006) and a thin light rim instead of R058's flat fill. The 'ladder' is literal: thin grey rails with rungs frame the name, and four hem bars step darker toward the hem (R022's four-grey ladder logic). R024's carbon stripes and honeycomb and R045's grey-on-black bolts supply the material.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Stepping width and value together makes one bolt read as a layered, lit ridge; the lightest copy is the thinnest, so white-ish value stays on edges only, as STY-005 asks.",
+   "The darkest, widest copy reaches furthest inward but is only two steps above the base, so it reaches toward the number without competing with it."
+  ],
+  "did_not_work": [
+   "First version used full-height bolts at x 0.60-0.86: the top bolt struck into the name and number boxes; lowered to start at y 0.34 and narrowed.",
+   "A first offset-shadow echo with a triangle-mosaic ground matched two batch-mates' designs (bolts with echo, claws with echo on the same mosaic); replaced with the width ladder and carbon texture.",
+   "On the back the very wide number still overlaps the inner bolt tips at x 0.12-0.2; it sits behind the outlined numerals and stays readable."
+  ]
+ },
+ "learnings": [
+  "Copies of one shape anchored on a shared edge with falling width read as a fan or pleat, a different effect from an offset shadow.",
+  "On the back the number spans almost the whole visible width at y 0.24-0.62, so any side frame there sits behind the numerals; keep it low value.",
+  "Stacked semi-similar copies of one shape read as a smear at garment size; one crisp shadow plus a hairline rim reads cleaner.",
+  "A hero that must stay below the back number can still be big if it is wide and cut by the hem instead of tall."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-001",
+   "text": "O012: a side frame in the stealth ladder can reach toward the number if its inner-most part is the darkest step; only the lighter, narrower copies need to stay outside x 0.2-0.8."
+  },
+  {
+   "id": "COL-005",
+   "text": "O012: four greys with a faint olive cast (#25271f to #b3b6a6) on #111210 still read as monochrome and give the kit a material feel."
+  },
+  {
+   "id": "PAT-013",
+   "text": "O012: es-tx-d024-stripes at 0.035 white alone is enough carbon grain on #111210; honeycomb added only at collar and hem."
+  },
+  {
+   "id": "PAT-003",
+   "text": "O012: es-tx-d024-hex at 0.05 from y 0.55 fading up grounds the bolt fans without a solid hem shape."
+  },
+  {
+   "id": "UNQ-006",
+   "text": "O012: one dark offset copy (+0.018, +0.014) under a mid-grey bolt with a 0.006 light stroke is crisp; three or more copies smear."
+  },
+  {
+   "id": "UNQ-013",
+   "text": "O012: four short rungs on each frame rail beside the name turn plain rails into a ladder and give the stealth kit a precise detail."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Replaced the four overlapping width copies (read as a smear) with one bolt plus one crisp offset shadow and a thin light rim (stroke).",
+   "Bolts widened (0.36) and cut so they start at y 0.63: the tips now clear the back number.",
+   "Added a ladder line frame: angular yoke line at y 0.105, rails at x 0.255 with rungs beside the name, stepped side brackets.",
+   "Added hatch blocks at the sides and an olive solid glow from the hem as the transition, hem value-ladder bars, all-over pale grunge, light claw-mark accents at the shoulders."
+  ]
+ }
+}

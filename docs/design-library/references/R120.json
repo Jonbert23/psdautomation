@@ -1,0 +1,173 @@
+{
+ "id": "R120",
+ "name": "Grey and Black Ink Splash",
+ "analyzed": "2026-12-14",
+ "source": {
+  "upload": "itpl_mxmwn0wu_sdb0if",
+  "uploaded_as": "Design 02",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "camo-organic",
+  "moods": [
+   "dark",
+   "raw",
+   "organic",
+   "bold"
+  ],
+  "summary": "A black and grey ink-splash marble: large ragged grey splash fields over black, layered with see-through hairline scribbles and white flecks, with one big calm grey splash that holds the crest and sponsor."
+ },
+ "composition": {
+  "layout": [
+   "allover-field",
+   "framed-shield"
+  ],
+  "symmetry": "none",
+  "focal_point": "The largest grey splash (about x 0.3 to 0.95, y 0.1 to 0.7), which is flat enough to carry the placeholder crest at y 0.26 and the sponsor mark at y 0.45.",
+  "hierarchy": [
+   "primary: the big calm grey splash and the marks on it",
+   "secondary: smaller grey and dark splashes around the edges",
+   "tertiary: see-through grey hairlines and white flecks"
+  ],
+  "balance": "Even all over, with a little more black down the left and lower right; the calm splash sits a touch right of centre.",
+  "flow": "Swirling, following the splash edges; the hairlines cross them at random angles and stop the eye from settling anywhere but the calm splash.",
+  "negative_space": "The flat interior of the big splash is the only calm area: it is where the logo, sponsor, name and number go.",
+  "zones": {
+   "collar": "Busy marbling and flecks.",
+   "chest": "The calm grey splash with crest and sponsor.",
+   "sides": "Black with scribbled hairlines.",
+   "hem": "Splash fragments, flecks and hairline loops."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#070707",
+    "role": "base",
+    "share": 0.4
+   },
+   {
+    "hex": "#565656",
+    "role": "secondary",
+    "share": 0.34
+   },
+   {
+    "hex": "#232323",
+    "role": "shadow",
+    "share": 0.16
+   },
+   {
+    "hex": "#9b9b9b",
+    "role": "line",
+    "share": 0.06
+   },
+   {
+    "hex": "#b9b9b9",
+    "role": "highlight",
+    "share": 0.04
+   }
+  ],
+  "scheme": "monochrome",
+  "value_structure": "dark-base",
+  "contrast": "Mid grey against black carries the big shapes; the light greys appear only in thin lines, flecks and the marks, so they read sharp against everything.",
+  "gradients": [
+   "No fades: depth comes from the see-through grey lines and the dark #232323 marbling layered between black and grey."
+  ],
+  "distribution": "Black and mid grey in roughly equal large masses; light greys in tiny amounts spread over the whole panel."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "marble",
+   "placement": "Whole panel.",
+   "scale": "bold: splash fields up to 40% of the panel",
+   "treatment": "Three values (#070707, #232323, #565656), flat fills with ragged curved edges.",
+   "purpose": "The organic ground and the source of the calm area."
+  },
+  {
+   "asset": null,
+   "kind": "scratch",
+   "placement": "Whole panel, over the splashes, heaviest at the sides and hem.",
+   "scale": "fine hairlines; about 1,400 outline strokes",
+   "treatment": "Light grey (#9b9b9b) outlines at reduced opacity: straight criss-crossing lines and looping contours.",
+   "purpose": "Adds speed and detail without new colour; see-through so it never covers the marks."
+  },
+  {
+   "asset": null,
+   "kind": "grunge",
+   "placement": "Clustered along splash edges.",
+   "scale": "fine flecks; about 2,900 specks",
+   "treatment": "White and light grey triangles and chips.",
+   "purpose": "Sparkle at the edges that makes the splash look thrown."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Calm grey splash field (not in our library)",
+   "role": "field",
+   "geometry": "One large curvy ragged shape of 100 to 1,000 curve segments, about 30% of the panel.",
+   "placement": "Centre-right, from the collar to just below mid-body.",
+   "transform": "None; the back repeats the art."
+  },
+  {
+   "asset": null,
+   "label": "Placeholder crest and SPONSOR mark (no real brand)",
+   "role": "accent",
+   "geometry": "Angular outlined lettering and a small horned crest, light grey with dark keylines.",
+   "placement": "Centred on the calm splash at y 0.26 and y 0.45.",
+   "transform": "None."
+  }
+ ],
+ "construction": "Black base; dark #232323 marbling; large mid-grey splash fields; see-through light grey hairlines (straight and looping) over everything; white flecks along the splash edges; crest and sponsor marks centred on the biggest splash.",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Stealth monochrome value ladder",
+   "description": "Black, two greys and light grey lines: no hue at all, so the design reads by value only and stays stealthy."
+  },
+  {
+   "category": "composition",
+   "name": "Calm field inside a busy all-over pattern",
+   "description": "One splash is left flat and large enough to hold the marks, so an all-over pattern still has a home for the logo, sponsor, name and number."
+  },
+  {
+   "category": "patterns",
+   "name": "Directional line field",
+   "description": "Fine see-through hairlines laid over the splashes add speed and detail in a colour that is already in the palette."
+  },
+  {
+   "category": "elements",
+   "name": "Outline instead of fill",
+   "description": "The crest and sponsor are light outlines with dark keylines, which keeps them crisp on a busy ground."
+  },
+  {
+   "category": "colors",
+   "name": "Monochrome value-only palette",
+   "description": "Four greys from 3% to 73% lightness; the light end is kept for lines, flecks and marks only."
+  }
+ ],
+ "principles": [
+  "An all-over organic pattern still needs one calm area; make it part of the pattern (the biggest, flattest shape) so it does not look like a box cut out of the design.",
+  "In a monochrome design, keep the lightest value for the smallest things (lines, flecks, marks): it then works like an accent colour.",
+  "See-through line work over solid shapes adds detail without changing the value plan underneath."
+ ],
+ "distinctive": "The library's first ink-splash marble upload: a three-value splash ground with see-through hairline scribbles, whose biggest splash doubles as the sponsor field.",
+ "rebuild": {
+  "quality": "excellent",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file, so colours and shapes are exact. The crest and SPONSOR are placeholders, not a real brand."
+ },
+ "tags": [
+  "upload",
+  "black",
+  "grey",
+  "monochrome",
+  "ink splash",
+  "marble",
+  "scribble",
+  "sponsor field",
+  "organic"
+ ]
+}

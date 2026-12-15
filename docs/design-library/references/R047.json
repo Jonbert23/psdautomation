@@ -1,0 +1,116 @@
+{
+  "id": "R047",
+  "name": "Black hex yoke with grey graffiti and bars",
+  "design": 47,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/064_1030057746037982284.jpg",
+    "comparison": "esport template/rebuilt/047-black-hex-yoke-with-grey-graffiti-and-bars.png",
+    "design_file": "scripts/art/designs_047.py"
+  },
+  "style": {
+    "family": "stripe-classic",
+    "moods": ["bold", "raw", "clean", "heritage"],
+    "summary": "A white body shaped like a house, under a black pointed yoke with large grey gradient hexagon outlines. A wide black centre bar and two thin black stripes run the full height, broken by a gap across the chest. The white is covered in a light grey angular graffiti print."
+  },
+  "composition": {
+    "layout": ["v-yoke", "center-spine", "allover-field"],
+    "symmetry": "near-mirror",
+    "focal_point": "The gap in the black bars across the chest (y 31 to 57), where the three stripes stop and the white graffiti runs straight across.",
+    "hierarchy": [
+      "primary: black centre bar and side stripes, and the black yoke",
+      "secondary: grey gradient hexagon outlines in the yoke",
+      "tertiary: light grey graffiti over the white body"
+    ],
+    "balance": "Symmetric frame, asymmetric texture. The yoke caps the top (its roof edge rises from y 29.5 at the sides to the apex at the collar); the bars split the body into equal halves; the graffiti is spread evenly.",
+    "flow": "The roof edge leads the eye up to the collar apex; the bars carry it straight down; the chest gap stops it at the sponsor area.",
+    "negative_space": "There is no plain area. The chest gap between the bars (x 38 to 62, y 31 to 57) is the designated sponsor area, set by the break in the bars rather than by empty space.",
+    "zones": {
+      "collar": "Black yoke with grey hexagon rings; the bars start at the apex.",
+      "chest": "Bars broken from y 31 to 57; graffiti continues across.",
+      "sides": "Graffiti on white; roof edge meets the side edges at y 29.5.",
+      "hem": "Bars and graffiti run to the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.38 },
+      { "hex": "#cccccc", "role": "texture", "share": 0.4 },
+      { "hex": "#000000", "role": "secondary", "share": 0.18 },
+      { "hex": "#646464", "role": "line", "share": 0.04 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "split-value",
+    "contrast": "Strongest at the black bars and yoke edge on white. The graffiti is low contrast (light grey on white). The hexagon outlines are mid grey on black and change value across the yoke.",
+    "gradients": [
+      "Each hexagon ring shades as a plane from light at the top right to dark at the bottom left, drawn as 4-level grey bands from #323232 to #969696 cut across that direction."
+    ],
+    "distribution": "Black in the top yoke and the three vertical bars; light grey graffiti covering about half of the white body; grey hexagon outlines only in the yoke."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-047g",
+      "kind": "graffiti",
+      "placement": "The whole white body (es-ref-047g shards, es-ref-047w white cuts, es-ref-047i marks).",
+      "scale": "bold: shards and blades up to 30 units; hatch blocks, chevron bands, sawtooth strips and arrows of a few units",
+      "treatment": "Flat #cccccc on white, about 52 percent cover, angles in every direction; white slivers and hatching cut back into the grey.",
+      "purpose": "A street-print surface that fills the body with energy while staying light enough for lettering."
+    },
+    {
+      "asset": "es-ref-047h15",
+      "kind": "hex",
+      "placement": "Inside the black yoke only (es-ref-047h02 to es-ref-047h27).",
+      "scale": "bold: nine rings about 17 units wide, stroke about 1.8 units",
+      "treatment": "Grey outlines with a light-to-dark gradient in each ring, clipped to the yoke.",
+      "purpose": "Gives the yoke a lit, technical surface that contrasts with the flat graffiti."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-047",
+      "label": "Black pointed yoke",
+      "role": "frame",
+      "geometry": "A roof shape with straight edges rising at a slope of 0.64 (about 33 degrees in the reference's pixels) to an apex at the collar.",
+      "placement": "Top of the panel, down to y 29.5 at the side edges.",
+      "transform": "None; drawn whole."
+    },
+    {
+      "asset": "es-ref-047b",
+      "label": "Black centre bar",
+      "role": "hero",
+      "geometry": "A vertical bar about 10.6 units wide, broken between y 31 and 57.",
+      "placement": "Centre, x 44.6 to 55.3, full height.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-047c",
+      "label": "Black side stripes",
+      "role": "line",
+      "geometry": "Thin vertical stripes about 2 units wide, broken at the same height as the bar.",
+      "placement": "x 38.7 to 40.7 and x 59.2 to 61.2.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "White base. Grey graffiti shards (z1), white cuts (z2), grey marks (z3). Black yoke (z5), black centre bar and side stripes (z8), grey hexagon gradient bands (z9) clipped to the yoke.",
+  "techniques": [
+    { "category": "composition", "name": "Broken centre stripes", "description": "A centre bar and side stripes run the full height but break across the chest, so the gap marks the sponsor area." },
+    { "category": "composition", "name": "Pointed roof yoke", "description": "A dark yoke with a straight-edged peak at the collar caps the body like a roof and frames the neckline." },
+    { "category": "patterns", "name": "Light graffiti allover print", "description": "An angular graffiti print in light grey on white covers the body at about half cover, energetic but readable under lettering." },
+    { "category": "patterns", "name": "Gradient-stroke outlines", "description": "Large outline shapes whose stroke shades from light to dark give the dark yoke a lit look." },
+    { "category": "colors", "name": "Monochrome value-only palette", "description": "White, light grey, mid grey and black; hierarchy comes only from value." },
+    { "category": "combinations", "name": "Heritage stripes over street texture", "description": "Classic racing stripes on top of a graffiti print combine heritage order with street energy." }
+  ],
+  "principles": [
+    "A break in continuous stripes defines a calm area even when the ground is textured.",
+    "Keep an allover print light and close in value to its ground so stripes and lettering stay on top.",
+    "A dark yoke with lit outline shapes adds depth to the top without competing with the body.",
+    "Strict geometry (stripes, roof) on top of loose texture keeps a busy design ordered."
+  ],
+  "distinctive": "A sports-heritage stripe set and roof yoke over a street graffiti print, with gradient hexagon rings only in the yoke.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Frame and hexagons fitted (black IoU 0.970, hex stroke 0.956, hex grey within 4.8 levels). The graffiti is our own seeded marks matched to the measured grey, mark sizes, angle spread and coverage, so the marks differ from the reference. The faint grey house outline crossing the black (a mock-up line) is not drawn."
+  },
+  "tags": ["white", "black", "grey", "graffiti", "hexagons", "yoke", "stripes", "centre bar", "monochrome"]
+}

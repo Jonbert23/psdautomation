@@ -1,339 +1,162 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { BarChart3, Bell, LogOut, User } from "lucide-react";
-import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
-import { PlanPicker } from "./PlanPicker";
+import { BarChart3, CreditCard, LogOut, UserRound } from "lucide-react";
 import { api } from "../lib/api";
+import { initials } from "../lib/format";
 import { useLicense, useLicenseStatus } from "../lib/LicenseContext";
 import type { UserProfile } from "@shared/licenseGrant";
 import type { DashboardPayload } from "../vite-env";
-import type { Plan } from "@shared/plans";
+import { Dialog } from "./kit";
 
-type AccountWindow = "upgrade" | "profile" | "usage" | "notifications";
-
-function roleLabel(role: UserProfile["role"]): string {
-  return role === "admin" ? "Administrator" : "Operator";
-}
-
-function formatExpiry(iso: string | null | undefined): string {
-  if (!iso) return "No expiry";
+function expiryText(iso: string | null | undefined): string {
+  if (!iso) return "No end date";
   const date = new Date(iso);
-  return Number.isFinite(date.getTime()) ? `Renew Date ${date.toLocaleDateString()}` : "No expiry";
+  if (!Number.isFinite(date.getTime())) return "No end date";
+  const days = Math.ceil((date.getTime() - Date.now()) / 86400000);
+  if (days < 0) return "Ended";
+  if (days <= 7) return `Ends in ${days} day${days === 1 ? "" : "s"}`;
+  return `Renews ${date.toLocaleDateString()}`;
 }
 
-function isTrialPlan(name: string | null | undefined): boolean {
-  return String(name || "").trim().toLowerCase() === "trial";
-}
-
-export function AccountMenu({ active }: { active: boolean }) {
+export function AccountMenu({ active, onNavigate }: { active: boolean; onNavigate: (to: string) => void }) {
   const license = useLicenseStatus();
-  const { logout, refresh } = useLicense();
+  const { logout } = useLicense();
   const anchorRef = useRef<HTMLButtonElement>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const closeTimer = useRef<number | null>(null);
-  const [cardOpen, setCardOpen] = useState(false);
-  const [place, setPlace] = useState({ left: 88, bottom: 16 });
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [place, setPlace] = useState({ left: 0, bottom: 0 });
   const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [windowKind, setWindowKind] = useState<AccountWindow | null>(null);
-
-  function showCard() {
-    if (closeTimer.current) window.clearTimeout(closeTimer.current);
-    const rect = anchorRef.current?.getBoundingClientRect();
-    if (rect) setPlace({ left: rect.right + 12, bottom: window.innerHeight - rect.bottom });
-    setCardOpen(true);
-  }
-
-  function hideCard() {
-    if (closeTimer.current) window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(() => setCardOpen(false), 200);
-  }
+  const [usageOpen, setUsageOpen] = useState(false);
 
   useEffect(() => {
-    if (!cardOpen) return;
     let cancel = false;
     api()
       .auth.profile()
-      .then((next) => {
-        if (!cancel) setProfile(next);
-      })
+      .then((next) => !cancel && setProfile(next))
       .catch(() => {});
     return () => {
       cancel = true;
     };
-  }, [cardOpen]);
+  }, [open]);
 
   useEffect(() => {
-    if (!windowKind) return;
+    if (!open) return;
+    menuRef.current?.querySelector<HTMLElement>(".menu-item")?.focus();
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setWindowKind(null);
+      if (event.key === "Escape") {
+        setOpen(false);
+        anchorRef.current?.focus();
+      }
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        const items = [...(menuRef.current?.querySelectorAll<HTMLElement>(".menu-item") ?? [])];
+        const index = items.indexOf(document.activeElement as HTMLElement);
+        const next = event.key === "ArrowDown" ? index + 1 : index - 1;
+        items[(next + items.length) % items.length]?.focus();
+        event.preventDefault();
+      }
     }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [windowKind]);
+    function onDown(event: MouseEvent) {
+      const target = event.target as Node;
+      if (!menuRef.current?.contains(target) && !anchorRef.current?.contains(target)) setOpen(false);
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [open]);
 
-  function openWindow(kind: AccountWindow) {
-    setCardOpen(false);
-    setWindowKind(kind);
+  function toggle() {
+    const rect = anchorRef.current?.getBoundingClientRect();
+    if (rect) setPlace({ left: rect.right + 10, bottom: Math.max(12, window.innerHeight - rect.bottom) });
+    setOpen((v) => !v);
   }
 
-  const name = profile?.displayName || "Account";
+  function go(to: string) {
+    setOpen(false);
+    onNavigate(to);
+  }
+
+  const name = profile?.displayName || license.email?.split("@")[0] || "Account";
   const email = profile?.email || license.email || "";
   const planName = profile?.planName || license.planName || "No plan";
-  const expiry = formatExpiry(profile?.expiresAt || license.expiresAt);
-  const trial = isTrialPlan(profile?.planName || license.planName);
+  const expiry = expiryText(profile?.expiresAt || license.expiresAt);
+  const endingSoon = /Ends in|Ended/.test(expiry);
 
   return (
-    <SidebarMenuItem>
-      <SidebarMenuButton
+    <>
+      <button
         ref={anchorRef}
-        isActive={active || cardOpen}
-        aria-label="Account"
-        aria-expanded={cardOpen}
-        className="mx-auto size-11 justify-center gap-0 rounded-lg bg-transparent p-0 shadow-none hover:bg-sidebar-accent data-[active=true]:bg-transparent"
-        onMouseEnter={showCard}
-        onMouseLeave={hideCard}
-        onFocus={showCard}
-        onClick={showCard}
+        type="button"
+        className={`nav-link account-trigger${active || open ? " active" : ""}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Account: ${name}`}
+        onClick={toggle}
       >
-        <User className="!size-[22px]" strokeWidth={1.75} />
-      </SidebarMenuButton>
-      {cardOpen
+        <span className="avatar" aria-hidden="true">
+          {initials(name)}
+        </span>
+        <span className="account-trigger-text">
+          <strong>{name}</strong>
+          <span>{planName}</span>
+        </span>
+      </button>
+      {open
         ? createPortal(
-            <div
-              ref={cardRef}
-              className="account-card"
-              style={{ left: place.left, bottom: place.bottom }}
-              onMouseEnter={showCard}
-              onMouseLeave={hideCard}
-            >
-              <div className="account-card-name">{name}</div>
-              {email ? <div className="account-card-email">{email}</div> : null}
-              {trial ? null : (
-                <>
-                  <div className="account-card-plan">
-                    <span>{planName}</span>
-                    <span>{expiry}</span>
-                  </div>
-                  <button className="account-upgrade" type="button" onClick={() => openWindow("upgrade")}>
-                    Upgrade plan
-                  </button>
-                </>
-              )}
-              <ul className="account-menu-list">
-                <li>
-                  <button type="button" onClick={() => openWindow("profile")}>
-                    <User strokeWidth={1.75} />
-                    View & edit profile
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => openWindow("usage")}>
-                    <BarChart3 strokeWidth={1.75} />
-                    Usage stats
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => openWindow("notifications")}>
-                    <Bell strokeWidth={1.75} />
-                    Notification preferences
-                  </button>
-                </li>
-              </ul>
-              <ul className="account-menu-list account-menu-foot">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCardOpen(false);
-                      void logout();
-                    }}
-                  >
-                    <LogOut strokeWidth={1.75} />
-                    Log out
-                  </button>
-                </li>
-              </ul>
+            <div ref={menuRef} className="popover" role="menu" aria-label="Account" style={{ left: place.left, bottom: place.bottom }}>
+              <div className="popover-head">
+                <strong>{name}</strong>
+                {email ? <span>{email}</span> : null}
+                <div className="plan-line">
+                  <span className="badge plain">{planName}</span>
+                  <span className={endingSoon ? "hint field-error" : "hint"}>{expiry}</span>
+                </div>
+              </div>
+              <button type="button" role="menuitem" className="menu-item" onClick={() => go("/account")}>
+                <UserRound aria-hidden="true" />
+                Account details
+              </button>
+              <button type="button" role="menuitem" className="menu-item" onClick={() => go("/account#billing")}>
+                <CreditCard aria-hidden="true" />
+                Plan and billing
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className="menu-item"
+                onClick={() => {
+                  setOpen(false);
+                  setUsageOpen(true);
+                }}
+              >
+                <BarChart3 aria-hidden="true" />
+                Usage
+              </button>
+              <div className="menu-sep" role="separator" />
+              <button
+                type="button"
+                role="menuitem"
+                className="menu-item"
+                onClick={() => {
+                  setOpen(false);
+                  void logout();
+                }}
+              >
+                <LogOut aria-hidden="true" />
+                Sign out
+              </button>
             </div>,
             document.body,
           )
         : null}
-      {windowKind
-        ? createPortal(
-            <AccountWindow
-              kind={windowKind}
-              onClose={() => setWindowKind(null)}
-              onProfile={setProfile}
-              refresh={refresh}
-            />,
-            document.body,
-          )
-        : null}
-    </SidebarMenuItem>
-  );
-}
-
-function AccountWindow({
-  kind,
-  onClose,
-  onProfile,
-  refresh,
-}: {
-  kind: AccountWindow;
-  onClose: () => void;
-  onProfile: (profile: UserProfile) => void;
-  refresh: () => Promise<unknown>;
-}) {
-  const title =
-    kind === "upgrade"
-      ? "Upgrade plan"
-      : kind === "profile"
-        ? "View & edit profile"
-        : kind === "usage"
-          ? "Usage stats"
-          : "Notification preferences";
-  return (
-    <div className="account-window-backdrop" onMouseDown={onClose}>
-      <div
-        className={`account-window${kind === "upgrade" ? " wide" : ""}`}
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        onMouseDown={(event) => event.stopPropagation()}
-      >
-        <header>
-          <h3>{title}</h3>
-          <button className="btn" type="button" onClick={onClose}>
-            Close
-          </button>
-        </header>
-        <div className="account-window-body">
-          {kind === "upgrade" ? <UpgradePane refresh={refresh} /> : null}
-          {kind === "profile" ? <ProfilePane onProfile={onProfile} /> : null}
-          {kind === "usage" ? <UsagePane /> : null}
-          {kind === "notifications" ? <NotificationsPane /> : null}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function UpgradePane({ refresh }: { refresh: () => Promise<unknown> }) {
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
-  const [currentPlanId, setCurrentPlanId] = useState<string | null>(null);
-
-  useEffect(() => {
-    api()
-      .billing.status()
-      .then((billing) => setCurrentPlanId(billing.subscription?.status === "active" ? billing.subscription.planId : null))
-      .catch(() => {});
-  }, []);
-
-  return (
-    <>
-      {error ? <div className="error-banner">{error}</div> : null}
-      {message ? <div className="ok-banner">{message}</div> : null}
-      <p className="muted">Paying for a plan extends your subscription by 1, 6, or 12 months.</p>
-      <PlanPicker
-        currentPlanId={currentPlanId}
-        onSelect={async (plan: Plan) => {
-          setError("");
-          setMessage("");
-          try {
-            await api().billing.subscribe(plan.id);
-            await refresh();
-            setMessage("Payment window closed. The subscription extends after PayMongo confirms the payment.");
-          } catch (err) {
-            setError(err instanceof Error ? err.message : "Could not start payment.");
-          }
-        }}
-      />
+      {usageOpen ? <UsageDialog onClose={() => setUsageOpen(false)} /> : null}
     </>
   );
 }
 
-function ProfilePane({ onProfile }: { onProfile: (profile: UserProfile) => void }) {
-  const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [displayName, setDisplayName] = useState("");
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    api()
-      .auth.profile()
-      .then((next) => {
-        setProfile(next);
-        setDisplayName(next.displayName);
-        onProfile(next);
-      })
-      .catch((err: Error) => setError(err.message));
-  }, [onProfile]);
-
-  async function onSave(event: FormEvent) {
-    event.preventDefault();
-    setError("");
-    setMessage("");
-    setSaving(true);
-    try {
-      const next = await api().auth.updateProfile({ displayName });
-      setProfile(next);
-      setDisplayName(next.displayName);
-      onProfile(next);
-      setMessage("Profile saved.");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save your profile.");
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  if (!profile && !error) return <p className="muted">Loading profile…</p>;
-  const expiry = profile?.expiresAt ? new Date(profile.expiresAt).toLocaleDateString() : "—";
-
-  return (
-    <>
-      {error ? <div className="error-banner">{error}</div> : null}
-      {message ? <div className="ok-banner">{message}</div> : null}
-      <form className="form-grid" onSubmit={(event) => void onSave(event)}>
-        <div className="field span-2">
-          <label htmlFor="account-display-name">Display name</label>
-          <input
-            id="account-display-name"
-            className="input"
-            value={displayName}
-            onChange={(event) => setDisplayName(event.target.value)}
-            maxLength={80}
-            required
-          />
-        </div>
-        <div className="field">
-          <label>Email</label>
-          <input className="input" value={profile?.email || "—"} readOnly />
-        </div>
-        <div className="field">
-          <label>Account type</label>
-          <input className="input" value={profile ? roleLabel(profile.role) : "—"} readOnly />
-        </div>
-        <div className="field">
-          <label>Plan</label>
-          <input className="input" value={profile?.planName || "—"} readOnly />
-        </div>
-        <div className="field">
-          <label>Expires</label>
-          <input className="input" value={expiry} readOnly />
-        </div>
-        <div className="row-actions span-2">
-          <button className="btn primary" type="submit" disabled={saving || !profile}>
-            {saving ? "Saving…" : "Save profile"}
-          </button>
-        </div>
-      </form>
-    </>
-  );
-}
-
-function UsagePane() {
+function UsageDialog({ onClose }: { onClose: () => void }) {
   const [stats, setStats] = useState<DashboardPayload | null>(null);
   const [error, setError] = useState("");
 
@@ -344,87 +167,37 @@ function UsagePane() {
       .catch((err: Error) => setError(err.message));
   }, []);
 
-  if (error) return <div className="error-banner">{error}</div>;
-  if (!stats) return <p className="muted">Loading usage…</p>;
-
-  const rows = [
-    ["Active profiles", stats.profileCount],
-    ["Pending orders", stats.pendingOrders],
-    ["Completed jobs", stats.completedJobs],
-    ["Failed jobs", stats.failedJobs],
-  ] as const;
-
-  return (
-    <ul className="account-stats">
-      {rows.map(([label, value]) => (
-        <li key={label}>
-          <span>{label}</span>
-          <strong>{value}</strong>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function NotificationsPane() {
-  const [jobFinished, setJobFinished] = useState(false);
-  const [licenseExpiry, setLicenseExpiry] = useState(false);
-  const [error, setError] = useState("");
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    api()
-      .settings.get()
-      .then((settings) => {
-        setJobFinished(settings.notifyOnJobFinished);
-        setLicenseExpiry(settings.notifyOnLicenseExpiry);
-        setReady(true);
-      })
-      .catch((err: Error) => setError(err.message));
-  }, []);
-
-  async function save(next: { notifyOnJobFinished?: boolean; notifyOnLicenseExpiry?: boolean }) {
-    setError("");
-    try {
-      const saved = await api().settings.update(next);
-      setJobFinished(saved.notifyOnJobFinished);
-      setLicenseExpiry(saved.notifyOnLicenseExpiry);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save notification preferences.");
-    }
-  }
-
-  if (error && !ready) return <div className="error-banner">{error}</div>;
+  const rows: [string, number][] = stats
+    ? [
+        ["Layouts", stats.profileCount],
+        ["Orders waiting", stats.pendingOrders],
+        ["Runs finished", stats.completedJobs],
+        ["Runs failed", stats.failedJobs],
+      ]
+    : [];
 
   return (
-    <>
-      {error ? <div className="error-banner">{error}</div> : null}
-      <label className="account-toggle">
-        <input
-          type="checkbox"
-          checked={jobFinished}
-          disabled={!ready}
-          onChange={(event) => {
-            const checked = event.target.checked;
-            setJobFinished(checked);
-            void save({ notifyOnJobFinished: checked });
-          }}
-        />
-        <span>Notify when an automation job finishes or fails</span>
-      </label>
-      <label className="account-toggle">
-        <input
-          type="checkbox"
-          checked={licenseExpiry}
-          disabled={!ready}
-          onChange={(event) => {
-            const checked = event.target.checked;
-            setLicenseExpiry(checked);
-            void save({ notifyOnLicenseExpiry: checked });
-          }}
-        />
-        <span>Notify when the license expires within 7 days</span>
-      </label>
-    </>
+    <Dialog
+      title="Usage on this PC"
+      onClose={onClose}
+      footer={
+        <button type="button" className="btn" onClick={onClose}>
+          Close
+        </button>
+      }
+    >
+      {error ? <p className="field-error">{error}</p> : null}
+      {!stats && !error ? <p>Loading…</p> : null}
+      {stats ? (
+        <ul className="account-stats">
+          {rows.map(([label, value]) => (
+            <li key={label}>
+              <span>{label}</span>
+              <strong className="num">{value}</strong>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </Dialog>
   );
 }

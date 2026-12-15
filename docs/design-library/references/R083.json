@@ -1,0 +1,183 @@
+{
+  "id": "R083",
+  "name": "Black yoke with red racing blades",
+  "design": 83,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/129_1111615120553537204.jpg",
+    "comparison": "esport template/rebuilt/083-black-yoke-with-red-racing-blades.png",
+    "design_file": "scripts/art/designs_083.py"
+  },
+  "style": {
+    "family": "tech-hud",
+    "moods": [
+      "fast",
+      "technical",
+      "clean",
+      "bold"
+    ],
+    "summary": "A white jersey with a black yoke over the top third, a red racing blade and chamfered bars along the yoke edge, and black stepped circuit columns down both sides with red crossing bands, white dot rows and light grey shadow copies. Motorsport livery meets an interface frame."
+  },
+  "composition": {
+    "layout": [
+      "v-yoke",
+      "side-frames"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The red blade and bars along the yoke's lower edge at about y 40 to 55. They are the strongest colour and run the full width just under the black.",
+    "hierarchy": [
+      "primary: black yoke with the red racing blade and chamfered bars on its edge",
+      "secondary: black stepped circuit columns down both sides with red crossing bands",
+      "tertiary: grey shadow bars and frames, white dot rows inside the columns"
+    ],
+    "balance": "Top-heavy and framed. The black yoke fills the top 37 % at the centre (down to y 37) and steps lower toward the sides; thin black columns carry the weight down both sides to needle ends near the hem.",
+    "flow": "Across the yoke edge, then down the side columns. Every edge snaps to a small set of angles (0, 90, 45, 42.5, 37, 53.5 deg), so the eye moves in stepped, PCB-like runs that end in needles pointing to the lower centre.",
+    "negative_space": "A large white rectangle-like field from y 55 to the hem between the side columns, about x 20 to 80, is the calm area for the number. The black yoke above is the calm area for a sponsor logo.",
+    "zones": {
+      "collar": "Solid black yoke; flat bottom at y 37 at the centre, 45 deg step, then a 53.5 deg diagonal to each side edge.",
+      "chest": "Red blade with a needle tip, a chamfered red bar and a centre bar under the yoke; grey shadow copies 7 units lower.",
+      "sides": "Black circuit columns with 45 and 42.5 deg steps, two red crossing needles, rows of 28 small white squares.",
+      "hem": "White centre; the lower column ends in a needle near (28, 121)."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "base",
+        "share": 0.52
+      },
+      {
+        "hex": "#020101",
+        "role": "secondary",
+        "share": 0.3
+      },
+      {
+        "hex": "#f0090a",
+        "role": "accent",
+        "share": 0.09
+      },
+      {
+        "hex": "#e2e2e2",
+        "role": "shadow",
+        "share": 0.09
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "split-value",
+    "contrast": "Strongest where red and black meet white at the yoke edge. The grey shadow copies are the weakest contrast and only add depth.",
+    "gradients": [
+      "None. Depth comes from flat grey shadow copies offset below the red shapes."
+    ],
+    "distribution": "Black at the top and in thin side columns; red as one band along the yoke edge and short needles at the sides; grey as offset shadows; white in the open centre."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-083c",
+      "kind": "dot",
+      "placement": "Two rows inside the black side columns.",
+      "scale": "fine, squares 2.1 px at a 4.06 px pitch, 28 per row",
+      "treatment": "White squares on black.",
+      "purpose": "Reads as LEDs or perforations and gives the columns their circuit character."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-083",
+      "label": "Black yoke",
+      "role": "field",
+      "geometry": "Flat bottom at the centre, a 45 deg step and a 53.5 deg diagonal to the side.",
+      "placement": "Top 31 % of the panel.",
+      "transform": "Left half, mirrored."
+    },
+    {
+      "asset": "es-ref-083d",
+      "label": "Red blade and bars",
+      "role": "hero",
+      "geometry": "Blade with a 53.5 deg top and 45 deg bottom meeting at a needle tip; a bar with a 123.4 deg chamfer; a centre bar.",
+      "placement": "Along the yoke's lower edge, y 24 to 55.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-083b",
+      "label": "Black circuit columns",
+      "role": "frame",
+      "geometry": "Two thin columns with 45 and 42.5 deg steps, the lower one ending in a needle.",
+      "placement": "Sides, y 35 to 122, outer 28 % of each side.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-083e",
+      "label": "Red crossing bands",
+      "role": "accent",
+      "geometry": "Two narrow bands with needle ends at slopes 0.75 and 0.92, crossing each other.",
+      "placement": "Inside the side columns, y 46 to 108.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-083f",
+      "label": "Grey shadow bars and frames",
+      "role": "support",
+      "geometry": "A copy of the blade and bar 35 px (7 units) lower; frame pieces at the crossing.",
+      "placement": "Under the red blade and around the side crossing.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Bottom to top: white base; grey shadow bars and frames; black yoke and circuit columns; red blade, bars and crossing bands; white dot rows on top. Everything is a left half mirrored about the centre.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "A black yoke above and thin columns down both sides leave a large white centre for the number."
+    },
+    {
+      "category": "elements",
+      "name": "Offset drop shadow",
+      "description": "A light grey copy of the red blade is set 7 units lower, giving a flat shape a printed drop shadow and a second line."
+    },
+    {
+      "category": "elements",
+      "name": "Stepped circuit columns",
+      "description": "Thin black columns run down the sides with 45 deg jogs and needle ends, like PCB traces."
+    },
+    {
+      "category": "unique",
+      "name": "Snapped angle set",
+      "description": "Every edge uses one of seven angles, so all shapes share slopes and the design reads as engineered."
+    },
+    {
+      "category": "patterns",
+      "name": "LED dot rows",
+      "description": "Rows of tiny white squares inside dark columns read as lights or perforations and add tech detail at a fine scale."
+    },
+    {
+      "category": "colors",
+      "name": "Red-white on black triad",
+      "description": "White ground, black frame and one saturated red; red sits only on the boundary between black and white."
+    }
+  ],
+  "principles": [
+    "Restrict every edge to a few shared angles; shapes that share slopes read as one system.",
+    "Place the accent colour on the boundary between the dark and light fields, where it reads against both.",
+    "A light grey offset copy of a shape adds depth and rhythm without a new colour.",
+    "Thin side frames with needle ends hold a large calm centre without crowding it."
+  ],
+  "distinctive": "A racing-livery yoke combined with circuit-board side columns. The light grey shadow copies make the flat shapes look layered, and the white dot rows add a fine HUD detail.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Near-identical. Polygon sides are least-squares fits snapped to the measured angle set (residuals under 0.25 px on the crossing bands). The black yoke is continued under the mock lettering."
+  },
+  "tags": [
+    "white",
+    "black",
+    "red",
+    "grey",
+    "yoke",
+    "racing",
+    "circuit",
+    "HUD",
+    "dots",
+    "shadow"
+  ]
+}

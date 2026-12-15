@@ -1,0 +1,81 @@
+{
+  "id": "R063",
+  "name": "Black with yellow claws and halftone",
+  "design": 63,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/093_920212136346220974.jpg",
+    "comparison": "esport template/rebuilt/063-black-with-yellow-claws-and-halftone.png",
+    "design_file": "scripts/art/designs_063.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "bold", "dark", "fast"],
+    "summary": "A black body with rounded yellow shoulder blocks, a double yellow line falling from the collar, and long thin yellow claws hanging down both sides of the chest. A grey halftone fades out from the collar to mid chest."
+  },
+  "composition": {
+    "layout": ["collar-drop", "side-frames", "v-yoke"],
+    "symmetry": "mirror",
+    "focal_point": "The cluster where the double collar lines meet the claws (x 10 to 25, y 10 to 45), the densest yellow on each side.",
+    "hierarchy": [
+      "primary: long yellow claws, sharp needle tips pointing down, x 5 to 40 per side, y 10 to 95",
+      "secondary: rounded yellow shoulder blocks at the top corners and lower side blocks (y 90 to 125)",
+      "tertiary: grey halftone dots fading out down the chest, gone by y 64"
+    ],
+    "balance": "Top-heavy and framed: yellow mass at the shoulders and claws hanging from them; the lower centre is black.",
+    "flow": "From the shoulders the claws and collar lines run down and slightly inward, pulling the eye down to the needle tips; the halftone fades in the same direction.",
+    "negative_space": "The centre strip (x 35 to 65) from y 30 to 125 is plain black, and the halftone above it is low contrast; a number sits well there.",
+    "zones": {
+      "collar": "Double yellow collar line forming a V; halftone dots at their largest.",
+      "chest": "Halftone fading out; claw clusters at each side.",
+      "sides": "Long claws, lower yellow side blocks.",
+      "hem": "Black centre, yellow side blocks reaching the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#000000", "role": "base", "share": 0.68 },
+      { "hex": "#fff000", "role": "accent", "share": 0.27 },
+      { "hex": "#5f5f5f", "role": "texture", "share": 0.05 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Highest at yellow on black everywhere. The grey halftone is a soft middle value that never touches the hero contrast.",
+    "gradients": ["Halftone fade: a staggered grid (pitch 3.2 units) of round grey dots whose diameter falls linearly row by row (d = 10.76 - 0.5 j px) until they vanish at y 64."],
+    "distribution": "Yellow at the shoulders, collar lines, claws and lower sides; halftone over the upper half; black everywhere else."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-063b",
+      "kind": "halftone",
+      "placement": "Upper half, from the collar to y 64, under the yellow.",
+      "scale": "medium: 3.2 unit pitch, dots up to 2.35 units",
+      "treatment": "Grey #5f5f5f dots on a staggered lattice, size shrinking linearly downward to nothing.",
+      "purpose": "Gives the upper chest texture and an upward glow that fades into plain black."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-063", "label": "Yellow shoulder blocks, collar lines and claws", "role": "hero", "geometry": "38 straight sides and 18 gentle curves: rounded shoulder blocks, a double collar line, long tapering claws with needle tips, lower side blocks with curved edges.", "placement": "Per side x 0 to 44, full height.", "transform": "Mirrored about x 50." }
+  ],
+  "construction": "Bottom to top: black base; grey halftone fading down; one yellow layer of shoulder blocks, collar lines, claws and lower side blocks.",
+  "techniques": [
+    { "category": "elements", "name": "Hanging claw cluster", "description": "Long thin claws hang from the shoulders with needle tips pointing down, reading as speed and aggression." },
+    { "category": "patterns", "name": "Collar-falling halftone fade", "description": "Halftone dots shrink row by row from the collar until they vanish at mid chest." },
+    { "category": "composition", "name": "Framed calm chest", "description": "Claws and side blocks frame a plain black centre strip." },
+    { "category": "colors", "name": "High-contrast two-tone", "description": "Yellow on black with only a mid grey texture keeps maximum contrast on the hero shapes." },
+    { "category": "styles", "name": "Two-colour flat cut", "description": "The hero is one flat colour with no internal shading; the cut shapes carry everything." }
+  ],
+  "principles": [
+    "A texture that fades out before the number zone adds interest without hurting legibility.",
+    "Needle-tipped shapes pointing down make a kit feel lean and fast.",
+    "Keep the texture in a neutral mid value so it never competes with a bright accent.",
+    "Rounded masses at the shoulders balance thin sharp claws, so the frame does not feel brittle."
+  ],
+  "distinctive": "Long, thin claws that hang from rounded shoulder blocks, combined with a halftone that fades out from the collar, all in pure yellow on black.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Near-identical (yellow IoU 0.916, black 0.963). Halftone lattice and dot sizes are measured and drawn dot for dot. Blunted corners shorter than 1 unit were sharpened."
+  },
+  "tags": ["yellow", "black", "grey", "claws", "halftone", "collar", "two-tone"]
+}

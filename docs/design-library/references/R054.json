@@ -1,0 +1,87 @@
+{
+  "id": "R054",
+  "name": "Engraved peach acanthus on black",
+  "design": 54,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/075_873979871430637034.jpg",
+    "comparison": "esport template/rebuilt/054-engraved-peach-acanthus-on-black.png",
+    "design_file": "scripts/art/designs_054.py"
+  },
+  "style": {
+    "family": "ornamental",
+    "moods": ["elegant", "dark", "heritage", "premium"],
+    "summary": "A black body with a large engraved acanthus scroll in peach rising from the hem over the lower half, white feathered plumes hanging from both top corners, and dark-grey Polynesian tribal bands behind them in the upper centre. It reads like a tattoo or engraved metal plate."
+  },
+  "composition": {
+    "layout": ["hem-rise", "collar-drop"],
+    "symmetry": "asymmetric",
+    "focal_point": "The large peach acanthus scrolls and the seven-petal flower in the lower half (x 25 to 50, y 75 to 100), the brightest warm mass with the densest detail.",
+    "hierarchy": [
+      "primary: peach acanthus field over the lower half (y 47 to 125), about 18 percent of the panel",
+      "secondary: white feathered plumes in both top corners (x 0 to 25 each side, y 0 to 47)",
+      "tertiary: dark-grey tribal arch in the upper centre (x 20 to 80, y 0 to 38) and side swoops (y 40 to 80)"
+    ],
+    "balance": "Bottom-heavy. The warm, detailed acanthus fills the lower half; the top is framed by two light plumes with a quiet dark centre between them.",
+    "flow": "The eye rises with the C-scroll stems from the hem, curls round their spiral ends, then is carried up the sides to the plumes, which point back down into the centre.",
+    "negative_space": "The upper chest between the plumes (x 25 to 75, y 15 to 45) is black with only the low-contrast tribal bands; it holds a name or wordmark.",
+    "zones": {
+      "collar": "Tribal arch top centre; plume roots at both top corners.",
+      "chest": "Black with grey tribal bands; plume tips at the sides.",
+      "sides": "Tribal swoops; plumes above, acanthus edges below.",
+      "hem": "Dense acanthus scrolls, leaves and flowers."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#030303", "role": "base", "share": 0.6 },
+      { "hex": "#f4cea5", "role": "accent", "share": 0.18 },
+      { "hex": "#363636", "role": "texture", "share": 0.12 },
+      { "hex": "#f8f8f8", "role": "secondary", "share": 0.07 },
+      { "hex": "#696969", "role": "shadow", "share": 0.03 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the white plumes and peach leaves against black. Weakest at the tribal grey #363636 on the base, which reads as a background watermark.",
+    "gradients": ["None. Depth comes from black engraving lines inside the leaves (hatching on each leaf's shaded side) and a grey drop shadow offset (0.7, 1.8) units down-right."],
+    "distribution": "Peach only in the lower half; white only in the top corners; tribal grey across the upper centre and down the sides."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-054t",
+      "kind": "ornament",
+      "placement": "Upper centre arch (x 20 to 80, y 0 to 38) and side swoops (y 40 to 80).",
+      "scale": "bold bands, lines 0.46 units",
+      "treatment": "Flat #363636 on black: solid bands, U band with koru, shark-teeth rows, pillars under the arch.",
+      "purpose": "A low-contrast background ornament that fills the dark chest without competing with the hero motifs."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-054", "label": "Peach acanthus field", "role": "hero", "geometry": "C-scroll stems ending in spirals, serrated leaves on the outer side of each bend, small curl leaves inside, seven-petal flowers; strokes median 0.92 units.", "placement": "Lower half, y 44 to 125, full width.", "transform": "None; asymmetric." },
+    { "asset": "es-ref-054k", "label": "Acanthus outline and engraving", "role": "line", "geometry": "0.5-unit black outline cut round every shape; black hatching lines 0.46 units on the shaded side of each leaf.", "placement": "Over the acanthus.", "transform": "None." },
+    { "asset": "es-ref-054s", "label": "Acanthus drop shadow", "role": "support", "geometry": "Copy of the acanthus silhouette.", "placement": "Offset (0.7, 1.8) units down-right under the field.", "transform": "None." },
+    { "asset": "es-ref-054w", "label": "White feathered plumes (with es-ref-054v outline)", "role": "support", "geometry": "Curling feather strands 0.46 to 0.92 units wide, hanging from the top edge.", "placement": "Top corners, x 0 to 44, y 0 to 50.", "transform": "Mirrored about x 50." },
+    { "asset": "es-ref-054t", "label": "Tribal bands", "role": "texture", "geometry": "Polynesian arches, bands and teeth rows.", "placement": "Upper centre and sides.", "transform": "Mirrored." }
+  ],
+  "construction": "Bottom to top: black base; tribal bands in dark grey; acanthus drop shadow; black outline layer; peach acanthus with its engraving hatching; plume outline; white plumes.",
+  "techniques": [
+    { "category": "styles", "name": "Engraved ornament", "description": "Flat-colour leaves with black hatching on their shaded side imitate metal engraving or tattoo line work, giving depth without gradients." },
+    { "category": "composition", "name": "Hem-rising hero with corner drops", "description": "A large motif rises from the hem while smaller motifs hang from the top corners, leaving a dark calm chest between them." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "Tribal bands only a few values above black fill the background with ornament that never fights the hero." },
+    { "category": "elements", "name": "Offset drop shadow", "description": "A grey copy of the motif offset down-right lifts it off the black base." },
+    { "category": "colors", "name": "Warm accent on neutral dark", "description": "One warm, desaturated accent (peach) on black with white as the only other light tone reads premium rather than loud." }
+  ],
+  "principles": [
+    "Line hatching on one side of each shape gives flat vector ornament a sense of light and volume.",
+    "A dark background ornament at low contrast fills space while keeping the calm area usable for type.",
+    "Split the light values by zone: one light tone for the top motif and another for the bottom motif keeps them from merging.",
+    "A soft, desaturated accent on black reads more refined than a saturated one."
+  ],
+  "distinctive": "The only engraved, tattoo-style ornament design in this range: hand-drawn acanthus scrolls in peach with no geometric or esports shapes at all.",
+  "rebuild": {
+    "quality": "weak",
+    "own_texture": true,
+    "known_differences": "All ornament is generated (seeded) to the reference's measured coverage, line widths and colours, not traced. The rebuild's acanthus is a dense pile of small leaves and flowers; the reference has fewer, larger C-scroll fronds with clear spirals and open black gaps. The rebuild's plumes are straight, fringe-like strands; the reference's are curled feather scrolls. The rebuild's tribal arch is a circular mandala-like form, while the reference uses taller Polynesian bands that run down to the sides."
+  },
+  "tags": ["black", "peach", "white", "acanthus", "engraving", "ornament", "tribal", "tattoo", "floral"]
+}

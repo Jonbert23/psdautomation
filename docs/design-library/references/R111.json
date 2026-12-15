@@ -1,0 +1,115 @@
+{
+  "id": "R111",
+  "name": "Sky-blue stripes with fading grunge wash",
+  "design": 111,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/179_884675920577898842.jpg",
+    "comparison": "esport template/rebuilt/111-sky-blue-stripes-with-fading-grunge-wash.png",
+    "design_file": "scripts/art/designs_111.py"
+  },
+  "style": {
+    "family": "stripe-classic",
+    "moods": ["heritage", "raw", "bright", "clean"],
+    "summary": "Classic white jersey with five evenly spaced sky-blue vertical stripes. A blue wash fills the white stripes at the top and fades out down the body under white peeling grunge, while light grunge marks grow on the blue stripes toward the hem, so the top reads blue and the bottom reads distressed."
+  },
+  "composition": {
+    "layout": ["allover-field"],
+    "symmetry": "near-mirror",
+    "focal_point": "The crisp stripe edges in the middle of the body (y 45 to 75), where the wash has faded and the stripes read cleanly blue and white.",
+    "hierarchy": [
+      "primary: five sky-blue #019fe8 vertical stripes",
+      "secondary: blue wash over the white stripes, fading down",
+      "tertiary: white peeling grunge at the top and light grunge on the blue stripes at the hem"
+    ],
+    "balance": "Even field. The stripes give a regular vertical rhythm; the wash weights the top and the grunge weights the bottom, so value and texture trade places down the body.",
+    "flow": "Vertical, down the stripes. The wash fade and the growing grunge both read as a slow change from top to bottom.",
+    "negative_space": "The middle band, about y 45 to 80, is the cleanest: white stripes nearly plain and blue stripes only lightly marked. A number would sit across stripes, as on classic striped shirts.",
+    "zones": {
+      "collar": "Blue wash at 87 % in the white stripes, broken by white peeling grunge.",
+      "chest": "Wash fading; grunge in the white stripes thinning.",
+      "sides": "Stripes continue to the side edges; a white stripe at each edge.",
+      "hem": "White stripes plain; blue stripes heavily marked with light grunge chips and blobs."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.4 },
+      { "hex": "#019fe8", "role": "accent", "share": 0.4 },
+      { "hex": "#dff3fc", "role": "texture", "share": 0.2 }
+    ],
+    "scheme": "two-tone",
+    "value_structure": "light-base",
+    "contrast": "Blue stripe against plain white in the middle is the cleanest, strongest contrast. At the top the wash lowers it; at the hem the light grunge on the blue lowers it.",
+    "gradients": [
+      "Wash in the white stripes: stripe blue at 0.874 opacity to y 14.6, then linear down to 0.07 at y 77, then none; 18 nested rectangles.",
+      "Light grunge on the blue stripes: white marks at opacity 0 at y 40.7 rising linearly to 0.874 at y 88.5 and holding to the hem; each mark takes its band's opacity."
+    ],
+    "distribution": "Blue and white alternate in equal widths. The wash makes the top mostly blue; the grunge makes the bottom of the blue stripes pale."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-111",
+      "kind": "stripe",
+      "placement": "Five vertical stripes centred at 50 + 18.73 k units, k = -2 to 2.",
+      "scale": "bold; stripes 9.35 units wide, period 18.73 units (exactly half blue)",
+      "treatment": "Flat sky blue, straight edges.",
+      "purpose": "The classic heritage base of the design."
+    },
+    {
+      "asset": "es-ref-111g",
+      "kind": "grunge",
+      "placement": "White stripes, top 62 % of the panel, over the blue wash.",
+      "scale": "medium; angular chips 0.5 to 3 units",
+      "treatment": "White peeling-paint marks over the wash es-ref-111w00 and its steps; coverage 0.45 at the very top, 0.2 below, 0.35 to 0.4 in the middle.",
+      "purpose": "Breaks the wash so the top looks worn rather than flatly tinted."
+    },
+    {
+      "asset": "es-ref-111l00",
+      "kind": "grunge",
+      "placement": "Blue stripes, from y 41 to the hem.",
+      "scale": "medium to bold; chips growing to blobs of about 7 units near the hem",
+      "treatment": "White marks at rising opacity in 13 bands (es-ref-111l00 and its steps), coverage 0.38 rising to 0.72.",
+      "purpose": "Distresses the lower stripes and balances the blue top."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-111",
+      "label": "Sky-blue vertical stripes",
+      "role": "field",
+      "geometry": "Five straight vertical bands, 9.35 units wide.",
+      "placement": "x 8 to 92, full height.",
+      "transform": "Symmetric about x 50."
+    },
+    {
+      "asset": "es-ref-111w00",
+      "label": "Blue wash steps in the white stripes",
+      "role": "field",
+      "geometry": "18 nested rectangles stacking to the measured opacity curve.",
+      "placement": "Top 62 % of the panel.",
+      "transform": "None."
+    }
+  ],
+  "construction": "White base; blue wash steps (z1); white peeling grunge (z2); blue stripes (z10); light grunge steps on the stripes (z11 and up).",
+  "techniques": [
+    { "category": "styles", "name": "Distressed heritage stripes", "description": "Classic vertical stripes are worn with grunge, giving a heritage base a raw, modern finish." },
+    { "category": "colors", "name": "Crossing fades", "description": "Two fades run in opposite directions (wash fading down in one colour, marks growing down in the other), so the panel changes character from top to bottom." },
+    { "category": "patterns", "name": "Grunge growing toward the hem", "description": "Distress marks become larger and denser toward the hem, keeping the chest cleaner." },
+    { "category": "composition", "name": "Clean middle band", "description": "Texture is held to the top and bottom, leaving the clearest contrast at mid-body where the number sits." },
+    { "category": "patterns", "name": "Tinted wash under grunge", "description": "A translucent tint of the stripe colour sits under white grunge, so the marks read as peeling paint over a coloured ground." }
+  ],
+  "principles": [
+    "Distress classic stripes at the ends, not the middle, so the core stripe pattern stays legible.",
+    "Two fades running in opposite directions turn a static pattern into a top-to-bottom story.",
+    "Let grunge grow in size as well as density toward the hem; small marks near the chest stay quiet.",
+    "Stripes at exactly half duty (equal blue and white) give the steadiest rhythm."
+  ],
+  "distinctive": "The only stripe-based design here: no blades or panels, just five stripes changed by two opposing fades and two grunge layers.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Stripe edges and both opacity curves are measured. The grunge is our own seeded noise field calibrated to the measured coverage per band; the reference's top grunge is finer and more fibrous, like splatter and scratches, while ours is chunkier angular chips. The wash shows as faint bands only at high zoom. The lettering is not drawn."
+  },
+  "tags": ["sky blue", "white", "stripes", "vertical", "grunge", "wash", "heritage", "distressed"]
+}

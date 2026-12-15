@@ -6,6 +6,9 @@ import { defaultSettings, emptyDatabase, emptyProfile } from "../shared/defaults
 import { normalizeOrder } from "../shared/orders";
 import { createId, nowIso } from "../shared/ids";
 import { validateProfile, validateSchemaVersion } from "../shared/validation";
+import type { Design } from "../shared/design";
+import type { DesignTemplate } from "../shared/designTemplates";
+import { emptyTemplateEdits, type TemplateEdits } from "../shared/templateAdmin";
 
 const DB_NAME = "workspace.json";
 
@@ -113,6 +116,30 @@ export class WorkspaceStore {
     return category;
   }
 
+  renameCategory(id: string, name: string) {
+    const trimmed = name.trim();
+    if (!trimmed) throw new Error("Category name is required.");
+    const category = this.data.categories.find((c) => c.id === id);
+    if (!category) throw new Error("Category not found.");
+    const clash = this.data.categories.some((c) => c.id !== id && c.name.toLowerCase() === trimmed.toLowerCase());
+    if (clash) throw new Error("A category with that name already exists.");
+    category.name = trimmed;
+    this.log("category", `Renamed category to "${trimmed}"`, id);
+    this.persist();
+    return category;
+  }
+
+  /** Only categories that no layout uses can be deleted. */
+  deleteCategory(id: string) {
+    const category = this.data.categories.find((c) => c.id === id);
+    if (!category) throw new Error("Category not found.");
+    const used = this.data.profiles.some((p) => p.categoryId === id || (p.categoryIds ?? []).includes(id));
+    if (used) throw new Error(`"${category.name}" is used by a layout. Move those layouts to another category first.`);
+    this.data.categories = this.data.categories.filter((c) => c.id !== id);
+    this.log("category", `Deleted category "${category.name}"`, id);
+    this.persist();
+  }
+
   listProfiles() {
     return this.data.profiles;
   }
@@ -218,6 +245,94 @@ export class WorkspaceStore {
     this.data.orders = this.data.orders.filter((o) => o.id !== id);
     this.log("order", `Deleted order "${order.name || id}"`, id);
     this.persist();
+  }
+
+  listDesigns(): Design[] {
+    return this.data.designs ?? [];
+  }
+
+  getDesign(id: string): Design | null {
+    return this.listDesigns().find((d) => d.id === id) ?? null;
+  }
+
+  saveDesign(input: Design): Design {
+    if (!this.getProfile(input.profileId)) throw new Error("This design's layout no longer exists.");
+    const existing = this.getDesign(input.id);
+    const design: Design = {
+      ...input,
+      name: input.name.trim() || "Untitled design",
+      createdAt: existing?.createdAt ?? input.createdAt ?? nowIso(),
+      updatedAt: nowIso(),
+    };
+    const list = this.listDesigns();
+    if (existing) {
+      this.data.designs = list.map((d) => (d.id === design.id ? design : d));
+    } else {
+      this.data.designs = [design, ...list];
+      this.log("design", `Created design "${design.name}"`, design.id);
+    }
+    this.persist();
+    return design;
+  }
+
+  deleteDesign(id: string) {
+    const design = this.getDesign(id);
+    if (!design) throw new Error("Design not found.");
+    const usedBy = this.data.orders.filter((o) => o.designId === id);
+    if (usedBy.length) {
+      const names = usedBy.slice(0, 3).map((o) => `"${o.name || "Untitled order"}"`).join(", ");
+      throw new Error(`This design is used by ${usedBy.length === 1 ? "the order" : "orders"} ${names}. Pick another design on ${usedBy.length === 1 ? "it" : "them"} first.`);
+    }
+    this.data.designs = this.listDesigns().filter((d) => d.id !== id);
+    this.log("design", `Deleted design "${design.name}"`, id);
+    this.persist();
+  }
+
+  /* ---------- admin edits to the design templates ---------- */
+
+  getTemplateEdits(): TemplateEdits {
+    const e = this.data.templateEdits ?? emptyTemplateEdits();
+    return { saved: { ...e.saved }, deleted: [...e.deleted] };
+  }
+
+  saveTemplate(template: DesignTemplate): TemplateEdits {
+    if (!template?.id || !template.name?.trim()) throw new Error("A template needs a name.");
+    const e = this.getTemplateEdits();
+    e.saved[template.id] = { ...template, name: template.name.trim() };
+    e.deleted = e.deleted.filter((id) => id !== template.id);
+    this.data.templateEdits = e;
+    this.log("design", `Saved template "${template.name.trim()}"`, template.id);
+    this.persist();
+    return this.getTemplateEdits();
+  }
+
+  deleteTemplate(id: string, name: string): TemplateEdits {
+    const e = this.getTemplateEdits();
+    if (!e.deleted.includes(id)) e.deleted.push(id);
+    this.data.templateEdits = e;
+    this.log("design", `Deleted template "${name || id}"`, id);
+    this.persist();
+    return this.getTemplateEdits();
+  }
+
+  /** Bring deleted templates back (all of them without ids). Their last saved edit, if any, comes back too. */
+  restoreTemplates(ids?: string[]): TemplateEdits {
+    const e = this.getTemplateEdits();
+    e.deleted = ids ? e.deleted.filter((id) => !ids.includes(id)) : [];
+    this.data.templateEdits = e;
+    this.log("design", ids ? `Restored ${ids.length} template${ids.length === 1 ? "" : "s"}` : "Restored all deleted templates");
+    this.persist();
+    return this.getTemplateEdits();
+  }
+
+  /** Drop the admin's edit of a template, going back to the built-in one. */
+  resetTemplate(id: string): TemplateEdits {
+    const e = this.getTemplateEdits();
+    delete e.saved[id];
+    this.data.templateEdits = e;
+    this.log("design", "Reset a template to its original", id);
+    this.persist();
+    return this.getTemplateEdits();
   }
 
   listJobs() {

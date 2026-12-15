@@ -1,0 +1,138 @@
+{
+  "id": "R105",
+  "name": "Blue fangs over black waves and loops",
+  "design": 105,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/170_649644315046977796.jpg",
+    "comparison": "esport template/rebuilt/105-blue-fangs-over-black-waves-and-loops.png",
+    "design_file": "scripts/art/designs_105.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "dark", "bold", "playful"],
+    "summary": "A blue yoke with downward fangs and upward needles sits on a black body of fine wave lines. Below, a blue gradient rises from the hem between two black mounds, flanked by interlocking blue loops and grey crescents, with a grey zigzag across the chest. Read together, the parts suggest a creature's face."
+  },
+  "composition": {
+    "layout": ["v-yoke", "collar-drop", "hem-rise", "side-frames"],
+    "symmetry": "mirror",
+    "focal_point": "The blue yoke and its fang tips at y 28 to 34 across the shoulders; the brightest, largest blue area against black.",
+    "hierarchy": [
+      "primary: blue #0f99f2 fanged yoke at the top",
+      "secondary: blue gradient shield rising from the hem, framed by black mounds",
+      "tertiary: blue side loops, grey #868284 crescents and zigzag, black wave lines"
+    ],
+    "balance": "Two blue masses, one at the top and one at the bottom, hold a black middle; side loops and crescents tie them together at mid-height.",
+    "flow": "The fangs point down into the black, the gradient rises from the hem, and the eye settles in the black middle band where the zigzag sits. The loops and crescents curve the eye around the sides.",
+    "negative_space": "The black wave-line band from y 35 to 70 between the loops (x 16 to 84) is the calm area for a number; the zigzag sits at its top edge.",
+    "zones": {
+      "collar": "Solid blue yoke from the collar down to y 20 at the centre and y 31 at the sides, with needle tips rising to about (43, 14) and fangs down to (18, 34).",
+      "chest": "Black with wave lines every 2.05 units; grey zigzag at about y 56 to 69 between x 25 and 75.",
+      "sides": "Two crossing blue rings and a grey crescent on each side from y 54 to 110.",
+      "hem": "Blue gradient between black mounds; the mounds meet the centre in a point at y 121."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#0c020a", "role": "base", "share": 0.5 },
+      { "hex": "#0f99f2", "role": "accent", "share": 0.33 },
+      { "hex": "#130d1b", "role": "line", "share": 0.09 },
+      { "hex": "#868284", "role": "secondary", "share": 0.08 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Solid blue on black at the yoke and the loops is the strongest contrast. The gradient softens contrast toward the middle. The wave lines are nearly black on black.",
+    "gradients": ["Hem shield: blue over black with opacity rising linearly from y 71.6 to the hem ((y - 71.6) / 48.7); drawn as 20 nested opacity steps. The wave lines fade out over the top of the gradient by 3 stacked opacity copies."],
+    "distribution": "Blue sits at the top (solid) and the bottom (gradient) with small loops at the sides; grey is limited to thin crescents and the zigzag; black fills the middle."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-105w",
+      "kind": "wave",
+      "placement": "The black body from y 39 to 72, fading out by y 77.5.",
+      "scale": "fine; one wavy line repeated every 2.05 units, lines 0.79 units thick",
+      "treatment": "Dark #130d1b lines on black #0c020a, tone-on-tone; fade copies es-ref-105w1 to w3 at 70, 40 and 15 %.",
+      "purpose": "A subtle surface in the black middle that gives it fabric texture without breaking the calm."
+    },
+    {
+      "asset": "es-ref-105s",
+      "kind": "shard",
+      "placement": "Scattered over the blue gradient.",
+      "scale": "fine; median area 0.37 square units, density 0.075 per square unit",
+      "treatment": "Black flat shards over the gradient.",
+      "purpose": "Breaks the smooth gradient into a gritty, exploding surface."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-105",
+      "label": "Blue fanged yoke",
+      "role": "hero",
+      "geometry": "Straight-sided: from the side edge (y 30.7) to a fang tip (18.3, 33.9), a notch (9.0, 28.1), a needle tip near (43.4, 14.0), a notch (23.7, 28.4) and the centre (50, 19.9).",
+      "placement": "Top, y 0 to 34.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-105m",
+      "label": "Black mounds",
+      "role": "frame",
+      "geometry": "Upper edge a cubic curve from (0, 74) to a cusp at (27.2, 105.9); lower edge a circle arc (r 43.6) to the bottom tip at (50, 120.9).",
+      "placement": "Lower sides, framing the gradient.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-105l",
+      "label": "Blue side loops",
+      "role": "support",
+      "geometry": "Two crossing elliptical rings with exact crossing corners.",
+      "placement": "Side edge, x 0 to 16, y 54 to 109.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-105c",
+      "label": "Grey side crescents",
+      "role": "accent",
+      "geometry": "Crescent between two ellipses with sharp tips.",
+      "placement": "x 0 to 25, y 55 to 125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-105z",
+      "label": "Grey zigzag across the chest",
+      "role": "line",
+      "geometry": "Thin straight-sided zigzag stroke with squared ends.",
+      "placement": "x 25 to 75, y 56 to 69.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-105g20",
+      "label": "Blue gradient shield steps",
+      "role": "field",
+      "geometry": "20 full-width steps es-ref-105g01 to g20.",
+      "placement": "y 72 to 125.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Black base; wave lines (z1); gradient steps (z2); fading wave copies (z3); black shards (z4); black mounds (z5); grey zigzag (z6); blue loops (z7); grey crescents (z8); blue yoke (z10). Mirrored about x 50.",
+  "techniques": [
+    { "category": "elements", "name": "Fanged yoke edge", "description": "The lower edge of a solid yoke is cut into downward fangs and upward needles, so a plain shoulder block becomes aggressive." },
+    { "category": "colors", "name": "Hem-rising gradient fade", "description": "The accent colour fades in from the base toward the hem, balancing a solid accent at the top." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "Fine dark wave lines on a near-black base give texture that only shows up close." },
+    { "category": "unique", "name": "Implied creature face", "description": "Fangs at the top, a zigzag grin and eye-like loops are arranged so the front reads as a mask without drawing a face." },
+    { "category": "patterns", "name": "Shard scatter over gradient", "description": "Small black shards scattered on a gradient make the smooth fade gritty and explosive." },
+    { "category": "elements", "name": "Interlocking loop pair", "description": "Two crossing rings on each side add a curved, technical accent that contrasts with straight blades." }
+  ],
+  "principles": [
+    "Bracket a calm middle band with accent masses above and below so the eye rests where the number goes.",
+    "A solid shape at one end and a gradient of the same colour at the other balance without looking heavy.",
+    "Simple shapes placed in face positions (top teeth, mid grin, side eyes) read as a character without literal drawing.",
+    "Curved accents beside straight blades widen the vocabulary while one colour keeps them unified."
+  ],
+  "distinctive": "The mix of straight fangs with curved loops, crescents and mounds, arranged so the jersey reads as a creature's face.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Yoke, mounds, loops, crescents and zigzag are fitted (mask IoU 0.98 to 0.99). Wave lines are one fitted curve repeated. The shards are our own seeded marks with the measured density and size spread, not the reference's marks."
+  },
+  "tags": ["blue", "black", "grey", "fangs", "yoke", "loops", "gradient", "waves", "face", "mask"]
+}

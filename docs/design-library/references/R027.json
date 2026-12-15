@@ -1,0 +1,206 @@
+{
+  "id": "R027",
+  "name": "Silver sweeps with black honeycomb fangs",
+  "design": 27,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/029_969470257291136552.jpg",
+    "comparison": "esport template/rebuilt/027-silver-sweeps-with-black-honeycomb-fangs.png",
+    "design_file": "scripts/art/designs_027.py"
+  },
+  "style": {
+    "family": "sweep-flow",
+    "moods": [
+      "premium",
+      "aggressive",
+      "futuristic",
+      "bold"
+    ],
+    "summary": "A white shield-shaped body held between black wings that end in horns and fangs. Shaded chrome sweeps curve from the shoulders down the sides, and three fine textures (pinstripes, honeycomb, a pinwheel checker) sit almost invisibly in the light and dark fields."
+  },
+  "composition": {
+    "layout": [
+      "framed-shield",
+      "side-frames",
+      "collar-drop"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The white body's pinched waist at about y 55 to 65, where the black fangs with honeycomb close in from both sides and the chrome sweeps cross.",
+    "hierarchy": [
+      "primary: the white shield body against the black wing shapes",
+      "secondary: chrome sweeps with smooth light-to-dark shading",
+      "tertiary: honeycomb in the black crown, pinstripes, faint checker and side-panel honeycomb"
+    ],
+    "balance": "Top-heavy black: the wings and horns fill the upper corners and the black closes in at the waist, then the lower body opens into a wide white field framed by dark grey side panels. Weight sits on the outer edges at every height.",
+    "flow": "The eye drops from the white arch at the collar, down the narrowing white body to the waist, then outward along the chrome sweeps toward the hem corners.",
+    "negative_space": "The white arch from y 2 to 50 (crest, club logo, sponsor) and the lower white field from y 70 to the hem (number). Both carry only faint pinstripes or checker.",
+    "zones": {
+      "collar": "White arch flanked by black horns pointing up and outward.",
+      "chest": "White field between black wings; fangs hook in toward the centre at y 25 to 35.",
+      "sides": "Black honeycomb band, then chrome sweeps, then dark grey graded side panels with fine light pinstripes and honeycomb.",
+      "hem": "Wide white field with a faint pinwheel checker; dark side panels reach the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#f5f5f5",
+        "role": "base",
+        "share": 0.4
+      },
+      {
+        "hex": "#0a0a0a",
+        "role": "secondary",
+        "share": 0.25
+      },
+      {
+        "hex": "#9a9a9a",
+        "role": "accent",
+        "share": 0.2
+      },
+      {
+        "hex": "#4a4a4a",
+        "role": "texture",
+        "share": 0.05
+      },
+      {
+        "hex": "#1e1e1e",
+        "role": "shadow",
+        "share": 0.1
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "split-value",
+    "contrast": "Strongest at the black-to-white edges of the shield body and at the bright rim of each chrome sweep. Weakest in the textures: pinstripes differ from their ground by 5 to 14 grey levels, the checker halves by 10.",
+    "gradients": [
+      "Each chrome sweep is shaded across its width, dark (#1e1e1e) at one edge to near-white (#fefefe) at the other, drawn as 24 stacked grey bands that follow the sweep, each halved by a faint veil so steps are 5 grey levels.",
+      "Side panels grade from dark grey at the top to lighter at the hem, with pinstripes and honeycomb fading in two opacity steps."
+    ],
+    "distribution": "White in the centre column, black in the upper corners and the waist band, chrome greys in the curved sweeps along both sides, dark grey in the lower outer panels."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-027c",
+      "kind": "hex",
+      "placement": "Inside the black crown and fang band around the waist.",
+      "scale": "medium: cells 17.1 by 14.85 px on a 436 px wide panel (about 3.9 units)",
+      "treatment": "Grey #4a4a4a lines on black, pointy-top cells, symmetric about the axis.",
+      "purpose": "Gives the black wings a technical surface without breaking their silhouette."
+    },
+    {
+      "asset": "es-ref-027u1",
+      "kind": "pinstripe",
+      "placement": "Upper white body (es-ref-027u0 and es-ref-027u1), plus light pinstripes on the side panels (es-ref-027p0, es-ref-027p1).",
+      "scale": "fine",
+      "treatment": "Black at 2 to 5 percent opacity on white; white at 6 to 14 percent on the dark side panels.",
+      "purpose": "A barely visible vertical grain that keeps the large white and grey fields from looking empty."
+    },
+    {
+      "asset": "es-ref-027x1",
+      "kind": "hex",
+      "placement": "Faint honeycomb on the upper white (es-ref-027x0, es-ref-027x1) and on the side panels (es-ref-027y0, es-ref-027y1).",
+      "scale": "fine: 10.2 px cells on the body, 8.6 px on the side panels",
+      "treatment": "2 to 14 percent opacity, contrast faded smoothly toward the edges of each zone.",
+      "purpose": "Ties the light fields to the bold honeycomb in the black crown."
+    },
+    {
+      "asset": "es-ref-027k",
+      "kind": "triangle",
+      "placement": "Lower white body, centre half of the panel from y 57 to the hem.",
+      "scale": "medium: period 30 px, squares halved diagonally",
+      "treatment": "Pale #e8e8e8 against the white, a pinwheel of darker halves rotating round each four-square cell.",
+      "purpose": "A quiet surface under the number area that differs from the upper body's pinstripes."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-027",
+      "label": "Black wings with horns and fangs",
+      "role": "hero",
+      "geometry": "One black field everything outside the white body: horns at the shoulders, a hooked fang at chest height, a honeycomb band at the waist. Edges are smooth fitted curves meeting at sharp tips.",
+      "placement": "Upper corners down to the waist, wrapping the white body.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-027s150",
+      "label": "Chrome sweep shading bands",
+      "role": "support",
+      "geometry": "24 nested grey bands (es-ref-027s030 to es-ref-027s250) following nine curved sweeps: crown arch, thin grey stroke, silver sweep and its under-band, white sweep, grey band, white line, side panel, grey strip.",
+      "placement": "Curving from the shoulders down the sides to the hem.",
+      "transform": "Mirrored copy on the right; lightest band on top."
+    },
+    {
+      "asset": "es-ref-027v1",
+      "label": "Half-step veils",
+      "role": "texture",
+      "geometry": "Four veil pieces (es-ref-027v0 to es-ref-027v3), white or black at 2 to 3 percent, halving each shading band.",
+      "placement": "Over the chrome sweeps.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-027e",
+      "label": "Edge keepers (black and white)",
+      "role": "line",
+      "geometry": "Thin strips up to 1.5 px wide along each fitted edge; es-ref-027f holds the white ones.",
+      "placement": "Where a sweep meets the black or the white.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "White base with faint pinstripes, honeycomb and the lower checker (z1). Black wing field (z2) and its grey honeycomb (z5). Chrome sweep bands from dark to light (z10 to z32), then half-step veils (z36) and edge keeper strips (z37). Light pinstripes and honeycomb on the side panels on top (z40, z41).",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Shield-shaped calm body",
+      "description": "The light centre is cut as a shield or vase shape by the dark frame around it, so the calm area itself becomes the main silhouette."
+    },
+    {
+      "category": "colors",
+      "name": "Banded chrome shading",
+      "description": "A metal look built from many flat grey bands that follow the curve of a sweep, lightest on top, so it prints as vector but reads as a smooth gradient."
+    },
+    {
+      "category": "combinations",
+      "name": "Three textures by zone",
+      "description": "Each field gets its own very faint texture (pinstripes, honeycomb, checker) at 2 to 14 percent, so large areas feel finished and zones are told apart without adding colour."
+    },
+    {
+      "category": "elements",
+      "name": "Horn and fang silhouette",
+      "description": "The dark frame ends in horns at the shoulders and hooked fangs at the chest, giving a creature-like outline from smooth curves alone."
+    },
+    {
+      "category": "patterns",
+      "name": "Texture inside a solid shape",
+      "description": "Honeycomb is drawn only inside the black shapes in a slightly lighter grey, adding surface while the silhouette stays solid."
+    },
+    {
+      "category": "combinations",
+      "name": "Monochrome value-only palette",
+      "description": "Black, white and greys only; hierarchy comes entirely from value steps and texture, which suits any team colour added later."
+    }
+  ],
+  "principles": [
+    "When the frame is bold, cut the calm area into a clear shape so the empty space reads as designed, not left over.",
+    "Metal and chrome read through a narrow bright rim beside a dark edge; the rim must follow the curve of the shape.",
+    "A different faint texture in each calm zone separates zones without breaking their calm.",
+    "Keep textures inside dark shapes a few value steps lighter than the shape so the silhouette survives."
+  ],
+  "distinctive": "The most rendered design in this range: smooth chrome sweeps shaded in 24 bands, a creature silhouette of horns and fangs, and three separate near-invisible textures in the white and grey fields.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Edges are fitted splines with sub-pixel residuals. Shading is quantised to 5-level steps (mean error 1.1 to 3.3 grey levels). Lettering, crest and logo text are left out; edges under the sponsor run on as their fitted curves."
+  },
+  "tags": [
+    "white",
+    "black",
+    "silver",
+    "chrome",
+    "honeycomb",
+    "fangs",
+    "horns",
+    "pinstripes",
+    "checker",
+    "monochrome"
+  ]
+}

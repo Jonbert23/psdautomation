@@ -1,0 +1,199 @@
+{
+  "id": "R046",
+  "name": "Red and black sweeps on white hex bars",
+  "design": 46,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/063_969470257291115377.jpg",
+    "comparison": "esport template/rebuilt/046-red-and-black-sweeps-on-white-hex-bars.png",
+    "design_file": "scripts/art/designs_046.py"
+  },
+  "style": {
+    "family": "sweep-flow",
+    "moods": [
+      "bold",
+      "fast",
+      "aggressive",
+      "bright"
+    ],
+    "summary": "A white field of fine grey vertical bars and a faint honeycomb, crossed by flowing red sweeps from the top and left and a black S-sweep from the lower right. White swooshes and black blade edges ride the sweep boundaries, and each colour field has its own honeycomb that glows in a soft spot."
+  },
+  "composition": {
+    "layout": [
+      "asymmetric-sweep",
+      "corner-anchor"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The centre of the white field at about x 50, y 51, where its honeycomb is strongest and the red and black sweeps curl toward each other.",
+    "hierarchy": [
+      "primary: red sweeps from the top centre down the left side",
+      "secondary: black S-sweep and black field at the lower right; white swooshes and black blade edges on the boundaries",
+      "tertiary: grey bars and glowing honeycombs in each field"
+    ],
+    "balance": "Diagonal: red weights the upper left, black the lower right, the white field runs between them from the upper right to the lower left. Thin red trails cross into the black area to tie the two together.",
+    "flow": "The red sweeps hook down from the top and curl at the left; the black S rises from the hem and curls left at the waist. The eye follows a reversed S from the top through the centre to the lower right.",
+    "negative_space": "The white field at the centre (x 30 to 80, y 20 to 70) holds the crest, logo and sponsor; it carries only light bars and a faint honeycomb.",
+    "zones": {
+      "collar": "Red sweep hooking down from the top centre with a black edge and white swoosh.",
+      "chest": "White field with bars and its honeycomb glow.",
+      "sides": "Left: red mass curling with black and white edges. Right: white, then the black S from y 55.",
+      "hem": "Black field with dark bars and its own honeycomb glow at the lower right; red trails across; white at the lower left."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#fcfcfc",
+        "role": "base",
+        "share": 0.45
+      },
+      {
+        "hex": "#ededed",
+        "role": "texture",
+        "share": 0.05
+      },
+      {
+        "hex": "#f30806",
+        "role": "accent",
+        "share": 0.25
+      },
+      {
+        "hex": "#060505",
+        "role": "secondary",
+        "share": 0.18
+      },
+      {
+        "hex": "#cac9c9",
+        "role": "shadow",
+        "share": 0.03
+      },
+      {
+        "hex": "#8c8c8c",
+        "role": "texture",
+        "share": 0.02
+      },
+      {
+        "hex": "#ff4434",
+        "role": "highlight",
+        "share": 0.02
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "split-value",
+    "contrast": "Strongest at the red and black edges on white and where red trails cross the black. The bars and honeycombs are low contrast and fade out from their glow centres.",
+    "gradients": [
+      "White-field honeycomb: grey line contrast peaks at the field centre and fades as a soft oval (about 18 by 21 units), drawn in 7 opacity steps.",
+      "Red-field honeycomb: lighter red lines peak in the red mass at the upper left and fade outward in 7 steps.",
+      "Black-field honeycomb: grey lines peak at the lower right and fade in 7 steps."
+    ],
+    "distribution": "White with bars across the centre diagonal; red in the upper left and in trails; black at the lower right; a light grey shadow beside the red sweep."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d046-bars",
+      "kind": "pinstripe",
+      "placement": "The white field and the white swooshes; dark bars on the black field (es-ref-046k).",
+      "scale": "fine: ten bars per 20.6-unit repeat, symmetric about the centre line",
+      "treatment": "#ededed on #fcfcfc; #141414 on black.",
+      "purpose": "A vertical grain that keeps the white and black fields from looking flat."
+    },
+    {
+      "asset": "es-ref-046wh4",
+      "kind": "hex",
+      "placement": "Three separate meshes: white field (es-ref-046wh1 to wh7), red (es-ref-046rh1 to rh7), black (es-ref-046bh1 to bh7).",
+      "scale": "fine to medium: cells 3.9 units on the white, 2.6 units on the red, 2.5 units on the black",
+      "treatment": "Each mesh clipped to its colour and fading from a glow centre in 7 opacity steps.",
+      "purpose": "Soft spots of texture that light up each field and draw the eye to the centre of the white."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-046r0",
+      "label": "Red sweeps",
+      "role": "hero",
+      "geometry": "Smooth organic sweeps with tapered hooked ends, curling like flames or wings.",
+      "placement": "From the top centre down the left side to y 65; thin trails across the lower right.",
+      "transform": "None; not mirrored."
+    },
+    {
+      "asset": "es-ref-046b0",
+      "label": "Black sweeps and field",
+      "role": "support",
+      "geometry": "An S-sweep rising from the hem and curling left at the waist; thin black blade edges along the red sweeps (es-ref-046b1).",
+      "placement": "Lower right quarter and along the red edges.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-046w1",
+      "label": "White swooshes with bars",
+      "role": "line",
+      "geometry": "Tapered white swooshes over the colour boundaries (es-ref-046w0, es-ref-046w1), carrying the same grey bars (es-ref-046v0, es-ref-046v1).",
+      "placement": "Inside the red sweep at the upper left and across the left at y 55 to 80.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-046",
+      "label": "Light grey shadow beside the red",
+      "role": "support",
+      "geometry": "A soft-edged grey sweep under the red.",
+      "placement": "Beside the red sweep from y 9 to 70.",
+      "transform": "None."
+    }
+  ],
+  "construction": "White base with grey bars. Grey shadow (z0), white-field honeycomb steps (z5), red sweeps (z10) with their honeycomb (z15), black sweeps and field (z20), dark bars (z25) and black honeycomb (z27), white swooshes with bars (z50, z55), then the upper black edges, white opening, white swooshes and their bars and hex (z120 to z165), each stacked in containment order.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Diagonal counterweight",
+      "description": "A red mass at the upper left and a black mass at the lower right balance across a white diagonal."
+    },
+    {
+      "category": "patterns",
+      "name": "Radial texture glow",
+      "description": "A honeycomb that fades out from a soft centre in each field, so texture lights up one spot instead of covering everything."
+    },
+    {
+      "category": "patterns",
+      "name": "Per-field pattern scale",
+      "description": "Each colour field gets its own mesh scale and line colour, which separates fields while keeping one pattern language."
+    },
+    {
+      "category": "elements",
+      "name": "Boundary swooshes",
+      "description": "Thin white swooshes and black blade edges ride on the boundaries between fields, sharpening the sweep edges."
+    },
+    {
+      "category": "colors",
+      "name": "Red, black and white racing palette",
+      "description": "Saturated red with black on white: the strongest classic sports triad, each colour holding its own field."
+    },
+    {
+      "category": "elements",
+      "name": "Cross-over trails",
+      "description": "Thin trails of the accent colour cross into the opposite field so the two masses feel connected."
+    }
+  ],
+  "principles": [
+    "Let a texture glow from one soft spot so it attracts the eye without filling the field.",
+    "Give each colour field its own scale of the same pattern so the fields read apart but belong together.",
+    "Thin trails of one colour crossing into the other's field tie an asymmetric layout together.",
+    "Edge the boundary between two masses with a thin light line to keep it crisp."
+  ],
+  "distinctive": "Three separate glowing honeycombs, one per colour field, under bold flame-like sweeps, with vertical bars carried even across the white swooshes.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": false,
+    "known_differences": "Shapes are fitted organic outlines (worst 0.6 px), and bars and meshes are measured with Gaussian fades. The crest, logo and sponsor were filled from their surroundings before measuring, so the black and white swoosh edges that ran under the sponsor on the left are simplified: the black swoosh at the left around y 50 to 60 shows less than in the reference. The faintest hex step is left out."
+  },
+  "tags": [
+    "white",
+    "red",
+    "black",
+    "sweeps",
+    "honeycomb",
+    "bars",
+    "pinstripes",
+    "flames",
+    "asymmetric"
+  ]
+}

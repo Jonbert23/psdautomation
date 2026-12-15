@@ -1,0 +1,71 @@
+{
+  "id": "R062",
+  "name": "Amber broken M frame on black",
+  "design": 62,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/092_971440582103466174.jpg",
+    "comparison": "esport template/rebuilt/062-amber-broken-m-frame-on-black.png",
+    "design_file": "scripts/art/designs_062.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": ["bold", "aggressive", "clean", "dark"],
+    "summary": "Two flat colours only: black and amber. Angular amber side blades form a broken M down the body, thin bolt shapes cross the shoulders, and a notched amber block with a zigzag top rises from the hem."
+  },
+  "composition": {
+    "layout": ["side-frames", "hem-rise", "v-yoke"],
+    "symmetry": "mirror",
+    "focal_point": "The inward-pointing tips of the M blades at mid chest (about x 40 and 60, y 45 to 55), which aim at the centre line.",
+    "hierarchy": [
+      "primary: the broken M of amber side blades (x 5 to 45 per side, y 17 to 100), each broken into separate angular pieces",
+      "secondary: the notched hem block with a zigzag top edge (y 85 to 125)",
+      "tertiary: thin amber bolts across the shoulders (y 0 to 12)"
+    ],
+    "balance": "Framed. Amber weight sits on both sides and at the hem; the upper centre stays black.",
+    "flow": "The shoulder bolts lead in from the edges; the M blades run down and in to the chest, then the eye drops to the zigzag of the hem block.",
+    "negative_space": "The upper chest between the M arms (x 30 to 70, y 12 to 45) is plain black: the number and logo area. The black gaps between the broken blade pieces add rhythm.",
+    "zones": {
+      "collar": "Black, with thin bolt shapes running from the shoulders toward the collar.",
+      "chest": "Black centre; M blade tips point inward.",
+      "sides": "Angular amber blades broken into three or four pieces each, with black gaps.",
+      "hem": "Notched amber block with a zigzag top across the centre."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#010100", "role": "base", "share": 0.72 },
+      { "hex": "#f4ad0c", "role": "accent", "share": 0.28 }
+    ],
+    "scheme": "two-tone",
+    "value_structure": "dark-base",
+    "contrast": "Uniformly high: amber on black at every edge. There is no mid tone.",
+    "gradients": ["None."],
+    "distribution": "Amber in the sides, shoulders and hem; black centre and all gaps."
+  },
+  "patterns": [],
+  "elements": [
+    { "asset": "es-ref-062", "label": "Amber broken M frame, shoulder bolts and hem block", "role": "hero", "geometry": "Six regions with 42 exact straight sides and sharp corners: thin shoulder bolts; side blades of angled segments with stepped notches and gaps; a hem block with a three-point zigzag top edge.", "placement": "Shoulders y 0 to 12; side blades x 5 to 45, y 17 to 100; hem block about x 22 to 78, y 85 to 125.", "transform": "Mirrored about x 50; pieces on the axis overlap by 0.3 units." }
+  ],
+  "construction": "One flat amber piece on a flat black base. All detail comes from the cut lines and gaps between the angular segments.",
+  "techniques": [
+    { "category": "styles", "name": "Two-colour flat cut", "description": "The whole design is one accent colour cut into angular pieces on a dark base; no texture, no gradients." },
+    { "category": "composition", "name": "Broken blade frame", "description": "Side blades are split into separate segments with black gaps, which reads faster and lighter than one solid frame." },
+    { "category": "composition", "name": "Framed calm chest", "description": "The M arms and hem block surround a plain black upper chest for the number." },
+    { "category": "elements", "name": "Zigzag hem block", "description": "A solid block rising from the hem with a pointed zigzag top gives the bottom of the kit a crown-like base." },
+    { "category": "colors", "name": "High-contrast two-tone", "description": "A warm saturated accent on near black gives maximum contrast with only two inks, which also suits low-cost printing." }
+  ],
+  "principles": [
+    "With only two colours, the cut lines and gaps carry all of the design, so every edge must be deliberate.",
+    "Breaking a frame into segments keeps its outline while adding rhythm and lightness.",
+    "A plain dark chest framed by bright shapes needs no texture to feel finished.",
+    "Point blade tips toward the centre line so the frame directs attention to the chest."
+  ],
+  "distinctive": "The most reduced design in this range: one amber layer of 42 straight cuts on black, forming a broken M, with no texture or tone at all.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Near-identical (amber IoU 0.936). The reference is slightly asymmetric (its right shoulder bolt sits about 1 px lower); the rebuild is an exact mirror of the left half."
+  },
+  "tags": ["amber", "black", "two-tone", "flat", "blades", "m-frame", "zigzag"]
+}

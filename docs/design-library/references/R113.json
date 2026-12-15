@@ -1,0 +1,180 @@
+{
+  "id": "R113",
+  "name": "Black hex body with red and white blades",
+  "design": 113,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/187_658651514289303755.jpg",
+    "comparison": "esport template/rebuilt/113-black-hex-body-with-red-and-white-blades.png",
+    "design_file": "scripts/art/designs_113.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": [
+      "aggressive",
+      "bold",
+      "raw",
+      "dark"
+    ],
+    "summary": "A black central body with a fine hexagon mesh and grey scratches runs from collar to hem between light grey side panels. White chevron blades break in at the shoulders, red needles and a red lower panel with white blades rise from the hem, all straight-edged."
+  },
+  "composition": {
+    "layout": [
+      "center-spine",
+      "side-frames",
+      "split-field"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The red lower side panels with their white blades at y 75 to 125, the most saturated colour on the jersey.",
+    "hierarchy": [
+      "primary: red #fe000a lower panels and white #ffffff blades",
+      "secondary: light grey #bababa side panels and grey chevron",
+      "tertiary: black #1d191a body with hex mesh and scratches"
+    ],
+    "balance": "Split value: a dark centre column against light grey sides. Red weights the lower corners; white blades at the shoulders balance them at the top.",
+    "flow": "Shoulder chevrons point inward and down toward the body; the side needles run down the waist; the red panels and their white blades rise from the hem and point up and in, so the eye is pinched toward the waist.",
+    "negative_space": "The black body column, about x 30 to 70 from collar to hem, is the calm area; the hex mesh and scratches are low contrast.",
+    "zones": {
+      "collar": "Black body about x 27 to 73 meets the collar between grey shoulders.",
+      "chest": "White chevron blades at the shoulders, y 6 to 35, cut in from the sides.",
+      "sides": "Grey panels with a grey chevron and thin red and white needles at the waist.",
+      "hem": "Red lower panels from the side edges with white blades pointing up and in."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#1d191a",
+        "role": "base",
+        "share": 0.45
+      },
+      {
+        "hex": "#bababa",
+        "role": "secondary",
+        "share": 0.3
+      },
+      {
+        "hex": "#fe000a",
+        "role": "accent",
+        "share": 0.13
+      },
+      {
+        "hex": "#ffffff",
+        "role": "highlight",
+        "share": 0.06
+      },
+      {
+        "hex": "#2a2627",
+        "role": "texture",
+        "share": 0.04
+      },
+      {
+        "hex": "#383132",
+        "role": "texture",
+        "share": 0.02
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "split-value",
+    "contrast": "White blades against black borders are the strongest contrast; red against black is strong at the hem. Grey against white at the shoulders is softer. Hex lines and scratches on black are faint.",
+    "gradients": [
+      "None. All flat fills."
+    ],
+    "distribution": "Neutrals take most of the panel (black centre, grey sides); red is held to the lower sides and thin waist needles; white is in the blades."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d113-hex",
+      "kind": "hex",
+      "placement": "The black body.",
+      "scale": "fine; pointy-top cells 3.39 x 2.70 units, lines 0.17 units",
+      "treatment": "Dark #2a2627 lines on black #1d191a, tone-on-tone.",
+      "purpose": "Gives the black body a technical surface that only shows close up."
+    },
+    {
+      "asset": "es-ref-113s",
+      "kind": "scratch",
+      "placement": "Over the whole panel, dense at the top and across the chest, sparse at the hem.",
+      "scale": "fine; long hairlines, short nicks and speck clusters",
+      "treatment": "Dark grey #383132 scratches on the black, barely visible on the grey.",
+      "purpose": "Adds wear to the black body so it does not look flat."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-113b",
+      "label": "Grey side panels and chevron",
+      "role": "frame",
+      "geometry": "Straight-sided panels from the side edge to the body, with a grey chevron and needle; corners where fitted lines meet.",
+      "placement": "x 0 to 41, y 0 to 91.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-113",
+      "label": "Red lower panel and red needles",
+      "role": "hero",
+      "geometry": "A red panel rising from the hem with straight sides, and thin red needles at the waist; needle tips where the measured width runs out.",
+      "placement": "x 0 to 35, y 46 to 125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-113c",
+      "label": "White blades",
+      "role": "accent",
+      "geometry": "Chevron blades at the shoulders pointing in, thin white needles at the waist, and blades inside the red panel pointing up and in.",
+      "placement": "x 0 to 33, y 6 to 122.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Black base with the hex mesh texture; grey scratches (z1); grey side panels and chevron (z3); red panels and needles (z4); white blades (z5). Every edge straight; mirrored about x 50.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Dark spine between light sides",
+      "description": "A dark central column runs collar to hem between light side panels, a strong value split that frames the number area."
+    },
+    {
+      "category": "patterns",
+      "name": "Tone-on-tone base texture",
+      "description": "A fine hex mesh in a near-black tone on the black body adds texture without changing its value."
+    },
+    {
+      "category": "patterns",
+      "name": "Scratch wear overlay",
+      "description": "Fine scratches over the dark body give it wear and depth, weighted toward the top."
+    },
+    {
+      "category": "colors",
+      "name": "Neutral split plus one accent",
+      "description": "Black, grey and white carry most of the panel; one saturated red is kept to the hem corners and thin needles."
+    },
+    {
+      "category": "elements",
+      "name": "Hem-rising blade pair",
+      "description": "Blades grow from the hem panels and point up and in, answering the shoulder chevrons that point down."
+    }
+  ],
+  "principles": [
+    "A dark centre against light sides frames the chest more strongly than any outline.",
+    "Keep one saturated accent to the corners and a few thin needles; it reads stronger when scarce.",
+    "Shoulder blades pointing down and hem blades pointing up pinch the eye toward the waist and centre.",
+    "Texture on a dark field should stay tone-on-tone so the field still reads as one value."
+  ],
+  "distinctive": "The light grey side panels make the black body read as a dark column on a light jersey, rather than graphics on a dark jersey.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Every edge is a fitted straight line; tips hidden under the mock-up box are where their sides meet. The hex mesh is our own lattice on the measured cell size; the scratches are our own seeded marks, not the reference's."
+  },
+  "tags": [
+    "black",
+    "grey",
+    "red",
+    "white",
+    "hexagon",
+    "scratches",
+    "blades",
+    "needles",
+    "spine"
+  ]
+}

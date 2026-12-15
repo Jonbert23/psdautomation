@@ -1,0 +1,83 @@
+{
+ "id": "O013",
+ "name": "Fuchsia Shard Valley",
+ "template": "es-fuchsia-shard-valley",
+ "created": "2026-12-15",
+ "brief": "A light design where two shard bursts rise at the lower sides and dip into a valley under the number, fuchsia shards over a charcoal shard layer, with faint fuchsia shard dust at the shoulders.",
+ "styles": [
+  "STY-011"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-006",
+  "COL-001",
+  "PAT-001",
+  "COMP-019",
+  "PAT-008"
+ ],
+ "learned_from": [
+  "R023",
+  "R033",
+  "R040",
+  "R067"
+ ],
+ "assets": [
+  "es-ref-040",
+  "es-ref-067",
+  "es-tx-d023-streaks",
+  "es-tx-d017-grunge",
+  "es-tx-d106-dots",
+  "es-tx-d010-hatch"
+ ],
+ "novelty": "R040's and R067's bursts each rise across the whole hem on one slant; here R040's mass is halved, mirrored and turned so both halves climb at the outer sides (top at y about 0.6) and sink to y about 0.78 at the axis: a symmetric valley burst. R067's shard mass, flipped the other way, sits behind it in charcoal as a second tone instead of R067's translucent grey. A broken double-rail frame (the side-version idea of R023 turned into lines) and diamond sparks answer it at the top; R023's streaks are the ground.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "The valley gives the burst its own calm notch under the number, on front and back.",
+   "Charcoal shards behind fuchsia add a third value without a third hue; the lettering colour (charcoal) is repeated in the burst."
+  ],
+  "did_not_work": [
+   "First pairing put R067's translucent shards in front at 0.5 opacity: muddy grey over pink.",
+   "With R067 unflipped its high side met in the centre and rose to y 0.52, into the back number; flipping it moved the peaks to the sides.",
+   "Shoulder shards at 0.35 opacity read as pink fuzz around the name; cut to 0.2 and kept above y 0.12."
+  ]
+ },
+ "learnings": [
+  "Mirroring a one-sided slanted burst so the high ends sit at the sides turns an asymmetric hero into a valley that frames the number.",
+  "A shard mass from another reference, in the lettering colour behind the hero, gives depth that a translucent layer on top only muddies on a light base.",
+  "A broken double rail (gap at mid-height) suits a shard style: the frame itself looks cracked.",
+  "Small rotated-square sparks read as deliberate accents; scaled-down shard clusters just read as dirt."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-004",
+   "text": "O013: on a light base the burst can rise to y 0.6 at the outer sides as long as the centre dips to about 0.78; the back number (to y 0.62) stays clear."
+  },
+  {
+   "id": "COMP-006",
+   "text": "O013: a very faint (0.2) upside-down shard cluster at the shoulders is enough to answer a loud hem burst; stronger reads as noise next to the name."
+  },
+  {
+   "id": "COL-001",
+   "text": "O013: fuchsia #e8177d with charcoal #1d1a1f on #f1eff0; charcoal both letters the kit and gives the burst its dark step."
+  },
+  {
+   "id": "COMP-019",
+   "text": "O013: double rails with an even gap at y 0.40-0.435 read as a cracked frame and echo the shards below."
+  },
+  {
+   "id": "PAT-008",
+   "text": "O013: es-tx-d106-dots in the accent at 0.3 over y 0.42-0.82, fading up, bridges the burst and the light chest."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Bursts enlarged: charcoal layer from y 0.47, fuchsia from y 0.53, so the hero owns the lower half.",
+   "Added a broken angular frame in fuchsia: slanted shoulder lines, a bar above the name, double rails at x 0.265/0.282 with a gap at y 0.40-0.435, diagonal side brackets.",
+   "Added fuchsia hatch blocks at the sides and a fuchsia dot haze above the burst, all-over faint grunge.",
+   "Replaced the fuzzy shoulder shards with small diamond sparks (rotated rects) at the shoulders and beside the number."
+  ]
+ }
+}

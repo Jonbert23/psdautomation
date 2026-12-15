@@ -1,0 +1,161 @@
+{
+  "id": "R110",
+  "name": "Sky blue shield with chevron lattice and grid",
+  "design": 110,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/177_980236675151620806.jpg",
+    "comparison": "esport template/rebuilt/110-sky-blue-shield-with-chevron-lattice-and-grid.png",
+    "design_file": "scripts/art/designs_110.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": [
+      "clean",
+      "technical",
+      "calm",
+      "futuristic"
+    ],
+    "summary": "A large sky-blue shield on navy fills most of the front, widening at the chest and narrowing to the hem, with a white edge along its top. A navy chevron lattice fades out down the top of the shield, the shield fades to navy toward the hem, and a light-blue grid rises from the hem."
+  },
+  "composition": {
+    "layout": [
+      "framed-shield"
+    ],
+    "symmetry": "near-mirror",
+    "focal_point": "The bright sky-blue band across the chest at about y 40 to 60, where the lattice has faded out and the navy fade has not begun.",
+    "hierarchy": [
+      "primary: sky-blue #48afd8 shield silhouette",
+      "secondary: white yoke edge at the top and navy chevron lattice",
+      "tertiary: light-blue grid and slivers on the lower shield"
+    ],
+    "balance": "Centred and stable. One large shape, symmetric, with the brightest value in the middle of the body; textures sit at the top and bottom in mirror roles.",
+    "flow": "The white edge leads from the shoulders up to the collar; the lattice chevrons point up; the shield's lower diagonals pull the eye down to the hem, where the grid takes over.",
+    "negative_space": "The clean sky-blue band across the chest, full width between y 40 and 60, is free of pattern: the place for a crest and number.",
+    "zones": {
+      "collar": "Shield top edges rise from about (12, 16) toward the collar, lined with a white edge that tapers to the corner; navy shoulders outside.",
+      "chest": "Shield at full width from about y 37; plain sky blue.",
+      "sides": "Shield runs to the side edges from y 37 to y 78, then angles in; light-blue slivers line the lower diagonals.",
+      "hem": "Shield narrows to about x 22 to 78 at the hem, deep navy-blue with a light grid."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#012754",
+        "role": "base",
+        "share": 0.45
+      },
+      {
+        "hex": "#48afd8",
+        "role": "secondary",
+        "share": 0.45
+      },
+      {
+        "hex": "#ffffff",
+        "role": "highlight",
+        "share": 0.04
+      },
+      {
+        "hex": "#48afd8",
+        "role": "line",
+        "share": 0.06
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "mid-base",
+    "contrast": "White edge against navy at the shoulders is the strongest contrast. The shield is brightest at the chest; the lattice and the hem fade lower contrast at both ends.",
+    "gradients": [
+      "Shield to navy: navy over sky blue from 0 above y 46.5, 0.5 at y 66, full at y 114; 16 stacked steps clipped to the shield (es-ref-110g01 to g20).",
+      "Lattice fade: navy chevron lattice at full strength to y 20, gone by y 56; 7 opacity levels from 0.92 to 0.045.",
+      "Grid fade: light-blue grid opacity rising from 0 at y 72 to 0.45 at the hem."
+    ],
+    "distribution": "Navy frames the shoulders and lower sides and returns over the shield at the hem. Sky blue is the shield, brightest in the middle. White is a thin edge at the top only."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-110l0",
+      "kind": "chevron",
+      "placement": "Top of the shield, fading out by y 56.",
+      "scale": "medium; cell 10.1 x 9.2 units with a second motif offset by half a cell; strands 0.46 units wide",
+      "treatment": "Navy double-apex chevrons with two nested inner chevrons, each strand fading down its length; 7 opacity levels es-ref-110l0 to l6.",
+      "purpose": "Gives the upper shield a technical, layered texture that dissolves into the clean chest."
+    },
+    {
+      "asset": "es-ref-110h11",
+      "kind": "grid",
+      "placement": "Lower shield, rising from y 72.",
+      "scale": "medium; vertical lines every 5.84 units (1.4 wide), horizontal every 4.65 units (1.13 tall)",
+      "treatment": "Sky-blue lines on the navy-faded shield; vertical lines in 8 steps, each horizontal line es-ref-110h01 to h11 at the opacity of its height; crossings brighter.",
+      "purpose": "A light grid that appears as the shield darkens, so the hem keeps texture and the top and bottom mirror each other."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-110",
+      "label": "Sky-blue shield, white yoke edge and light-blue slivers",
+      "role": "hero",
+      "geometry": "Shield: top diagonal, vertical side, diagonal out to the side edge, side edge, diagonal in, steep side to the hem; all fitted straight lines. White edge between the shield top and an inner diagonal, tapering to the corner. Slivers parallel to the lower diagonals, thinning to nothing past the side edge.",
+      "placement": "Whole height, x 0 to 100 at the chest, about x 22 to 78 at the hem.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-110g20",
+      "label": "Navy fade steps on the shield",
+      "role": "field",
+      "geometry": "Stacked steps es-ref-110g01 to g20 clipped to the shield.",
+      "placement": "y 47 to 125.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Navy base; shield, white edge and slivers (z1); lattice levels (z2 to z8); navy fade steps (z11 to z30); grid horizontals and verticals (z41 to z51).",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Shield-shaped calm body",
+      "description": "One large shield shape covers most of the front, wide at the chest and narrowing at the shoulders and hem, so the silhouette alone defines the design."
+    },
+    {
+      "category": "patterns",
+      "name": "Mirrored texture fades top and bottom",
+      "description": "One pattern fades out from the top and a different one fades in at the bottom, leaving a clean band in the middle."
+    },
+    {
+      "category": "colors",
+      "name": "Hem-falling gradient fade",
+      "description": "The shield darkens to the base colour toward the hem, merging the shape into the frame at the bottom."
+    },
+    {
+      "category": "elements",
+      "name": "Edge-tracing accent lines",
+      "description": "A white edge lines the shield's top edges against the navy shoulders, defining the yoke line."
+    },
+    {
+      "category": "patterns",
+      "name": "Hem-rising texture fade",
+      "description": "A simple line grid appears gradually as the field darkens, keeping a texture where the colour gets quiet."
+    }
+  ],
+  "principles": [
+    "Let textures fade out toward the chest from both ends so a clean band forms exactly where the number goes.",
+    "One large silhouette with internal fades can carry a design without any blades or accents.",
+    "Use a light pattern where the field turns dark and a dark pattern where the field is light, so both stay visible.",
+    "A thin white edge on one side of a shape gives it a lit, raised look."
+  ],
+  "distinctive": "A calm, single-shield design in one hue family, where the detail comes entirely from two fading textures that leave the chest clean.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes, fade and grid are measured (IoU navy 0.973, white 0.954, slivers 0.850). The chevron lattice is our own version on the measured repeat, quantised to 7 opacity levels."
+  },
+  "tags": [
+    "sky blue",
+    "navy",
+    "white",
+    "shield",
+    "chevron lattice",
+    "grid",
+    "fade",
+    "clean"
+  ]
+}

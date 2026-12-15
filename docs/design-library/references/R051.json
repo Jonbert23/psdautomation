@@ -1,0 +1,93 @@
+{
+  "id": "R051",
+  "name": "Green blades on folded dash hatch",
+  "design": 51,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/071_1081426929285133226.jpg",
+    "comparison": "esport template/rebuilt/051-green-blades-on-folded-dash-hatch.png",
+    "design_file": "scripts/art/designs_051.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "fast", "technical", "dark"],
+    "summary": "Dark teal-green body covered in a folded dash-hatch texture, framed by bright green side blades that darken to the base toward the hem, with white side pieces and a stack of white diagonal speed lines low on each side."
+  },
+  "composition": {
+    "layout": ["side-frames", "v-yoke"],
+    "symmetry": "mirror",
+    "focal_point": "The white side pieces at chest height (y 33 to 60), the brightest value, pointing in toward the centre with their angled tips.",
+    "hierarchy": [
+      "primary: bright green side blades (outer x 0 to 25 each side) with white side pieces inside them",
+      "secondary: the folded dash hatch, whose six faces meet at one vertex and form a faint V across the upper chest",
+      "tertiary: 14 white diagonal lines low on each side and a thin white line fading down its vertical run"
+    ],
+    "balance": "Framed. The heavy bright values sit in the outer quarter on each side; the centre half is dark texture only.",
+    "flow": "The eye enters at the bright upper blades, runs down the sides as the green darkens, and is pulled back into the centre by the diagonal hatch faces folding toward the vertex at about (37, 45).",
+    "negative_space": "The centre from x 25 to 75 has no solid shapes, only the low-contrast hatch; this is where the crest and lettering sit in the mock-up.",
+    "zones": {
+      "collar": "Hatch faces only; the green blades start at y 9 at the shoulders.",
+      "chest": "Hatch with a folded V; white side pieces point inward at the edges.",
+      "sides": "Green blades, inner blade, white pieces, diagonal white line stack.",
+      "hem": "Blades have darkened to the base; dark hatch columns continue."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#0a3433", "role": "base", "share": 0.42 },
+      { "hex": "#1d6631", "role": "texture", "share": 0.2 },
+      { "hex": "#19573e", "role": "texture", "share": 0.1 },
+      { "hex": "#2e9a2d", "role": "accent", "share": 0.16 },
+      { "hex": "#ffffff", "role": "highlight", "share": 0.12 }
+    ],
+    "scheme": "analogous",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at white side pieces against the bright green and dark base. Weakest in the centre, where the hatch dashes sit two small steps above the base.",
+    "gradients": [
+      "Outer side blade: flat #2e9a2d down to y 33.8, then darkening linearly to the base at y 123.9; built as 18 stacked base-colour opacity steps over the flat green.",
+      "Inner blade: flat to y 55.2, then linear to the base by y 84.6; 11 opacity steps.",
+      "Thin white line: alpha 1 at y 45.6 falling linearly to 0 at y 70.1, as 7 stacked partial-opacity copies."
+    ],
+    "distribution": "Green and white held to the outer quarters; teal base and the two hatch greens fill the middle."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-051h",
+      "kind": "stripe",
+      "placement": "Whole panel, under the blades.",
+      "scale": "fine: dashes a few px wide, faces tens of units across",
+      "treatment": "Six faces of one folded hatch, each a lattice of one averaged parallelogram dash in a different direction; bright dashes #1d6631 at opacity 0.49, dim rows (es-ref-051d) #19573e at 0.34 in the upper right. Asymmetric, drawn once.",
+      "purpose": "Gives the dark body a woven, folded surface that catches light differently face to face, without adding any new colour."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-051", "label": "Green side blade panel", "role": "hero", "geometry": "One outline from straight line fits: angled shoulder, notched outer edge, tapering to the hem.", "placement": "Outer x 0 to 25, y 9 to 125.", "transform": "Mirrored about x 50." },
+    { "asset": "es-ref-051s00", "label": "Side panel fade steps (es-ref-051s00 to s17)", "role": "support", "geometry": "18 nested base-colour shapes, each covering from a lower start line to the hem.", "placement": "Over the side blade from y 34 down.", "transform": "Mirrored." },
+    { "asset": "es-ref-051b", "label": "Inner blade (with fade steps es-ref-051t00 to t10)", "role": "support", "geometry": "Narrow blade with tip at (14, 48), a steeper edge than the outer panel.", "placement": "Inside the side blade, y 48 to 83.", "transform": "Mirrored." },
+    { "asset": "es-ref-051w", "label": "White side pieces", "role": "accent", "geometry": "Four angular white pieces with chamfered tips and a thin white line running diagonally then vertically.", "placement": "x 0 to 18, y 33 to 125.", "transform": "Mirrored." },
+    { "asset": "es-ref-051f0", "label": "Fading white line (es-ref-051f0 to f6)", "role": "line", "geometry": "Vertical line segment drawn as 7 stacked copies of rising length and falling opacity.", "placement": "x about 11.5, y 46 to 70.", "transform": "Mirrored." },
+    { "asset": "es-ref-051l", "label": "Diagonal white line stack", "role": "line", "geometry": "14 parallel white lines at 44.4 deg, 5.8 px wide, 12.24 px apart, their right ends stepping along a slanted end line.", "placement": "Lower sides, x 0 to 30, y 72 to 111, drawn under the green panel.", "transform": "Mirrored." }
+  ],
+  "construction": "Bottom to top: teal base; bright dash hatch; dim hatch rows; diagonal white line stack (under the panel, so the panel edge clips it); green side panel; 18 fade steps; inner blade and its 11 fade steps; white side pieces; fading white line steps.",
+  "techniques": [
+    { "category": "composition", "name": "Framed calm chest", "description": "Solid, bright shapes are held to the outer quarter on each side, so the centre half stays texture only and free for a crest and lettering." },
+    { "category": "colors", "name": "Hem-falling gradient fade", "description": "Bright side blades stay flat high up and darken linearly into the base colour toward the hem, so the shape dissolves rather than ends." },
+    { "category": "patterns", "name": "Folded multi-direction hatch", "description": "One dash hatch is split into faces meeting at a vertex, each face with its own dash angle, so a flat tone-on-tone texture reads as a folded surface." },
+    { "category": "elements", "name": "Diagonal speed-line stack", "description": "A stack of short parallel lines at about 45 deg, ends stepped along a slanted line, adds speed low on the sides." },
+    { "category": "unique", "name": "Opacity-step fade", "description": "Fades are built from stacked copies of a shape at chosen opacities so each band hits its target value; works in flat vector print files." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "Texture dashes sit only one or two value steps above the base, giving surface without competing with the blades." }
+  ],
+  "principles": [
+    "Keeping solid bright shapes in the outer quarters leaves the centre free for identity marks without needing a plain panel.",
+    "A gradient that fades a frame into the base keeps the frame strong at the shoulders and quiet at the hem, where it is least seen.",
+    "Changing the direction of one texture across a few faces creates depth without adding a colour.",
+    "White should be the rarest value on a dark kit so it marks the points the eye should find first."
+  ],
+  "distinctive": "The folded dash hatch: six faces of one dash texture, each at its own angle, meeting at a single vertex, give the body a faceted, woven look under otherwise classic side blades.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Near-identical. The hatch is modelled as one averaged dash per face on fitted lattices (lit-mask accuracy 0.91, IoU 0.75), so individual dashes differ slightly in length and spacing from the reference."
+  },
+  "tags": ["green", "teal", "white", "blades", "hatch", "side-frames", "gradient", "speed-lines"]
+}

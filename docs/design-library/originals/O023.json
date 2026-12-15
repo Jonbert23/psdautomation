@@ -1,0 +1,82 @@
+{
+ "id": "O023",
+ "name": "Coral Arch Weave",
+ "template": "es-coral-arch-weave",
+ "created": "2026-12-15",
+ "brief": "A dark navy all-over pattern design: a deco pine-arch fabric in coral is tone-on-tone over the body and bright in a hem band and a collar strip, each under a thin coral rule.",
+ "styles": [
+  "STY-019"
+ ],
+ "techniques": [
+  "PAT-019",
+  "PAT-009",
+  "COMP-018",
+  "COL-015",
+  "COMP-022"
+ ],
+ "learned_from": [
+  "R005",
+  "R037",
+  "R081",
+  "R057"
+ ],
+ "assets": [
+  "es-tx-d057-pines"
+ ],
+ "novelty": "R057's pine-arch texture, a small filler in a pink shard design, becomes the whole fabric at a larger scale (size 1.0) in coral on navy. The STY-019 rule (value close to the base across the number, brighter only in bands) is done with one pattern at two strengths: the bright layer is masked by a base-colour rect over the chest, so both layers share one full-panel box and their tiles line up exactly at the band edges. Unlike R005 (cream triangles with teal sweeps), R081 (graffiti with bands) and R037 (shard lines) there is no other motif at all.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "The faint body pattern at 0.08 reads as fabric while white lettering with the coral number outline stays clear.",
+   "Collar strip and hem band in the same pattern balance each other; the thin coral rules give clean edges."
+  ],
+  "did_not_work": [
+   "First bright band had its own box at the hem: the app scales tiles to a box's shorter side and centres them on the box, so its tiles were smaller and out of phase with the body; fixed with a shared full-panel box and a base-colour mask.",
+   "Default size (0.83 of the panel width) made the arches too fine to read; size 1.3 was too coarse; 1.0 is right.",
+   "The collar rule at y 0.11 touched the back player name; moved up to y 0.092."
+  ]
+ },
+ "learnings": [
+  "Two strengths of one pattern align only if both layers use the same box; mask the stronger one with a base-colour rect instead of a smaller box.",
+  "Pattern size in a recipe is relative to the box's shorter side, so a band box needs a different size to match a full-panel layer, and it is still out of phase.",
+  "To bring a pattern back in a curved zone, mask with a base-colour ellipse instead of a smaller pattern box; the tiles stay aligned.",
+  "Echo arcs (the same outline ellipse shifted up 0.03 at 0.45 and 0.2 opacity) make a soft transition without another texture."
+ ],
+ "technique_notes": [
+  {
+   "id": "PAT-019",
+   "text": "O023: es-tx-d057-pines at size 1.0 is a ready-made deco fabric; at 0.08 coral on navy it is visible but leaves the number fully legible."
+  },
+  {
+   "id": "PAT-009",
+   "text": "O023: patterns are tiled from the box centre at a scale of the box's shorter side; to brighten one zone of a pattern, repeat it with the same full-panel box and mask it with a base-colour rect."
+  },
+  {
+   "id": "COMP-018",
+   "text": "O023: a low-contrast all-over field plus two bright bands (collar above y 0.096, hem below 0.655) keeps every lettering zone on the faint field."
+  },
+  {
+   "id": "COL-015",
+   "text": "O023: coral #ff7a5c tints the pattern at 0.08 on the body and 0.45 in the bands; white lettering, the number outline picks up the coral."
+  },
+  {
+   "id": "PAT-009",
+   "text": "O023 style pass: a pattern-filled shape centred on the panel with its short side equal to the panel width tiles in phase with a full-panel layer. A base-colour mask is easier still."
+  },
+  {
+   "id": "COMP-022",
+   "text": "O023 style pass: an arched calm window carved out of a bright all-over pattern gives the lettering a frame and makes the pattern the hero."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Hero enlarged: the bright fabric now fills everything outside an arched window. A base-colour ellipse mask has a bottom arc at y 0.655 in the centre that rises to the armholes.",
+   "Frame: a coral arc on the window edge with two fading echo arcs inside it, verticals at x 0.27 from the collar rule to the arc, stepped side brackets.",
+   "Bright collar strip kept as its own small box (scaled with size 8.33 to match); the separate rule hides its tile phase.",
+   "Accent: small coral diamonds at the shoulders and beside the name.",
+   "Tried and dropped: a halftone rect above the band left a hard edge across the bright sides; replaced by the echo arcs."
+  ]
+ }
+}

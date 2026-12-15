@@ -1,182 +1,225 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { PublicCatalogProfile } from "@shared/types";
+import { CloudOff, Download, Loader2, Plus, RefreshCw } from "lucide-react";
+import type { GarmentProfile, PublicCatalogProfile } from "@shared/types";
+import { profileReuseReady } from "@shared/steps";
 import { FilterTabs } from "../components/FilterTabs";
-import { FolderCard, FolderGrid } from "../components/FolderCard";
-import { PageHeader } from "../components/PageHeader";
+import { FolderCard, FolderGrid, FolderSkeleton, HeroBanner } from "../components/hero";
+import { Banner, EmptyState, PageHeader, useFeedback } from "../components/kit";
 import { api } from "../lib/api";
-import type { DashboardPayload } from "../vite-env";
+import { plural } from "../lib/format";
 
+/**
+ * Home keeps the original arrangement the team prefers:
+ * header → welcome banner with one clear start action → shared layout library as a folder grid.
+ */
 export function DashboardPage() {
   const navigate = useNavigate();
-  const [data, setData] = useState<DashboardPayload | null>(null);
-  const [error, setError] = useState("");
-  const [online, setOnline] = useState(() => navigator.onLine);
-  const [catalog, setCatalog] = useState<PublicCatalogProfile[]>([]);
-  const [catalogLoading, setCatalogLoading] = useState(() => navigator.onLine);
-  const [catalogError, setCatalogError] = useState("");
-  const [notice, setNotice] = useState("");
-  const [busyId, setBusyId] = useState("");
-  const [catalogCategory, setCatalogCategory] = useState("all");
+  const { toast } = useFeedback();
+  const [profiles, setProfiles] = useState<GarmentProfile[]>([]);
+  const [photoshopReady, setPhotoshopReady] = useState(true);
 
   useEffect(() => {
     api()
+      .profiles.list()
+      .then(setProfiles)
+      .catch(() => undefined);
+    api()
       .dashboard()
-      .then(setData)
-      .catch((e: Error) => setError(e.message));
+      .then((d) => setPhotoshopReady(d.photoshopReady))
+      .catch(() => undefined);
+  }, []);
+
+  const hasReadyLayout = profiles.some((p) => p.status === "active" && profileReuseReady(p));
+
+  return (
+    <>
+      <PageHeader title="Home" />
+
+      <HeroBanner
+        eyebrow="Garment production for Photoshop"
+        title="Welcome to SHUZEE"
+        actions={
+          <>
+            <button type="button" className="btn lg accent" onClick={() => navigate("/layouts/new")}>
+              Start now
+            </button>
+            {hasReadyLayout ? (
+              <button type="button" className="btn lg on-dark" onClick={() => navigate("/orders/new")}>
+                <Plus aria-hidden="true" /> New order
+              </button>
+            ) : null}
+          </>
+        }
+      >
+        A layout is a garment you set up once: its parts, sizes, PNG presets and print fields. Every order reuses it. You pick
+        the design file and output folder when you run an order, not when you create the layout.
+      </HeroBanner>
+
+      {!photoshopReady ? (
+        <Banner
+          tone="warn"
+          title="Photoshop was not found"
+          actions={
+            <button className="btn sm" type="button" onClick={() => navigate("/settings#photoshop")}>
+              Set Photoshop location
+            </button>
+          }
+        >
+          Runs need Adobe Photoshop on this PC. If it is installed somewhere unusual, point SHUZEE to Photoshop.exe in Settings.
+        </Banner>
+      ) : null}
+
+      <LayoutLibrary
+        profiles={profiles}
+        onAdded={(saved) => {
+          setProfiles((list) => [saved, ...list]);
+          toast(`“${saved.name}” was added to your layouts.`, { label: "Open", run: () => navigate(`/layouts/${saved.id}`) });
+        }}
+      />
+    </>
+  );
+}
+
+function LayoutLibrary({ profiles, onAdded }: { profiles: GarmentProfile[]; onAdded: (p: GarmentProfile) => void }) {
+  const [online, setOnline] = useState(() => navigator.onLine);
+  const [catalog, setCatalog] = useState<PublicCatalogProfile[]>([]);
+  const [loading, setLoading] = useState(() => navigator.onLine);
+  const [loadError, setLoadError] = useState("");
+  const [addError, setAddError] = useState("");
+  const [busyId, setBusyId] = useState("");
+  const [category, setCategory] = useState("all");
+
+  const load = useCallback(async () => {
+    if (!navigator.onLine) {
+      setOnline(false);
+      setLoading(false);
+      return;
+    }
+    setOnline(true);
+    setLoading(true);
+    setLoadError("");
+    try {
+      setCatalog(await api().catalog.list());
+    } catch (e) {
+      setLoadError(e instanceof Error ? e.message : "The library could not be reached.");
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
-    let active = true;
-
-    async function loadCatalog() {
-      if (!navigator.onLine) {
-        setOnline(false);
-        setCatalog([]);
-        setCatalogLoading(false);
-        return;
-      }
-      setOnline(true);
-      setCatalogLoading(true);
-      try {
-        const profiles = await api().catalog.list();
-        if (!active || !navigator.onLine) return;
-        setCatalog(profiles);
-      } catch {
-        if (!active) return;
-        setCatalog([]);
-      } finally {
-        if (active) setCatalogLoading(false);
-      }
-    }
-
-    function goOffline() {
-      setOnline(false);
-      setCatalog([]);
-      setCatalogLoading(false);
-    }
-
-    void loadCatalog();
-    window.addEventListener("online", loadCatalog);
+    void load();
+    const goOffline = () => setOnline(false);
+    window.addEventListener("online", load);
     window.addEventListener("offline", goOffline);
     return () => {
-      active = false;
-      window.removeEventListener("online", loadCatalog);
+      window.removeEventListener("online", load);
       window.removeEventListener("offline", goOffline);
     };
-  }, []);
+  }, [load]);
 
-  async function download(profile: PublicCatalogProfile) {
+  async function add(profile: PublicCatalogProfile) {
     if (busyId) return;
-    setNotice("");
-    setCatalogError("");
+    setAddError("");
     setBusyId(profile.id);
     try {
-      const saved = await api().catalog.download(profile);
-      setNotice(`“${saved.name}” is in your profiles.`);
+      onAdded(await api().catalog.download(profile));
     } catch (e) {
-      setCatalogError(e instanceof Error ? e.message : "Could not download that profile.");
+      setAddError(e instanceof Error ? e.message : "Could not add that layout.");
     } finally {
       setBusyId("");
     }
   }
 
-  const catalogTabs = useMemo(() => {
+  const tabs = useMemo(() => {
     const names = [...new Set(catalog.flatMap(catalogNames))].sort((a, b) => a.localeCompare(b));
-    return [{ id: "all", label: "All" }, ...names.map((name) => ({ id: name, label: name }))];
+    return [
+      { id: "all", label: "All", count: catalog.length },
+      ...names.map((name) => ({ id: name, label: name, count: catalog.filter((p) => catalogNames(p).includes(name)).length })),
+    ];
   }, [catalog]);
-  const visibleCatalog = useMemo(() => {
-    if (catalogCategory === "all") return catalog;
-    return catalog.filter((profile) => catalogNames(profile).includes(catalogCategory));
-  }, [catalog, catalogCategory]);
-
-  if (error) return <div className="error-banner">{error}</div>;
-  if (!data) return <p className="muted">Loading workspace…</p>;
+  const visible = category === "all" ? catalog : catalog.filter((p) => catalogNames(p).includes(category));
+  const isAdded = (p: PublicCatalogProfile) => profiles.some((mine) => mine.catalogImport && mine.name === p.name);
 
   return (
-    <>
-      <PageHeader
-        title="Home"
-        description="Your layouts and automations."
-      />
-      <section className="welcome-banner" aria-label="Welcome">
-        <div className="welcome-copy">
-          <h2>Welcome to SHUZEE</h2>
-          <p>
-            A garment profile is a reusable layout (parts, sizes, presets, fields). Pick the design file and output
-            folder when you run a job, not when you create the profile.
-          </p>
-          <button type="button" className="welcome-start" onClick={() => navigate("/profiles/new")}>
-            Start Now
-          </button>
+    <section className="library" aria-labelledby="library-title" aria-busy={loading || undefined}>
+      <div className="section-head">
+        <div>
+          <h2 id="library-title">Layout library</h2>
+          <p className="muted">Ready-made layouts shared by other shops. Adding one copies it to your layouts.</p>
         </div>
-        <div className="welcome-art" aria-hidden="true">
-          <span className="shape tall" />
-          <span className="shape wide" />
-          <span className="shape slim" />
-          <span className="shape small" />
-        </div>
-      </section>
-      {online && catalogLoading ? <PublicProfilesSkeleton /> : null}
-      {online && !catalogLoading && catalog.length > 0 ? (
-        <section className="public-profiles">
-          <h3>Public profiles</h3>
-          {catalogError ? <div className="error-banner">{catalogError}</div> : null}
-          {notice ? <div className="ok-banner">{notice}</div> : null}
-          <FilterTabs value={catalogCategory} onChange={setCatalogCategory} items={catalogTabs} />
-          {visibleCatalog.length === 0 ? (
-            <p className="muted">No public layouts match this category.</p>
-          ) : (
-          <FolderGrid>
-            {visibleCatalog.map((profile) => (
-              <FolderCard
-                key={profile.id}
-                name={profile.name || "Untitled"}
-                detail={catalogDetail(profile)}
-                onOpen={() => void download(profile)}
-                inside={
-                  <button
-                    className="btn primary"
-                    type="button"
-                    disabled={busyId === profile.id}
-                    onClick={() => void download(profile)}
-                  >
-                    {busyId === profile.id ? "Downloading…" : "Download"}
-                  </button>
-                }
-              />
-            ))}
-          </FolderGrid>
-          )}
-        </section>
-      ) : null}
-    </>
-  );
-}
-
-function PublicProfilesSkeleton() {
-  const tabs = [52, 128, 96, 148, 112];
-  return (
-    <section className="public-profiles" aria-busy="true" aria-label="Loading public profiles">
-      <h3>Public profiles</h3>
-      <div className="filter-tabs" aria-hidden="true">
-        {tabs.map((width, index) => (
-          <span key={index} className="skeleton-tab" style={{ width }} />
-        ))}
       </div>
-      <FolderGrid>
-        {Array.from({ length: 8 }, (_, index) => (
-          <article key={index} className="folder-card" aria-hidden="true">
-            <div className="folder-silhouette">
-              <div className="folder-face skeleton-folder">
-                <span className="skeleton-line title" />
-                <span className="skeleton-line detail" />
-                <span className="skeleton-line action" />
-              </div>
+
+      {!online ? (
+        <EmptyState icon={CloudOff} title="You are offline" compact>
+          The library needs an internet connection. Your own layouts still work.
+        </EmptyState>
+      ) : loading ? (
+        <FolderSkeleton />
+      ) : loadError ? (
+        <Banner
+          tone="error"
+          title="The library could not load"
+          actions={
+            <button className="btn sm" type="button" onClick={() => void load()}>
+              <RefreshCw aria-hidden="true" /> Try again
+            </button>
+          }
+        >
+          {loadError}
+        </Banner>
+      ) : catalog.length === 0 ? (
+        <p className="muted">No shared layouts yet.</p>
+      ) : (
+        <>
+          {addError ? (
+            <Banner tone="error" onClose={() => setAddError("")}>
+              {addError}
+            </Banner>
+          ) : null}
+          {tabs.length > 2 ? (
+            <div className="toolbar">
+              <FilterTabs value={category} onChange={setCategory} items={tabs} label="Library categories" />
             </div>
-          </article>
-        ))}
-      </FolderGrid>
+          ) : null}
+          {visible.length === 0 ? (
+            <p className="muted">No shared layouts in this category.</p>
+          ) : (
+            <FolderGrid label="Shared layouts">
+              {visible.map((p) => {
+                const added = isAdded(p);
+                const busy = busyId === p.id;
+                return (
+                  <FolderCard
+                    key={p.id}
+                    listItem
+                    label={catalogNames(p).join(", ")}
+                    title={p.name || "Untitled"}
+                    detail={`${plural(p.parts?.length ?? 0, "part")} · ${plural(p.sizes?.length ?? 0, "size")} · ${plural(p.attributes?.length ?? 0, "field")}`}
+                    foot={
+                      added ? (
+                        <span className="badge ok">Added</span>
+                      ) : (
+                        <button
+                          className="btn sm"
+                          type="button"
+                          disabled={Boolean(busyId)}
+                          aria-label={`Add ${p.name || "layout"} to my layouts`}
+                          onClick={() => void add(p)}
+                        >
+                          {busy ? <Loader2 className="spin" aria-hidden="true" /> : <Download aria-hidden="true" />}
+                          {busy ? "Adding…" : "Add"}
+                        </button>
+                      )
+                    }
+                  />
+                );
+              })}
+            </FolderGrid>
+          )}
+        </>
+      )}
     </section>
   );
 }
@@ -185,12 +228,4 @@ function catalogNames(profile: PublicCatalogProfile): string[] {
   const names = (profile.categoryNames || []).map((name) => name.trim()).filter(Boolean);
   const unique = [...new Set(names)];
   return unique.length ? unique : [profile.categoryName || "Uncategorized"];
-}
-
-function catalogDetail(profile: PublicCatalogProfile): string {
-  const category = catalogNames(profile).join(", ");
-  const parts = profile.parts?.length ?? 0;
-  const sizes = profile.sizes?.length ?? 0;
-  const fields = profile.attributes?.length ?? 0;
-  return `${category} · ${parts} parts · ${sizes} sizes · ${fields} fields`;
 }

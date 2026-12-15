@@ -1,0 +1,148 @@
+{
+ "id": "R129",
+ "name": "White and Blue Panther Mascot",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxoaryzi_t7wc8j",
+  "uploaded_as": "White and Blue Ink Splash (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "aggressive-blade",
+  "moods": [
+   "aggressive",
+   "bold",
+   "clean",
+   "heritage"
+  ],
+  "summary": "A huge navy and white big-cat head in profile, snarling, cropped by the side and hem, with its mane drawn as long tapering navy strands that sweep down to the hem; behind it a pale grey dry-brush grunge field on white. A collegiate mascot kit rather than an abstract one."
+ },
+ "composition": {
+  "layout": [
+   "corner-anchor",
+   "asymmetric-sweep"
+  ],
+  "symmetry": "asymmetric",
+  "focal_point": "The open mouth and eye of the head (eye at about x 0.38, y 0.19; mouth x 0.3 to 0.55, y 0.3 to 0.5), the only place with small, dense detail.",
+  "hierarchy": [
+   "primary: the panther head, upper middle to the right edge (x 0.12 to 1.0, y 0.03 to 0.52)",
+   "secondary: the navy mane strands sweeping from the head to the hem (x 0.45 to 1.0, y 0.4 to 1.0)",
+   "tertiary: the grey grunge field"
+  ],
+  "balance": "Heavy on one side and the top: the head fills the upper body and the mane falls down one side; the opposite lower quarter is only grunge.",
+  "flow": "From the face down and outward along the mane strands, which all curve the same way and exit at the hem and side, like the cat rearing up out of the bottom edge.",
+  "negative_space": "The lower opposite quarter (x 0 to 0.45, y 0.5 to 1.0) is white with light grey grunge only and is the calmest area.",
+  "zones": {
+   "collar": "Ear and crown of the head reach almost to the top edge.",
+   "chest": "The head itself: face, eye and open jaws.",
+   "sides": "Mane strands run down one side; grunge on the other.",
+   "hem": "Strands bleed off the hem; grunge streaks thicken at the lower corners."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "role": "base",
+    "share": 0.49
+   },
+   {
+    "hex": "#1f3882",
+    "role": "accent",
+    "share": 0.27
+   },
+   {
+    "hex": "#ebe9e7",
+    "role": "texture",
+    "share": 0.24
+   }
+  ],
+  "scheme": "two-tone",
+  "value_structure": "light-base",
+  "contrast": "Navy on white is the only strong pair, used for the head outline, mouth and mane; the warm grey grunge is barely one step from the white, so it never competes.",
+  "gradients": [
+   "None. The head is flat white inside a navy outline; volume comes from cut-in navy slivers (brow, cheek, jaw)."
+  ],
+  "distribution": "Navy across the head and down one side; grey grunge everywhere behind; white as the base and the face fill."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "grunge",
+   "placement": "Whole panel, under the mascot, clipped to the panel.",
+   "scale": "bold: dry-brush streaks up to 0.4 of the width long, with fine hatch strokes and small speck clusters",
+   "treatment": "One warm light grey #ebe9e7 shape on white, low contrast, strokes mostly diagonal (top-left to bottom-right) with some vertical streaks at the top.",
+   "purpose": "Gives the white base a rough, printed surface and fills the large white areas without adding a colour."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Panther head in profile (not in our library)",
+   "role": "hero",
+   "geometry": "Smooth outlined silhouette with a thick navy rim, flat white face, a few cut-in navy shapes for eye, brow, nose and an open jaw with fangs.",
+   "placement": "Nose at x 0.13, y 0.27; ear tip at x 0.65, y 0.03; cropped by the right edge at y 0.15 to 0.5.",
+   "transform": "Back render is the mirror (head faces the other way)."
+  },
+  {
+   "asset": null,
+   "label": "Mane strands (not in our library)",
+   "role": "support",
+   "geometry": "Long tapering navy strands with needle tips, stacked parallel with white gaps, all curving down and outward.",
+   "placement": "From the back of the head (x 0.45 to 1.0, y 0.3) down to the hem (x 0.45 to 1.0, y 1.0).",
+   "transform": "None."
+  }
+ ],
+ "construction": "White base; grey dry-brush grunge field; the navy mane and head silhouette as one shape; the white face fill (White yoke splash layer) on top of the navy, with navy features cut through; name and number on top.",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Illustrated theme motif (caution)",
+   "description": "A literal mascot head replaces abstract blades; the theme is unmistakable but the hero is a drawing our library does not hold."
+  },
+  {
+   "category": "composition",
+   "name": "Corner anchor with wrapping curves",
+   "description": "The head anchors one upper side and the mane strands curve away from it to the hem, leaving the opposite lower quarter open."
+  },
+  {
+   "category": "patterns",
+   "name": "Tone-on-tone base texture",
+   "description": "Light warm grey dry-brush on white fills the base with a rough surface one value step from white."
+  },
+  {
+   "category": "elements",
+   "name": "Speed-line stacks and converging fans",
+   "description": "The mane is a stack of parallel tapering strands sharing one curve, which reads as a single fast sweep."
+  },
+  {
+   "category": "colors",
+   "name": "High-contrast two-ink palette",
+   "description": "Navy and white only, plus a near-white grey for texture; all detail comes from shape."
+  }
+ ],
+ "principles": [
+  "A figurative hero scaled up until the panel crops it feels bigger and more aggressive than one shown whole.",
+  "Texture one value step off the base can cover the whole panel and still let a two-ink hero dominate.",
+  "Parallel tapering strands that share one curve read as one movement and extend a hero's energy across the body."
+ ],
+ "distinctive": "A cropped navy panther head with a flowing strand mane on a pale grey grunge field: the only upload so far built around a literal mascot head on a white base.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. No stock badge or lettering in the artwork. The back render is the mirror of the front. The automatic name said 'Ink Splash' because of the grey grunge; corrected at study."
+ },
+ "tags": [
+  "upload",
+  "white",
+  "navy",
+  "blue",
+  "mascot",
+  "panther",
+  "big-cat",
+  "grunge",
+  "collegiate",
+  "cropped-hero"
+ ]
+}

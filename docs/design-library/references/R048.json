@@ -1,0 +1,152 @@
+{
+  "id": "R048",
+  "name": "Grey with red claw rips and black yoke",
+  "design": 48,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/068_658651514289303789.jpg",
+    "comparison": "esport template/rebuilt/048-grey-with-red-claw-rips-and-black-yoke.png",
+    "design_file": "scripts/art/designs_048.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": [
+      "aggressive",
+      "raw",
+      "bold",
+      "dark"
+    ],
+    "summary": "A grey jersey with a black yoke and black side wedges that frame a shield-shaped grey chest. A red arc sits on the collar, red flashes trace the frame, and three red claw rips per side tear across the lower body inside light grey dry-brush halos."
+  },
+  "composition": {
+    "layout": [
+      "framed-shield",
+      "collar-drop",
+      "side-frames"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The two sets of three red claw rips at about y 75 to 100, angled inward and down toward the centre of the lower body.",
+    "hierarchy": [
+      "primary: red claw rips and the red collar arc",
+      "secondary: black yoke and side wedges, with red flashes on their edges",
+      "tertiary: light grey brush masses and dry-brush streaks"
+    ],
+    "balance": "Top-heavy frame: black fills the shoulders and outer sides down to about y 60, forming a pointed shield of grey at the chest. Below, the claw rips and brush add weight to the lower half so the design does not feel top-heavy.",
+    "flow": "The collar arc and frame flashes hold the eye at the top; the shield edges taper down to points; the claw rips slash down and inward, and the brush V points to the lower centre.",
+    "negative_space": "The grey shield at the chest (x 12 to 88, y 10 to 55) is calm except for soft light brush; this is the crest and sponsor area.",
+    "zones": {
+      "collar": "Black yoke with the red arc across it, from x 5 to 95.",
+      "chest": "Grey shield framed by the black, with red flashes along its upper and side edges.",
+      "sides": "Black wedges down to about y 60 with thin red blades; light brush masses.",
+      "hem": "Red claw rips in light brush halos; brush V converging at the centre."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#bababa",
+        "role": "base",
+        "share": 0.45
+      },
+      {
+        "hex": "#cacaca",
+        "role": "texture",
+        "share": 0.25
+      },
+      {
+        "hex": "#000000",
+        "role": "secondary",
+        "share": 0.22
+      },
+      {
+        "hex": "#f9020a",
+        "role": "accent",
+        "share": 0.08
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "mid-base",
+    "contrast": "Strongest where red meets black at the collar arc and frame flashes. The brush is low contrast (light grey on mid grey).",
+    "gradients": [],
+    "distribution": "Black in the yoke and upper outer sides; grey everywhere else; light grey brush in masses and streaks over the lower body and centre; red in the collar arc, frame flashes, side blades and claw rips."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-048c",
+      "kind": "grunge",
+      "placement": "Lower body and centre (es-ref-048c brush masses, es-ref-048d light streaks, es-ref-048e dark streaks inside the masses).",
+      "scale": "bold masses; streaks pointed, following the local brush direction",
+      "treatment": "Light grey #cacaca on #bababa, tone-on-tone; masses form halos around the claw rips and a V at the centre.",
+      "purpose": "A dry-brush surface that makes the claw rips look torn into the cloth."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-048b",
+      "label": "Red collar arc, frame flashes and claw rips",
+      "role": "hero",
+      "geometry": "A curved arc with tapered ends at the collar; thin straight flashes with sharp tips along the frame; three ragged claw rips per side, tapered and slightly curved; thin side blades.",
+      "placement": "Arc at y 0 to 6; flashes along the shield edges y 10 to 55; rips at y 75 to 100, about 15 to 40 units from each side.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-048",
+      "label": "Black yoke and side wedges",
+      "role": "frame",
+      "geometry": "Straight sides meeting at sharp corners with a few curved bends; together they cut a pointed shield shape of grey.",
+      "placement": "Top and outer sides down to about y 60-76.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "Grey base. Light grey brush masses (z1), light dry-brush streaks (z2), dark streaks inside the masses (z3). Black yoke and wedges (z5). Red arc, flashes, blades and claw rips (z6) on top.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Shield-shaped calm body",
+      "description": "A black yoke and side wedges cut the grey chest into a pointed shield, so the calm area is a strong shape."
+    },
+    {
+      "category": "elements",
+      "name": "Claw rip marks",
+      "description": "Three parallel ragged rips per side read as a creature's claw tearing the cloth."
+    },
+    {
+      "category": "patterns",
+      "name": "Brush halo behind accents",
+      "description": "Light dry-brush masses sit around each set of rips, so the rips look torn through the surface rather than stuck on."
+    },
+    {
+      "category": "elements",
+      "name": "Edge-tracing accent lines",
+      "description": "Thin red flashes trace the frame edges, sharpening the boundary between black and grey."
+    },
+    {
+      "category": "colors",
+      "name": "Grey ladder with one hot accent",
+      "description": "Mid grey and black carry the design; red appears only in small, sharp shapes."
+    }
+  ],
+  "principles": [
+    "Place a texture halo behind an accent shape so the accent reads as part of the surface.",
+    "A frame that cuts the calm area into a clear shape makes empty space look designed.",
+    "Keep a hot accent to small, sharp shapes on a neutral base so it stays the focus.",
+    "Balance a heavy dark yoke with focal accents on the lower body."
+  ],
+  "distinctive": "Claw rips torn into a dry-brush grey body under a black shield frame with a red collar arc.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Black and red fitted (IoU 0.977 and 0.948); brush masses fitted (dark grey 0.861). The dry-brush streaks are our own, placed by the measured local cover and direction (light grey IoU 0.768, cover per band within 0.014). Under the EPS box the brush masses are carried through along the V arms. The EPS box is not drawn."
+  },
+  "tags": [
+    "grey",
+    "black",
+    "red",
+    "claw",
+    "rips",
+    "brush",
+    "yoke",
+    "shield",
+    "collar arc"
+  ]
+}

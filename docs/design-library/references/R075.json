@@ -1,0 +1,150 @@
+{
+  "id": "R075",
+  "name": "Black yoke with green orange zigzags",
+  "design": 75,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/114_687713805646386501.jpg",
+    "comparison": "esport template/rebuilt/075-black-yoke-with-green-orange-zigzags.png",
+    "design_file": "scripts/art/designs_075.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": ["bold", "fast", "clean", "aggressive"],
+    "summary": "A white shield-shaped body framed by a black yoke and black side bands. Thin white, green and orange zigzag bands drop from each shoulder and end in spikes, and the white body carries fine chest pinstripes and a faint grey geometric texture."
+  },
+  "composition": {
+    "layout": ["framed-shield", "side-frames", "collar-drop"],
+    "symmetry": "mirror",
+    "focal_point": "The two tricolour zigzags at the shoulders. They are the only saturated colour and they sit on black, the strongest contrast on the panel, and point down toward the collar line.",
+    "hierarchy": [
+      "primary: white/green/orange zigzag bands at each shoulder ending in spikes",
+      "secondary: black yoke and black side bands that cut the white body into a shield",
+      "tertiary: chest pinstripes under a ticked collar line, grey side panels with tricolour side stripes, light grey geometric texture"
+    ],
+    "balance": "Top-heavy and framed. The black yoke fills the top fifth (the white body's top edge sits at about y 24 at the centre, curving up to the sides) and the black side bands run down both edges to the hem, so the dark weight encloses a white centre.",
+    "flow": "Downward. The zigzags fall from the shoulders in three straight runs (slopes about 0.23, -0.87 and 0.5 dx/dy) to spikes just below the collar line; the side bands then carry the eye down the edges, and the chest stripes taper to points between y 58 and 69.",
+    "negative_space": "The white shield from y 30 to the hem, between the side bands, is the calm area. Its upper part holds fine pinstripes that fade out by y 66, leaving the lower chest and belly nearly plain except for the faint texture; the mock logo sits on the striped upper chest.",
+    "zones": {
+      "collar": "Black yoke over a gently curved white edge (y = 24.3 + 0.0023 u^2 at the centre), a 1.16-unit white gap, then a row of short black ticks centred between the chest stripes.",
+      "chest": "Grey (#c8c8c8) pinstripes every 1.29 units, 0.5 wide, one on the centre seam, each narrowing to a point between y 58 and 69.",
+      "sides": "Black side bands with a sharp outer corner, grey side panels (#cbcbcb) behind them, and tricolour side stripes with a small side blade, all with 0.5-unit white margins.",
+      "hem": "The white body widens toward the hem; black bands close the lower corners."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#fdfdfd", "role": "base", "share": 0.5 },
+      { "hex": "#030303", "role": "secondary", "share": 0.32 },
+      { "hex": "#e5e5e5", "role": "texture", "share": 0.07 },
+      { "hex": "#cbcbcb", "role": "shadow", "share": 0.05 },
+      { "hex": "#259a5e", "role": "accent", "share": 0.03 },
+      { "hex": "#e6983f", "role": "accent", "share": 0.03 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "split-value",
+    "contrast": "Highest where the tricolour zigzags sit on the black yoke and where white meets black at the shield edge. Lowest in the chest, where the #c8c8c8 stripes and #e5e5e5 texture sit close to white.",
+    "gradients": [
+      "No colour gradients. The chest stripes fade out by geometry: from y 39.5 each line narrows evenly to a point, so the stripe field thins from full to white by about y 66."
+    ],
+    "distribution": "Black frames the top and the two sides; white fills the shield. Green and orange appear only as thin bands, always together and always separated by black or white gaps, at the shoulders and the side stripes."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-075t",
+      "kind": "triangle",
+      "placement": "The white body below the collar, mirrored.",
+      "scale": "medium, network points about 9 units apart, lines 0.28 wide, bar groups 1.0 wide at pitch 2.0",
+      "treatment": "Light grey #e5e5e5 tone-on-tone on white, bottom layer; triangles of thin lines, some holding parallel bars or nested chevron wedges.",
+      "purpose": "Gives the plain white shield a faint technical surface without competing with the number."
+    },
+    {
+      "asset": "es-ref-075v",
+      "kind": "pinstripe",
+      "placement": "Upper chest, from the ticked collar line down to y 58 to 69.",
+      "scale": "fine, pitch 1.29 units, lines 0.5 wide",
+      "treatment": "Grey #c8c8c8; each line tapers to a point so the field fades out downward.",
+      "purpose": "Marks the chest under the collar and fades into the calm belly area."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-075",
+      "label": "Black yoke and side bands",
+      "role": "frame",
+      "geometry": "Black field over the shoulders with a curved lower edge, plus side bands whose outer edge is two straight lines meeting at a sharp corner and whose inner edge is a smooth curve.",
+      "placement": "Top fifth and both edges down to the hem.",
+      "transform": "Left half drawn, mirrored on the right."
+    },
+    {
+      "asset": "es-ref-075w",
+      "label": "White zigzag band and spike",
+      "role": "support",
+      "geometry": "Thin band of three straight runs ending in a spike below the collar line.",
+      "placement": "Outermost of the shoulder zigzag set, from the top edge down to about y 50.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-075g",
+      "label": "Green zigzag band and side stripes",
+      "role": "hero",
+      "geometry": "Same three-run zigzag, tip at about (31.4, 38.6); plus side stripes and bars.",
+      "placement": "Shoulder zigzag and lower side stripe.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-075o",
+      "label": "Orange zigzag band and side stripes",
+      "role": "hero",
+      "geometry": "Parallel to the green band with a black gap between them; side stripes match.",
+      "placement": "Shoulder zigzag and lower side stripe.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-075s",
+      "label": "Grey side panels",
+      "role": "field",
+      "geometry": "Panel with a smooth inner curve and a thin white needle.",
+      "placement": "Sides, y 41 to 83, behind the black side band.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-075k",
+      "label": "Black collar ticks",
+      "role": "line",
+      "geometry": "Ticks 0.5 wide, 1.02 tall, centred between the chest stripes.",
+      "placement": "Row just under the collar edge.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-075h",
+      "label": "White margins round the side stripes",
+      "role": "line",
+      "geometry": "0.5-unit white outlines.",
+      "placement": "Around the side stripes on the black band.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Bottom to top: white body; light grey geometric texture; black collar ticks; white margins; grey side panels; chest pinstripes; black yoke and side bands; white zigzag band; green and orange zigzag bands and side stripes on top. Every piece is a left half mirrored about the centre seam.",
+  "techniques": [
+    { "category": "composition", "name": "Shield-shaped calm body", "description": "A black yoke and black side bands cut the white body into a shield, so the calm area itself becomes the main silhouette and the frame carries the graphics." },
+    { "category": "elements", "name": "Tricolour zigzag spike bands", "description": "Thin parallel bands in white, green and orange follow a three-run zigzag and end in spikes, separated by black gaps so each colour stays clean." },
+    { "category": "patterns", "name": "Tapering pinstripe fade", "description": "Chest pinstripes narrow evenly to points over about 25 units, so the stripe field fades without any gradient or transparency." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "A pale grey geometric network on white adds surface interest at very low contrast." },
+    { "category": "colors", "name": "Accent pair on black", "description": "Two saturated accents are kept thin and placed only on black, where their contrast is highest and they read as light lines." },
+    { "category": "unique", "name": "Ticked collar line", "description": "A row of short ticks under the collar edge, aligned with the chest stripe pitch, works like a stitched seam and links the collar to the stripes." }
+  ],
+  "principles": [
+    "Keep saturated accents thin and set them on the darkest field; a little colour on black reads stronger than a lot on white.",
+    "Separate adjacent accent bands with a gap of the base or frame colour so each colour stays clean and the set reads as a stripe group.",
+    "Fade a stripe field by tapering each line to a point; the fade stays crisp and prints without halftone.",
+    "A dark frame over the shoulders and down both sides leaves a calm light shield for the number while the frame carries all the motion."
+  ],
+  "distinctive": "The shield shape is made by the black frame rather than drawn as a panel, and the zigzag bands drop from the shoulders in straight runs like lightning tracks. The ticked collar line and tapering chest stripes add fine tailoring detail rarely seen in the set.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes are measured and fitted to within 0.01 to 0.03 units. The light grey geometric texture is our own seeded network, matched to the reference's coverage and angle mix but not copied mark for mark."
+  },
+  "tags": ["white", "black", "green", "orange", "zigzag", "yoke", "shield", "pinstripe", "geometric texture"]
+}

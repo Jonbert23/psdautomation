@@ -1,0 +1,143 @@
+{
+  "id": "R038",
+  "name": "Green star outlines with halftone grunge",
+  "design": 38,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/054_1087549010064037151.jpg",
+    "comparison": "esport template/rebuilt/038-green-star-outlines-with-halftone-grunge.png",
+    "design_file": "scripts/art/designs_038.py"
+  },
+  "style": {
+    "family": "grunge-distressed",
+    "moods": [
+      "raw",
+      "playful",
+      "bold",
+      "retro"
+    ],
+    "summary": "A white jersey with two dark green grunge masses, one in the top left corner and one in the bottom right, whose edges break up into halftone dots, drips and splatter. Large outlined stars with a small solid star in the middle cross the diagonal white band between them."
+  },
+  "composition": {
+    "layout": [
+      "corner-anchor",
+      "diagonal-sash"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The small solid star at about x 47, y 62, inside the largest outlined star in the middle of the white band.",
+    "hierarchy": [
+      "primary: dark green grunge masses in opposite corners",
+      "secondary: outlined stars, one large in the centre and two smaller at the lower left",
+      "tertiary: halftone dots, drips and flecks along the mass edges"
+    ],
+    "balance": "Diagonal counterweight: the two masses sit in opposite corners and leave a white band running from the upper right to the lower left. The stars sit in that band, weighted toward the lower left.",
+    "flow": "The white band runs diagonally from the upper right down to the lower left; the stars' points and the breaking mass edges lead the eye along it.",
+    "negative_space": "The upper right white area (x 45 to 100, y 0 to 45) is clean for the sponsor and logo; the star outlines break off where the lettering sits.",
+    "zones": {
+      "collar": "Dark mass in the top left corner, white on the right.",
+      "chest": "White with the top of the large star; halftone breaking off the upper mass.",
+      "sides": "Left: smaller outlined stars low down. Right: the lower mass rising from about y 55.",
+      "hem": "Dark mass filling the lower right; star points at the lower left."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "base",
+        "share": 0.6
+      },
+      {
+        "hex": "#013332",
+        "role": "accent",
+        "share": 0.4
+      }
+    ],
+    "scheme": "two-tone",
+    "value_structure": "split-value",
+    "contrast": "Maximal everywhere: one near-black green on white. Value change comes only from the density of dots and flecks at the mass edges.",
+    "gradients": [
+      "Each mass breaks into halftone at its edge: inside the mass white dots grow toward the edge, outside it green dots shrink away from it (dot radius from local darkness, square lattice at about 38 degrees, pitch 13 to 20 px on a 697 px panel)."
+    ],
+    "distribution": "Green in the top left and bottom right corners and in the star outlines; white in the diagonal band and the upper right."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-038d",
+      "kind": "halftone",
+      "placement": "Three zones along the mass edges (es-ref-038d green dots outside the masses, es-ref-038c white dots inside them).",
+      "scale": "medium: pitch 13.2 to 20.5 px on a 697 px panel (about 1.9 to 2.9 units)",
+      "treatment": "Square lattice at about 38 degrees; dot radius set by local darkness, so masses dissolve into dots.",
+      "purpose": "Breaks the hard edge of each mass into a printed fade."
+    },
+    {
+      "asset": "es-ref-038b",
+      "kind": "grunge",
+      "placement": "Top left and bottom right masses with drips and big flecks.",
+      "scale": "bold masses; flecks 1 to 6 px",
+      "treatment": "Organic fitted edges, drips running downward, splatter densest near the mass edges.",
+      "purpose": "Gives a raw spray-paint look that contrasts with the clean stars."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-038",
+      "label": "Green star outlines and solid star",
+      "role": "hero",
+      "geometry": "Five-pointed stars drawn as even outline bands with straight sides, slightly irregular; one small solid star in the centre of the largest.",
+      "placement": "Large star centred at about x 47, y 62; smaller stars at the lower left, cut by the left edge and hem.",
+      "transform": "None; not mirrored."
+    }
+  ],
+  "construction": "White base. Green grunge masses and drips (z1), white halftone dots inside the masses (z2), green halftone dots and flecks outside (z3), star outlines and solid star (z4) on top.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Diagonal counterweight",
+      "description": "Two heavy masses in opposite corners leave a diagonal band of white for the graphic and lettering."
+    },
+    {
+      "category": "patterns",
+      "name": "Coverage-graded halftone",
+      "description": "A solid mass breaks into dots at its edge, with light dots inside and dark dots outside, so the edge fades in both directions."
+    },
+    {
+      "category": "elements",
+      "name": "Outlined icon motif",
+      "description": "Large outlined stars (bands, not fills) are bold at a distance but leave the white showing through."
+    },
+    {
+      "category": "combinations",
+      "name": "Hard geometry versus organic texture",
+      "description": "Crisp straight-sided outlines on top of spray grunge, so each makes the other look stronger."
+    },
+    {
+      "category": "colors",
+      "name": "Two-colour print palette",
+      "description": "One dark colour on white, with all tone made by dot and fleck density, like screen printing."
+    }
+  ],
+  "principles": [
+    "A solid mass that dissolves into halftone at its edge gives a fade without adding a colour.",
+    "Opposite-corner masses create a diagonal calm band; place the main motif inside that band.",
+    "Outline a large motif instead of filling it so it stays bold while the ground still reads.",
+    "Pair one clean geometric motif with rough texture so the motif stays crisp and the texture stays loose."
+  ],
+  "distinctive": "A two-colour spray-paint and screen-print look with a figurative star motif, unlike the blade and panel language of most designs in this range.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Stars and masses are fitted (worst 0.6 px; IoU dark 0.85, white 0.90). Each halftone zone uses one regular lattice, while the reference pastes patches at varying phases. Small flecks are our own (same count and radii, placed at random); thin streaks are not drawn. Star sides under the lettering are dropped, so the outlines end there."
+  },
+  "tags": [
+    "white",
+    "dark green",
+    "stars",
+    "grunge",
+    "halftone",
+    "splatter",
+    "drips",
+    "two-tone",
+    "asymmetric"
+  ]
+}

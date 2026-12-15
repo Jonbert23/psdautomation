@@ -1,0 +1,46 @@
+{
+ "id": "O003",
+ "name": "Carbon Diagonal Strike",
+ "template": "es-carbon-diagonal-strike",
+ "created": "2026-12-14",
+ "brief": "An asymmetric light design: a carbon-striped dark field cuts across the lower body under a red double line, balanced by a red fan at the opposite shoulder.",
+ "styles": [
+  "STY-008"
+ ],
+ "techniques": [
+  "COMP-007",
+  "COMP-008",
+  "COMP-013",
+  "COMP-020",
+  "COL-004",
+  "COL-006",
+  "PAT-007"
+ ],
+ "learned_from": [
+  "R010",
+  "R024",
+  "R089"
+ ],
+ "assets": [
+  "rect",
+  "es-ref-089s",
+  "es-tx-d024-stripes",
+  "es-tx-d010-hatch"
+ ],
+ "novelty": "A plain rotated rectangle makes the field split; the red seam is a parallel line pair; a speed fan (R089) is flipped and moved to the top corner as a counterweight; carbon stripes (R024) live only inside the dark field.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Fan lines and the seam share one angle family, so a sparse layout still reads as one system.",
+   "The plain light upper body gives the lettering the strongest contrast of the three."
+  ],
+  "did_not_work": [
+   "Without the fan the upper two thirds looked unfinished.",
+   "The seam first reached the back number; lowered by 0.05."
+  ]
+ },
+ "learnings": [
+  "An asymmetric field needs a counterweight in the opposite corner.",
+  "Check the back too: the back number reaches y 0.62, lower than the front."
+ ]
+}

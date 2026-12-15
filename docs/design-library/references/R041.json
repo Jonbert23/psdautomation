@@ -1,0 +1,109 @@
+{
+  "id": "R041",
+  "name": "Pale barbed blades on white and royal shard camo",
+  "design": 41,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/058_1086212003897015141.jpg",
+    "comparison": "esport template/rebuilt/041-pale-barbed-blades-on-white-and-royal-shard-camo.png",
+    "design_file": "scripts/art/designs_041.py"
+  },
+  "style": {
+    "family": "camo-organic",
+    "moods": ["aggressive", "bold", "fast", "bright"],
+    "summary": "A large S-shaped white leaf of pale shard camo fills the upper left and runs down to the hem, set against a royal and navy shard camo. Pale blue barbed blades with hooked thorns trace the boundary between the two fields."
+  },
+  "composition": {
+    "layout": ["asymmetric-sweep", "split-field"],
+    "symmetry": "asymmetric",
+    "focal_point": "The barbed blades along the S-curve at about x 55 to 75, y 60 to 80, where the white field narrows and the thorns are densest.",
+    "hierarchy": [
+      "primary: the S-shaped boundary between the white field and the dark camo, traced by pale barbed blades",
+      "secondary: the white and royal camo fields themselves",
+      "tertiary: flecks, splatter and hatched patches inside both camos"
+    ],
+    "balance": "Split diagonally by an S-curve: about 53 percent light field at the upper left and lower left, 38 percent dark camo at the right and lower right, 9.5 percent pale blades on the boundary.",
+    "flow": "The S-curve runs from the top right edge, bows left through the middle and sweeps down to the lower left; the barbs all hook the same way, so the eye travels along the curve.",
+    "negative_space": "None is plain, but the white field is the calmer of the two camos and its upper left part (x 10 to 60, y 10 to 50) carries lettering.",
+    "zones": {
+      "collar": "White field across most of the top; dark camo and blade tips at the top right and top left corner.",
+      "chest": "White field with pale camo.",
+      "sides": "Right side dark camo with blades; left edge white field with a thin blade at the top left.",
+      "hem": "Dark camo in the lower centre and right; the white leaf's tail at the lower left with blades beside it."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#f9fbfd", "role": "base", "share": 0.29 },
+      { "hex": "#d0ddfb", "role": "texture", "share": 0.14 },
+      { "hex": "#b8c9fb", "role": "texture", "share": 0.1 },
+      { "hex": "#dfe9fb", "role": "accent", "share": 0.1 },
+      { "hex": "#002078", "role": "secondary", "share": 0.13 },
+      { "hex": "#1a3aa1", "role": "texture", "share": 0.1 },
+      { "hex": "#204bce", "role": "texture", "share": 0.07 },
+      { "hex": "#4169e2", "role": "highlight", "share": 0.07 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "split-value",
+    "contrast": "Strongest at the pale blades against navy. Within each field, contrast is moderate: light blues on white, and mid and bright blues on navy.",
+    "gradients": [],
+    "distribution": "Light field: white 56, pale 26 and light blue 18 percent. Dark field: navy 36, mid 28, royal 18 and bright blue 18 percent. Pale blades only along the boundary."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-041p",
+      "kind": "camo",
+      "placement": "Inside the white field (es-ref-041p pale slabs, es-ref-041f white flecks, es-ref-041l light blue spikes, splatter and hatching).",
+      "scale": "medium: shard median area 5 to 16 square units; hatch period 1.2 to 1.9 units rising at 50 degrees, and fine near-level hatch period 0.7 units",
+      "treatment": "Flat pale blues on white, clipped to the leaf outline.",
+      "purpose": "A light shard camo that echoes the dark camo in a high key."
+    },
+    {
+      "asset": "es-ref-041r",
+      "kind": "camo",
+      "placement": "Dark field (es-ref-041m mid slabs, es-ref-041n navy flecks and hatching, es-ref-041r royal shards, es-ref-041s bright spikes).",
+      "scale": "medium: slabs, spikes, notched arrowheads and small bursts",
+      "treatment": "Flat blues on navy, under the light field.",
+      "purpose": "A dense, energetic ground that makes the white field and the blades stand out."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-041",
+      "label": "Pale barbed blades",
+      "role": "hero",
+      "geometry": "Nine smooth curved blades with sharp hooked barbs along one side, like thorned vines; barbs hook in one direction.",
+      "placement": "Along the S-shaped boundary, plus thin blades at the top left and right edges.",
+      "transform": "None; not mirrored."
+    },
+    {
+      "asset": "es-ref-041w",
+      "label": "White S-shaped body",
+      "role": "field",
+      "geometry": "One large leaf-shaped region with a smooth S-curved edge.",
+      "placement": "From the top edge across the upper left and down to the lower left hem.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Navy base. Dark camo: mid slabs (z1), navy flecks and hatching (z2), royal shards (z3), bright spikes (z4). White leaf (z10) with pale slabs (z11), white flecks (z12), light blue spikes, splatter and hatching (z13). Pale barbed blades (z20) on top.",
+  "techniques": [
+    { "category": "composition", "name": "S-curve field split", "description": "One S-shaped boundary divides the panel into a light and a dark field, giving motion and a large calm area at once." },
+    { "category": "patterns", "name": "Light and dark versions of one camo", "description": "The same shard camo language in a high key on white and a low key on navy, so the two fields contrast but match." },
+    { "category": "elements", "name": "Barbed boundary blades", "description": "Blades with hooked thorns trace the field boundary, making the edge itself aggressive." },
+    { "category": "colors", "name": "Single-hue value ladder", "description": "Eight blues from near-white to navy; all hierarchy comes from value." },
+    { "category": "elements", "name": "Edge-tracing accent lines", "description": "The pale blades sit exactly on the boundary between fields, sharpening the split." }
+  ],
+  "principles": [
+    "Render one texture in a high key and a low key to split a panel into two fields that still belong together.",
+    "Mark a field boundary with the palette's lightest accent so the split stays clear over busy texture.",
+    "Barbs or thorns that all hook one way give a boundary direction and speed.",
+    "A single smooth S-curve can carry a busy textured design, if the textures stay within their fields."
+  ],
+  "distinctive": "The camo itself is split into a light and a dark version along one barbed S-curve, so the whole design is texture plus one boundary.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "The light field and blades are fitted (IoU 0.996 and 0.958; dark area 0.985). Both camos are our own, tuned to the measured colour covers (within about 1.5 points) and shard sizes, with measured hatch angles and periods, so individual shards differ."
+  },
+  "tags": ["royal blue", "navy", "white", "pale blue", "camo", "shards", "barbed", "thorns", "s-curve", "asymmetric"]
+}

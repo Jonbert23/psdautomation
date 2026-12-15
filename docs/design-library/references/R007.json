@@ -1,0 +1,176 @@
+{
+  "id": "R007",
+  "name": "Tan H stripes with chevron yoke",
+  "design": 7,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": null,
+    "comparison": "esport template/rebuilt/07-tan-h-stripes-chevron-yoke.png",
+    "design_file": "scripts/art/designs_007.py"
+  },
+  "style": {
+    "family": "stripe-classic",
+    "moods": [
+      "heritage",
+      "clean",
+      "calm",
+      "retro"
+    ],
+    "summary": "A white shirt with three tall tan stripes down the front, joined by a tan crossbar at the chest to make an H, under a tan chevron yoke. Every edge is a black outline, and the stripes carry a fine herringbone parquet between two rails."
+  },
+  "composition": {
+    "layout": [
+      "v-yoke",
+      "center-spine",
+      "chest-band"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The crossbar at y 49-68, where the white gaps between the stripes close up into a tan block: the sponsor sits on it.",
+    "hierarchy": [
+      "primary: three tan stripes and the H crossbar",
+      "secondary: the tan chevron yoke with its black lower line",
+      "tertiary: herringbone parquet inside the stripes"
+    ],
+    "balance": "Central. All graphics sit in the middle 68 units; the outer 16 units on each side are plain white below the yoke.",
+    "flow": "Vertical down the stripes; the yoke's V (apex on the axis at y 9, about 15.6 deg from horizontal) points down into the centre stripe.",
+    "negative_space": "Plain white outer sides from y 23 to the hem, and the two white gaps between the stripes above and below the crossbar.",
+    "zones": {
+      "collar": "Tan yoke above a 0.7-unit black line; the line is a shallow V from y 9 on the axis to y 23 at the edges.",
+      "chest": "The crossbar joins the three stripes into one tan block from y 49 to y 68; the crest sits in the white gap above it.",
+      "sides": "Plain white.",
+      "hem": "The three stripes run on to the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "base",
+        "share": 0.55
+      },
+      {
+        "hex": "#cab8a0",
+        "role": "accent",
+        "share": 0.2
+      },
+      {
+        "hex": "#c5b39d",
+        "role": "secondary",
+        "share": 0.16
+      },
+      {
+        "hex": "#9c8a74",
+        "role": "texture",
+        "share": 0.04
+      },
+      {
+        "hex": "#040200",
+        "role": "line",
+        "share": 0.05
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Black outlines on white and tan carry all the contrast. The tan-on-tan parquet is very soft.",
+    "gradients": [
+      "None. Flat fills and lines only."
+    ],
+    "distribution": "White at the sides and between the stripes; tan in the yoke and in the central stripe group."
+  },
+  "patterns": [
+    {
+      "asset": null,
+      "label": "Herringbone parquet (es-ref-007c, es-ref-007d)",
+      "kind": "weave",
+      "placement": "Between the two rails inside each stripe, under the yoke to the hem.",
+      "scale": "fine, repeat 1.65 units down the stripe, lines 0.2 units at 45 degrees",
+      "treatment": "Lines #9c8a74 on parquet tan #c5b39d; one phase for all three stripes. Drawn as shapes, not a pattern tile.",
+      "purpose": "Adds a woven, tailored texture to the stripes without breaking their flat read from a distance."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-007",
+      "label": "Tan stripes, crossbar and chevron yoke",
+      "role": "hero",
+      "geometry": "Three vertical bands (centre 12.3 units wide, sides about 12.3 wide at x 22-34 and 66-78) with a crossbar y 49-68, and a yoke whose lower edge is a shallow V.",
+      "placement": "Centre 68 units of width; yoke across the top.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-007b",
+      "label": "Parquet fill between the rails",
+      "role": "field",
+      "geometry": "A darker tan strip between two rails 9.3 units apart inside each stripe.",
+      "placement": "Inside each stripe.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-007c",
+      "label": "Herringbone parquet lines (side es-ref-007c, centre es-ref-007d)",
+      "role": "texture",
+      "geometry": "45-degree line pairs meeting in a herringbone, plus end stubs at the rails.",
+      "placement": "Between the rails.",
+      "transform": "Side stripes mirrored; centre stripe drawn once."
+    },
+    {
+      "asset": "es-ref-007e",
+      "label": "Black outlines",
+      "role": "line",
+      "geometry": "0.6-unit black lines on the stripe edges, the crossbar ends and the yoke edge.",
+      "placement": "Every edge between tan and white.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "White base, tan stripes with the crossbar and the yoke, the darker parquet strips, the herringbone lines, then the black outlines on top.",
+  "techniques": [
+    {
+      "category": "styles",
+      "name": "Outlined flat cartoon style",
+      "description": "Every colour edge gets a black outline, so flat fills read as a clean illustrated graphic."
+    },
+    {
+      "category": "composition",
+      "name": "H stripe sponsor block",
+      "description": "Vertical stripes are joined by a crossbar at chest height, turning the stripe group into an H whose bar is the sponsor plate."
+    },
+    {
+      "category": "composition",
+      "name": "Shallow chevron yoke",
+      "description": "A wide, flat V under the collar points the eye at the centre without taking much height."
+    },
+    {
+      "category": "patterns",
+      "name": "Texture inside a solid shape",
+      "description": "A fine herringbone sits only inside the stripes, between rails, so the stripes look like woven tape and the white stays clean."
+    },
+    {
+      "category": "colors",
+      "name": "Single accent on warm neutral",
+      "description": "One warm tan on white, with black only as line, keeps a restrained heritage tone."
+    }
+  ],
+  "principles": [
+    "Join stripes with a crossbar where the sponsor goes so the sponsor sits on a plate the design already provides.",
+    "Keep fine texture inside bounded shapes so the open ground stays clean.",
+    "A consistent black outline on every edge unifies flat fills into one illustrated style.",
+    "A flat, wide chevron directs the eye to the axis without cutting off much of the chest."
+  ],
+  "distinctive": "The H made of stripes plus a herringbone texture that looks like woven parquet or tape: a heritage menswear feel rather than a sports one.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "All geometry measured (yoke edge fits rms 0.13-0.18 px; herringbone phase fitted by correlation 0.91-0.93). Lettering, the dot row and the crest are not drawn."
+  },
+  "tags": [
+    "white",
+    "tan",
+    "stripes",
+    "H",
+    "chevron yoke",
+    "herringbone",
+    "parquet",
+    "black outline",
+    "heritage"
+  ]
+}

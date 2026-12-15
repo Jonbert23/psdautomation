@@ -1,0 +1,7 @@
+{"mirror": true, "palette": ["#141414","#a2a2a2","#e52027","#ab2e32","#ffffff"],
+ "layers": [
+  {"name": "g", "kind": "npy", "path": "/private/tmp/claude-501/s/062949237579/scratchpad/d064/m_g.npy", "min_area_px": 30},
+  {"name": "r", "kind": "npy", "path": "/private/tmp/claude-501/s/062949237579/scratchpad/d064/m_r.npy", "min_area_px": 30},
+  {"name": "d", "kind": "npy", "path": "/private/tmp/claude-501/s/062949237579/scratchpad/d064/m_d.npy", "min_area_px": 60},
+  {"name": "w", "kind": "npy", "path": "/private/tmp/claude-501/s/062949237579/scratchpad/d064/m_w.npy", "min_area_px": 30}],
+ "blur": 0.7, "curve_tol": 1.2, "one_curve_tol": 2.5, "kink": 8, "kink_ratio": 0.8}

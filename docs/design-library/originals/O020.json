@@ -1,0 +1,91 @@
+{
+ "id": "O020",
+ "name": "Champagne Bolt Throne",
+ "template": "es-champagne-bolt-throne",
+ "created": "2026-12-15",
+ "brief": "A black and gold design where a mirrored pair of two-tone champagne lightning bolts rises from both hem corners and meets under the number, over a faint gold maze glow; the whole upper body stays plain carbon black.",
+ "styles": [
+  "STY-006"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COL-011",
+  "UNQ-006",
+  "PAT-003",
+  "PAT-013"
+ ],
+ "learned_from": [
+  "R061",
+  "R089",
+  "R016",
+  "R107"
+ ],
+ "assets": [
+  "es-ref-061g",
+  "es-ref-061e",
+  "es-tx-d016-maze",
+  "es-tx-d064-twill",
+  "es-ref-028t",
+  "es-ref-055h",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "R061's single gold lightning, which crosses one corner of its jersey, is shrunk, mirrored and turned into a symmetric pair that rises from both hem corners and crowns the hem like a throne; its light and dark gold layers are offset into a lit-over-shadow metal pair (the banding STY-006 asks for, learned from R089's blades). R016's maze columns become a faint gold glow only at the hem, and carbon twill replaces R061's hex mesh. Unlike O006 (vertical pinstripe columns, collar halftone) the gold here is one bold hero low on the body and nothing above it.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Lit champagne over an offset bronze copy reads as metal, not mustard, with only two flat colours.",
+   "Keeping every gold shape below y 0.46 on the sides and below y 0.62 in the middle leaves the name and both numbers on plain black."
+  ],
+  "did_not_work": [
+   "First version had R107's red needle spikes as an echo behind the bolts: their horizontal bars read as stray lines; removed.",
+   "Bolts first sat at x 0.08 and the garment cut sliced their outer edges; moved in to x 0.12."
+  ]
+ },
+ "learnings": [
+  "A one-corner hero from a reference becomes a new layout when mirrored into a pair at the hem.",
+  "For a two-tone metal, offset the light copy about 0.005 up and left of the shadow copy; the visible sliver of shadow does the modelling.",
+  "A gold-over-bronze double outline arc (two ellipses 0.012 apart) reads as a metal pinline, matching the bolts' lit-and-shadow pair.",
+  "es-ref-092c sparkles are three spread clusters; shrunk to accent size they become specks. Star columns (es-ref-055h) scale cleanly."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-004",
+   "text": "O020: a mirrored lightning pair kept below y 0.46 at the sides and 0.62 in the middle gives a plain top on front and back with a strong busy hem."
+  },
+  {
+   "id": "COL-011",
+   "text": "O020: champagne #e6c98f over bronze #6b4c24 with black between them reads as metal; the darker the bronze, the more the light edge pops."
+  },
+  {
+   "id": "UNQ-006",
+   "text": "O020: the shadow copy of R061's lightning is offset by 0.005 to the lower right of the lit copy, enough to show an edge at jersey scale."
+  },
+  {
+   "id": "PAT-003",
+   "text": "O020: es-tx-d016-maze in gold at 0.12 inside a hem rect with an opacity fade is a barely visible glow between the bolts; it enriches the hem without a second motif."
+  },
+  {
+   "id": "PAT-013",
+   "text": "O020: es-tx-d064-twill white 0.05 over the whole panel gives a premium carbon surface on black without competing with gold."
+  },
+  {
+   "id": "COMP-001",
+   "text": "O020 style pass: a shoulder arc plus verticals at x 0.27 that run down into the hero frames the calm chest. The number still reads because the lettering outline cuts the lines."
+  },
+  {
+   "id": "COL-011",
+   "text": "O020 style pass: carry the hero's light and shadow pair into the frame lines (champagne line over a bronze line) so the frame reads as the same metal."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Bolts enlarged and raised: box from y 0.46 to y 0.34, height 0.65, so they reach y 0.35 at the sides.",
+   "Frame: champagne-over-bronze double arc across the shoulders (outline ellipses), double pinline verticals at x 0.27 from the arc into the bolts, stepped side brackets from the armhole.",
+   "Transition: es-ref-028t slanted stripes at the sides (0.45) and gold halftone dots fading up from y 0.5.",
+   "Texture: gold maze at 0.035 over the whole panel on top of the twill; stronger maze glow at the hem.",
+   "Accent: es-ref-055h gold star columns at both shoulders."
+  ]
+ }
+}

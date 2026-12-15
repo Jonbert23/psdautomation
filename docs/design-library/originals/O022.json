@@ -1,0 +1,89 @@
+{
+ "id": "O022",
+ "name": "Emerald Deco Gate",
+ "template": "es-emerald-deco-gate",
+ "created": "2026-12-15",
+ "brief": "A light art deco design on ivory: a hatched emerald sunray pyramid rises at the hem, answered by a soft hatched V at the collar, between emerald-and-brass double pillars. Line-only, no fills.",
+ "styles": [
+  "STY-017"
+ ],
+ "techniques": [
+  "UNQ-015",
+  "COMP-006",
+  "PAT-022",
+  "PAT-001",
+  "COL-022"
+ ],
+ "learned_from": [
+  "R082",
+  "R059",
+  "R065",
+  "R056"
+ ],
+ "assets": [
+  "es-ref-059s",
+  "es-tx-pinstripes-fine",
+  "es-tx-d010-hatch",
+  "es-tx-d106-dots",
+  "es-tx-star-lattice"
+ ],
+ "novelty": "R059's dense diagonal hatch (a grey V at a black collar) becomes the deco sunray: turned 180 degrees into a pyramid rising at the hem, with a 0.55-opacity copy kept as a collar V, which gives STY-017's top-bottom mirror. R082's double lines become straight pillars at the visible edge (x 0.15) in emerald with a brass inner line. The first line-only original on a light base: emerald and brass on ivory.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "The hatched pyramid reads as a deco sunray at jersey scale; the lines are dense enough to read as a tone and crisp up close.",
+   "Pillars at x 0.15-0.17 sit just inside the garment edge and frame the body without approaching the lettering."
+  ],
+  "did_not_work": [
+   "First version used R082's hourglass double lines stretched to the hem: their waist crossed the number; and R065's hairline chevrons were too thin and tangled with them. Replaced with straight pillars and the hatch pyramid.",
+   "R107's gold frame was tried as the gate: its wedges are fills, not lines, and it crossed the team name; dropped.",
+   "The pyramid first spanned x 0.14-0.86 and its hatch ran into the pillars at the corners; narrowed to x 0.19-0.81."
+  ]
+ },
+ "learnings": [
+  "Hourglass line pieces always pinch towards the number; for a calm chest use straight lines at the edge and put the deco peak at the hem.",
+  "A dense hatch reads as a tone from afar and as lines up close, which suits line-only styles on light bases.",
+  "Deco frames read best as straight verticals with small diamond finials and right-angle steps; arcs would break the style.",
+  "Pattern blocks with an opacity fade must run to the hem; a box that ends mid-body leaves a hard edge."
+ ],
+ "technique_notes": [
+  {
+   "id": "UNQ-015",
+   "text": "O022: line-only on ivory works with two line families only: straight pillars and one hatch; a third family made it busy."
+  },
+  {
+   "id": "COMP-006",
+   "text": "O022: a 180-degree-turned copy of a collar V at the hem, at full opacity, with the collar copy at 0.55 gives a top-bottom mirror where the hem leads."
+  },
+  {
+   "id": "PAT-022",
+   "text": "O022: es-ref-059s hatch at 0.31 x 0.28 per side keeps the lines about 0.8% wide; smaller boxes would drop below print width."
+  },
+  {
+   "id": "PAT-001",
+   "text": "O022: es-tx-pinstripes-fine black 0.03 on ivory gives a cloth feel with no visible pattern."
+  },
+  {
+   "id": "COL-022",
+   "text": "O022: ivory #efe9dc, emerald #0f5e46 and a brass #b08d4a inner line, with near-black green lettering; brass only as a hairline beside emerald."
+  },
+  {
+   "id": "UNQ-015",
+   "text": "O022 style pass: line-only can still be rich. Pillars, steps, diamond finials and hatch blocks in two colours (emerald and brass) add structure without any fills."
+  },
+  {
+   "id": "PAT-022",
+   "text": "O022 style pass: a 0.65 es-tx-d010-hatch block that fades upward at each side is the transition from the calm chest into the hatched pyramid."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Hero enlarged: pyramid box 0.36 x 0.36 per half from y 0.64 (was 0.31 x 0.28 from y 0.72), plus a brass roof line from the hem corners to its apex.",
+   "Frame: the edge pillars became emerald-and-brass double pillars at x 0.27 running from the collar hatch into the pyramid, capped with brass diamond finials; stepped brass side brackets with diamond ends and an emerald edge line.",
+   "Transition: es-tx-d010-hatch blocks at the sides (0.65) and emerald dots fading up above the pyramid.",
+   "Texture: faint emerald es-tx-star-lattice at 0.035 over the pinstripes."
+  ]
+ }
+}

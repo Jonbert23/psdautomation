@@ -1,0 +1,79 @@
+{
+ "id": "O009",
+ "name": "Amber Shield Hold",
+ "template": "es-amber-shield-hold",
+ "created": "2026-12-15",
+ "brief": "A near-black design where a tall crest shield with a double amber rim holds the name and number, lit from the collar by an amber honeycomb and from the base by amber halftone; thin amber pillars inside the rim, amber hatch blocks at the lower sides and a diamond trio under the shield point.",
+ "styles": [
+  "STY-004"
+ ],
+ "techniques": [
+  "COMP-002",
+  "PAT-002",
+  "PAT-007",
+  "PAT-008",
+  "COL-009",
+  "ELEM-001",
+  "ELEM-013"
+ ],
+ "learned_from": [
+  "R110",
+  "R019",
+  "R028",
+  "R101"
+ ],
+ "assets": [
+  "es-ref-110",
+  "es-ref-017k",
+  "es-tx-d118-hex",
+  "es-tx-d106-dots",
+  "es-tx-d045-tri"
+ ],
+ "novelty": "R110's shield outline is narrowed to x 0.14-0.86, raised so its roof clears the name, and drawn as a dark crest on near-black instead of a light field; its rim is doubled in amber (R028's rim idea) and the inside is lit by a collar-down honeycomb and a base-up halftone (R019's lit-inside idea with a fade instead of nested glows). Pillar lines inside the rim echo R101's frame lines.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Four nested copies of one shield (amber, black gap, amber, fill) make a crisp double rim with no stroke settings.",
+   "Raising the shield top above the collar puts the name in the wide part of the crest."
+  ],
+  "did_not_work": [
+   "The first shield was as wide as the panel; the garment hid its rim at the armholes. Narrowed to x 0.14-0.86.",
+   "Name crossed the roof slope; shield raised to start at y -0.03.",
+   "A pattern layer that kept a fill painted the whole shield amber at the layer's opacity (muddy brown); pattern layers must carry no fill.",
+   "An interior only one step lighter than the base lost the shield's mass; lifted to a dark amber-brown."
+  ]
+ },
+ "learnings": [
+  "A frame line that meets a shield rim at an angle looks accidental; end it before the rim with a small cap.",
+  "Pattern-on-shape layers must not carry a fill: the fill is drawn at the layer opacity and tints the whole shape.",
+  "A shield's narrow roof must sit above y 0.13 or the name hits its rim."
+ ],
+ "technique_notes": [
+  {
+   "id": "PAT-008",
+   "text": "O009 style pass: amber dots at 0.2 clipped into the shield and faded up from its base answer the collar-down honeycomb."
+  },
+  {
+   "id": "COMP-002",
+   "text": "O009: a shield drawn as four nested copies of one outline gives a double rim; keep the outer rim inside x 0.14-0.86 or the armholes eat it."
+  },
+  {
+   "id": "PAT-007",
+   "text": "O009: two patterns clipped into the same shield, one fading down from the collar and one up from the base, light it from both ends and leave the number band darkest."
+  },
+  {
+   "id": "COL-009",
+   "text": "O009: interior #251c0d on #0b0a09 is the smallest step that still reads as a separate crest."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Thin amber pillar lines inside the inner rim from the collar to y 0.60, capped with small diamonds.",
+   "Amber halftone rising from the shield base inside the crest, so the crest is lit from both ends.",
+   "Transition: stacked amber speed-hatch blocks (es-ref-017k) at the lower sides outside the shield, fading upward.",
+   "Accent: amber diamond trio under the shield point."
+  ]
+ }
+}

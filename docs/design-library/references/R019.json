@@ -1,0 +1,183 @@
+{
+  "id": "R019",
+  "name": "Black hex shield in a white claw frame",
+  "design": 19,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/014_969470257290377849.jpg",
+    "comparison": "esport template/rebuilt/019-black-hex-shield-in-a-white-claw-frame.png",
+    "design_file": "scripts/art/designs_019.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": [
+      "aggressive",
+      "dark",
+      "technical",
+      "bold"
+    ],
+    "summary": "A pure greyscale design: a black shield-shaped panel with a glowing honeycomb sits in the chest, held by a white claw frame of straight-sided spikes that stabs in from both sides, with grey drop edges under the white. Barcode-like vertical stripes and a faint dark honeycomb cover the black around it."
+  },
+  "composition": {
+    "layout": [
+      "framed-shield",
+      "side-frames"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The centre of the hex panel at about (50, 49), where the honeycomb glows brightest; the white claws all point toward it.",
+    "hierarchy": [
+      "primary: the white claw frame",
+      "secondary: the black shield panel with its glowing honeycomb",
+      "tertiary: the grey drop edges, the grey honeycomb on the white, barcode stripes on the black"
+    ],
+    "balance": "Central and framed. A compact shield in the middle (x 18-82, y 5-95) and a dense white frame round it; the outer black with stripes is a quiet surround.",
+    "flow": "Inward from all sides: the claw spikes point at the shield, and the glow pulls the eye into its centre.",
+    "negative_space": "The shield itself is the mark area: its black ground with soft glowing mesh holds crest, club mark and sponsor.",
+    "zones": {
+      "collar": "White frame top with a stepped notch on the axis, stripes outside it.",
+      "chest": "The hex shield with octagonal shoulders and a waist.",
+      "sides": "White claw spikes in two tiers stabbing inward at y 15-50 and y 50-85, with a fine grey honeycomb fading on the white.",
+      "hem": "The frame closes under the shield in a point near y 100; stripes continue to the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#010101",
+        "role": "base",
+        "share": 0.5
+      },
+      {
+        "hex": "#1f1f1f",
+        "role": "texture",
+        "share": 0.14
+      },
+      {
+        "hex": "#ffffff",
+        "role": "secondary",
+        "share": 0.28
+      },
+      {
+        "hex": "#b3b3b3",
+        "role": "shadow",
+        "share": 0.08
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "split-value",
+    "contrast": "White frame against black is maximal everywhere. The grey edge steps the contrast down under the white. The stripes and honeycombs are low contrast except the panel glow.",
+    "gradients": [
+      "Panel honeycomb: white lines whose alpha follows a Gaussian peaking at (axis, y 49), about 22 units wide; 12 opacity steps.",
+      "Grey honeycomb on the white: black lines at alpha up to 0.2, a Gaussian per side centred near x 12, y 51; 10 steps."
+    ],
+    "distribution": "Black outside and inside, white as a ring between them. Greys only as edges and textures."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d019-stripes",
+      "kind": "stripe",
+      "placement": "All the black outside the shield.",
+      "scale": "medium, 24.5-unit repeat of ten bands of different widths",
+      "treatment": "#1f1f1f bands on #010101, like a barcode.",
+      "purpose": "Vertical speed rhythm in the surround."
+    },
+    {
+      "asset": "es-tx-d019-hex",
+      "kind": "hex",
+      "placement": "All the black; lines show only on the stripes. A white glowing copy fills the shield (es-ref-019p01 to p11).",
+      "scale": "fine, columns 3.8 units",
+      "treatment": "Black lines at 0.32 over the stripes; white lines with a Gaussian glow on the shield.",
+      "purpose": "The same lattice is near invisible outside and glowing inside, so the shield looks lit from within."
+    },
+    {
+      "asset": "es-ref-019w00",
+      "kind": "hex",
+      "placement": "White side areas of the frame (es-ref-019w00 to w09).",
+      "scale": "finer, columns 2.8 units",
+      "treatment": "Black lines at low opacity, Gaussian fade centred on each side.",
+      "purpose": "Gives the white frame a texture that echoes the shield without making it grey."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-019",
+      "label": "White claw frame",
+      "role": "hero",
+      "geometry": "Straight-sided white shapes with sharp corners: a frame round the shield with stepped notches and two tiers of inward spikes.",
+      "placement": "x 0-50 mirrored, y 4-120.",
+      "transform": "Mirrored; edges crossing the axis run straight to it so the halves meet in exact points."
+    },
+    {
+      "asset": "es-ref-019b",
+      "label": "Grey drop edges",
+      "role": "support",
+      "geometry": "Grey shapes slightly larger than the white, showing as a narrow edge on one side.",
+      "placement": "Under the white frame.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-019p01",
+      "label": "Glowing hex lines on the panel (es-ref-019p01 to p11)",
+      "role": "texture",
+      "geometry": "Nested clips of the hex lattice inside the shield.",
+      "placement": "Shield, x 15-85, y 16-104.",
+      "transform": "Mirrored; opacity 0.1 to 0.75 inward."
+    }
+  ],
+  "construction": "Black base with barcode stripes and the dark hex lines; the glowing white hex steps on the shield; the grey drop edges; the white frame; then the faint grey honeycomb steps on the white.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Glowing shield centrepiece",
+      "description": "A central panel with its own lit texture becomes the mark area and the focal point at once."
+    },
+    {
+      "category": "elements",
+      "name": "Inward claw frame",
+      "description": "A frame of spikes points from both sides into a central panel, so all the aggression leads to the chest."
+    },
+    {
+      "category": "elements",
+      "name": "Offset drop shadow",
+      "description": "A grey copy slightly offset under each white shape gives a cut-out, layered look with one extra tone."
+    },
+    {
+      "category": "patterns",
+      "name": "One lattice, two visibilities",
+      "description": "The same honeycomb is almost invisible on the surround and glowing on the panel, so the panel looks lit from inside."
+    },
+    {
+      "category": "patterns",
+      "name": "Barcode stripe field",
+      "description": "Vertical stripes of irregular widths in a repeat read as a barcode and add speed to a dark base."
+    },
+    {
+      "category": "colors",
+      "name": "Monochrome value-only palette",
+      "description": "Black, white and two greys only; contrast and texture do all the work, and the design takes any accent later."
+    }
+  ],
+  "principles": [
+    "Give the chest panel its own lit texture and it becomes the focal point without any colour.",
+    "Use the same lattice inside and outside a panel at different strengths to tie them together while keeping them distinct.",
+    "A single grey offset under white shapes reads as depth and a cut edge.",
+    "A greyscale design relies on value contrast; keep at least one full black-to-white edge around the focal area."
+  ],
+  "distinctive": "A greyscale shield with a glowing honeycomb inside a white spiked frame; the shield is the hero and the frame points at it from every side.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes fitted with straight sides (worst 0.6 px). Stripe repeat measured; the reference's leftmost 50 px carry slightly wider bands, the tile keeps the measured repeat. Crest and lettering are not drawn."
+  },
+  "tags": [
+    "black",
+    "white",
+    "grey",
+    "greyscale",
+    "shield",
+    "claws",
+    "honeycomb",
+    "glow",
+    "barcode stripes"
+  ]
+}

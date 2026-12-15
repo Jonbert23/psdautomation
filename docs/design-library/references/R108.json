@@ -1,0 +1,144 @@
+{
+  "id": "R108",
+  "name": "Red cyan fade with diagonal bars on white",
+  "design": 108,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/173_4594516118868915776.jpg",
+    "comparison": "esport template/rebuilt/108-red-cyan-fade-with-diagonal-bars-on-white.png",
+    "design_file": "scripts/art/designs_108.py"
+  },
+  "style": {
+    "family": "tech-hud",
+    "moods": ["fast", "technical", "bright", "bold"],
+    "summary": "One diagonal runs the whole design. A white top with a grey twisted-triangle pattern fills the upper right; below it, red, navy, white and cyan bars slide along a 25 deg diagonal over a background that fades from red through cyan to navy and carries a field of small V cells. Bar ends dissolve in fine hatching."
+  },
+  "composition": {
+    "layout": ["diagonal-sash", "split-field", "stacked-bands"],
+    "symmetry": "asymmetric",
+    "focal_point": "The red bar cluster crossing the upper middle along the white top's edge (about y 20 to 60), where saturated red meets white and navy.",
+    "hierarchy": [
+      "primary: red #fb0202 bars and red field along the diagonal",
+      "secondary: navy #141549 bars, the cyan #03d7fd band in the fade, lower cyan and white bars",
+      "tertiary: V cell field, grey twisted-triangle pattern, hatched bar ends"
+    ],
+    "balance": "Diagonal split. Light white top on the upper right against a heavy coloured lower left and bottom; the lower bar cluster at the hem echoes the upper cluster.",
+    "flow": "Every bar runs along the same 25 deg diagonal, so the eye slides from upper left to lower right; the colour fade moves across the bars from red to cyan to navy toward the hem.",
+    "negative_space": "The white top with its light grey pattern, upper right, is the calm area; the red band below it holds the main lettering position in the mock-up.",
+    "zones": {
+      "collar": "White top with grey pattern on the right; red bars start at the upper left.",
+      "chest": "Red field with red and navy bars along the white edge.",
+      "sides": "Asymmetric; bars cross both side edges.",
+      "hem": "Navy with the cyan-blue V cell field, and a cluster of red, cyan and white bars along the bottom."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#fb0202", "role": "accent", "share": 0.3 },
+      { "hex": "#141549", "role": "base", "share": 0.25 },
+      { "hex": "#03d7fd", "role": "secondary", "share": 0.15 },
+      { "hex": "#f9f9f9", "role": "highlight", "share": 0.2 },
+      { "hex": "#cfcfcf", "role": "texture", "share": 0.1 }
+    ],
+    "scheme": "complementary",
+    "value_structure": "split-value",
+    "contrast": "Red against white along the top edge is the strongest contrast; navy bars against red are strong; the fade from red to cyan to navy is soft by design.",
+    "gradients": [
+      "Background fade across the bars: red full to s 39.5 falling to 0 at s 86, cyan full to s 66 falling to 0 at s 87, navy beneath; drawn as nested half-planes, 15 red and 11 cyan pieces stacking to even steps.",
+      "V cell shading: navy shading inside each cell above its V, growing in strength toward the navy end; 4 nested pieces.",
+      "Hatched bar ends: 12 fades of parallel lines at 135 deg, coverage 0.93 down to 0.15 along the bar.",
+      "A 13 % darker shade under the lower bars below about y 65."
+    ],
+    "distribution": "Red dominates the upper left and middle, cyan appears in the middle as a band in the fade, navy holds the bottom, and white with grey fills the upper right."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-108s4",
+      "kind": "chevron",
+      "placement": "Over the fade from about y 48 to the hem, strongest at the cyan and navy end.",
+      "scale": "medium; lattice 14.5 units across, cells with a tip-down V at 45 deg, half width 2.5 units, 0.2 unit lines",
+      "treatment": "Navy shading in four nested pieces es-ref-108s1 to s4 (20 to 50 %) and outlines in two opacity levels es-ref-108cl1, cl2.",
+      "purpose": "Turns the fade into a scaled, armour-like surface and adds depth where the colour turns blue."
+    },
+    {
+      "asset": "es-ref-108g",
+      "kind": "triangle",
+      "placement": "Clipped to the white top, upper right.",
+      "scale": "medium; triangular lattice about 12.9 units",
+      "treatment": "Grey #cfcfcf bands and line fields on white, about 50 % cover.",
+      "purpose": "Keeps the white area from looking empty while staying light."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-108ur",
+      "label": "Red bars (upper)",
+      "role": "hero",
+      "geometry": "Straight bars along 25 deg with vertical, 135 deg or horizontal ends.",
+      "placement": "Upper left to middle right along the white edge.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-108un",
+      "label": "Navy bars (upper)",
+      "role": "support",
+      "geometry": "Thinner bars on the same diagonal, some with hatched ends.",
+      "placement": "Along the edge of the white top, y 12 to 78.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-108p",
+      "label": "White top",
+      "role": "field",
+      "geometry": "Region above the diagonal edge.",
+      "placement": "Upper right, down to about y 70 at the right edge.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-108lr",
+      "label": "Lower red, cyan and white bars",
+      "role": "accent",
+      "geometry": "Bars on the same diagonal near the hem: red es-ref-108lr, cyan es-ref-108lc, white es-ref-108lw.",
+      "placement": "Lower left, y 91 to 125.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-108",
+      "label": "Red and cyan fade layers",
+      "role": "field",
+      "geometry": "Nested half-planes across the bar direction: red steps es-ref-108r and cyan steps es-ref-108c.",
+      "placement": "Whole panel under the bars.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-108o",
+      "label": "Lower shade",
+      "role": "field",
+      "geometry": "Navy at 13 % over the lower part.",
+      "placement": "y 65 to 125.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Navy base; cyan fade steps (z1); red fade steps (z2); V cell shading and outlines (z3); white top (z4) with grey pattern (z5); upper red bars (z6) and navy bars (z7); lower shade (z8); lower red, cyan and white bars (z9).",
+  "techniques": [
+    { "category": "composition", "name": "Single-diagonal bar system", "description": "Every bar uses one diagonal angle, with only a few set end angles, so many pieces read as one directed movement." },
+    { "category": "colors", "name": "Cross-bar colour fade", "description": "The background fades across the bar direction through three colours (red, cyan, navy), so each bar crosses a different colour." },
+    { "category": "patterns", "name": "Hatched fade on bar ends", "description": "Bar ends dissolve into parallel hatch lines whose coverage falls along the bar, a print-style fade with hard lines." },
+    { "category": "patterns", "name": "Shaded cell field over fade", "description": "A lattice of small cells with shading inside each cell lies over the fade, adding an armour or scale texture." },
+    { "category": "composition", "name": "Light top split", "description": "A white field with a light pattern takes one corner of the jersey, splitting the panel into a calm light zone and a loud coloured zone." },
+    { "category": "combinations", "name": "Bar cluster repeat at the hem", "description": "A smaller cluster of the same bars near the hem echoes the main cluster and closes the diagonal." }
+  ],
+  "principles": [
+    "Hold every bar to one angle and let only the ends vary; the system then reads as one movement.",
+    "A fade across the bar direction makes repeated bars look different without adding shapes.",
+    "A large light field with a faint pattern keeps a loud diagonal design from feeling crowded.",
+    "Echo the main cluster at a smaller size on the far end of the diagonal to close the composition."
+  ],
+  "distinctive": "A three-colour fade (red to cyan to navy) under a sliding bar system, with a shaded V-cell field and hatched bar ends: the most layered of the diagonal designs.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Bars, fade, cell lattice and hatching are measured and fitted. The grey twisted-triangle pattern on the white top is our own on the measured lattice (49 % vs 53 % grey cover), so its motif differs in detail. The lettering box and crest are not drawn; the bars were carried through under them."
+  },
+  "tags": ["red", "cyan", "navy", "white", "diagonal", "bars", "fade", "hatching", "cells", "asymmetric"]
+}

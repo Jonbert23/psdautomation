@@ -104,6 +104,15 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
+  build: {
+    rollupOptions: {
+      // render.html is the hidden window the built-in renderer runs in (electron/renderWorker.ts).
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        render: path.resolve(__dirname, "render.html"),
+      },
+    },
+  },
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],

@@ -8,10 +8,23 @@ import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "./index.css";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+async function boot() {
+  // DEV ONLY: lets the renderer open in a plain browser for UI review. Never runs in Electron or a build.
+  if (import.meta.env.DEV && !window.api) {
+    const { mockApi } = await import("./dev/mockApi");
+    window.api = mockApi;
+  }
+  render();
+}
+
+function render() {
+  ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <HashRouter>
       <App />
     </HashRouter>
   </React.StrictMode>,
 );
+}
+
+void boot();

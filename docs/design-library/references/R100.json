@@ -1,0 +1,130 @@
+{
+  "id": "R100",
+  "name": "Green V frame over light green waves",
+  "design": 100,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/161_710442910009236265.jpg",
+    "comparison": "esport template/rebuilt/100-green-v-frame-over-light-green-waves.png",
+    "design_file": "scripts/art/designs_100.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": ["bold", "heritage", "organic", "bright"],
+    "summary": "A green jersey whose whole body is a light-green crashing-wave print in the style of a woodblock wave. A yellow V yoke with a cream line crosses the shoulders, and two green side columns carry stacked hooked flags, each outlined in yellow and cream."
+  },
+  "composition": {
+    "layout": ["v-yoke", "side-frames", "allover-field"],
+    "symmetry": "mirror",
+    "focal_point": "The bottom point of the yellow V at the centre, about y 35 to 43, where the two bright bands meet.",
+    "hierarchy": [
+      "primary: yellow #fdcd2b V band and frame lines",
+      "secondary: green #347928 side columns with hooked flags",
+      "tertiary: light-green wave print over the open body"
+    ],
+    "balance": "Framed and top-weighted. The V spans the full width at the top; the side columns frame the print below it; all diagonals share one slope.",
+    "flow": "The V leads the eye from both shoulders down to the centre; the flags repeat the same diagonal four times down each side like chevrons pointing up and in.",
+    "negative_space": "There is no plain area: the wave print fills the centre between x 25 and 75. The print is mid-value, so it acts as a busy but even ground; a number would need its own outline.",
+    "zones": {
+      "collar": "A triangle of wave print above the V.",
+      "chest": "Wave print below the V point.",
+      "sides": "Green column x 0 to 11 with a hooked flag every 24.5 units reaching to x 25.",
+      "hem": "The flags and columns run to the hem; the print continues between them."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#347928", "role": "base", "share": 0.45 },
+      { "hex": "#bfeba6", "role": "texture", "share": 0.35 },
+      { "hex": "#fdcd2b", "role": "accent", "share": 0.12 },
+      { "hex": "#fdfce6", "role": "line", "share": 0.08 }
+    ],
+    "scheme": "analogous",
+    "value_structure": "mid-base",
+    "contrast": "The yellow and cream lines against the dark green give the strongest contrast. The wave print is light green on green, a lower, even contrast that reads as texture.",
+    "gradients": ["None. All flat fills."],
+    "distribution": "Green and light green split the body through the print; yellow is limited to the V and the inner frame outline; cream is a thin outer outline and one V line."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d100-fan",
+      "kind": "wave",
+      "placement": "Everywhere outside the green V, the plain green strip and the side columns.",
+      "scale": "bold; tile 40.8 units, motifs about 15 to 20 units across, light strokes 0.7 units wide",
+      "treatment": "Four layers: swell lines es-tx-d100-swell and wave fans with foam es-tx-d100-fan in #bfeba6, dark room round the waves es-tx-d100-halo and foam dots es-tx-d100-dot in #347928. About half the area is light.",
+      "purpose": "Gives the jersey a cultural, illustrative identity and fills the body with an even organic texture."
+    },
+    {
+      "asset": "es-tx-d100-swell",
+      "kind": "wave",
+      "placement": "Same field, between the wave crests.",
+      "scale": "fine parallel curved lines",
+      "treatment": "Light green on green.",
+      "purpose": "Calmer filler between the bold crest motifs."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-100",
+      "label": "Yellow V band",
+      "role": "hero",
+      "geometry": "Straight band about 7.9 units deep at slope 35.2 deg (dy/dx 0.7052), meeting at the centre.",
+      "placement": "From the top corners to the centre at y 35 to 43.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-100c",
+      "label": "Cream V line",
+      "role": "line",
+      "geometry": "Thin line about 2 units deep parallel to the V, with a plain green strip between them.",
+      "placement": "Below the yellow V, at y 45 to 47 at the centre.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-100g",
+      "label": "Green side column with hooked flags",
+      "role": "frame",
+      "geometry": "Column x 0 to 11.2 with a parallelogram flag every 24.52 units, each 3.3 units thick, running to x 24.7 at the same 35.2 deg slope.",
+      "placement": "Both sides, from the V to the hem.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-100y",
+      "label": "Yellow inner frame outline",
+      "role": "line",
+      "geometry": "Even outline 1.02 units wide round the column and flags, mitred corners.",
+      "placement": "Next to the green column.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-100f",
+      "label": "Cream outer frame outline",
+      "role": "line",
+      "geometry": "Even outline 1.06 units wide outside the yellow.",
+      "placement": "Outside the yellow outline.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Green base carrying the four wave texture layers. Cream outer frame (z0), yellow inner frame (z1), plain green under the V and side columns (z2), then the yellow V and cream V line (z3). All mirrored about x 50.",
+  "techniques": [
+    { "category": "composition", "name": "Shoulder V yoke", "description": "A bright band from both shoulders meets at the centre and sets the top of the jersey." },
+    { "category": "composition", "name": "Single shared angle", "description": "Every diagonal (V, V line, flags) uses the same 35.2 deg slope, so many shapes read as one system." },
+    { "category": "elements", "name": "Double outline frame", "description": "A shape is outlined twice in even widths, an accent colour inside and a light colour outside, which separates it cleanly from a busy print." },
+    { "category": "patterns", "name": "Illustrative print as body field", "description": "A drawn motif print (here crashing waves) fills the whole body in two tones of the base hue, giving identity without a hero graphic." },
+    { "category": "elements", "name": "Repeated hooked flags", "description": "A side column sprouts the same parallelogram flag at a fixed interval, forming a ladder of up-pointing chevrons." },
+    { "category": "colors", "name": "Two-tone hue with warm accent", "description": "Dark and light green carry the body; a warm yellow is the only contrasting hue and marks the structure." }
+  ],
+  "principles": [
+    "Give every diagonal in a design the same angle so the shapes read as one system.",
+    "A double outline (accent inside, light outside) lets a flat shape sit cleanly on a busy print.",
+    "A print in two tones of the base hue fills a body evenly; keep the structure in a contrasting hue so it stays legible on top.",
+    "A motif repeated at a fixed interval down a side creates rhythm and frames the centre without a solid panel."
+  ],
+  "distinctive": "The body is an illustrative woodblock-style wave print rather than a technical pattern, and the frame is a ladder of hooked flags with a double outline.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "All flat shapes are fitted lines and match. The wave print is our own generated tile matched to the reference's stroke widths, gaps and motif size; it is calmer and more regular than the reference's dense hand-drawn crashing waves, which have more curling crests and foam."
+  },
+  "tags": ["green", "yellow", "cream", "waves", "japanese wave", "v-yoke", "flags", "outline"]
+}

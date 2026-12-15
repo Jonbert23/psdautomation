@@ -1,0 +1,124 @@
+{
+  "id": "R005",
+  "name": "Cream triangles with teal sweeps",
+  "design": 5,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": null,
+    "comparison": "esport template/rebuilt/05-cream-triangles-teal-sweeps.png",
+    "design_file": "scripts/art/designs_005.py"
+  },
+  "style": {
+    "family": "pattern-allover",
+    "moods": ["retro", "heritage", "calm", "clean"],
+    "summary": "A cream body covered in a tone-on-tone repeat of interlocking nested triangles, bounded on each side by a thin teal line that swells into a curved wedge at the waist. Short teal bars with a stepped Z break sit on the shoulders. A retro football look."
+  },
+  "composition": {
+    "layout": ["allover-field", "side-frames"],
+    "symmetry": "mirror",
+    "focal_point": "The teal wedges at mid height (y 30-75); they are the only large dark areas and pull the eye to the waist line, which reads as a tailored body shape.",
+    "hierarchy": [
+      "primary: teal side sweeps (line plus waist wedge)",
+      "secondary: teal shoulder bars with the Z break",
+      "tertiary: the triangle repeat over the body and the hatching outside the sweep"
+    ],
+    "balance": "Even field in the middle; small dark weights at the waist on both sides and at the shoulders.",
+    "flow": "The teal line runs from the collar down along a body silhouette to the hem, so the eye follows a shirt outline; the triangles point up and down and keep the field still.",
+    "negative_space": "There is no plain area: the whole body carries the triangle repeat, but its contrast is so low that lettering and crest read clearly on it.",
+    "zones": {
+      "collar": "Teal line starts at the collar edge (x about 37); three rows of teal shoulder bars run outward at a shallow slope.",
+      "chest": "Triangle repeat on grain tan.",
+      "sides": "Outside the teal line: light cream with fine 45-degree hatching. The teal widens into a curved wedge between about y 30 and y 75.",
+      "hem": "The line narrows again and reaches the hem near x 2, so the body flares slightly."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#e8d2b4", "role": "base", "share": 0.5 },
+      { "hex": "#e0cbad", "role": "texture", "share": 0.15 },
+      { "hex": "#fae5c7", "role": "texture", "share": 0.08 },
+      { "hex": "#fce8cf", "role": "secondary", "share": 0.12 },
+      { "hex": "#e3cfb4", "role": "texture", "share": 0.03 },
+      { "hex": "#066665", "role": "accent", "share": 0.12 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Teal on cream is the only strong contrast. Every pattern tone sits within a narrow cream-tan range.",
+    "gradients": ["None. All tones are flat."],
+    "distribution": "Cream and tan share the whole panel; teal is held to the outline, the waist wedges and the shoulder bars."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d5-tri-bands",
+      "kind": "triangle",
+      "placement": "Inside the teal sweep (the body).",
+      "scale": "medium, rectangular repeat 17.8 x 22.2 units, two motifs per cell",
+      "treatment": "Bands #e0cbad on grain tan, sides at 0/60/120 degrees; one motif up, one down (180-degree turn).",
+      "purpose": "Carries the whole surface quietly; the interlocking triangles give a woven, heritage feel."
+    },
+    {
+      "asset": "es-tx-d5-tri-outline",
+      "kind": "triangle",
+      "placement": "Same cell, outlining the bands.",
+      "scale": "medium, same repeat",
+      "treatment": "Light cream #fae5c7 outline 1.8 px around every band.",
+      "purpose": "Separates the nested triangles so they read as interlocked rather than as blobs."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-005",
+      "label": "Teal side sweep",
+      "role": "hero",
+      "geometry": "One smooth Bezier shape per side: a 2.5 px line from collar to hem that swells into a curved lens-shaped wedge at the side between about y 30 and y 75.",
+      "placement": "Outer 37 units of each side, full height.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-005h",
+      "label": "Light cream outside the sweep",
+      "role": "field",
+      "geometry": "The area outside the teal line.",
+      "placement": "Shoulders and outer sides.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-005k",
+      "label": "Fine hatching outside the sweep",
+      "role": "texture",
+      "geometry": "Diagonal lines at 45 degrees, 3.5 px period, 1.5 px wide.",
+      "placement": "Over the light cream outside the line.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-005s",
+      "label": "Teal shoulder bars",
+      "role": "accent",
+      "geometry": "Three rows of 1.3-unit strips 2.04 units apart, slope -0.31, each with a stepped Z break.",
+      "placement": "Shoulders, y 0-12, from the collar outward.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Grain tan base with the triangle bands and their cream outlines. The light cream field outside the sweep, the hatching over it, then the teal sweep and the shoulder bars on top.",
+  "techniques": [
+    { "category": "patterns", "name": "Tone-on-tone allover repeat", "description": "One geometric repeat covers the body in tones a few levels apart, so it reads as fabric and still carries lettering." },
+    { "category": "composition", "name": "Silhouette outline line", "description": "A thin accent line traces a tailored body outline from collar to hem, giving a plain body a shape." },
+    { "category": "elements", "name": "Swelling line to wedge", "description": "A thin line thickens smoothly into a solid wedge and back, so one shape gives both a delicate edge and a weight." },
+    { "category": "patterns", "name": "Texture change across an edge", "description": "Inside and outside a dividing line carry different textures (triangles inside, hatching outside), so the line separates two materials." },
+    { "category": "colors", "name": "Single accent on warm neutral", "description": "One saturated accent on a warm cream ground, used sparingly, reads as vintage and calm." },
+    { "category": "unique", "name": "Stepped break shoulder bars", "description": "Parallel shoulder strips with a stepped Z cut add a small mechanical detail to an otherwise soft design." }
+  ],
+  "principles": [
+    "An allover pattern can carry lettering when its tones stay within a few levels of the base.",
+    "Change the texture across a boundary line so the line marks a change of material, not just a colour edge.",
+    "A thin line that swells into a wedge gives one element two jobs: an outline and a weight.",
+    "Use a single saturated accent sparingly on a warm neutral to keep a calm, vintage tone."
+  ],
+  "distinctive": "The geometric triangle repeat as the main surface, and a body-shaped outline line with waist wedges, give a retro football-shirt look instead of an esports one.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "The triangle cell was averaged from 16 repeats and redrawn with straight sides; the speckled grain of the reference ground is drawn as a flat tan. The grey collar mock-up, lettering and crest are not drawn."
+  },
+  "tags": ["cream", "teal", "triangles", "allover", "retro", "football", "hatching", "shoulder bars"]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "R035",
+  "name": "Royal blue sweeps with grey zigzag lines",
+  "design": 35,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/047_714735403397624118.jpg",
+    "comparison": "esport template/rebuilt/035-royal-blue-sweeps-with-grey-zigzag-lines.png",
+    "design_file": "scripts/art/designs_035.py"
+  },
+  "style": {
+    "family": "sweep-flow",
+    "moods": [
+      "clean",
+      "fast",
+      "bright",
+      "elegant"
+    ],
+    "summary": "A white jersey with a large royal blue sweep curving in from the lower left, a tall blue blade at the top left, two blue claws at the lower right, and thin grey zigzag lines with grey fading swooshes across the upper right."
+  },
+  "composition": {
+    "layout": [
+      "asymmetric-sweep",
+      "corner-anchor",
+      "diagonal-sash"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The notch in the big blue sweep's edge at about x 8 to 15, y 45 to 60, where the grey band and blue sweep jag sharply.",
+    "hierarchy": [
+      "primary: the big royal blue sweep anchoring the lower left, with navy streaks inside",
+      "secondary: the tall top-left blade, the lower-right claws and the grey band fading along the sweep's edge",
+      "tertiary: thin grey zigzag lines and fading grey swooshes in the upper right"
+    ],
+    "balance": "Diagonal counterweight. The heavy blue mass sits low left; the light grey linework sits high right; two small blue claws at the lower right stop the composition from tipping.",
+    "flow": "Every curve bows the same way, rising from the lower left to the upper right, so the eye travels diagonally upward across the body; the zigzag lines add jolts along that path.",
+    "negative_space": "A broad white diagonal from the upper left centre to the lower right (x 30 to 80, y 30 to 95) carries nothing but the thin lines' ends: the number and sponsor area.",
+    "zones": {
+      "collar": "Top of the tall blue blade on the left; grey swooshes fading in from nothing on the right.",
+      "chest": "White, crossed by the thin grey zigzag lines from the upper right.",
+      "sides": "Left: thin blue blade and the start of the big sweep with its notch. Right: the flat grey wedge and the zigzag line ends.",
+      "hem": "Big blue sweep fills the lower left; two blue claws point in from the lower right."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "base",
+        "share": 0.58
+      },
+      {
+        "hex": "#00349a",
+        "role": "accent",
+        "share": 0.28
+      },
+      {
+        "hex": "#00246e",
+        "role": "shadow",
+        "share": 0.05
+      },
+      {
+        "hex": "#b3b3b3",
+        "role": "secondary",
+        "share": 0.09
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Strongest at the blue edges on white. Weakest in the grey swooshes, which fade to nothing at one end, and in the navy streaks inside the blue.",
+    "gradients": [
+      "Top swoosh: linear fade along 60 degrees, from opacity 0 to full grey over about 480 px (34 units), drawn as 18 nested copies cut by straight lines, each step adding a share so the stack reads in even steps.",
+      "Grey band along the sweep: linear fade along 80 degrees from full grey to 0 over about 930 px (60 units) toward the hem, drawn the same way."
+    ],
+    "distribution": "Blue in the lower left mass, the top-left blade and the lower-right claws; grey in a band hugging the blue sweep, in swooshes and in thin lines at the upper right; white everywhere else."
+  },
+  "patterns": [],
+  "elements": [
+    {
+      "asset": "es-ref-035",
+      "label": "Royal blue sweep, blades and claws",
+      "role": "hero",
+      "geometry": "Five smooth curved regions: a tall tapering top blade, a thin left blade, a big sweep with a sharp zigzag notch, and two lower-right claws tapering to points.",
+      "placement": "Lower left quarter to half; top left edge; lower right corner.",
+      "transform": "None; not mirrored."
+    },
+    {
+      "asset": "es-ref-035n",
+      "label": "Navy streaks in the blue sweep",
+      "role": "texture",
+      "geometry": "Three long tapered curved streaks following the sweep.",
+      "placement": "Inside the big sweep, x 8 to 63, y 75 to the hem.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-035g",
+      "label": "Grey band, wedge and zigzag lines",
+      "role": "support",
+      "geometry": "A band hugging the sweep's upper edge, a flat wedge on the right, and three zigzag lines 0.35 units wide with mitred corners.",
+      "placement": "Along the sweep; upper right quadrant.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-035b09",
+      "label": "Grey band and swoosh fade steps",
+      "role": "support",
+      "geometry": "Nested copies of the band (es-ref-035b01 to es-ref-035b17) and the top swoosh (es-ref-035s01 to es-ref-035s17), each cut straight across the fade.",
+      "placement": "Band along the sweep edge; swoosh at the upper right.",
+      "transform": "None."
+    }
+  ],
+  "construction": "White base. Flat grey band, wedge and zigzag lines (z1), then the 17 band and swoosh fade steps (z2 to z18). Blue sweeps, blades and claws (z20) over the grey, navy streaks (z21) inside the big sweep.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Diagonal counterweight",
+      "description": "A heavy colour mass low on one side is balanced by light linework high on the other, with a small accent in the opposite corner."
+    },
+    {
+      "category": "elements",
+      "name": "Parallel-bow sweeps",
+      "description": "Every curve bows the same direction, so many separate shapes read as one movement."
+    },
+    {
+      "category": "unique",
+      "name": "Opacity-step fade",
+      "description": "A shape fades to nothing along a straight direction, built from nested copies cut by straight lines, giving a smooth vector gradient."
+    },
+    {
+      "category": "elements",
+      "name": "Zigzag hairlines",
+      "description": "Thin lines with sharp mitred zigzags add an electric jolt and fill white space with almost no ink."
+    },
+    {
+      "category": "combinations",
+      "name": "Shadow streaks inside the hero",
+      "description": "Darker streaks of the hero colour inside the main mass give it depth and direction without a new hue."
+    },
+    {
+      "category": "unique",
+      "name": "Notched sweep edge",
+      "description": "A sharp zigzag notch interrupts the big sweep's smooth edge, giving one hard accent in a soft composition."
+    }
+  ],
+  "principles": [
+    "Balance a heavy corner mass with light, linear detail in the opposite corner.",
+    "When all curves bow the same way, many shapes read as one motion.",
+    "A fade that ends at nothing lets a shape enter the panel softly, so its start never looks cut off.",
+    "A broad diagonal of white between masses keeps a busy asymmetric design readable."
+  ],
+  "distinctive": "Clean and airy for an esports kit: white dominant, one royal blue, a grey only for fades and hairlines, and an uncut asymmetric sweep from corner to corner.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Blue, navy and grey regions are fitted (worst 0.60, 0.58 and 0.92 px). Both fades are measured as linear and drawn in 18 steps of about 4 grey levels. Zigzag centre lines are fitted to sub-pixel accuracy (worst 0.42 px). Edges running off the reference or into faded ends continue straight along their tangents."
+  },
+  "tags": [
+    "white",
+    "royal blue",
+    "navy",
+    "grey",
+    "sweep",
+    "zigzag",
+    "fade",
+    "asymmetric",
+    "claws"
+  ]
+}

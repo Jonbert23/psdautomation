@@ -1,0 +1,76 @@
+{
+ "id": "O010",
+ "name": "Chrome Wing Glide",
+ "template": "es-chrome-wing-glide",
+ "created": "2026-12-15",
+ "brief": "A graphite design where polished chrome wings sweep down both sides over dark steel shadow wings, with fine steel line curves from the shoulders, an ice-blue honeycomb glow behind the chest, steel hatch blocks and ice halftone at the hem and ice rungs on the lower sides.",
+ "styles": [
+  "STY-009"
+ ],
+ "techniques": [
+  "COL-011",
+  "ELEM-014",
+  "PAT-004",
+  "PAT-008",
+  "PAT-001",
+  "ELEM-011"
+ ],
+ "learned_from": [
+  "R011",
+  "R027",
+  "R015",
+  "R045"
+ ],
+ "assets": [
+  "es-ref-011",
+  "es-ref-015w",
+  "es-ref-015g",
+  "es-ref-015h1",
+  "es-ref-027e",
+  "es-ref-027f",
+  "es-tx-honeycomb",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "R011's flat white sweep is stacked eleven times, each copy shifted 0.0035 inward and stepped from near-black to white and back to mid steel, so one flat shape becomes a polished chrome wing (R027's chrome-from-bands idea applied to a different curve); a dark copy shifted outward gives the wing a steel back edge. R015's line curves and rungs become a fine steel line frame and accents; R015's honeycomb glow is tinted ice blue behind the chest.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Eleven offset copies of one flat shape give a convincing chrome gradient along the whole curve.",
+   "Ice-blue glow at about 0.05-0.5 opacity steps lights the number on graphite without a gradient fill."
+  ],
+  "did_not_work": [
+   "Full-width wings reached into the name box; scaled to 0.75 width.",
+   "The wing's flat top end showed under the collar; moved up 0.04 to tuck it under the neckline.",
+   "First version was the wings alone on a plain field; owner standard asked for line frame, transition and accents."
+  ]
+ },
+ "learnings": [
+  "R027's thin edge-keeper lines (es-ref-027e/027f), recoloured, give a wing design its line frame without competing with the chrome.",
+  "Chrome from offset copies: make the top copy a mid grey and the copies under it peak at white, so a bright rim sits between the body and a dark edge.",
+  "Hide a cut end of a piece under the neckline rather than in the open."
+ ],
+ "technique_notes": [
+  {
+   "id": "ELEM-011",
+   "text": "O010 style pass: es-ref-027f at 0.85 ice blue frames the name with an arch and two verticals; thin enough to sit behind the number."
+  },
+  {
+   "id": "COL-011",
+   "text": "O010: eleven copies of one sweep shifted 0.0035 each, near-black to white to mid steel, read as polished chrome on the garment."
+  },
+  {
+   "id": "ELEM-014",
+   "text": "O010: a dark copy of the hero sweep shifted 0.03 outward thickens it into a two-tone wing without a second shape."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Dark steel copy of each wing shifted outward, so the wings are two-tone and bigger.",
+   "Line frame: ice-blue arch and verticals (R027's edge-keeper lines) and ice curve echoes along the wings, plus R015's fine steel shoulder curves.",
+   "Transition: ice halftone rising from the hem; ice rungs (R015) climbing the lower sides inside the wings.",
+   "The steel hatch test was dropped: wings already fill the sides."
+  ]
+ }
+}

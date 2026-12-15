@@ -1,0 +1,45 @@
+{
+ "id": "O005",
+ "name": "Cobalt Needle Rush",
+ "template": "es-cobalt-needle-rush",
+ "created": "2026-12-14",
+ "brief": "A dark navy design where one white-to-blue needle sweeps low across the body, echoed by a faint copy below it, balanced by a blue fan of lines in the opposite top corner.",
+ "styles": [
+  "STY-008"
+ ],
+ "techniques": [
+  "COMP-007",
+  "ELEM-014",
+  "COL-001",
+  "COL-007",
+  "PAT-001"
+ ],
+ "learned_from": [
+  "R017",
+  "R018",
+  "R084",
+  "R105"
+ ],
+ "assets": [
+  "es-set-018nd00",
+  "es-set-017l00",
+  "es-set-105g01",
+  "es-tx-d084-screen"
+ ],
+ "novelty": "First original built on combined elements: R018's long needle (107 pieces as one motif) leaves its full-panel sweep and becomes a low hem stroke with an echo; R017's fan lines are turned and moved to the top corner as the counterweight; R105's gradient shield becomes a plain navy hem fade; R084's line screen is the texture.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "A needle kept below y 0.64 crosses the whole body on front and back without touching either number.",
+   "A faint echo copy at 0.28 opacity gives the stroke depth without a second colour."
+  ],
+  "did_not_work": [
+   "First version ran the needle up to y 0.40: clear on the front, but on the back it cut through the number, which reaches y 0.62.",
+   "R110's navy hem fade kept its tapered outline and read as a dark trapezoid; replaced with R105's full-width fade."
+  ]
+ },
+ "learnings": [
+  "A diagonal hero that is mirrored onto the back changes sides: check where its high end lands against the back number.",
+  "A combined fade keeps the outline of the shape it was cut from; pick one whose outline suits the new place."
+ ]
+}

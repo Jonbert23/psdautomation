@@ -1,0 +1,108 @@
+{
+  "id": "R050",
+  "name": "Pale grey grunge with stripes and tri-blades",
+  "design": 50,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/070_662099582751098664.jpg",
+    "comparison": "esport template/rebuilt/050-pale-grey-grunge-with-stripes-and-tri-blades.png",
+    "design_file": "scripts/art/designs_050.py"
+  },
+  "style": {
+    "family": "grunge-distressed",
+    "moods": ["raw", "calm", "technical", "bright"],
+    "summary": "A near-white print built only from seven greys within a narrow value range. Brush-stroke grunge swirls round a point low on the left, vertical stripe bars stand on the right in three diagonal bands, and outlined tri-blade tiles sit in small clusters. The whole design reads as a quiet, layered texture rather than a graphic."
+  },
+  "composition": {
+    "layout": ["allover-field", "asymmetric-sweep"],
+    "symmetry": "asymmetric",
+    "focal_point": "The swirl centre at about (44, 74), lower left of centre, where the brush strokes curve tightest and the dark strokes gather.",
+    "hierarchy": [
+      "primary: the elliptical brush-stroke swirl (aspect 0.66, tilted -12 deg) that covers most of the panel",
+      "secondary: the vertical stripe bars, 70 px wide on a 111 px pitch, in three bands on the right half (x 42 to 100)",
+      "tertiary: five clusters of outlined tri-blade tiles, white tribal bands bottom left, small shards and a thin ring"
+    ],
+    "balance": "Diagonal counterweight. The swirl and tribal bands weigh the lower left; the stripe bands weigh the right and the top right; tile clusters are spread to the top left, middle right and lower right.",
+    "flow": "The eye circles the swirl, then follows the stripe bands, whose ends are all cut at 45 deg so each band steps down and to the right like a staircase.",
+    "negative_space": "No flat calm zone. The upper chest (y 15 to 45, x 10 to 50) has only light strokes, which is where the mock-up places a logo and sponsor word; the low contrast of every grey keeps the whole field calm enough for print.",
+    "zones": {
+      "collar": "Top-right stripe band runs up off the top edge; one tile cluster at top left.",
+      "chest": "Light strokes and the upper edge of the middle stripe band; the thin ring (centre 63, 52) loops through it.",
+      "sides": "Right side carries stripes and two tile clusters; left side carries swirl strokes.",
+      "hem": "White tribal bands with barbs and cross bars at bottom left (x 0 to 51, y 59 to 117); lowest stripe band runs into the hem at right."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#f3f3f3", "role": "base", "share": 0.45 },
+      { "hex": "#e8e8e8", "role": "texture", "share": 0.14 },
+      { "hex": "#dbdbdb", "role": "secondary", "share": 0.19 },
+      { "hex": "#d7d7d7", "role": "accent", "share": 0.12 },
+      { "hex": "#e2e2e2", "role": "highlight", "share": 0.02 },
+      { "hex": "#d0d0d0", "role": "shadow", "share": 0.06 },
+      { "hex": "#c5c5c5", "role": "line", "share": 0.02 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "light-base",
+    "contrast": "Very low everywhere: the full range is #f3f3f3 to #c5c5c5. The strongest marks are the #c5c5c5 tile outlines and the #d0d0d0 dark strokes near the swirl centre. The weakest is the stripe end extension (#e2e2e2) against the base.",
+    "gradients": ["No true gradients. Each stripe end carries a 24 px band of lighter grey (#e2e2e2) cut at the same 45 deg slope, which reads as a soft step-fade at the bar ends."],
+    "distribution": "Base white-grey everywhere; mid greys concentrated in the swirl (lower left and centre); stripe grey only on the right 58 percent; line grey scattered in the tile clusters."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-050c",
+      "kind": "stripe",
+      "placement": "Right 58 percent of the panel (x 42 to 100), in three diagonal bands: top right, middle, lower right.",
+      "scale": "bold: bars 6.6 units wide on a 10.5 unit pitch",
+      "treatment": "Flat #d7d7d7 over the grunge strokes, under the tribal bands and tiles. Both ends of every bar are cut along y = x + c (45 deg) and extended 24 px in #e2e2e2 (es-ref-050b).",
+      "purpose": "Adds an ordered, vertical rhythm against the round swirl, and the stepped 45 deg cuts make three bands from one bar set."
+    },
+    {
+      "asset": "es-ref-050z",
+      "kind": "triangle",
+      "placement": "Five clusters: top left, upper right, middle right, lower right, bottom centre.",
+      "scale": "medium: tile pitch 9.37 units on a hex lattice",
+      "treatment": "One 3-fold tri-blade outline (12 vertices) at stroke 0.39 units in #c5c5c5, about a third of the tiles filled in light or mid grey (es-ref-050h, es-ref-050i).",
+      "purpose": "Small sharp tech marks that keep the soft grunge from reading as paint only and give the eye stopping points."
+    },
+    {
+      "asset": "es-ref-050d",
+      "kind": "grunge",
+      "placement": "Whole panel, densest round the swirl centre.",
+      "scale": "bold strokes, fine flecks",
+      "treatment": "Light (#e8e8e8), swirl (#dbdbdb) and dark (#d0d0d0) brush strokes on elliptical orbits; solid strokes and dry-brush bristle strokes with tapering tails.",
+      "purpose": "The main surface and movement of the design."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-050", "label": "Pale grey base", "role": "field", "geometry": "Full panel rectangle.", "placement": "Whole panel.", "transform": "None." },
+    { "asset": "es-ref-050d", "label": "Swirl strokes and flecks", "role": "texture", "geometry": "Curved brush strokes on ellipses round (44, 74), aspect 0.66, tilt -12 deg; blunt heads, long tapering tails; dry-brush variants split into bristles.", "placement": "Whole panel.", "transform": "None; asymmetric." },
+    { "asset": "es-ref-050e", "label": "Dark swirl strokes", "role": "support", "geometry": "Same orbit strokes in #d0d0d0, fewer and broader.", "placement": "Near the swirl centre and under the tribal bands.", "transform": "None." },
+    { "asset": "es-ref-050c", "label": "Grey vertical stripes (with es-ref-050b ends)", "role": "hero", "geometry": "Vertical bars 6.6 units wide, 10.5 unit pitch; ends cut at 45 deg with a 2.3 unit lighter extension.", "placement": "Right half in three stepped bands.", "transform": "None." },
+    { "asset": "es-ref-050g", "label": "White tribal bands (with es-ref-050f outlines)", "role": "support", "geometry": "Curved bands following the swirl orbits, with cross bars, barbs leaning along the band and curled ends, outlined in #c8c8c8.", "placement": "Bottom left, x 0 to 51, y 59 to 117.", "transform": "None." },
+    { "asset": "es-ref-050z", "label": "Tri-blade tile outlines, shards and ring", "role": "accent", "geometry": "3-fold tri-blade outline, radii 1.63 / 3.81 / 4.71 / 3.92 units per arm; small outlined shards; a thin ellipse 25.9 x 22.6 units drawn as two arcs.", "placement": "Tiles in five clusters; ring centred at (63, 52).", "transform": "Tiles alternate between two rotations on the lattice." },
+    { "asset": "es-ref-050h", "label": "Tile fills (light es-ref-050h, grey es-ref-050i)", "role": "accent", "geometry": "Fills of the tri-blade shape.", "placement": "About one third of the tiles.", "transform": "None." }
+  ],
+  "construction": "Bottom to top: pale base; light grunge strokes and flecks; dark swirl strokes; stripe end extensions then stripe bars; tribal band outlines and white tribal bands; tile fills; tile outlines, shards and the ring on top. Every layer is a flat grey; depth comes only from overlap order.",
+  "techniques": [
+    { "category": "colors", "name": "Narrow-value monochrome", "description": "Seven greys between #f3f3f3 and #c5c5c5. With no strong contrast anywhere, many busy layers can stack and still read as one calm surface." },
+    { "category": "composition", "name": "Off-centre swirl anchor", "description": "The grunge strokes orbit one point placed low and left of centre, so the whole field has a direction without any single hero shape." },
+    { "category": "patterns", "name": "Stepped diagonal-cut stripe bands", "description": "One set of vertical bars is cut at 45 deg in three places, making three stair-stepped bands. Order from the bars, motion from the cuts." },
+    { "category": "elements", "name": "Clustered tile accents", "description": "A small outlined tile repeated on a lattice but only grown in a few clusters, partly filled, gives scattered sharp detail without a full pattern." },
+    { "category": "patterns", "name": "Generated dry-brush grunge", "description": "Brush strokes with blunt heads and tapering tails, some split into bristles, laid on orbits until each area reaches a target coverage." },
+    { "category": "combinations", "name": "Soft grunge versus hard geometry", "description": "Round brush strokes under straight bars and sharp outlined tiles: the contrast of handmade and machined marks carries the design instead of colour contrast." }
+  ],
+  "principles": [
+    "When every tone sits within a narrow value range, many layers can overlap without the design becoming noisy.",
+    "Pair one round, organic movement with one straight, repeated structure so each makes the other visible.",
+    "A repeat element grown only in a few clusters reads as deliberate accent; spread evenly it would read as wallpaper.",
+    "Cutting bar ends along one shared angle ties separate bands into one directional system."
+  ],
+  "distinctive": "The only design in this range built entirely from pale greys, with no accent colour at all. It mixes three unrelated languages (brush grunge, heritage stripes, tech tiles) and holds them together through value, not hue.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "The grunge and tribal bands are generated (seeded strokes on fitted orbits, matched to measured coverage per cell), not traced, so stroke positions differ from the reference. The rebuild's swirl reads rounder and more concentric than the reference's looser scribbled strokes. Stripes, tile shape, lattice, cluster counts and ring are measured."
+  },
+  "tags": ["grey", "monochrome", "grunge", "swirl", "stripes", "tiles", "asymmetric", "light"]
+}

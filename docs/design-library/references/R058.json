@@ -1,0 +1,84 @@
+{
+  "id": "R058",
+  "name": "Split black lightning",
+  "design": 58,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/086_4601341914184228160.jpg",
+    "comparison": "esport template/rebuilt/058-split-black-lightning.png",
+    "design_file": "scripts/art/designs_058.py"
+  },
+  "style": {
+    "family": "fire-energy",
+    "moods": ["aggressive", "dark", "bold", "raw"],
+    "summary": "The panel is split down the centre into a charcoal-grey left half and a black right half, both covered in a warped diagonal dash texture. White lightning bolts strike in from the outer edges: outlines on the grey half, solid white on the black half."
+  },
+  "composition": {
+    "layout": ["split-field", "side-frames"],
+    "symmetry": "near-mirror",
+    "focal_point": "The large solid white bolt on the upper right (x 80 to 95, y 0 to 60), the brightest solid mass on the darkest half.",
+    "hierarchy": [
+      "primary: solid white bolts on the black right half",
+      "secondary: white outline bolts on the grey left half, close mirror images of the right ones",
+      "tertiary: the warped dash texture on both halves and the hard centre split at x 50"
+    ],
+    "balance": "Near-mirrored bolt layout but unequal weight: the solid bolts make the right half read heavier, the outline bolts keep the left lighter, and the lighter grey ground balances it back.",
+    "flow": "Bolts zigzag down from the shoulders and strike inward at three heights (around y 30, 55 and 90), pulling the eye down each side.",
+    "negative_space": "The centre strip around the split (x 35 to 65) has only texture, with the bolt tips stopping short of it; a crest and wordmark sit there in the mock-up.",
+    "zones": {
+      "collar": "Bolt roots run off the top edge on both sides.",
+      "chest": "Texture either side of the split; the large bolts strike toward the centre.",
+      "sides": "Stacked smaller bolts along the outer edges.",
+      "hem": "Short zigzag bolts run off the bottom edge on both sides."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#030303", "role": "base", "share": 0.5 },
+      { "hex": "#282828", "role": "secondary", "share": 0.38 },
+      { "hex": "#ffffff", "role": "accent", "share": 0.12 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the solid white bolts on black. Weakest in the dash texture: black dashes on charcoal, charcoal dashes on black.",
+    "gradients": ["None. The two halves swap the same two dark values: black dashes on grey (33 percent cover) on the left, grey dashes on black (26 percent) on the right."],
+    "distribution": "Grey left half, black right half, white only in the bolts along both outer edges."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-058c",
+      "kind": "wave",
+      "placement": "Left half (black dashes on grey); its partner es-ref-058d on the right half (grey dashes on black).",
+      "scale": "fine: diagonal stripes 1.49 units apart, broken by wavy lines about 1.9 units apart",
+      "treatment": "Half-period dashes along diagonal stripes, mirrored on the right; cut by near-horizontal wavy break lines and left out inside smooth blobs, so the field looks warped like a moire.",
+      "purpose": "A tone-on-tone surface that adds movement to each half and reverses its ink across the split."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-058b", "label": "Grey left half", "role": "field", "geometry": "Rectangle x 0 to 50.", "placement": "Left half.", "transform": "None." },
+    { "asset": "es-ref-058", "label": "Solid white lightning bolts", "role": "hero", "geometry": "Straight-sided zigzag bolts with sharp corners and step edges; the largest has tip edges at slopes -0.50 and -0.61.", "placement": "Right side, x 62 to 100, five bolts from top to hem.", "transform": "None; asymmetric pair." },
+    { "asset": "es-ref-058e", "label": "Outline lightning bolts", "role": "support", "geometry": "Same bolt language as outlines 0.53 units wide, mitred corners, running off the panel edges.", "placement": "Left side, x 0 to 39.", "transform": "Close mirror of the right bolts (IoU 0.73), drawn separately." }
+  ],
+  "construction": "Bottom to top: black panel; grey left half; dash texture on each half in the opposite dark value; white bolts, outline on the left and solid on the right.",
+  "techniques": [
+    { "category": "composition", "name": "Hard centre split", "description": "The panel is divided at x 50 into two values; each half then carries its own version of the same graphic." },
+    { "category": "elements", "name": "Outline versus solid twin", "description": "The same motif is drawn as an outline on one half and solid on the other, keeping the mirror layout while making the halves differ." },
+    { "category": "patterns", "name": "Inverted texture across a split", "description": "One texture is printed dark-on-grey on one half and grey-on-dark on the other, so the split is visible in the texture too." },
+    { "category": "patterns", "name": "Warped dash field", "description": "Diagonal dash stripes broken by wavy lines and holes form a moire-like field that suggests motion." },
+    { "category": "colors", "name": "Near-black value split", "description": "Two very close dark values make a split that is clear but quiet, letting white carry all the contrast." },
+    { "category": "styles", "name": "Edge-strike lightning", "description": "Lightning bolts root at the outer edges and strike inward, framing the chest instead of crossing it." }
+  ],
+  "principles": [
+    "Changing fill to outline on one side keeps a mirrored layout but gives each half a different weight.",
+    "When a panel is split, inverting the texture ink across the split reinforces the division.",
+    "Graphics that enter from the edges and stop short of the centre frame the chest without crowding it.",
+    "In a near-monochrome dark kit, white should be the only light value so its shapes read first."
+  ],
+  "distinctive": "A two-half split where the halves are near mirrors in layout but opposite in treatment: grey with outline bolts against black with solid bolts, both over the same warped dash field with its ink inverted.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Bolts fitted to 0.6 px (solid bolts IoU 0.96, outlines 0.80); bolt edges under the lettering were continued from line fits. The warped dash field is our own generated texture at the measured stripe pitch, angle and cover (left 31.6 percent, right 25.3 percent against 33.1 and 25.6), so the blob shapes differ."
+  },
+  "tags": ["black", "grey", "white", "lightning", "split", "bolts", "moire", "monochrome"]
+}

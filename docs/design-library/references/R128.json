@@ -1,0 +1,168 @@
+{
+ "id": "R128",
+ "name": "Blue and White Pinstripe Circuit",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxoatt22_bvuvnn",
+  "uploaded_as": "Blue and White Abstract (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "tech-hud",
+  "moods": [
+   "technical",
+   "clean",
+   "futuristic",
+   "fast"
+  ],
+  "summary": "A flat royal blue body with one vertical circuit seam down one side: stepped white traces with 45 deg chamfers, ladder rungs and two hexagonal plates, and a fine white pinstripe field filling the outer strip beyond the seam. The rest of the panel is plain blue."
+ },
+ "composition": {
+  "layout": [
+   "side-frames",
+   "split-field"
+  ],
+  "symmetry": "asymmetric",
+  "focal_point": "The upper rung group and white hex plate at x 0.24 to 0.37, y 0.17 to 0.45, where the trace bends hardest and the white is densest.",
+  "hierarchy": [
+   "primary: the white stepped circuit seam (x 0.18 to 0.40, full height)",
+   "secondary: the pinstripe field outside it (x 0 to about 0.28)",
+   "tertiary: the two hexagonal plates, the rung groups and a long needle line at x 0.39, y 0.27 to 0.45"
+  ],
+  "balance": "All weight on one side (the left on the front, the right on the back render); the other 60 % of the panel is plain blue, so the design reads as one heavy edge against open space.",
+  "flow": "Top to bottom along the seam: the trace jogs inward at y 0.2, steps out again at y 0.45 and jogs back at y 0.65, so the eye zigzags down the edge.",
+  "negative_space": "Plain blue from x 0.42 to 1.0, full height, holds the name, number and a black rounded plate at x 0.42 to 0.72, y 0.23 to 0.33.",
+  "zones": {
+   "collar": "Pinstripes and two parallel white traces start straight at the top edge.",
+   "chest": "Plain blue with the black rounded plate; the upper hex plate and rungs sit beside it.",
+   "sides": "The circuit seam and pinstripe strip run the whole height of one side.",
+   "hem": "A second white hex plate (x 0.29 to 0.35, y 0.83 to 0.96) and the traces run off the bottom edge."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#0071c6",
+    "role": "base",
+    "share": 0.72
+   },
+   {
+    "hex": "#ffffff",
+    "role": "accent",
+    "share": 0.24
+   },
+   {
+    "hex": "#000000",
+    "role": "secondary",
+    "share": 0.03
+   },
+   {
+    "hex": "#0068c0",
+    "role": "line",
+    "share": 0.01
+   }
+  ],
+  "scheme": "two-tone",
+  "value_structure": "mid-base",
+  "contrast": "White on mid blue everywhere in the graphic; the pinstripe field mixes the two at about 50 % so it reads as a lighter blue (#78b0e0) from a distance, weaker than the solid white traces.",
+  "gradients": [
+   "None. Tone change comes only from line density: the pinstripe strip reads as a light blue panel without any blend."
+  ],
+  "distribution": "White concentrated in one vertical strip (x 0 to 0.40); black only in the chest plate; blue everywhere else."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "pinstripe",
+   "placement": "Outer strip of one side, x 0 to about 0.28, full height, clipped by the stepped inner edge of the circuit seam.",
+   "scale": "fine: about 53 white stripes across 0.3 of the panel width (pitch about 0.0057 of the width), stripe and gap about equal",
+   "treatment": "Solid white stripes on the blue base, hard-edged, a thin white keyline along the clip edge so the strip reads as an inset panel.",
+   "purpose": "Turns one side into a lighter, technical panel with fabric grain, balancing the open blue side without adding a new colour."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "White stepped circuit seam (not in our library)",
+   "role": "hero",
+   "geometry": "Two to three parallel white traces, 0.006 to 0.03 of the width, running vertically with 45 deg chamfered jogs; inner edges stepped in and out by about 0.04 of the width.",
+   "placement": "x 0.18 to 0.40, y 0 to 1 on the front (mirrored on the back).",
+   "transform": "Back is the mirror image."
+  },
+  {
+   "asset": null,
+   "label": "White hexagonal plates (not in our library)",
+   "role": "support",
+   "geometry": "Elongated hexagons with 45 deg chamfered ends, solid white.",
+   "placement": "Upper at x 0.24 to 0.30, y 0.17 to 0.30; lower at x 0.29 to 0.35, y 0.83 to 0.96.",
+   "transform": "None."
+  },
+  {
+   "asset": null,
+   "label": "Ladder rung groups (not in our library)",
+   "role": "accent",
+   "geometry": "Three or four short white bars at 45 deg, even pitch, inside a bracket of the trace.",
+   "placement": "x 0.30 to 0.33, y 0.37 to 0.45 and x 0.26 to 0.29, y 0.68 to 0.75.",
+   "transform": "None."
+  },
+  {
+   "asset": null,
+   "label": "Black rounded chest plate (placeholder, not in our library)",
+   "role": "frame",
+   "geometry": "Rounded rectangle, corner radius about 0.01 of the width, aspect about 2.3:1.",
+   "placement": "x 0.42 to 0.72, y 0.23 to 0.33.",
+   "transform": "None."
+  }
+ ],
+ "construction": "Royal blue base; thin blue border lines at the very top and bottom edge; the pinstripe field clipped into the outer strip; the white circuit traces, hex plates and rung groups on top of the stripe edge; a black rounded plate on the chest; name and number over the plain blue.",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Tech HUD line system",
+   "description": "Every trace follows a 0/45/90 deg angle set with chamfered ends and rung groups, so a few white lines read as a circuit board."
+  },
+  {
+   "category": "patterns",
+   "name": "Vertical speed grain",
+   "description": "A fine, even white pinstripe field fills one side strip and reads as a lighter panel at distance and as grain up close."
+  },
+  {
+   "category": "composition",
+   "name": "One heavy edge against an open field",
+   "description": "The graphic occupies only one side strip; the rest is plain base, which gives a clean, asymmetric, modern kit with a large calm area."
+  },
+  {
+   "category": "elements",
+   "name": "Ladder rungs and slats along a band",
+   "description": "Short 45 deg bars inside the trace brackets add mechanical rhythm at two points down the seam."
+  },
+  {
+   "category": "colors",
+   "name": "Two inks on a mid-tone base",
+   "description": "Royal blue and white only (black just for the plate); tone variation comes from stripe density rather than new colours."
+  }
+ ],
+ "principles": [
+  "A line field at about 50 % coverage reads as a new tint of the base, so a two-ink design can show three values.",
+  "When all the graphic sits in one edge strip, a stepped inner edge gives that strip a deliberate silhouette instead of a straight cut.",
+  "A strict angle set (0, 45 and 90 deg) makes separate traces, plates and rungs read as one machine part."
+ ],
+ "distinctive": "A single asymmetric circuit seam with a pinstripe side panel on a plain royal blue body: almost all of the panel is calm.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The black rounded rectangle on the chest is probably a sponsor or logo placeholder from the stock file rather than part of the design; the thin blue lines at the top and bottom edges look like trim or bleed guides. The back render is the mirror of the front. The automatic name said 'Abstract'; corrected at study."
+ },
+ "tags": [
+  "upload",
+  "blue",
+  "white",
+  "royal",
+  "circuit",
+  "pinstripe",
+  "tech",
+  "asymmetric",
+  "side-strip"
+ ]
+}

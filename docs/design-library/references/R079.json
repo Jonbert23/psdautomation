@@ -1,0 +1,103 @@
+{
+  "id": "R079",
+  "name": "Cyan purple spike blades on shards",
+  "design": 79,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/124_4601482677382357824.jpg",
+    "comparison": "esport template/rebuilt/079-cyan-purple-spike-blades-on-shards.png",
+    "design_file": "scripts/art/designs_079.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "dark", "futuristic", "fast"],
+    "summary": "A black jersey with spiked blades on the shoulders and down both sides, each filled with a cyan-to-purple gradient and paired with a light grey lightning stripe. A faint field of dark grey zigzag shard lines covers the chest."
+  },
+  "composition": {
+    "layout": ["side-frames", "collar-drop"],
+    "symmetry": "mirror",
+    "focal_point": "The side blades at mid-height, where bright cyan spikes start at about y 48 and fan into needles. The shoulder spikes at the top corners are a second, smaller focus.",
+    "hierarchy": [
+      "primary: cyan-to-purple spiked side blades, x 0 to 28 on each side",
+      "secondary: shoulder blades with three spikes each and the grey lightning stripes beside the blades",
+      "tertiary: dark grey zigzag shard lines across the chest"
+    ],
+    "balance": "Framed at the edges. All colour sits in the outer quarter on each side and in the top corners; the centre half is black.",
+    "flow": "Vertical along the sides. The side blades rise from purple at the hem to cyan at y 48, ending in upward spikes, so the eye climbs the edges toward the shoulders. The shard lines lean mostly 30 to 50 deg and add a slight diagonal drift across the chest.",
+    "negative_space": "The black centre, about x 28 to 72 over the whole height, is the calm area for logo and number. The shard lines are only grey 26 to 31 on black 2, almost invisible at a distance.",
+    "zones": {
+      "collar": "Shoulder blades with three sharp spikes at each top corner, blue-violet, with a grey stripe and a small grey chip.",
+      "chest": "Black with faint zigzag shard lines.",
+      "sides": "Tall spiked blades, cyan at the top fading to purple at the hem, with a grey lightning stripe running inside each.",
+      "hem": "Blades reach the hem in full purple; the centre stays black."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#030303", "role": "base", "share": 0.74 },
+      { "hex": "#0abcec", "role": "accent", "share": 0.07 },
+      { "hex": "#7e3d95", "role": "accent", "share": 0.07 },
+      { "hex": "#cdcdcd", "role": "highlight", "share": 0.05 },
+      { "hex": "#1b1b1b", "role": "texture", "share": 0.07 }
+    ],
+    "scheme": "analogous",
+    "value_structure": "dark-base",
+    "contrast": "Strongest where cyan meets black at the top of the side blades and where the light grey stripes sit beside them. The purple end of the gradient is darker, so contrast falls toward the hem. The shard lines are the weakest contrast.",
+    "gradients": [
+      "Side blades: cyan #0abcec to purple #7e3d95 along a straight colour line, linear in height (t = -0.624 + 0.013 y, cyan at y 48, purple at the hem).",
+      "Shoulder blades: the same pair along a diagonal (t = 0.578 - 0.0106 x + 0.0078 y), more purple toward the centre and lower down.",
+      "Both are drawn as a cyan blade under 32 purple layers, each covering t >= (q - 0.5)/32 at opacity 1/(33 - q), which stack to an even fade with no seams."
+    ],
+    "distribution": "The two accents never appear apart: they share every blade as one gradient. Grey sits beside the blades as stripes. Black covers the rest."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-079s",
+      "kind": "shard",
+      "placement": "Whole panel under the blades; visible mostly across the chest.",
+      "scale": "medium, lines 0.65 units wide, total length about 870 units",
+      "treatment": "Dark grey #1b1b1b on black, mitred sharp V turns chained into zigzags; angles mostly 30 to 60 deg.",
+      "purpose": "Breaks the large black area with a faint cracked-glass feel that matches the spiky blades."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-079",
+      "label": "Cyan-purple spike blades (with fade layers es-ref-079p01 to p32)",
+      "role": "hero",
+      "geometry": "Shoulder blade with three straight-sided spikes (corners about 40 deg); side blade as a flowing curve with upward needle spikes.",
+      "placement": "Top corners and the outer 28 % of each side, full height.",
+      "transform": "Left half, mirrored."
+    },
+    {
+      "asset": "es-ref-079g",
+      "label": "Grey lightning stripes",
+      "role": "support",
+      "geometry": "Thin jagged stripe beside each blade, a shoulder stripe and a small chip.",
+      "placement": "Inside the blades, x 0 to 17, full height.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Bottom to top: black base; dark grey shard lines; cyan blades; 32 purple fade layers; grey lightning stripes on top. Blades and stripes are mirrored; the shard field is drawn once.",
+  "techniques": [
+    { "category": "composition", "name": "Framed calm chest", "description": "All colour sits in the outer quarter of each side and the top corners, leaving a black centre half for the number." },
+    { "category": "colors", "name": "Two-hue gradient blade", "description": "Each blade is filled with one linear gradient between two neighbouring hues (cyan to purple), so the accents arrive together as one colour story." },
+    { "category": "colors", "name": "Hem-falling gradient fade", "description": "The bright cyan end sits high and the darker purple end at the hem, so the blades dim downward and the brightness leads the eye up." },
+    { "category": "patterns", "name": "Faint shard line field", "description": "Chained zigzag lines a few levels above black fill the dark centre with a cracked texture that is only seen up close." },
+    { "category": "elements", "name": "Companion stripe beside a blade", "description": "A thin light grey stripe follows each blade a little inside it, giving the coloured shape a crisp edge and a second line." },
+    { "category": "unique", "name": "Opacity-step fade", "description": "The gradient is built from 32 stacked purple layers whose opacities compound to an even fade, so a vector print file holds a smooth colour change." }
+  ],
+  "principles": [
+    "Join two accent hues into one gradient inside the same shape so they read as one colour idea, not two competing ones.",
+    "Put the lightest end of a gradient where the eye should go first; usually high on the body, away from the hem.",
+    "A texture only a few levels above the base fills a large dark area without stealing attention from the frame.",
+    "Run a thin neutral stripe beside a coloured blade to sharpen its edge on a dark ground."
+  ],
+  "distinctive": "The cyan-to-purple gradient is the whole colour system; no flat accent appears. Spikes on both shoulders and sides give a crown-and-claw silhouette on an otherwise empty black body.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Blades and stripes are fitted to within 0.6 px and the gradient is measured to an rms of 0.016. The shard lines are our own seeded zigzags matched to the reference's angle mix and total length, not its actual lines."
+  },
+  "tags": ["black", "cyan", "purple", "gradient", "spikes", "blades", "shards", "lightning"]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "R084",
+  "name": "Orange V blades on a black hex yoke",
+  "design": 84,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/131_969470257290378239.jpg",
+    "comparison": "esport template/rebuilt/084-orange-v-blades-on-a-black-hex-yoke.png",
+    "design_file": "scripts/art/designs_084.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "bold", "technical", "premium"],
+    "summary": "A black yoke with fine vertical stripes and a glowing hex mesh sits over a white body. Orange V blades with a rust band and a faceted centre point form a deep V under the yoke, and black side blades with orange and rust slivers frame the white body."
+  },
+  "composition": {
+    "layout": ["v-yoke", "side-frames"],
+    "symmetry": "mirror",
+    "focal_point": "The faceted orange-rust point at the bottom of the V, at the centre around y 59 to 77. All the blade edges converge on it, and the hex glow above it is brightest at the same axis.",
+    "hierarchy": [
+      "primary: orange V blades with the rust band and faceted centre point",
+      "secondary: black yoke with its glowing hex mesh; black side blades",
+      "tertiary: fine vertical stripe screen and the fading hex mesh on the white body; white chevron inside the blade"
+    ],
+    "balance": "Top-heavy. The black yoke fills the top 47 % at the centre; the orange V hangs below it and points down to the chest. Black side blades take some weight down both sides.",
+    "flow": "Down and inward along the V to the centre point, then outward and down along the side blades. The vertical stripes give a steady downward grain to both fields.",
+    "negative_space": "The white lower chest and belly from about y 78 to the hem between the side blades is the calm area for the number; the black yoke centre above the V carries the sponsor and crest.",
+    "zones": {
+      "collar": "Black yoke with fine stripes and a hex mesh that glows on an ellipse centred at about (50, 31) and fades out toward the edges.",
+      "chest": "Orange V with a white chevron near the shoulders, a rust band along its lower edge and a faceted point at the centre.",
+      "sides": "Three black blades with thin white gaps between them, plus orange and rust slivers.",
+      "hem": "White with the stripe screen; the hex mesh fades out about 30 units below the V point."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#fcfcfa", "role": "base", "share": 0.42 },
+      { "hex": "#030202", "role": "secondary", "share": 0.34 },
+      { "hex": "#e6a14a", "role": "accent", "share": 0.11 },
+      { "hex": "#a84321", "role": "shadow", "share": 0.06 },
+      { "hex": "#c45520", "role": "accent", "share": 0.02 },
+      { "hex": "#988670", "role": "texture", "share": 0.03 },
+      { "hex": "#e6e1d9", "role": "texture", "share": 0.02 }
+    ],
+    "scheme": "analogous",
+    "value_structure": "split-value",
+    "contrast": "Strongest where the orange V meets the black yoke and where the black side blades meet white. The textures are weak by design: grey-brown hex on black and warm grey hex and stripes on white.",
+    "gradients": [
+      "Hex mesh glow on the yoke: #988670 lines with visibility 1 - r on an ellipse (radii about 33 x 31 units) centred near the top of the V, drawn as 8 opacity steps from 0.06 to 0.94.",
+      "Hex mesh on the white body: #e6e1d9 at 0.75 at the V point, fading to nothing about 30 units lower.",
+      "Orange to rust is stepped, not smooth: orange #e6a14a, centre orange #c45520 and rust #a84321 as flat facets."
+    ],
+    "distribution": "Black in the yoke and side blades; three warm tones in the V and side slivers, light orange outermost, rust along the lower edge, deep orange in the centre facet; white below."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d084-hex",
+      "kind": "hex",
+      "placement": "On the yoke as a glowing ellipse (es-ref-084h0 to h7) and on the white body as a band under the V.",
+      "scale": "medium, pointy-top cells, column pitch 3.9 units, row pitch 3.3, lines about 0.4",
+      "treatment": "On black: #988670 in 8 opacity steps on an ellipse, brightest at the centre. On white: #e6e1d9 at 0.75 fading downward over 30 units.",
+      "purpose": "The glow behind the V point lights the yoke from inside and draws the eye to the centre."
+    },
+    {
+      "asset": "es-tx-d084-screen",
+      "kind": "pinstripe",
+      "placement": "The whole panel: on the yoke (es-ref-084c, #181715) and on the white body (#f3f2ef).",
+      "scale": "fine, pitch 2.06 units, widths repeating every 10 lines from 0.3 to 1.6 units",
+      "treatment": "Tone-on-tone vertical lines, a line centred on the axis, widths swelling and shrinking in a 10-line cycle.",
+      "purpose": "Adds a fabric-like grain to both fields at almost no contrast."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-084",
+      "label": "Orange V blades",
+      "role": "hero",
+      "geometry": "Wide V of smooth curved blades from the shoulders to the centre; light orange.",
+      "placement": "From the shoulders (y 21) down to the centre point, plus side slivers.",
+      "transform": "Left half, mirrored."
+    },
+    {
+      "asset": "es-ref-084d",
+      "label": "Rust band and centre facets",
+      "role": "support",
+      "geometry": "Band along the V's lower edge widening into facets at the centre.",
+      "placement": "Under the orange V, y 46 to 125 including side slivers.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-084e",
+      "label": "Centre point facet",
+      "role": "accent",
+      "geometry": "Faceted downward point, deep orange.",
+      "placement": "Centre, y 59 to 77.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-084b",
+      "label": "Black yoke",
+      "role": "field",
+      "geometry": "Shoulder field with a shallow edge (slope 0.31) meeting the axis.",
+      "placement": "Top 47 % of the panel.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-084g",
+      "label": "Black side blades",
+      "role": "frame",
+      "geometry": "Three curved blades separated by thin white gaps of 1 to 2 px, with sharp tips.",
+      "placement": "Sides, y 44 to the hem.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-084f",
+      "label": "White chevron in the blade",
+      "role": "line",
+      "geometry": "Thin white chevron inside the orange blade.",
+      "placement": "Near each shoulder, y 25 to 49.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Bottom to top: white body with its stripe screen and fading hex band; orange blades; black yoke; fine stripes on the yoke; 8-step hex glow on the yoke; rust band and centre facets; centre point facet; white chevron; black side blades on top. Everything is mirrored except the yoke stripes, which are drawn once.",
+  "techniques": [
+    { "category": "patterns", "name": "Radial texture glow", "description": "A mesh on a dark field is shown at full strength at one point and fades out on an ellipse, so the texture itself acts as a light source." },
+    { "category": "colors", "name": "Faceted warm tone steps", "description": "Light orange, deep orange and rust are used as flat facets on one blade, giving a sculpted, bevelled look without gradients." },
+    { "category": "composition", "name": "Shoulder V yoke", "description": "A dark yoke with a deep V of blades under it points to the centre of the chest and frames the sponsor above." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "A fine vertical stripe screen in near-base tones covers both the black and the white fields, giving fabric grain." },
+    { "category": "elements", "name": "Split blade stack", "description": "Side blades are cut into three parallel pieces by hairline white gaps, so one dark shape reads as layered speed lines." },
+    { "category": "unique", "name": "Cycled-width stripe screen", "description": "Stripe widths swell and shrink in a 10-line cycle at a fixed pitch, giving a woven, shimmering grain rather than flat pinstripes." }
+  ],
+  "principles": [
+    "Put a texture's strongest point behind the focal shape so the texture lights the focus instead of competing with it.",
+    "Step a warm hue into three flat values to suggest bevelled facets; it reads as form and still prints flat.",
+    "Converge every blade edge on one point when the design needs a clear centre.",
+    "Run the same fine texture across dark and light fields in matching tones so the two fields feel like one fabric."
+  ],
+  "distinctive": "The hex mesh glows like a lamp behind the V point, and the V ends in a faceted, gem-like tip. The stripe screen with cycling line widths is an unusual, subtle grain.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes are fitted from mixed-colour membership images; the black edge under the sponsor text is continued from its measured line. The stripe screen and hex mesh are our own pattern tiles at the measured pitch, widths and phase; the glow is approximated by 8 opacity steps."
+  },
+  "tags": ["black", "orange", "rust", "white", "hexagon", "glow", "V", "yoke", "stripes", "blades"]
+}

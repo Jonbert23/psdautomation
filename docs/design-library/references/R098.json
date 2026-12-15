@@ -1,0 +1,169 @@
+{
+  "id": "R098",
+  "name": "Navy claw panels with blue strips on cube grid",
+  "design": 98,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/156_658651514288926519.jpg",
+    "comparison": "esport template/rebuilt/098-navy-claw-panels-with-blue-strips-on-cube-grid.png",
+    "design_file": "scripts/art/designs_098.py"
+  },
+  "style": {
+    "family": "tech-hud",
+    "moods": [
+      "technical",
+      "dark",
+      "aggressive",
+      "clean"
+    ],
+    "summary": "A black field of fine grey tumbling-cube lines, framed by two tall navy side panels. Each panel ends in a straight inner edge lined with a bright blue strip and cut by two claw notches; blue slanted bars stack inside the panels."
+  },
+  "composition": {
+    "layout": [
+      "side-frames"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The bright blue edge strips where they bend into the two claw notches at about y 63 and y 90; the brightest colour meets the black field there.",
+    "hierarchy": [
+      "primary: bright blue #108ad2 edge strips and claw blades along the panels' inner edges",
+      "secondary: navy #02182f side panels with four #0b3a6e slanted bars",
+      "tertiary: grey #333333 cube-line pattern over the black centre"
+    ],
+    "balance": "Framed. Two equal panels, each 27 units of the 100-unit width, hold all the colour; the centre 46 units are black with only a fine pattern.",
+    "flow": "The top slants of the panels and the parallel bars point inward and down toward the centre; the notches then repeat the inward stab twice lower down, so the eye walks down the inner edges.",
+    "negative_space": "The black centre column, about x 27 to 73 from collar to hem, is open. The cube lines are thin and low-contrast so a number or crest can sit anywhere in it.",
+    "zones": {
+      "collar": "Panels start about 7 units below the top with a slant rising outward; the centre is open pattern.",
+      "chest": "Calm black with cube lines; the panel bars point toward it.",
+      "sides": "Navy panels with blue bars and the bright inner strip, cut by two claw notches.",
+      "hem": "The panels run straight to the hem; the bright strip turns along the bottom."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#000000",
+        "role": "base",
+        "share": 0.42
+      },
+      {
+        "hex": "#02182f",
+        "role": "secondary",
+        "share": 0.36
+      },
+      {
+        "hex": "#0b3a6e",
+        "role": "accent",
+        "share": 0.08
+      },
+      {
+        "hex": "#108ad2",
+        "role": "highlight",
+        "share": 0.06
+      },
+      {
+        "hex": "#333333",
+        "role": "texture",
+        "share": 0.08
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "dark-base",
+    "contrast": "Strongest where the bright blue strip meets the black inside the notches. The navy against black is very low contrast, so the panels read through their bright edge more than their fill. The grey cube lines on black are the weakest contrast.",
+    "gradients": [
+      "None in the vector. The reference has a soft dark shadow where the navy panel edge meets the black field."
+    ],
+    "distribution": "Colour is confined to the side panels. Within each panel the values step up from navy fill to mid-blue bars to bright edge strip, so the lightest value always sits on the inner edge facing the centre."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d098-cubes",
+      "kind": "cube",
+      "placement": "Whole panel under the side panels; visible only in the black centre and inside the notches.",
+      "scale": "medium; tile 42.88 units holding 8 x 5 lattice periods, cube cell about 5.3 units wide",
+      "treatment": "Grey #333333 lines 1.0 px with dots at the 6-line junctions (r 3.45 px) and at triangle centres (r 2.05 px), on black. Drawn as the base layer's texture; panels sit on top.",
+      "purpose": "Gives the black centre a technical surface without competing with the blue; the dots add a circuit-node feel."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-098",
+      "label": "Navy side panel with two claw notches",
+      "role": "frame",
+      "geometry": "Tall polygon, all straight sides. Top edge slants up toward the outside; inner edge vertical at about x 27 with two black triangular notches whose tips reach in to about x 10 at y 63 and x 9 at y 90.",
+      "placement": "Left side, x 0 to 27, y 7 to 125.",
+      "transform": "Mirrored copy on the right about x 50."
+    },
+    {
+      "asset": "es-ref-098m",
+      "label": "Mid-blue slanted bars",
+      "role": "support",
+      "geometry": "Four parallel slanted bars; three end at x 22.4, the fourth runs into a long spike at x 23.8.",
+      "placement": "Inside the panel, y 18 to 94, parallel to the top slant.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-098b",
+      "label": "Bright blue edge strips and claw blades",
+      "role": "accent",
+      "geometry": "Thin strips: a blade running down the top slant into the inner edge, strips along the upper and lower sides of each notch, and a strip along the hem. Ends taper to points.",
+      "placement": "Panel inner edge, y 24 to 125.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Black base with the grey cube pattern as its texture; navy panels on top (z1); mid-blue bars inside the panels (z2); bright edge strips and claw blades last (z3). Each layer is mirrored about x 50.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "Two side panels hold all the colour and leave a wide open centre, so the chest is calm for a number or crest."
+    },
+    {
+      "category": "elements",
+      "name": "Edge-tracing accent lines",
+      "description": "A thin bright strip runs along the inner edge of a dark panel. The panel fill is close in value to the base, so the strip alone defines the silhouette."
+    },
+    {
+      "category": "elements",
+      "name": "Claw notches cut into a panel edge",
+      "description": "Triangular notches bite into the straight inner edge of a side panel, each lined with bright strips, turning a plain frame into a claw shape."
+    },
+    {
+      "category": "patterns",
+      "name": "Tone-on-tone base texture",
+      "description": "A fine grey line pattern sits on the black base at low contrast; it fills the open centre without competing with the panels."
+    },
+    {
+      "category": "colors",
+      "name": "Single-hue value ladder",
+      "description": "One hue in three values (navy fill, mid bars, bright edge) gives depth and hierarchy without a second colour."
+    },
+    {
+      "category": "composition",
+      "name": "Parallel slash stack",
+      "description": "Several parallel slanted bars repeat the panel's top slant, pointing inward and adding motion inside the frame."
+    }
+  ],
+  "principles": [
+    "A dark panel that is close in value to the base needs a bright edge line to read as a shape; the edge then carries the silhouette.",
+    "Put the lightest value of a frame on the edge that faces the centre, so the frame points the eye inward.",
+    "A low-contrast technical line pattern can fill a calm centre without breaking its calm.",
+    "Repeating one cut (a notch, a slash) two or three times down an edge creates rhythm without adding new shapes."
+  ],
+  "distinctive": "The only colour is one blue family on black, and the claw is made by cutting notches into a panel edge rather than adding claw shapes. The cube-line pattern with junction dots is unusual among the hex and grid fields.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes are fitted lines and match closely. The rebuild has no soft shadow where the navy panel meets the black; the cube pattern is our own measured lattice, drawn square at 42.88 units (0.33 % off either axis)."
+  },
+  "tags": [
+    "navy",
+    "blue",
+    "black",
+    "cube",
+    "tumbling blocks",
+    "side panels",
+    "claw notch",
+    "tech"
+  ]
+}

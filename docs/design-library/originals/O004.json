@@ -1,0 +1,48 @@
+{
+ "id": "O004",
+ "name": "Emerald Honeycomb Lane",
+ "template": "es-emerald-honeycomb-lane",
+ "created": "2026-12-14",
+ "brief": "A dark emerald design where a honeycomb glows behind the chest inside a lane framed by thin emerald claw strips and dark tonal panels.",
+ "styles": [
+  "STY-001"
+ ],
+ "techniques": [
+  "COMP-002",
+  "COMP-001",
+  "PAT-004",
+  "PAT-001",
+  "UNQ-001",
+  "ELEM-001",
+  "COL-002",
+  "COL-009"
+ ],
+ "learned_from": [
+  "R084",
+  "R089",
+  "R098",
+  "R101",
+  "R113"
+ ],
+ "assets": [
+  "es-ref-101b",
+  "es-ref-098b",
+  "es-tx-d113-hex"
+ ],
+ "novelty": "The squat honeycomb (R113) glows behind the chest in six nested ellipse steps; lane panels from a purple yoke design (R101) become a dark green tonal frame, moved inward; edge strips from a navy claw design (R098) become emerald lines, shifted to clear the name. First original in a single-hue green ladder.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Six nested ellipses of the same lattice at rising opacity (0.06 to 0.18) light the number without any gradient fill.",
+   "Thin bright lines plus dark tonal panels: one accent colour does all the drawing."
+  ],
+  "did_not_work": [
+   "First glow steps (0.05 to 0.08) were too faint to read.",
+   "R101's panels sat mostly outside the visible body; moved in by 0.08."
+  ]
+ },
+ "learnings": [
+  "A focal glow needs its centre step at about 0.15-0.2 opacity on a near-black base to read on the garment.",
+  "Thin accent lines near the name need about 0.03 clearance from the name box at x 0.2."
+ ]
+}

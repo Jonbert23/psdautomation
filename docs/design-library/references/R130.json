@@ -1,0 +1,146 @@
+{
+ "id": "R130",
+ "name": "Black and Orange Tribal Dragon",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxoam7e7_gfq65r",
+  "uploaded_as": "Black and Orange Ink Splash (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "ornamental",
+  "moods": [
+   "aggressive",
+   "bold",
+   "organic",
+   "bright"
+  ],
+  "summary": "A tribal-style dragon in flat orange and gold on black fills the whole panel: the head faces outward at mid-left, its flame-like mane and wings sweep up to the opposite shoulder, a curling claw rises from the lower corner, and the black base runs between them as an S-shaped body channel."
+ },
+ "composition": {
+  "layout": [
+   "allover-field",
+   "asymmetric-sweep"
+  ],
+  "symmetry": "asymmetric",
+  "focal_point": "The dragon head at x 0.08 to 0.35, y 0.4 to 0.7, with its open jaw and eye cut out in black.",
+  "hierarchy": [
+   "primary: the orange dragon head and mane",
+   "secondary: the black S channel from the upper right (x 0.6, y 0.08) down to the hem centre (x 0.4, y 1.0)",
+   "tertiary: gold flame tongues inside the orange, and the claw at the lower corner (x 0 to 0.25, y 0.72 to 1.0)"
+  ],
+  "balance": "Orange mass in the upper-left corner and along the lower right, black on the diagonal between them: a diagonal counterweight across the whole panel.",
+  "flow": "A large S: from the orange flames at the upper corner, along the mane to the head, then down the black channel to the hem.",
+  "negative_space": "Only the black channel (widest at x 0.3 to 0.6, y 0.72 to 0.95) is plain; there is no dedicated calm chest area, so lettering sits over the art.",
+  "zones": {
+   "collar": "Orange field with gold flame tongues across the whole top (y 0 to 0.3).",
+   "chest": "The dragon head and the root of the mane.",
+   "sides": "Feathered mane points reach both edges at y 0.4 to 0.6.",
+   "hem": "The black channel and a curled orange claw and flame tips at the bottom edge."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#ff8b00",
+    "role": "accent",
+    "share": 0.46
+   },
+   {
+    "hex": "#000000",
+    "role": "base",
+    "share": 0.4
+   },
+   {
+    "hex": "#ffaa00",
+    "role": "highlight",
+    "share": 0.14
+   }
+  ],
+  "scheme": "analogous",
+  "value_structure": "split-value",
+  "contrast": "Orange against black is the strongest pair and draws the silhouette; gold sits next to orange with very little contrast, so it reads as an inner glow rather than a separate shape.",
+  "gradients": [
+   "A two-step fade inside the flames: gold #ffaa00 tongues inset in orange #ff8b00, toward the tips and the upper corner, drawn as flat shapes."
+  ],
+  "distribution": "Orange and gold at the top corner and along the dragon; black in a diagonal S through the middle and inside every cut-out."
+ },
+ "patterns": [],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Orange tribal dragon head and mane (not in our library)",
+   "role": "hero",
+   "geometry": "Flat tribal silhouette: smooth Bezier flame and feather points with needle tips; eye, nostril and jaw cut out in black.",
+   "placement": "Head x 0.08 to 0.35, y 0.4 to 0.7; mane from x 0.3, y 0.3 to the far edge at y 0.4 to 0.85.",
+   "transform": "Back render is the mirror."
+  },
+  {
+   "asset": null,
+   "label": "Gold flame tongues (not in our library)",
+   "role": "support",
+   "geometry": "Long curved tongues tapering to points, inset inside the orange.",
+   "placement": "Upper corner (y 0 to 0.5) and inside the mane and lower flames.",
+   "transform": "None."
+  },
+  {
+   "asset": null,
+   "label": "Curled orange claw (not in our library)",
+   "role": "accent",
+   "geometry": "Hooked toes with smooth knuckles and needle tips.",
+   "placement": "x 0 to 0.25, y 0.72 to 1.0.",
+   "transform": "None."
+  }
+ ],
+ "construction": "Black base; orange pieces (dragon, mane, claw, top flames); gold pieces inset inside the orange; name and number on top over the black channel.",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Illustrated theme motif (caution)",
+   "description": "A full-panel dragon replaces abstract blades; it gives a literal theme but leaves no calm area."
+  },
+  {
+   "category": "styles",
+   "name": "Smooth tribal arcs and mandala hero",
+   "description": "Every part of the dragon is drawn as smooth tribal arcs with needle tips, so the creature also reads as ornament."
+  },
+  {
+   "category": "composition",
+   "name": "Diagonal counterweight",
+   "description": "Orange masses in opposite corners are balanced across a black diagonal S channel."
+  },
+  {
+   "category": "colors",
+   "name": "Analogous hue family",
+   "description": "Orange and gold on black: two neighbouring warm hues give an inner-glow step without a gradient."
+  },
+  {
+   "category": "elements",
+   "name": "Tint stack: the same shape in two to four values",
+   "description": "Gold tongues inset in the orange flames add a lit inner layer with flat colour."
+  }
+ ],
+ "principles": [
+  "A neighbouring lighter hue inset inside a shape reads as heat or glow without any blend.",
+  "When the hero fills the whole panel, the background between its parts must form one clear shape of its own (here a black S) or the panel turns to noise.",
+  "Tribal drawing turns a figurative creature into ornament: smooth arcs and needle tips keep it consistent with blade-style kits."
+ ],
+ "distinctive": "A full-bleed orange and gold tribal dragon on black with a black S channel as the only plain area.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. No stock badge or lettering in the artwork. The back render is the mirror of the front. The automatic name said 'Ink Splash'; there is no splash, the shapes are a tribal dragon; corrected at study."
+ },
+ "tags": [
+  "upload",
+  "black",
+  "orange",
+  "gold",
+  "dragon",
+  "tribal",
+  "flame",
+  "mascot",
+  "full-bleed"
+ ]
+}

@@ -1,0 +1,173 @@
+{
+  "id": "R044",
+  "name": "Gold cubes with black blades and yellow wedges",
+  "design": 44,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/061_658651514289303922.jpg",
+    "comparison": "esport template/rebuilt/044-gold-cubes-with-black-blades-and-yellow-wedges.png",
+    "design_file": "scripts/art/designs_044.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": [
+      "bold",
+      "aggressive",
+      "bright",
+      "technical"
+    ],
+    "summary": "A golden yellow jersey with black blades in the upper and lower corners and thin black hook needles at the chest. Shaded light yellow wedges fill the upper sides, a striped isometric cube pattern rises from the hem, and light scratches wear the surface."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "v-yoke",
+      "hem-rise"
+    ],
+    "symmetry": "near-mirror",
+    "focal_point": "The black hook needles at about y 33 to 70, which curve down from the upper blades and point toward the centre of the chest.",
+    "hierarchy": [
+      "primary: black corner blades and hook needles",
+      "secondary: light yellow gradient wedges on the upper sides",
+      "tertiary: striped cube pattern rising from the hem and light scratches"
+    ],
+    "balance": "Framed by four black corners: the upper blades make a V across the shoulders, the lower blades rise from the hem corners. The centre 40 units stay gold.",
+    "flow": "The upper blades fall inward from the shoulders; the needles continue them down; the cube pattern grows from the hem upward, meeting the needles near the waist.",
+    "negative_space": "The gold centre from the collar to about y 40 carries only scratches; the sponsor and crest sit there.",
+    "zones": {
+      "collar": "Black blade tips in the top corners, gold centre with denser scratches near the top edge.",
+      "chest": "Gold centre; hook needles at x 15 to 35 each side.",
+      "sides": "Light yellow wedges shaded from orange-gold to bright yellow, y 33 to 102.",
+      "hem": "Striped cube pattern at full strength from y 87; black blades in the lower corners."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#fac113",
+        "role": "base",
+        "share": 0.55
+      },
+      {
+        "hex": "#ffef05",
+        "role": "texture",
+        "share": 0.2
+      },
+      {
+        "hex": "#000000",
+        "role": "accent",
+        "share": 0.15
+      },
+      {
+        "hex": "#fff700",
+        "role": "highlight",
+        "share": 0.06
+      },
+      {
+        "hex": "#f8b11a",
+        "role": "shadow",
+        "share": 0.04
+      }
+    ],
+    "scheme": "analogous",
+    "value_structure": "light-base",
+    "contrast": "Strongest at the black blades on gold. Within the yellows the contrast is low: stripes and wedges sit only a few levels from the base.",
+    "gradients": [
+      "Side wedges shade as one colour plane from #f8b11a (outer, lower) to #fff700 (inner, upper tip), drawn as 28 bands about 2.6 green levels apart.",
+      "Cube pattern fades upward: full strength below y 87, 83 percent from y 61 to 87, 60 percent from y 44 to 61, 30 percent beside the logo area, stepped along rhombus edges."
+    ],
+    "distribution": "Gold over the whole ground; black only at the four corners and in two needles; light yellow in the side wedges and the cube stripes on the lower half."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-044p3",
+      "kind": "cube",
+      "placement": "Lower body from about y 30 to the hem, strongest at the hem (es-ref-044p0 to es-ref-044p3 opacity steps).",
+      "scale": "bold: rhombi about 12.8 units across on a triangular grid, 7 stripes per rhombus",
+      "treatment": "Bright yellow #ffef05 stripes on gold; each rhombus face striped in one of three directions (vertical, 30 degrees falling, 30 degrees rising), so the cubes read through stripe direction alone. Not mirrored.",
+      "purpose": "Tumbling-block depth on the lower body without any shading colour."
+    },
+    {
+      "asset": "es-ref-044s",
+      "kind": "scratch",
+      "placement": "Whole panel, denser near the top edge (about 20 percent) than elsewhere (about 7 percent).",
+      "scale": "fine: lengths 0.9 to 18 units",
+      "treatment": "Stripe yellow at 70 percent, tapered streaks and specks in all directions, under the wedges and blades.",
+      "purpose": "A worn, brushed surface on the plain gold."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-044",
+      "label": "Black corner blades and hook needles",
+      "role": "hero",
+      "geometry": "Straight-sided blades with sharp tips: upper blades fall inward from the shoulders; long thin hooked needles curve down from them; lower blades rise from the hem corners.",
+      "placement": "Top corners to y 40, needles to y 70, lower corners from y 85.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-044w14",
+      "label": "Light yellow gradient wedges",
+      "role": "support",
+      "geometry": "A tall wedge and two thin slivers below it, straight sides; shaded in 28 bands (es-ref-044w00 to es-ref-044w27).",
+      "placement": "Upper sides, x 0 to 30, y 33 to 102.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "Gold base. Cube pattern opacity steps (z1 to z4), light scratches (z5), wedge shading bands from darkest to lightest (z10 to z37), black blades and needles (z60) on top.",
+  "techniques": [
+    {
+      "category": "patterns",
+      "name": "Stripe-direction cubes",
+      "description": "Isometric cubes made only of stripes whose direction changes per face, so depth appears without a shading colour."
+    },
+    {
+      "category": "patterns",
+      "name": "Hem-rising texture fade",
+      "description": "The cube pattern is full at the hem and steps down in opacity toward the chest, stepped along the rhombus edges."
+    },
+    {
+      "category": "elements",
+      "name": "Hook needles",
+      "description": "Long thin needles curving off the main blades carry the blade energy toward the chest with very little ink."
+    },
+    {
+      "category": "colors",
+      "name": "Banded plane shading",
+      "description": "Side wedges shaded as one colour plane in many flat bands, from deep gold to bright yellow."
+    },
+    {
+      "category": "colors",
+      "name": "Analogous yellows with black",
+      "description": "Several close yellows give a rich surface, and black alone supplies contrast."
+    },
+    {
+      "category": "composition",
+      "name": "Four-corner blade frame",
+      "description": "Black blades in all four corners frame the body like brackets, leaving a wide calm centre."
+    }
+  ],
+  "principles": [
+    "Changing stripe direction per face is enough to suggest 3D cubes; no shading colour is needed.",
+    "When the palette is one hue, let one neutral (black) carry all the contrast and use it sparingly.",
+    "Step a pattern's fade along its own cell edges so the fade looks built into the pattern.",
+    "Frame from all four corners to hold a large calm centre without side panels."
+  ],
+  "distinctive": "Isometric tumbling-block cubes built only from stripe direction, on a bright gold kit framed by black corner blades.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Black shapes fitted (IoU 0.98); wedge shading within 2.1 levels. The cube grid and stripes are measured (stripe IoU 0.74 below y 87.5, where 1 px shifts cost much). Scratches are our own streaks and specks with the measured cover and lengths. The EPS box is not drawn."
+  },
+  "tags": [
+    "gold",
+    "yellow",
+    "black",
+    "cubes",
+    "isometric",
+    "stripes",
+    "blades",
+    "needles",
+    "scratches"
+  ]
+}

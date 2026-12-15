@@ -1,0 +1,123 @@
+{
+  "id": "R082",
+  "name": "Black deco stripes with cyan side strips",
+  "design": 82,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/127_962222276630070589.jpg",
+    "comparison": "esport template/rebuilt/082-black-deco-stripes-with-cyan-side-strips.png",
+    "design_file": "scripts/art/designs_082.py"
+  },
+  "style": {
+    "family": "ornamental",
+    "moods": ["dark", "premium", "technical", "elegant"],
+    "summary": "A black jersey carrying a dark grey Art Deco stripe composition: zigzag chevrons down the middle, a long double line from each shoulder to the waist, fanned stripes on the sides and a deco medallion at the centre. Narrow cyan strips with thin black diagonal stripes run up both side edges."
+  },
+  "composition": {
+    "layout": ["center-spine", "side-frames"],
+    "symmetry": "near-mirror",
+    "focal_point": "The cyan side strips catch the eye first as the only colour; within the grey work the medallion at the centre of the chest, where the double lines are closest together, is the focus.",
+    "hierarchy": [
+      "primary: cyan side strips with black diagonal stripes, from y 39 to the hem",
+      "secondary: grey double lines from shoulder to waist and the central medallion with cap bars",
+      "tertiary: zigzag chevron rows and fanned side stripes in grey"
+    ],
+    "balance": "Mirrored left to right and also top to bottom about the waist (y 63): the double lines converge to the waist from the shoulders and diverge again to the hem, forming an X-like hourglass. Only the cyan strips break the top-bottom mirror; they start at y 39.",
+    "flow": "Inward to the waist along the double lines (slope 0.30 dx/dy), then outward again. The zigzag chevrons stack down the centre spine and the fanned side stripes change from 73 deg at the top to 40 deg at the waist, bending the eye toward the centre.",
+    "negative_space": "There is little true calm: the whole field is patterned. The low contrast of grey #1b1b1b on black makes the chest effectively calm for a logo or number; the medallion is the busiest point and sits under where a number would go.",
+    "zones": {
+      "collar": "Grey vertical cap bars at the top centre; chevrons start at the top edge.",
+      "chest": "Medallion in a diamond envelope with nested chevrons, converging rays, a barred bracket and a central starburst.",
+      "sides": "Fanned grey stripes and, from y 39, cyan strips whose inner edge curves out (x = 64 - 41 exp(-(y - 300)/60) px).",
+      "hem": "Mirror of the top: chevrons, cap bars and diverging double lines."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#020202", "role": "base", "share": 0.58 },
+      { "hex": "#1b1b1b", "role": "texture", "share": 0.32 },
+      { "hex": "#4bb5b0", "role": "accent", "share": 0.1 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the cyan strips against black. Everything else is grey #1b1b1b on black #020202, a deliberately faint contrast that reads as a woven or embossed surface.",
+    "gradients": [
+      "No colour gradients. The fanned side stripes change angle and period (17 to 25 px) from top to waist, which reads as a shift without any tonal fade."
+    ],
+    "distribution": "Grey covers the whole panel as line work (about 42 % grey in the fanned areas); cyan is kept to the two outer edges below the shoulders."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-082c",
+      "kind": "chevron",
+      "placement": "Centre band, x 17 to 82, full height.",
+      "scale": "medium, rows every 28.75 px (about 3.8 units), grey half of the period",
+      "treatment": "Grey zigzag rows with legs at changing slopes outward from the axis; mirrored top to bottom about the waist.",
+      "purpose": "Builds the deco spine and stacked rhythm down the centre."
+    },
+    {
+      "asset": "es-ref-082s",
+      "kind": "stripe",
+      "placement": "Sides, full height, behind everything.",
+      "scale": "medium, period 17 to 25 px, grey 42 %",
+      "treatment": "Grey stripes fanning from 73 deg at the top to 40 deg at the waist and back.",
+      "purpose": "The changing angle bends the side fields toward the waist and supports the hourglass."
+    },
+    {
+      "asset": "es-ref-082k",
+      "kind": "stripe",
+      "placement": "On the cyan side strips only.",
+      "scale": "fine, period 19 px, black 22 %, at 48 deg",
+      "treatment": "Thin black diagonal stripes over cyan.",
+      "purpose": "Ties the accent strips into the stripe language of the grey work."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-082",
+      "label": "Cyan side strips",
+      "role": "accent",
+      "geometry": "Narrow strips along each edge with a curved, flared top (exponential inner edge).",
+      "placement": "Outer 11 % of each side, y 39 to the hem.",
+      "transform": "Left mirrored to the right; not mirrored top to bottom."
+    },
+    {
+      "asset": "es-ref-082v",
+      "label": "Grey double lines shoulder to waist",
+      "role": "frame",
+      "geometry": "Two parallel straight lines (grey 9.4 px, black gap 4.2 px, grey 5.2 px) at slope 0.30.",
+      "placement": "From each shoulder to the waist and on to the hem, x 14 to 87.",
+      "transform": "Mirrored both ways."
+    },
+    {
+      "asset": "es-ref-082d",
+      "label": "Grey cap bars and medallion",
+      "role": "hero",
+      "geometry": "Vertical cap bars at the top centre; a deco medallion of nested chevrons, converging rays, a bar, a barred bracket and a starburst inside a diamond envelope.",
+      "placement": "Centre column, x 37 to 63, full height.",
+      "transform": "Mirrored both ways."
+    }
+  ],
+  "construction": "Bottom to top: black base; fanned grey side stripes; grey zigzag chevrons and double lines; cap bars and medallion; cyan side strips; black diagonal lines on the strips. One quarter is built and mirrored left-right and top-bottom; the cyan strips are mirrored left-right only.",
+  "techniques": [
+    { "category": "styles", "name": "Art Deco line work", "description": "Stepped chevrons, converging rays, cap bars and a central medallion built only from straight grey lines give a 1920s deco look." },
+    { "category": "composition", "name": "Four-way mirror hourglass", "description": "The art is mirrored left-right and top-bottom about the waist, so lines converge to the middle and the body reads as an hourglass." },
+    { "category": "patterns", "name": "Low-key pattern on dark base", "description": "The full composition is grey only a few levels above black, so the jersey reads as black with an embossed pattern." },
+    { "category": "patterns", "name": "Angle-shifting stripe fan", "description": "Stripes change angle and pitch from top to waist, bending a flat field toward the centre without curves." },
+    { "category": "colors", "name": "Neutral plus one cool accent", "description": "Black and near-black carry the whole pattern; one muted teal-cyan is used only at the side edges." },
+    { "category": "elements", "name": "Accent strips with matching hatch", "description": "The accent strips carry thin black diagonal stripes, so the colour belongs to the same line language as the grey work." }
+  ],
+  "principles": [
+    "A pattern a few levels above the base reads as surface; keep all real contrast for one accent.",
+    "Mirror top to bottom as well as left to right to give a body a waist and a centre of gravity.",
+    "Change the angle of a stripe field gradually to bend the eye without drawing a curve.",
+    "Put accent colour at the outer edges when the centre is fully patterned, so the frame reads first and the centre stays quiet."
+  ],
+  "distinctive": "The only Art Deco design in the range, and the only one mirrored top to bottom. Its complex line work is nearly invisible (grey 27 on black 2), so the design looks black from afar and ornate up close.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Stripe periods, slopes and double-line positions are measured from a four-way averaged quarter. The medallion is our own deco motif inside the measured envelope. The cyan strips are wider and plainer than the reference's, which are narrower with a mix of chevrons and bars inside; the reference mock-up's torn outline and white background are left out."
+  },
+  "tags": ["black", "grey", "cyan", "teal", "art deco", "chevrons", "stripes", "medallion", "tone-on-tone"]
+}

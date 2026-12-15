@@ -1,0 +1,41 @@
+{
+ "id": "O028",
+ "name": "Onyx Citadel Ascent",
+ "template": "es-onyx-citadel-ascent",
+ "created": "2026-12-15",
+ "brief": "A stealth black kit where a stepped grey citadel rises from the hem in fourteen even value steps, brightest at the hem centre, under a crisp silver rim and two echo contours; a silver yoke, chest verticals with an inner pinline and stepped side brackets frame the lettering, with triangle halftone and hatch blocks as the transition, diamond accents and carbon grain all over.",
+ "styles": ["STY-005"],
+ "techniques": ["COMP-004", "COMP-001", "COL-005", "PAT-013", "PAT-003", "UNQ-006"],
+ "learned_from": ["R059", "R069", "R024", "R022"],
+ "assets": ["es-ref-059b", "es-ref-059c", "es-ref-059d", "es-ref-059e", "es-ref-059f", "es-ref-059g", "es-ref-059h", "es-ref-059i", "es-ref-059j", "es-ref-059k", "es-ref-059l", "es-ref-059m", "es-ref-059n", "es-ref-059o", "es-ref-069t", "es-ref-024k", "es-tx-d024-stripes", "es-tx-d017-grunge"],
+ "novelty": "R059's grey ground steps (a faint top-lit collar glow at 6-70% opacity in R059) are turned upside down and filled as an opaque, even 14-step grey ladder (#151515 to #ebebeb), so they become a solid stepped citadel rising from the hem with its brightest step at the hem centre: hero, not background. Its floating arrow tips are masked off the number zone. A silver offset rim and two stroked echo contours (UNQ-006) give it a metallic edge. R069's triangle halftone is used twice (falling from the collar, rising from the hem) and R024's hatch panel lines move to the sides as transition blocks. None of R059's line system, chevron stack or collar placement is kept; no bolts.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Even grey steps filled opaquely read as lit architecture with depth; the light stays in the small central steps at the hem, as STY-005 asks.",
+   "A silver offset copy one notch above the darkest step gives a crisp rim along every terrace edge, without the internal seam lines a stroke would draw.",
+   "Stroked echo contours drawn under the steps show only above the silhouette, so they read as broken terrace lines fading up toward the number.",
+   "Stencil (military) lettering in white over near-black keeps full contrast on front and back."
+  ],
+  "did_not_work": [
+   "A stroked rim on the half-panel pieces also outlined the centre seam and the cut verticals: white grid lines ran to the hem. Replaced with an offset fill copy under the steps.",
+   "The step pieces carry a floating arrow above the V peak that landed behind the number; masked with base-colour rects (narrow over the arrow, wider above the echo peaks).",
+   "A hem-rising halftone under the masks showed a hard dark column at the centre; moved above the masks.",
+   "First texture layers had a full-panel box and did not reach the sleeves; boxless textures now cover them."
+  ]
+ },
+ "learnings": [
+  "A set of nested low-opacity ground steps becomes a bold hero when filled opaquely with an even grey ladder and turned to rise from the hem.",
+  "To rim a half-panel piece, use an offset fill copy under it; a stroke also outlines the seam edge and any cut edges.",
+  "Stroked echo copies drawn under the hero only show where they rise above it, a free way to get clean echo lines.",
+  "Anything masked with base-colour rects must sit below the texture layers and below any halftone that should run across the mask."
+ ],
+ "technique_notes": [
+  {"id": "COMP-004", "text": "O028: a stepped hem-rise whose V peak stops at y 0.56 still owns half the body; on the back the peak sits behind the bottom of the number in a dark step, so it stays readable."},
+  {"id": "COMP-001", "text": "O028: chest verticals at x 0.27 with a 35% inner pinline at 0.287, ending inside the hero, plus stepped brackets at x 0.135-0.155 frame both the front and the wide back number."},
+  {"id": "COL-005", "text": "O028: 14 steps from #151515 to #ebebeb on #0a0a0a, each about 8-30 levels apart, read as an even ladder; only the four smallest centre steps go above #a0a0a0."},
+  {"id": "PAT-013", "text": "O028: boxless es-tx-d024-stripes at 0.035 white over everything grains the grey steps too and reaches the sleeves."},
+  {"id": "PAT-003", "text": "O028: es-ref-069t triangle halftone at 0.07 silver, turned to rise from y 0.46, plus an unturned copy at 0.06 from the collar, gives top light and a transition without round dots."},
+  {"id": "UNQ-006", "text": "O028: a silver offset fill copy 0.007 above a stepped silhouette gives a crisp rim on every terrace; echo strokes at -0.04 (0.45) and -0.075 (0.2) under it add the fade upward."}
+ ]
+}

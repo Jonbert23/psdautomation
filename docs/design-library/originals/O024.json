@@ -1,0 +1,80 @@
+{
+ "id": "O024",
+ "name": "Mint Claw Ascent",
+ "template": "es-mint-claw-ascent",
+ "created": "2026-12-15",
+ "brief": "A dark graphite design where mint claws climb from the hem up both sides to the shoulders, each with a deep-teal offset echo, over a tone-on-tone triangle mosaic.",
+ "styles": [
+  "STY-001"
+ ],
+ "techniques": [
+  "COMP-001",
+  "PAT-001",
+  "COL-002",
+  "UNQ-006",
+  "UNQ-009"
+ ],
+ "learned_from": [
+  "R063",
+  "R045",
+  "R083",
+  "R010",
+  "R065"
+ ],
+ "assets": [
+  "es-ref-063",
+  "es-tx-d045-tri",
+  "es-ref-065d",
+  "es-tx-d017-grunge",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "R063's yellow collar claws are turned upside down (rotated 180 and mirrored), so the heavy mass lands at the hem corners and the needles climb past the chest instead of falling from the collar; a deep-teal copy shifted 0.03 down and inward (the offset shadow of R010/R083) gives them depth without a gradient; R045's triangle mosaic replaces the usual hex mesh. O004 framed a glowing honeycomb lane with thin claw strips; here the claws themselves are the frame and the chest is plain.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Flipping a collar-drop claw piece upside down turns it into a hem-rising frame with a completely new silhouette.",
+   "The teal echo at one value step below the mint reads as depth, not as a second colour."
+  ],
+  "did_not_work": [
+   "First placement (x 0.03-0.45) put inner needles into the back number at x 0.2; moved out by 0.07 (box x -0.04) and lowered by 0.03.",
+   "The upright version (collar mass, claws down) crossed the team name and simply rebuilt R063; dropped."
+  ]
+ },
+ "learnings": [
+  "Rotating a reference's hero by 180 degrees changes the reading entirely (collar-drop becomes hem-rise) but its needles still need checking against the back number.",
+  "An offset echo one value step darker than the hero is enough; more contrast would read as a second graphic.",
+  "Between hem-rising side claws the lower centre is free real estate below y 0.62: a chevron stack there finishes the frame without touching the back number.",
+  "On a dark base a yoke drawn as one thin accent line under the collar (meeting at y 0.115) gives the top a structure the claws alone did not."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-001",
+   "text": "O024: a rotated claw frame keeps the chest calm only once its inner needles stay outside x 0.2 down to y 0.62 (back number)."
+  },
+  {
+   "id": "UNQ-006",
+   "text": "O024: a copy shifted 0.03 down and inward in a deep tone of the accent gives needle-thin claws a visible rim on a near-black base."
+  },
+  {
+   "id": "PAT-001",
+   "text": "O024: es-tx-d045-tri in white at 0.05 on #0c1113 reads as fabric and is a fresh alternative to hex mesh under blades."
+  },
+  {
+   "id": "UNQ-009",
+   "text": "O024: es-ref-065d in the accent at y 0.64-0.96 between side claws, with a darker copy 0.02 lower, turns the empty lower centre into a focal arrow."
+  },
+  {
+   "id": "COMP-001",
+   "text": "O024 style pass: a calm chest means the number reads, not an empty body; the frame now has a yoke line, side claws and a hem chevron stack."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Angular HUD yoke: a mint V line under the collar with flat shoulder runs and short struts stepping down, plus a row of deep-teal tick marks along the V (UNQ-013 feel).",
+   "R065's hairlines-stepping-into-chevrons (es-ref-065d) in mint with a teal offset copy fill the lower centre between the claws, pointing down at the hem.",
+   "A mint halftone (es-tx-d106-dots) rises from the hem behind the chevrons; a faint white grunge (es-tx-d017-grunge 0.035) joins the triangle mosaic so no area is flat."
+  ]
+ }
+}

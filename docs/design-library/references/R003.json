@@ -1,0 +1,172 @@
+{
+  "id": "R003",
+  "name": "Navy surround outside the arch",
+  "design": 3,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": null,
+    "comparison": "esport template/rebuilt/03-navy-gold-star-arch.png",
+    "design_file": "scripts/art/designs_001_010.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": [
+      "premium",
+      "heritage",
+      "dark",
+      "elegant"
+    ],
+    "summary": "A navy body with a tall pointed arch outlined in thin gold, like a doorway, framing a royal blue column filled with an eight-point star lattice. Gold hatched columns and a mitred gold frame step down the lower sides."
+  },
+  "composition": {
+    "layout": [
+      "center-spine",
+      "framed-shield",
+      "side-frames"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The pointed arch apex on the centre line at about y 9, outlined in gold; the two vertical gold lines below it carry the eye straight down the centre column.",
+    "hierarchy": [
+      "primary: the gold pointed arch and the two gold uprights that bound the centre column",
+      "secondary: the hatched gold columns and mitred frame on the lower sides",
+      "tertiary: the star lattice inside the column and on the navy surround"
+    ],
+    "balance": "Bottom-heavy at the sides, light and tall at the centre. Gold mass grows toward the hem (stripes thicken downward), while the centre column stays one even field from the arch to the hem.",
+    "flow": "Down the centre column from the arch apex, then out to the sides where the diagonal frame (slope 0.74, about 36 deg) steps down into the hatched columns.",
+    "negative_space": "The royal centre column, 26.8 to 73.2 units wide, holds only the low-contrast star lattice; it is the sponsor and number area. Dark panels inside the arch on each side of the column (y 12-55) hold the crest and logo.",
+    "zones": {
+      "collar": "Navy surround outside the arch; the arch meets the sides at about y 35.",
+      "chest": "Royal column with star lattice, flanked by dark #011329 panels inside the arch.",
+      "sides": "Diagonal gold frame at slope 0.74 from the sides down to an upright at x 16-17, mitred into it.",
+      "hem": "Two gold columns per side (x 0-5 and 6.7-12.9) made of stripes that thicken downward and turn solid near the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#001c41",
+        "role": "base",
+        "share": 0.42
+      },
+      {
+        "hex": "#052854",
+        "role": "secondary",
+        "share": 0.24
+      },
+      {
+        "hex": "#011329",
+        "role": "shadow",
+        "share": 0.2
+      },
+      {
+        "hex": "#d99d34",
+        "role": "accent",
+        "share": 0.14
+      }
+    ],
+    "scheme": "complementary",
+    "value_structure": "dark-base",
+    "contrast": "Gold on near-black navy is the only strong contrast and it is kept to thin lines and the hem columns. The lattice is navy lines on royal cells, very low contrast.",
+    "gradients": [
+      "Hatched gold columns: diagonal stripes 7.44 px apart thickening 0.58 + 0.60 px per stripe down the column, solid from stripe 11. A stepped gradient drawn with geometry, no blend.",
+      "The mitred frame upright ends in 13 stripes thinning 4.37 -> 0.29 px, a short fade-out of the same kind."
+    ],
+    "distribution": "Three blues carry almost the whole panel in large flat fields; gold is a line colour at the top and a growing mass at the lower sides."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-star-lattice",
+      "kind": "ornament",
+      "placement": "Navy surround and the royal centre column (the lattice is navy lines over royal cells).",
+      "scale": "medium, 23.46-unit repeat across, centred on a star on the axis at panel centre",
+      "treatment": "Tone-on-tone: lattice lines in the base navy, cells in royal #052854.",
+      "purpose": "Gives the column an architectural, tiled feel that matches the arch, without competing with the gold."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-003",
+      "label": "Navy surround outside the arch",
+      "role": "field",
+      "geometry": "The navy area outside a pointed arch: each side of the arch is a circle arc centred across the axis (radius 291.94 px of 431), meeting at an apex on the axis.",
+      "placement": "Top corners and the outer edges down to the hem.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-003b",
+      "label": "Dark arch panel and hatching ground",
+      "role": "frame",
+      "geometry": "A dark panel inside the arch beside the column, its lower edge parallel to the diagonal frame; plus the dark grounds behind the frame and hatched columns.",
+      "placement": "Inside the arch, x 0-28, y 10-125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-003c",
+      "label": "Gold arch, line, frame and hatched columns",
+      "role": "hero",
+      "geometry": "A 3.1 px gold arch line, a straight gold upright x 26.8-28.3 from arch to hem, a diagonal frame at slope 0.74 mitred into a vertical, and two columns of diagonal stripes that thicken downward.",
+      "placement": "Arch across the top third; uprights full height; frame and columns on the lower two thirds of each side.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Royal ground with the navy star lattice. The navy surround outside the arch on top of it, then the dark panels inside the arch and the dark grounds behind the side details, then all the gold: arch line, uprights, mitred frame and hatched columns.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Pointed arch frame",
+      "description": "A gothic pointed arch built from two circle arcs frames the chest like a doorway; the apex on the centre line fixes the axis."
+    },
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "The centre column carries only a tone-on-tone lattice between two gold uprights, leaving it clear for sponsor and number."
+    },
+    {
+      "category": "patterns",
+      "name": "Tone-on-tone base texture",
+      "description": "The lattice uses two neighbouring blues, so it reads as surface richness rather than as a second graphic."
+    },
+    {
+      "category": "patterns",
+      "name": "Tapering pinstripe fade",
+      "description": "A gradient is drawn as parallel stripes that get thicker step by step until they merge into solid, giving a print-safe fade with crisp edges."
+    },
+    {
+      "category": "colors",
+      "name": "Gold on navy heritage pair",
+      "description": "Metallic gold kept to thin lines and lower masses on deep navy reads as premium and traditional."
+    },
+    {
+      "category": "elements",
+      "name": "Mitred frame corner",
+      "description": "A diagonal band meets a vertical band in a clean mitre, like a picture frame, giving the panel a constructed, architectural feel."
+    },
+    {
+      "category": "composition",
+      "name": "Single shared angle",
+      "description": "The dark panel edge, the gold frame and every hatch stripe share one slope (0.74), so the whole side reads as one ruled system."
+    }
+  ],
+  "principles": [
+    "Share one angle across every diagonal on a panel; parallel edges read as designed, mixed angles read as noise.",
+    "A thin metallic line on a deep dark base carries more prestige than a large metallic area.",
+    "Grow accent mass toward the hem so the top stays light and the chest stays readable.",
+    "An ornament pattern in two neighbouring tones adds richness without competing with the main colour pair."
+  ],
+  "distinctive": "The architectural reading: a pointed gothic arch, a tiled eight-point star lattice and hatched gold columns, more like a cathedral window than a sports graphic. There are no blades or swooshes at all.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "All geometry is measured from the reference (arch fit rms 0.26 px). The star lattice is our own redraw at the measured repeat. Lettering and logo are not drawn."
+  },
+  "tags": [
+    "navy",
+    "gold",
+    "arch",
+    "star lattice",
+    "islamic star",
+    "hatching",
+    "heritage",
+    "column"
+  ]
+}

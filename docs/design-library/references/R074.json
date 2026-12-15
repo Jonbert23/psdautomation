@@ -1,0 +1,132 @@
+{
+  "id": "R074",
+  "name": "White with grey splatter halftone camo",
+  "design": 74,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/113_4597682767104485696.jpg",
+    "comparison": "esport template/rebuilt/074-white-with-grey-splatter-halftone-camo.png",
+    "design_file": "scripts/art/designs_074.py"
+  },
+  "style": {
+    "family": "camo-organic",
+    "moods": ["raw", "clean", "bright", "organic"],
+    "summary": "A white jersey covered edge to edge by a light grey camo field. Soft grey masses with halftone edges are cut by white paint-splash veins and dusted with thin grey drips and specks, so the whole panel reads as one pale, worn surface."
+  },
+  "composition": {
+    "layout": ["allover-field"],
+    "symmetry": "none",
+    "focal_point": "There is no single focal point. The eye settles on the densest grey clusters, which in the reference sit loosely along the lower left and the right edge, and on the brighter white splash bursts.",
+    "hierarchy": [
+      "primary: grey (#cccccc) masses with halftone edges, about 18 % of the panel",
+      "secondary: pale grey (#e6e6e6) masses behind them, about 21 %",
+      "tertiary: white splash veins and grey drips, drops and specks that cross both"
+    ],
+    "balance": "Even, all-over weight. No zone is heavier than the rest; the masses are spread with a correlation length of about 4 to 5 units, so roughly 20 to 25 mass clusters fall across the 100 x 125 panel.",
+    "flow": "No directed flow. The splash veins branch in all directions and the drips run at mixed angles, so the eye wanders without a path.",
+    "negative_space": "About 60 % of the panel stays white. The white is spread through the field rather than gathered, so the chest logo and number sit on a busy but very low-contrast ground; the pale value range keeps them readable.",
+    "zones": {
+      "collar": "Same field as the body; no collar treatment.",
+      "chest": "Same field; the low contrast of grey on white acts as the calm area for the logo.",
+      "sides": "Same field; no side frames.",
+      "hem": "Same field; no fade or hem band."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.6 },
+      { "hex": "#e6e6e6", "role": "secondary", "share": 0.21 },
+      { "hex": "#cccccc", "role": "texture", "share": 0.18 },
+      { "hex": "#707070", "role": "lettering", "share": 0.01 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "light-base",
+    "contrast": "Very low everywhere. The strongest step is grey 204 against white 255, found at the halftone edges and the drips. Pale grey 230 against white is barely visible and only gives depth. The dark grey #707070 belongs to the mock lettering, not the design.",
+    "gradients": [
+      "No smooth gradients. Each grey mass fades into white through a halftone edge: a square dot lattice turned 31 degrees, pitch about 1 unit, with dots that grow toward the mass edge up to 62 % coverage; inside the mass white holes on the same lattice carry the fade inward."
+    ],
+    "distribution": "Both greys are scattered in noise-shaped masses over the whole panel; pale grey sits behind and is larger, grey sits on top and is more fragmented. White fills the gaps and also cuts through the greys as splash veins."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-074c",
+      "kind": "halftone",
+      "placement": "Around and inside the pale grey masses.",
+      "scale": "fine, square lattice at about 1 unit pitch, turned 31 degrees",
+      "treatment": "Pale grey dots on white, dot size driven by the same noise field as the masses; layer 2, between the pale masses and the grey masses.",
+      "purpose": "Softens the mass edges into a printed, screen-like fade."
+    },
+    {
+      "asset": "es-ref-074d",
+      "kind": "halftone",
+      "placement": "Around the grey masses, with white halftone holes (es-ref-074g) inside them.",
+      "scale": "fine, same 1 unit lattice and angle as the pale halftone",
+      "treatment": "Grey dots growing to 62 % coverage at the mass edge, then white holes shrinking inward from 38 %; layer 4.",
+      "purpose": "Makes the darker masses look screen printed and breaks their outlines."
+    },
+    {
+      "asset": "es-ref-074f",
+      "kind": "grunge",
+      "placement": "Scattered over the whole panel, on top of everything.",
+      "scale": "fine, lines 0.16 to 0.34 units wide, drops 0.45 to 1.3 units",
+      "treatment": "Grey drips broken into dashes, ending in drops, with two bursts and loose specks; top layer.",
+      "purpose": "Adds a sharp, thin detail scale over the soft masses so the surface reads as paint."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-074b",
+      "label": "Pale grey masses",
+      "role": "field",
+      "geometry": "Soft, ragged noise blobs with no straight edges, smoothed at about 6 units with a finer 1.6 unit layer for torn outlines.",
+      "placement": "Across the whole panel, behind everything else.",
+      "transform": "None; free-form."
+    },
+    {
+      "asset": "es-ref-074",
+      "label": "Grey masses",
+      "role": "hero",
+      "geometry": "Smaller, more broken noise blobs in #cccccc, same smoothing family as the pale masses.",
+      "placement": "Across the panel, partly over the pale masses and partly on white.",
+      "transform": "None; free-form."
+    },
+    {
+      "asset": "es-ref-074e",
+      "label": "White splash veins",
+      "role": "support",
+      "geometry": "Branching paint veins 1.4 to 4.4 units wide that end in round drops, plus thin white cracks.",
+      "placement": "Cutting through the grey masses all over the panel.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-074g",
+      "label": "White halftone holes in the grey",
+      "role": "texture",
+      "geometry": "White dots on the halftone lattice, shrinking from the mass edge inward.",
+      "placement": "Inside the grey masses near their edges.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: white base; pale grey masses; pale grey halftone; grey masses; grey halftone with white halftone holes inside the masses; white splash veins cutting through all greys; grey drips, drops and specks on top. All pieces span the full panel and none is mirrored.",
+  "techniques": [
+    { "category": "styles", "name": "Pale monochrome camo field", "description": "Two close greys on white build a camo field with a very small value range, so the jersey reads as textured white rather than as grey." },
+    { "category": "patterns", "name": "Halftone-edged masses", "description": "Each mass fades into the base through a dot screen whose dots grow toward the edge, and white holes carry the screen into the mass. The outline is soft without any gradient fill." },
+    { "category": "patterns", "name": "Splatter drips over soft masses", "description": "Thin drips, drops and specks sit on top of the large soft masses, adding a second, much finer detail scale." },
+    { "category": "elements", "name": "Negative splash veins", "description": "White paint veins cut through the grey masses, so the base colour reads as a splash laid over the camo and the masses never look like flat blobs." },
+    { "category": "colors", "name": "Two-step tint layering", "description": "A lighter tint sits behind and a darker tint on top, which gives depth with only one hue." },
+    { "category": "composition", "name": "Axis-free allover field", "description": "No mirror and no zones: the texture is spread evenly so every crop of the panel looks like every other." }
+  ],
+  "principles": [
+    "A texture that stays within about 50 grey levels of the base keeps a busy field quiet enough for a logo and number to sit on directly.",
+    "Pair a soft, large mark scale with a sharp, thin one so a single-colour texture still has a clear foreground and background.",
+    "A halftone screen at the edge of a flat mass gives a printed fade and hides hard outlines without adding new colours.",
+    "Cutting the base colour back through a texture as veins or holes makes the texture feel layered rather than pasted on."
+  ],
+  "distinctive": "The only colour is grey on white, yet three mark types (soft masses, halftone screens, paint splatter) are layered at three detail scales. It is a pure texture design with no graphic shapes at all.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Every mark is generated from seeded noise and random walks, not traced. Colour coverage matches closely (white 61 %, pale 21 %, grey 18 %), but our grey masses come out larger and rounder, while the reference's are smaller and more torn and its white splash network is denser and finer. The halftone is drawn at a 1.2 unit pitch against the reference's 1.0 to keep the file size down."
+  },
+  "tags": ["white", "grey", "camo", "splatter", "halftone", "paint", "texture", "monochrome", "allover"]
+}

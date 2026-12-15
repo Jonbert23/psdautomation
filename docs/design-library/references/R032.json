@@ -1,0 +1,199 @@
+{
+  "id": "R032",
+  "name": "Black vines with blue low-poly and claw panel",
+  "design": 32,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/043_969470257286332582.jpg",
+    "comparison": "esport template/rebuilt/032-black-vines-with-blue-low-poly-and-claw-panel.png",
+    "design_file": "scripts/art/designs_032.py"
+  },
+  "style": {
+    "family": "sweep-flow",
+    "moods": [
+      "dark",
+      "aggressive",
+      "organic",
+      "bold"
+    ],
+    "summary": "An asymmetric black jersey. A navy low-poly panel fills the upper right, edged by a marbled white band and a black line with a lightning notch. A grey ornamental panel split by black claw slashes runs diagonally between it and a black field of dark grey vine linework on the left."
+  },
+  "composition": {
+    "layout": [
+      "asymmetric-sweep",
+      "diagonal-sash",
+      "split-field"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The white band's lightning notch on the right at about y 85 to 95, the sharpest turn of the brightest line.",
+    "hierarchy": [
+      "primary: the white band curving down from the top centre to the right edge, with its lightning notch",
+      "secondary: the navy low-poly panel inside it",
+      "tertiary: the grey claw panel and the dark vine linework on the left"
+    ],
+    "balance": "Diagonal. The bright band and blue panel weight the upper right; the black vine field weights the left; the grey panel is a diagonal bridge from the top left down to the lower right.",
+    "flow": "The eye enters at the top centre where the white band starts, follows its curve down and right to the notch, then runs back down-left along the grey panel's claw slashes.",
+    "negative_space": "Inside the blue panel the facets are low contrast, so the upper right (x 45 to 100, y 0 to 70) reads as a calm area for a logo. The left vine field is dark and low contrast as well.",
+    "zones": {
+      "collar": "White band and black line start near the top centre; blue to the right, vines to the left.",
+      "chest": "Blue low-poly field on the right; grey claw panel tip and vines on the left.",
+      "sides": "Right edge: the band and notch run out at about y 100. Left: vine linework full height.",
+      "hem": "Grey claw panel widens across the lower centre and right; vines to the left."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#030303",
+        "role": "base",
+        "share": 0.38
+      },
+      {
+        "hex": "#213162",
+        "role": "accent",
+        "share": 0.25
+      },
+      {
+        "hex": "#5c5c5c",
+        "role": "secondary",
+        "share": 0.18
+      },
+      {
+        "hex": "#f5f5f5",
+        "role": "highlight",
+        "share": 0.07
+      },
+      {
+        "hex": "#181818",
+        "role": "texture",
+        "share": 0.09
+      },
+      {
+        "hex": "#a8a8a8",
+        "role": "texture",
+        "share": 0.03
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Strongest along the white band against black and navy. Weakest in the vine linework (#181818 on #030303) and between the five blue facet tones.",
+    "gradients": [],
+    "distribution": "Navy in the upper right, white as one band curving round it, grey in a diagonal panel from top left to lower right, black with dark grey vines over the left."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d032-vines",
+      "kind": "ornament",
+      "placement": "The black field on the left, full height.",
+      "scale": "fine: lines about 3 px with 4 to 8 px gaps on a 428 px panel (about 0.7 units)",
+      "treatment": "Dark grey #181818 linework on black, 30 to 35 percent cover, tone-on-tone.",
+      "purpose": "Fills the dark field with organic detail that only shows up close."
+    },
+    {
+      "asset": "es-ref-032f2",
+      "kind": "triangle",
+      "placement": "Inside the navy panel (es-ref-032f1 to es-ref-032f4).",
+      "scale": "bold: facets 5 to 15 units",
+      "treatment": "Five navy tones from #1c2954 to #31457f, drawn as white and black overlays at 3 to 16 percent on the base navy.",
+      "purpose": "A low-poly crystal surface that gives the blue panel depth without breaking its calm."
+    },
+    {
+      "asset": "es-ref-032x",
+      "kind": "marble",
+      "placement": "Inside the white band only.",
+      "scale": "fine",
+      "treatment": "Light grey #d2d2d2 veins on white.",
+      "purpose": "Keeps the brightest line from looking flat."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-032",
+      "label": "Navy low-poly panel",
+      "role": "field",
+      "geometry": "Organic region with a curved inner edge from the top centre to the right edge, broken by a lightning notch.",
+      "placement": "Upper right, x 28 to 100, y 0 to 105.",
+      "transform": "None; not mirrored."
+    },
+    {
+      "asset": "es-ref-032w",
+      "label": "White band around the blue panel",
+      "role": "hero",
+      "geometry": "An even band 15.8 px wide (about 3.7 units) offset from the blue panel's inner edge, mitred at the notch corners.",
+      "placement": "Top centre curving down to the right edge.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-032n",
+      "label": "Black line with the lightning notch",
+      "role": "line",
+      "geometry": "An even 15 px band offset outside the white band.",
+      "placement": "Following the white band.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-032g",
+      "label": "Grey claw panel with ornament and linework",
+      "role": "support",
+      "geometry": "A diagonal panel with a blade at the top left and a narrow spike, split by black claw slashes (the gaps between pieces). Light grey ornament (es-ref-032h) and black linework (es-ref-032k) inside.",
+      "placement": "From the top left to the lower right, beside the black line.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Black base with the dark vine pattern. Grey claw panel (z1), its light ornament (z1.1) and black linework (z1.2). Navy panel (z4) with facet overlays (z5.01 to z5.04). White band (z6) with grey marbling (z6.1). Black notched line (z7) on top.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Diagonal three-field split",
+      "description": "Three fields of different surface (vines, ornament, low-poly) divided by curved diagonal edges, with the brightest line at the main boundary."
+    },
+    {
+      "category": "elements",
+      "name": "Offset contour bands",
+      "description": "A white band and a black line are exact offsets of one master curve, so the boundary reads as clean layered piping."
+    },
+    {
+      "category": "elements",
+      "name": "Lightning notch in a curve",
+      "description": "A smooth curved edge is broken once by a sharp zigzag notch, giving one strong focal accent."
+    },
+    {
+      "category": "patterns",
+      "name": "Low-poly facet field",
+      "description": "Facets in several close tones of one colour, drawn as faint light and dark overlays, give a crystal surface that stays calm."
+    },
+    {
+      "category": "patterns",
+      "name": "Tone-on-tone base texture",
+      "description": "Dark grey vines on black cover a third of the field but stay within a few value steps of the base."
+    },
+    {
+      "category": "colors",
+      "name": "Neutral plus one cool accent",
+      "description": "Black, greys and white carry most of the panel, and one deep navy takes a single large field."
+    }
+  ],
+  "principles": [
+    "Offset parallel bands from one master curve keep a complex boundary clean and even.",
+    "One sharp break in an otherwise smooth curve becomes the focal point; more than one dilutes it.",
+    "Different surface textures can divide fields as clearly as different colours, if a bright line marks the boundary.",
+    "Keep large textured fields low in contrast so the boundary lines stay in charge."
+  ],
+  "distinctive": "Three different surface treatments (vine linework, ornamental grey panel, low-poly navy) in one asymmetric layout, held together by a single offset white and black contour with a lightning notch.",
+  "rebuild": {
+    "quality": "weak",
+    "own_texture": true,
+    "known_differences": "The blue panel, facets, white band and notched line are fitted and measured. The reference's dragon illustration in the grey panel and the dark creature on the left are not drawn: they are replaced by our own procedural ornament and vine linework of matched tone and cover, which look visibly different up close. Sponsor, logo and crest are left out; hidden edges under them are bridged with monotone cubics."
+  },
+  "tags": [
+    "black",
+    "navy",
+    "grey",
+    "white",
+    "low-poly",
+    "vines",
+    "lightning notch",
+    "asymmetric",
+    "claw"
+  ]
+}

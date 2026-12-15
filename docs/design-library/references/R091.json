@@ -1,0 +1,179 @@
+{
+  "id": "R091",
+  "name": "Black and blue blades with crystal band",
+  "design": 91,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/141_1081426929272533871.jpg",
+    "comparison": "esport template/rebuilt/091-black-and-blue-blades-with-crystal-band.png",
+    "design_file": "scripts/art/designs_091.py"
+  },
+  "style": {
+    "family": "shard-burst",
+    "moods": [
+      "technical",
+      "fast",
+      "bright",
+      "futuristic"
+    ],
+    "summary": "The panel is split on a diagonal. A black top left carries a blue molecule network, and a blue lower right is crossed by a white band filled with light blue and grey crystal pyramids. Black and blue blades with needle tips cut along the boundary."
+  },
+  "composition": {
+    "layout": [
+      "diagonal-sash",
+      "split-field"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The white crystal band, the brightest area, running diagonally from the lower left up to the right edge at about y 30; the crystals inside it give it depth.",
+    "hierarchy": [
+      "primary: white diagonal band filled with three-faced crystal pyramids",
+      "secondary: blue field and black and blue needle blades along the boundary",
+      "tertiary: blue molecule network on the black top left; dark grey shard near the hem"
+    ],
+    "balance": "A diagonal split. The dark black triangle fills the top left down to about y 89 on the left edge; the blue and white fill the lower right. The diagonal runs from the lower left to the upper right.",
+    "flow": "Up and to the right along the white band and the blades, whose needle tips point to the upper left and lower left. The network on the black has no direction and acts as a still background.",
+    "negative_space": "The black top left is the calm zone for the logo; the network is open enough to sit text over. The solid blue at the bottom right below the band is a second calm area.",
+    "zones": {
+      "collar": "Black with the molecule network across most of the width; blue at the top right corner from about y 22.",
+      "chest": "The boundary blades and the start of the crystal band.",
+      "sides": "Left side black then blue; right side blue and white band.",
+      "hem": "Blue with the lower end of the band; a dark grey shard and black blade at about y 90 to 107."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#010102",
+        "role": "base",
+        "share": 0.36
+      },
+      {
+        "hex": "#01a1e8",
+        "role": "accent",
+        "share": 0.34
+      },
+      {
+        "hex": "#ffffff",
+        "role": "secondary",
+        "share": 0.15
+      },
+      {
+        "hex": "#79cbef",
+        "role": "highlight",
+        "share": 0.07
+      },
+      {
+        "hex": "#aeafb0",
+        "role": "shadow",
+        "share": 0.05
+      },
+      {
+        "hex": "#373131",
+        "role": "shadow",
+        "share": 0.03
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "split-value",
+    "contrast": "Strongest where the white band meets black blades and where the blue network sits on black. Inside the band the light blue and grey faces are low to mid contrast on white.",
+    "gradients": [
+      "No gradients. Each crystal is three flat faces: the face turned up and to the right in grey, the others in light blue, with thin white seams, so they read as lit 3D pyramids."
+    ],
+    "distribution": "Black in the top left triangle; blue in the bottom right and as network lines on the black; white only in the diagonal band; light blue and grey only inside the band."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-091e",
+      "kind": "circuit",
+      "placement": "The black area only, never touching the white band.",
+      "scale": "medium, lines 0.5 units, nodes 0.9 / 1.4 / 2.25 units in radius, one node per about 113 square units",
+      "treatment": "Blue #01a1e8 lines and dots on black; each node joined to one to three neighbours with no crossings.",
+      "purpose": "A molecule or network graph gives the dark field a science-tech theme and repeats the accent colour."
+    },
+    {
+      "asset": "es-ref-091b",
+      "kind": "shard",
+      "placement": "Inside the white diagonal band (grey faces es-ref-091c).",
+      "scale": "bold, about 26 pyramids, sides 3 to 24 units, covering about 40 % of the band",
+      "treatment": "Light blue #79cbef and grey #aeafb0 flat faces with 0.3-unit white seams.",
+      "purpose": "Faceted crystals give the bright band depth and a glassy look."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-091",
+      "label": "Blue field and blue blades",
+      "role": "field",
+      "geometry": "Large field with straight edges and needle-tipped blades along the boundary.",
+      "placement": "Lower right of the diagonal, y 22 to the hem.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-091d",
+      "label": "Black ground and blades",
+      "role": "hero",
+      "geometry": "Top left triangle plus black blades with sharp needle tips cutting into the blue and the band.",
+      "placement": "Top left down to y 89; blades along the boundary.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-091f",
+      "label": "Dark grey shard",
+      "role": "accent",
+      "geometry": "Angular shard with needle tips.",
+      "placement": "Lower centre, x 33 to 77, y 90 to 107.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: white base; light blue and grey crystal faces in the band; black ground; molecule network; blue field and blades; dark grey shard on top. Nothing is mirrored.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Diagonal river split",
+      "description": "A bright band runs diagonally between a dark field and a coloured field, splitting the panel into three zones with one direction."
+    },
+    {
+      "category": "patterns",
+      "name": "Faceted crystal fill",
+      "description": "Three-faced pyramids with a lit grey face and two light blue faces fill a band, giving flat art a 3D glassy depth."
+    },
+    {
+      "category": "patterns",
+      "name": "Molecule network field",
+      "description": "Dots of three sizes joined by straight lines, with no crossings, fill a dark field like a network graph."
+    },
+    {
+      "category": "elements",
+      "name": "Needle-tip line ends",
+      "description": "Blades along the boundary end in long needles, which sharpen the split and add speed."
+    },
+    {
+      "category": "combinations",
+      "name": "Three textures by zone",
+      "description": "Each colour field gets its own texture (network on black, crystals on white, plain blue), so the zones read as different materials."
+    }
+  ],
+  "principles": [
+    "Give each zone of a split its own texture so the split reads as different materials rather than just colours.",
+    "Fake 3D facets with one consistent light direction: one face of every facet in the shadow tone, the rest light.",
+    "Keep a network or dot pattern off the bright band; a texture that crosses a boundary weakens it.",
+    "A bright diagonal band between dark and colour fields gives a single strong direction with room for logos on both sides."
+  ],
+  "distinctive": "Three zones with three textures: a molecule network on black, faceted crystals in a white band and plain blue. The crystals are the only faked 3D facets in this range.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Blades and fields are fitted to within 0.6 px, with the blade under the lettering continued from its measured edges. The molecule network and the crystals are our own seeded sets at the reference's measured sizes, densities and face colouring; individual nodes and crystals are placed differently."
+  },
+  "tags": [
+    "black",
+    "blue",
+    "white",
+    "crystal",
+    "network",
+    "molecule",
+    "diagonal",
+    "shards",
+    "facets"
+  ]
+}

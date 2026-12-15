@@ -1,0 +1,164 @@
+{
+ "id": "R124",
+ "name": "Black and Silver Triangle Crescents",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxoih8zu_239wir",
+  "uploaded_as": "Black and Silver Grunge Shards (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "halftone-pop",
+  "moods": [
+   "dark",
+   "technical",
+   "raw",
+   "clean"
+  ],
+  "summary": "A black body with a charcoal triangle halftone that is full at the collar, fades out by mid chest and returns at the lower centre, two nested white crescent chevrons on the upper chest, and light silver blades curving up both sides, all worn with grey scratches."
+ },
+ "composition": {
+  "layout": [
+   "v-yoke",
+   "side-frames"
+  ],
+  "symmetry": "near-mirror",
+  "focal_point": "The two white crescent chevrons (outer one x 0.14 to 0.86, y 0.22 to 0.45; inner one x 0.32 to 0.68, y 0.11 to 0.23), the only white on the panel.",
+  "hierarchy": [
+   "primary: two nested white crescent chevrons, each split at the centre line with a notched step part-way along",
+   "secondary: silver side blades rising from the hem (x 0 to 0.27 and 0.73 to 1, y 0.36 to 1.0)",
+   "tertiary: charcoal triangle halftone, grey scratches and grunge flecks"
+  ],
+  "balance": "Framed: silver blades on both sides, white crescents high in the centre, halftone weight at collar and lower centre.",
+  "flow": "Down the nested crescents to the centre, then up the side blades back to the shoulders.",
+  "negative_space": "The mid chest below the crescents (x 0.3 to 0.7, y 0.47 to 0.75) is almost plain black for the number.",
+  "zones": {
+   "collar": "Full triangle halftone with a black band at the very top.",
+   "chest": "Two white crescents; halftone fading out.",
+   "sides": "Three silver blades per side with long tapering tips and black gaps.",
+   "hem": "Halftone rising again between the blade roots, triangles growing toward the hem."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#000000",
+    "role": "base",
+    "share": 0.7
+   },
+   {
+    "hex": "#c9c9c9",
+    "role": "secondary",
+    "share": 0.17
+   },
+   {
+    "hex": "#333333",
+    "role": "texture",
+    "share": 0.12
+   },
+   {
+    "hex": "#ffffff",
+    "role": "accent",
+    "share": 0.01
+   }
+  ],
+  "scheme": "monochrome",
+  "value_structure": "dark-base",
+  "contrast": "Strongest at the thin white crescents on black; the silver blades are strong but secondary; the charcoal halftone and scratches are the weakest step.",
+  "gradients": [
+   "Triangle halftone fade: an even triangle tessellation whose triangles shrink from full size at the collar to nothing by about y 0.45, and grow again from about y 0.7 to the hem in the centre."
+  ],
+  "distribution": "Halftone at top and bottom centre; silver at the sides; white only in the two crescents."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "triangle",
+   "placement": "Collar to about y 0.45, and the lower centre from about y 0.7 to the hem.",
+   "scale": "medium: triangles about 0.03 of the panel width at full size",
+   "treatment": "Charcoal #333333 on black, sized by a smooth density field; grunge knocks pieces out of it.",
+   "purpose": "A geometric halftone that textures the collar and hem and stays out of the number zone."
+  },
+  {
+   "asset": null,
+   "kind": "scratch",
+   "placement": "Whole panel, heaviest across the upper body and the right side.",
+   "scale": "fine: hairline scratches and specks",
+   "treatment": "Charcoal grey over black and halftone.",
+   "purpose": "Worn surface that keeps the black from reading flat."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "White crescent chevrons, nested pair (not in our library)",
+   "role": "hero",
+   "geometry": "Two curved V shapes, each made of two crescent halves that taper to points at the centre gap and the outer tips, with a small square step cut in each half.",
+   "placement": "Upper chest, nested one inside the other.",
+   "transform": "Mirrored about x 0.5."
+  },
+  {
+   "asset": null,
+   "label": "Silver side blades (not in our library)",
+   "role": "support",
+   "geometry": "Three long gently curved blades per side with straight cut joints and tapering tips, separated by black gaps.",
+   "placement": "Both sides from the hem up to about y 0.36.",
+   "transform": "Mirrored."
+  }
+ ],
+ "construction": "Black base; charcoal triangle halftone; black grunge knock-outs; grey scratches; silver side blades; white crescents with thin black rims; the chest mark on top (a stock-file box in the upload).",
+ "techniques": [
+  {
+   "category": "patterns",
+   "name": "Geometric halftone fade",
+   "description": "A triangle tessellation scaled by a density field fades the collar and hem texture out before the number."
+  },
+  {
+   "category": "composition",
+   "name": "Broken chevron yoke",
+   "description": "Two nested crescent chevrons split at the centre line point at the chest and stay light."
+  },
+  {
+   "category": "elements",
+   "name": "Long curved side blades",
+   "description": "Silver blades rising from the hem frame the dark body in one light neutral tone."
+  },
+  {
+   "category": "colors",
+   "name": "Grey ladder with a white peak",
+   "description": "Black, charcoal, silver and a touch of white; white is kept for the hero only."
+  },
+  {
+   "category": "styles",
+   "name": "Stealth monochrome with halftone",
+   "description": "No hue at all: value steps, a geometric halftone and wear carry the whole design."
+  }
+ ],
+ "principles": [
+  "A halftone made of a geometric shape ties the texture to the angular graphic language.",
+  "Fading texture out before the number and bringing it back at the hem frames the number vertically.",
+  "In a monochrome kit, the lightest value belongs to the smallest and most important shape.",
+  "A gap at the centre of a chevron keeps a strong V from feeling heavy."
+ ],
+ "distinctive": "Two nested white crescents over a triangle halftone that fades from the collar and returns at the hem, framed by silver side blades.",
+ "rebuild": {
+  "quality": "excellent",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. This is the same design as R069, which was rebuilt from a JPEG; this record studies the original vector. The black rounded box on the chest is a stock-file label placeholder, not part of the design. The automatic name said 'Grunge Shards'; there are no shards, so corrected at study."
+ },
+ "tags": [
+  "upload",
+  "black",
+  "silver",
+  "grey",
+  "white",
+  "triangle",
+  "halftone",
+  "crescent",
+  "chevron",
+  "blades",
+  "monochrome",
+  "scratch"
+ ]
+}

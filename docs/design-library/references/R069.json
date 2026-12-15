@@ -1,0 +1,165 @@
+{
+  "id": "R069",
+  "name": "Black triangle halftone with white chevrons",
+  "design": 69,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/104_1004795366870585275.jpg",
+    "comparison": "esport template/rebuilt/069-black-triangle-halftone-with-white-chevrons.png",
+    "design_file": "scripts/art/designs_069.py"
+  },
+  "style": {
+    "family": "halftone-pop",
+    "moods": [
+      "dark",
+      "technical",
+      "raw",
+      "clean"
+    ],
+    "summary": "A black body with a dark grey triangle halftone that fades from the collar and rises again at the hem, two thin white broken chevrons across the upper chest, and long light grey blades curving up the sides. Grey scratches and flecks add grunge."
+  },
+  "composition": {
+    "layout": [
+      "v-yoke",
+      "side-frames"
+    ],
+    "symmetry": "near-mirror",
+    "focal_point": "The two white broken chevrons in the upper chest (x 15 to 85, y 14 to 56), the only white, nested one inside the other.",
+    "hierarchy": [
+      "primary: two white broken chevrons, each split into two blade halves with a gap at the centre",
+      "secondary: light grey side blades curving up from the hem (x 0 to 29, y 45 to 124)",
+      "tertiary: grey triangle halftone, grey scratches and fleck clusters"
+    ],
+    "balance": "Framed: grey blades on both sides, white chevrons high in the centre, halftone weight at the top and bottom edges.",
+    "flow": "The chevrons point down to the centre; the side blades sweep up and in; the eye settles in the dark mid chest.",
+    "negative_space": "The mid chest below the chevrons (x 30 to 70, y 57 to 95) is near black where the halftone has faded out; it holds the number.",
+    "zones": {
+      "collar": "Full-size grey triangle halftone, a wider black row band near the top.",
+      "chest": "Two white chevrons; halftone fading out.",
+      "sides": "Light grey blades with long tapering tips.",
+      "hem": "Halftone rising again in the lower centre; blade roots."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#000000",
+        "role": "base",
+        "share": 0.66
+      },
+      {
+        "hex": "#323232",
+        "role": "texture",
+        "share": 0.14
+      },
+      {
+        "hex": "#cacaca",
+        "role": "secondary",
+        "share": 0.16
+      },
+      {
+        "hex": "#fefefe",
+        "role": "accent",
+        "share": 0.04
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the thin white chevrons on black. Light grey blades are strong but secondary. Weakest is the #323232 halftone and scratches on black.",
+    "gradients": [
+      "Triangle halftone fade: each triangle of an equilateral tessellation (side 4.4 units) is scaled about its centre by a smooth size field; full near the collar, gone by mid chest, rising again at the lower centre; below size 0.12 nothing is drawn."
+    ],
+    "distribution": "Halftone at the top and bottom; light grey at the sides; white only in the two chevrons."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-069t",
+      "kind": "triangle",
+      "placement": "Upper third and lower centre, fading out toward the mid chest.",
+      "scale": "medium: triangles 4.4 units per side, black gaps 0.58 units",
+      "treatment": "Grey #323232 triangles scaled by a measured size field; black grunge shards (es-ref-069k) knock pieces out of it.",
+      "purpose": "A geometric halftone fade that adds tech texture at the collar and hem without reaching the number."
+    },
+    {
+      "asset": "es-ref-069s",
+      "kind": "scratch",
+      "placement": "Whole panel, fleck clusters mostly across the top and down the middle.",
+      "scale": "fine: scratches 5 to 17 units long, 0.2 to 0.3 units wide",
+      "treatment": "Grey #323232 tapering slivers in a measured mix of directions, plus small angular specks.",
+      "purpose": "A worn surface that keeps the black from looking flat."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-069w",
+      "label": "White broken chevrons",
+      "role": "hero",
+      "geometry": "Two nested chevrons, each two curved blade halves with straight cut ends and a gap at the centre line.",
+      "placement": "Upper chest, x 15 to 85, y 14 to 56.",
+      "transform": "Mirrored about x 50."
+    },
+    {
+      "asset": "es-ref-069",
+      "label": "Light grey side blades",
+      "role": "support",
+      "geometry": "Three long curved blades per side with straight cuts and tapering tips.",
+      "placement": "Sides, x 0 to 29, y 45 to 124.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Bottom to top: black; grey triangle halftone; black grunge shards; grey scratches; light grey side blades; white chevrons.",
+  "techniques": [
+    {
+      "category": "patterns",
+      "name": "Geometric halftone fade",
+      "description": "A tessellation of triangles scaled by a smooth size field creates a halftone fade out of shapes other than dots."
+    },
+    {
+      "category": "composition",
+      "name": "Broken chevron yoke",
+      "description": "Chevrons split at the centre line into two blades leave a gap that points at the collar and keeps the V light."
+    },
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "Side blades and the fading halftone leave a near-black mid chest for the number."
+    },
+    {
+      "category": "patterns",
+      "name": "Directional scratch grunge",
+      "description": "Thin tapering scratches in a measured mix of directions add wear without a dominant angle."
+    },
+    {
+      "category": "colors",
+      "name": "Grey ladder with white peak",
+      "description": "Black, dark grey, light grey and a small amount of white form a value ladder; white is kept for the hero only."
+    },
+    {
+      "category": "elements",
+      "name": "Long curved side blades",
+      "description": "Three long, gently curved blades per side rise from the hem with straight cut ends and fine tips, framing the body in a light neutral tone."
+    }
+  ],
+  "principles": [
+    "A halftone made of the kit's own geometric shape ties the texture to the graphic language.",
+    "Fade textures out before the number zone and bring them back at the hem to frame it vertically.",
+    "In a monochrome kit, reserve the lightest value for the smallest, most important shape.",
+    "A gap in a chevron at the centre line keeps a strong V from feeling heavy."
+  ],
+  "distinctive": "A triangle-tessellation halftone that fades out of black from the collar and back in at the hem, with thin white broken chevrons as the only bright marks.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Blades and chevrons fitted (IoU white 0.920, light grey 0.980); the halftone lattice and size field are measured (grey cover 12.2 against 12.4 percent). The scratches, flecks and black shards are our own seeded grunge at the measured direction mix, so their positions differ; the reference's scratches are slightly denser in the upper chest."
+  },
+  "tags": [
+    "black",
+    "grey",
+    "white",
+    "triangle",
+    "halftone",
+    "chevrons",
+    "grunge",
+    "scratches"
+  ]
+}

@@ -1,0 +1,191 @@
+{
+ "id": "R119",
+ "name": "Charcoal and Yellow Grunge Shards",
+ "analyzed": "2026-12-14",
+ "source": {
+  "upload": "itpl_mxmvxf2o_eerqpp",
+  "uploaded_as": "Design 01",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "shard-burst",
+  "moods": [
+   "aggressive",
+   "raw",
+   "dark",
+   "fast"
+  ],
+  "summary": "A charcoal shatter: straight-edged grey shards burst outward from just left of centre over a dry-brush grunge ground, cut through by a few tapered yellow claw strokes."
+ },
+ "composition": {
+  "layout": [
+   "radial-burst",
+   "corner-anchor"
+  ],
+  "symmetry": "asymmetric",
+  "focal_point": "The burst centre at about x 0.45, y 0.45, where every shard points; the yellow strokes in the upper-left and lower-right corners pull the eye out along the diagonal.",
+  "hierarchy": [
+   "primary: the yellow claw strokes (about 3% of the panel but the only colour)",
+   "secondary: the light grey shards (#4a4d54, #575c66) radiating from the centre",
+   "tertiary: dry-brush grunge masses, the ring-dot cluster and the halftone field"
+  ],
+  "balance": "Diagonal counterweight: a heavy yellow cluster upper-left (x 0 to 0.4, y 0 to 0.36) answered by a heavy cluster lower-right (x 0.53 to 1, y 0.54 to 1); the other two corners carry only single thin bolts.",
+  "flow": "Outward from the burst centre along the shards, then along the yellow crescents, which curve back toward the centre.",
+  "negative_space": "The middle band (y 0.4 to 0.62) is flat charcoal with only dark grunge, so a chest number on the front or name and number on the back read cleanly.",
+  "zones": {
+   "collar": "Shard tips and yellow bolts running off the top edge.",
+   "chest": "Calm charcoal burst centre.",
+   "sides": "Long grey shards leaving the panel edges.",
+   "hem": "Grey halftone field (lower right) and the halftone-filled yellow claw."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#373a3f",
+    "role": "base",
+    "share": 0.34
+   },
+   {
+    "hex": "#2a2c30",
+    "role": "texture",
+    "share": 0.22
+   },
+   {
+    "hex": "#1b1c1e",
+    "role": "shadow",
+    "share": 0.2
+   },
+   {
+    "hex": "#4a4d54",
+    "role": "secondary",
+    "share": 0.1
+   },
+   {
+    "hex": "#575c66",
+    "role": "highlight",
+    "share": 0.08
+   },
+   {
+    "hex": "#fddb3b",
+    "role": "accent",
+    "share": 0.04
+   }
+  ],
+  "scheme": "neutral-plus-accent",
+  "value_structure": "dark-base",
+  "contrast": "Strongest: lemon yellow on charcoal (about 10:1). Everything else is a five-step grey ladder within 25% lightness, so the shards read as structure, not decoration.",
+  "gradients": [
+   "No smooth fades; value changes come from stacked flat greys and from halftone dots that grow toward the lower-right corner."
+  ],
+  "distribution": "Greys everywhere; yellow only in two diagonal corner clusters and three thin bolts, never in the centre."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "grunge",
+   "placement": "Whole panel, under and between the shards.",
+   "scale": "fine to medium dry-brush flecks; about 7,500 specks under 0.04% of the panel each",
+   "treatment": "Two close greys (#2a2c30 on #373a3f), tone-on-tone.",
+   "purpose": "Gives the flat shards a worn, printed surface without adding a colour."
+  },
+  {
+   "asset": null,
+   "kind": "halftone",
+   "placement": "Lower-right corner, behind the yellow claw.",
+   "scale": "medium dots on a grid, growing toward the corner",
+   "treatment": "Mid grey dots (#575c66) on charcoal; the same grid shows through holes cut in the yellow claw.",
+   "purpose": "Anchors the heavy corner and ties the accent into the texture."
+  },
+  {
+   "asset": null,
+   "kind": "dot",
+   "placement": "Upper-left cluster behind the yellow strokes.",
+   "scale": "small hollow rings",
+   "treatment": "Yellow outline rings on charcoal, scattered loosely and thinning out at the cluster edge.",
+   "purpose": "Carries a little accent colour into the texture so the yellow strokes do not float alone."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Grey shard burst (not in our library)",
+   "role": "frame",
+   "geometry": "Straight-edged wedges of 3 to 24 straight segments, sharp tips, roughly 10% to 35% fill of their box.",
+   "placement": "Radiating from about x 0.45, y 0.45 to every edge.",
+   "transform": "Each shard on its own angle; no mirror."
+  },
+  {
+   "asset": null,
+   "label": "Yellow claw crescents (not in our library)",
+   "role": "hero",
+   "geometry": "Tapered curved strokes with sharp ends, swelling in the middle; drawn as curves, not lines.",
+   "placement": "Upper-left sweep and lower-right claw, plus thin straight bolts upper-right and lower-left.",
+   "transform": "The back is the same art mirrored left to right."
+  },
+  {
+   "asset": null,
+   "label": "Halftone-filled claw (not in our library)",
+   "role": "accent",
+   "geometry": "One yellow crescent with the dot grid punched out of it.",
+   "placement": "Lower-right corner.",
+   "transform": "None."
+  }
+ ],
+ "construction": "Charcoal base; dark and mid-grey dry-brush grunge masses; grey shards radiating from the burst centre; the grey halftone field lower-right; yellow ring dots upper-left; yellow crescents and bolts on top, one of them punched with the halftone grid. Front and back share the art, the back mirrored.",
+ "techniques": [
+  {
+   "category": "composition",
+   "name": "Off-centre burst with a calm core",
+   "description": "The shards radiate from a point just left of and above centre, and the area around that point stays flat, so the busiest part of the design frames the number instead of sitting under it."
+  },
+  {
+   "category": "colors",
+   "name": "Grey ladder with one hot accent",
+   "description": "Five greys within 25% lightness build all the structure; one lemon yellow at about 4% of the panel is the only colour, so it reads instantly."
+  },
+  {
+   "category": "patterns",
+   "name": "Accent-tinted texture and neutrals",
+   "description": "Hollow yellow rings scatter behind the yellow strokes, bridging the accent into the grey texture."
+  },
+  {
+   "category": "unique",
+   "name": "Halftone inside the accent",
+   "description": "The halftone grid behind the lower claw is cut out of the claw itself, so the brightest shape carries the texture and sits in the surface instead of on it."
+  },
+  {
+   "category": "elements",
+   "name": "Claw strike marks",
+   "description": "Curved, tapered crescents with sharp ends read as a swipe; two of them stacked make a claw strike."
+  },
+  {
+   "category": "combinations",
+   "name": "Grey ladder + one hot accent in small sharp shapes over a textured ground",
+   "description": "Shards and grunge in greys carry the energy; a few small yellow shapes on the diagonal give it a direction."
+  }
+ ],
+ "principles": [
+  "When one accent colour is the only colour, keep it under about 5% of the panel and put it in two opposite corners: it then guides the eye across the body instead of competing with the number.",
+  "Let a burst's centre stay calm: radiating shapes frame whatever sits where they meet, so put the number there.",
+  "Repeat the accent once inside the texture (rings, dots or a punched-out grid) so it belongs to the surface and does not look pasted on."
+ ],
+ "distinctive": "The first upload in the library and its first lemon-yellow-on-charcoal shatter: a radial burst whose only colour is in tapered claw crescents, one of them punched with the halftone grid.",
+ "rebuild": {
+  "quality": "excellent",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file, so colours and shapes are exact."
+ },
+ "tags": [
+  "upload",
+  "charcoal",
+  "yellow",
+  "shards",
+  "grunge",
+  "burst",
+  "halftone",
+  "claw",
+  "asymmetric"
+ ]
+}

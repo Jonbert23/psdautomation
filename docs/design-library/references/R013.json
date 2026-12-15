@@ -1,0 +1,171 @@
+{
+  "id": "R013",
+  "name": "Lavender with lightning and blue shards",
+  "design": 13,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/005_1065382855648096130.jpg",
+    "comparison": "esport template/rebuilt/013-lavender-with-lightning-and-blue-shards.png",
+    "design_file": "scripts/art/designs_013.py"
+  },
+  "style": {
+    "family": "fire-energy",
+    "moods": ["aggressive", "fast", "bright", "futuristic"],
+    "summary": "A pale lavender body with a royal blue yoke that disintegrates downward into needle shards, cut by a V of black lightning blades edged in yellow. Black spiked swooshes run down the lower sides, and a soft hatch with light streaks textures the body."
+  },
+  "composition": {
+    "layout": ["v-yoke", "collar-drop", "side-frames"],
+    "symmetry": "mirror",
+    "focal_point": "The lightning V: black and yellow zigzag blades from the shoulders converging toward the centre at about y 45, the strongest contrast on the panel.",
+    "hierarchy": [
+      "primary: black lightning blades with yellow edges forming a V",
+      "secondary: the shattered blue yoke and the black side swooshes",
+      "tertiary: hatch, streaks, the centre seam column and the blue dot columns"
+    ],
+    "balance": "Top-heavy. Blue, black and yellow mass in the top 45 units; the body below is pale with only the thin black swooshes at the sides.",
+    "flow": "Down from the solid blue at the collar through the dissolving shards, then along the lightning blades into the V and down the seam column.",
+    "negative_space": "The pale lavender body under the V (x 20-80, y 45-125); the sponsor sits right under the V tip.",
+    "zones": {
+      "collar": "Solid royal blue at the top, its lower edge dipping toward the middle, breaking into icicles and then a field of vertical needle shards that thins out by about y 30.",
+      "chest": "The lightning V; inside it white with blue shards fading out.",
+      "sides": "White outer sides; black swooshes with spike notches from y 52 to the hem.",
+      "hem": "Seven blue dots in a column near each side edge (x 5, y 94-121), growing in size downward; a seam column runs down the axis."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#e5e7f2", "role": "base", "share": 0.44 },
+      { "hex": "#f5f6fd", "role": "texture", "share": 0.12 },
+      { "hex": "#ffffff", "role": "secondary", "share": 0.14 },
+      { "hex": "#3d41c7", "role": "accent", "share": 0.14 },
+      { "hex": "#040404", "role": "line", "share": 0.1 },
+      { "hex": "#f6f83c", "role": "highlight", "share": 0.06 }
+    ],
+    "scheme": "complementary",
+    "value_structure": "light-base",
+    "contrast": "Black against yellow and white in the lightning blades is the hardest contrast. Blue on white in the shard zone is strong but broken. The body is very low contrast.",
+    "gradients": [
+      "The blue yoke dissolves into vertical needles whose cover drops from 0.95 to 0 over about 25 units: a fade drawn with hundreds of tiny triangles (70 % pointing up), no blend.",
+      "Blue dots grow in radius down the dot column, a size gradient."
+    ],
+    "distribution": "Blue only in the top quarter and in the small dots; yellow only along blade edges; black in the blades and the side swooshes; the rest pale."
+  },
+  "patterns": [
+    {
+      "asset": null,
+      "label": "Fine diagonal hatching (es-ref-013h)",
+      "kind": "stripe",
+      "placement": "Whole lavender body.",
+      "scale": "fine, period 0.84 units at 45 degrees",
+      "treatment": "Light #f5f6fd lines on #e5e7f2, meeting in a chevron at the centre seam.",
+      "purpose": "Gives the pale body a woven surface."
+    },
+    {
+      "asset": null,
+      "label": "Light streaks along the hatch (es-ref-013s)",
+      "kind": "scratch",
+      "placement": "Scattered over the body, covering about a third of the lavender.",
+      "scale": "medium, parallelograms 2-4 hatch periods wide, 2.5-11 units tall",
+      "treatment": "Near-white #fafbfc, level ends, aligned with the hatch.",
+      "purpose": "Breaks the even hatch into a brushed, fast surface."
+    },
+    {
+      "asset": null,
+      "label": "Needle shards (inside es-ref-013u)",
+      "kind": "shard",
+      "placement": "Below the solid blue yoke.",
+      "scale": "fine, needles 0.3-0.6 units wide, 0.7-3.4 units tall",
+      "treatment": "Blue needles whose density follows a measured fade; white needles cut into the solid blue above.",
+      "purpose": "Makes the yoke look like it is shattering into the body."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-013",
+      "label": "Black lightning blades",
+      "role": "hero",
+      "geometry": "Straight-sided zigzag blades with sharp corners; the main blade's upper edge is one straight line at about 31 deg from vertical.",
+      "placement": "From the shoulders down to about y 57, forming a V.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-013y",
+      "label": "Yellow blade edges",
+      "role": "accent",
+      "geometry": "Narrow yellow bands following the lower edges of the lightning blades.",
+      "placement": "y 8-50.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-013u",
+      "label": "Shattered blue yoke",
+      "role": "support",
+      "geometry": "Solid blue cap with a ragged icicle edge and a field of needle triangles below.",
+      "placement": "Top 36 units.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-013v",
+      "label": "White shards in the blue",
+      "role": "texture",
+      "geometry": "White needles cut into the solid blue.",
+      "placement": "y 3-16.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-013k",
+      "label": "Black side swooshes",
+      "role": "frame",
+      "geometry": "One curved swoosh per side, cubic edges, with two straight spike notches.",
+      "placement": "Outer 22 units, y 52-125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-013w",
+      "label": "White V and outer sides",
+      "role": "field",
+      "geometry": "White areas inside the V and outside the body.",
+      "placement": "Upper centre and outer sides.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-013c",
+      "label": "Seam column (es-ref-013c, es-ref-013e, es-ref-013f)",
+      "role": "line",
+      "geometry": "Thin white and dark lines plus a light strip either side of the axis.",
+      "placement": "Down the axis from the V tip to the hem.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-013d",
+      "label": "Blue dot columns",
+      "role": "accent",
+      "geometry": "Seven dots, radius growing down the column.",
+      "placement": "x 5, y 94-121.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Lavender base, light streaks, hatch, the seam column, the white V and outer sides, the shattered blue yoke with white shards cut in, then black blades and swooshes, blue dots, and the yellow edges on top.",
+  "techniques": [
+    { "category": "styles", "name": "Lightning zigzag blades", "description": "Blades with stepped zigzag edges read as lightning bolts; edged in a hot yellow they read as electric energy." },
+    { "category": "patterns", "name": "Disintegrating colour edge", "description": "A solid colour area breaks into small needles whose density falls off with distance, so the edge dissolves into the base like shattering paint." },
+    { "category": "composition", "name": "Converging V under the collar", "description": "Two strong diagonal graphics from the shoulders meet near the centre, forming a V that points to the sponsor." },
+    { "category": "elements", "name": "Bright edge on a dark blade", "description": "A narrow hot colour runs along one edge of a black blade, giving a lit edge and a second colour with little area." },
+    { "category": "elements", "name": "Graduated dot column", "description": "A short column of dots that grow in size adds a small rhythmic accent and implies movement." },
+    { "category": "colors", "name": "Black-yellow hazard accent", "description": "Black with yellow is the highest-contrast pair; kept to blade edges, it signals energy without flooding a pale design." },
+    { "category": "unique", "name": "Needle-density fade", "description": "Fade drawn by tuning the density of tiny triangles to a measured falloff curve rather than by opacity." }
+  ],
+  "principles": [
+    "Dissolve a colour edge with small shapes whose density falls off, so the transition looks physical rather than blended.",
+    "Put the hardest contrast pair on the edge of the hero shape, not across its whole area.",
+    "A V formed by two shoulder graphics points directly at the sponsor; keep the area under the tip calm.",
+    "Very pale body texture can carry a lot of detail and still read as plain behind marks."
+  ],
+  "distinctive": "The shattering blue yoke drawn with needle shards and the black-yellow lightning V on a pale lavender body: electric, light and noisy at the top, quiet below.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Blades and swooshes are fitted. The needle shards and streaks are our own procedural versions calibrated to the measured cover, not copies of each needle. Crest and sponsor are not drawn."
+  },
+  "tags": ["lavender", "royal blue", "yellow", "black", "lightning", "shards", "disintegration", "hatch", "dots"]
+}

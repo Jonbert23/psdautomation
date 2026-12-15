@@ -1,0 +1,88 @@
+{
+  "id": "R037",
+  "name": "Teal shard lines with white crescents",
+  "design": 37,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/050_1087549010057352272.jpg",
+    "comparison": "esport template/rebuilt/037-teal-shard-lines-with-white-crescents.png",
+    "design_file": "scripts/art/designs_037.py"
+  },
+  "style": {
+    "family": "pattern-allover",
+    "moods": ["calm", "clean", "technical"],
+    "summary": "A muted teal jersey covered evenly in a light-teal shard texture of crossing straight lines, hatched triangles and small solid shards, with one white crescent rising from the hem on each side."
+  },
+  "composition": {
+    "layout": ["allover-field", "hem-rise", "side-frames"],
+    "symmetry": "near-mirror",
+    "focal_point": "The two white crescents, the only white and the only smooth curves, which rise from the hem to sharp tips at the side edges at about y 53.",
+    "hierarchy": [
+      "primary: white side crescents",
+      "secondary: light-teal crossing lines and solid shards",
+      "tertiary: hatched triangle blocks"
+    ],
+    "balance": "Even. The texture covers the whole panel at a steady density (about 17 percent ink); the crescents add equal weight on both sides of the lower half.",
+    "flow": "The texture has no direction, so the eye rests; the crescents lead it from the hem up the sides to their tips.",
+    "negative_space": "There is no plain area: the texture is light enough (one value step above the base) to carry a sponsor and number over it.",
+    "zones": {
+      "collar": "Texture only.",
+      "chest": "Texture only, readable under lettering.",
+      "sides": "White crescents from y 53 to the hem, widest at the hem (about 4 to 5 units), hugging the side edges.",
+      "hem": "Texture plus the crescent bases."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#66999a", "role": "base", "share": 0.78 },
+      { "hex": "#93c6c7", "role": "texture", "share": 0.17 },
+      { "hex": "#ffffff", "role": "accent", "share": 0.05 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "mid-base",
+    "contrast": "Strongest at the white crescents. The texture is low contrast: light teal on mid teal.",
+    "gradients": [],
+    "distribution": "Teal base with light-teal ink spread evenly over the whole panel; white only in the two crescents at the lower sides."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-037c",
+      "kind": "shard",
+      "placement": "Whole panel, kept off the crescents (es-ref-037c lines, es-ref-037d hatched triangles, es-ref-037b solid shards).",
+      "scale": "medium: lines 6 to 48 units long and 0.22 or 0.33 units wide; shards with median area about 4.6 square units; hatch pitch 0.55 to 0.7 units",
+      "treatment": "Light teal #93c6c7 on #66999a, tone-on-tone. Lines start on and stop at other lines, forming a triangle network; hatched blocks snapped mostly horizontal and vertical; about 40 percent of shards laid along a line. Spread evenly with no clumps.",
+      "purpose": "Carries the whole surface: a fractured-glass texture that reads as one calm field from a distance."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-037",
+      "label": "White side crescents",
+      "role": "hero",
+      "geometry": "A crescent bounded by two smooth curves meeting in a sharp tip; widest at the hem.",
+      "placement": "Outer edge of each side, from the tip at y 53 to the hem.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "Teal base. Light-teal solid shards (z1), fine lines (z2) and hatched triangles (z3) across the panel. White crescents (z4) on top.",
+  "techniques": [
+    { "category": "patterns", "name": "Even-density allover texture", "description": "One texture spread at an even density over the whole panel with no focal clumps, so it reads as cloth rather than graphic." },
+    { "category": "patterns", "name": "Mixed-mark shard texture", "description": "Three kinds of marks (lines, hatched blocks, solid shards) in one ink combine into a richer texture than any one alone." },
+    { "category": "elements", "name": "Side crescent accents", "description": "A single smooth crescent per side, in the only high-contrast colour, frames the body with almost no area." },
+    { "category": "colors", "name": "Single-hue value ladder", "description": "Mid teal, light teal and white: one hue at three values gives a soft, unified look." },
+    { "category": "composition", "name": "Texture-led calm layout", "description": "With no plain zone, the texture itself is kept light enough to sit behind lettering." }
+  ],
+  "principles": [
+    "An allover texture must be even and low contrast to sit behind lettering without a plain zone.",
+    "When the texture is angular, a single smooth accent shape stands out by contrast of form, not only of colour.",
+    "Keep the strongest value for the smallest shapes so a calm field still has a clear focus.",
+    "Mix two or three mark types in one ink to make a texture rich without adding colours."
+  ],
+  "distinctive": "The quietest design in this range: one texture over the whole panel and only two thin white crescents as graphics.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "The crescents are fitted cubics (max residual 0.34 px). The shard texture is generated from a fixed seed to the reference's measured line widths, lengths, angle histogram, hatch pitch, shard areas and 17 percent ink share, so individual marks differ and the texture is not mirrored. Logo and sponsor text are not drawn."
+  },
+  "tags": ["teal", "white", "shards", "lines", "hatch", "crescents", "allover", "calm"]
+}

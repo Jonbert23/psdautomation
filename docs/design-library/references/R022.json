@@ -1,0 +1,122 @@
+{
+  "id": "R022",
+  "name": "Black lightning blades in four greys",
+  "design": 22,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/019_87398049014466560.jpg",
+    "comparison": "esport template/rebuilt/022-black-lightning-blades-in-four-greys.png",
+    "design_file": "scripts/art/designs_022.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["dark", "raw", "aggressive", "bold"],
+    "summary": "A black shirt in exactly five grey levels: speckled dark-grey shoulder triangles pointing in, long lightning blades that zigzag from them down to the hem, mid-grey inner blades, light grey claw-scratch marks low on the sides, and dark dry-brush streaks dragging down from the shoulders."
+  },
+  "composition": {
+    "layout": ["side-frames", "v-yoke", "hem-rise"],
+    "symmetry": "mirror",
+    "focal_point": "The light grey claw marks on the lower sides (y 79-120), the brightest value on the panel; then the speckled shoulder triangles.",
+    "hierarchy": [
+      "primary: dark grey shoulder triangles and lightning blades",
+      "secondary: mid-grey inner blades and the light claw marks",
+      "tertiary: dry-brush streaks, black flecks and the thin dark needles"
+    ],
+    "balance": "Framed and bottom-heavy. Graphics hold the outer 38-44 units of each side and grow brighter toward the hem; the centre column (x 38-62) is plain black from collar to hem.",
+    "flow": "From the shoulder triangles, whose tips point down and in, along the zigzag blades to the hem; the dry-brush streaks drag downward from the top edge.",
+    "negative_space": "A full-height black centre column, the widest at the chest (x 30-70, y 0-70); any marks sit there.",
+    "zones": {
+      "collar": "Dark grey dry-brush streaks hanging from the top edge at the shoulders.",
+      "chest": "Plain black between the shoulder triangles, which point in at about y 18-55.",
+      "sides": "Lightning blade zigzagging down, with a dark zigzag band and a long needle beside it.",
+      "hem": "Mid-grey inner blades and light grey claw marks like three-pronged scratches; grunge low on the sides."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#000000", "role": "base", "share": 0.6 },
+      { "hex": "#1a1a1a", "role": "texture", "share": 0.12 },
+      { "hex": "#333333", "role": "accent", "share": 0.16 },
+      { "hex": "#666666", "role": "secondary", "share": 0.08 },
+      { "hex": "#b3b3b3", "role": "highlight", "share": 0.04 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "dark-base",
+    "contrast": "Very low overall: only the light grey claws reach real contrast against black. Every other step is small, so the design reads as a stealth tone-on-tone.",
+    "gradients": ["None blended. The dry-brush streak cover thins smoothly from the top edge, drawn as streak noise thresholded to a measured cover map."],
+    "distribution": "Black centre; dark greys over the sides; lighter greys only in small shapes low on the sides."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-022s",
+      "kind": "grunge",
+      "placement": "Shoulders and the lower sides.",
+      "scale": "medium streaks, stretched 8 : 1 vertically",
+      "treatment": "Dark grey (#333333 at 0.51) dry-brush streaks with black gaps (es-ref-022g) between them; cover follows a measured map.",
+      "purpose": "A raw, painted texture that drips down from the shoulders."
+    },
+    {
+      "asset": "es-ref-022f",
+      "kind": "noise",
+      "placement": "On the shoulder triangles, densest low on the outer side.",
+      "scale": "fine blotches",
+      "treatment": "Black flecks covering about 3 % of the triangle.",
+      "purpose": "Weathers the triangle so it matches the dry-brush mood."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-022",
+      "label": "Shoulder triangles and lightning blades",
+      "role": "hero",
+      "geometry": "One region per side of straight sides and sharp corners: a triangle pointing in from the shoulder joined to a long zigzag blade that runs to the hem.",
+      "placement": "x 0-44, y 18-125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-022b",
+      "label": "Mid-grey inner blades",
+      "role": "support",
+      "geometry": "Straight-sided zigzag blades inside the lightning blade.",
+      "placement": "x 7-32, y 70-122.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-022c",
+      "label": "Light grey claw marks",
+      "role": "accent",
+      "geometry": "Three-pronged claw scratches with sharp tips, straight sides.",
+      "placement": "x 0-14, y 79-120.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-022d",
+      "label": "Dark grey bands and needles",
+      "role": "line",
+      "geometry": "A zigzag band beside the blade, a thin line at the hem, a long needle from the triangle's tip and a narrow strip inside the triangle.",
+      "placement": "x 13-49, y 45-125.",
+      "transform": "Mirrored; drawn at 0.51."
+    }
+  ],
+  "construction": "Black base, dark dry-brush streaks with black gaps between them, the dark grey bands and needles, the triangles and lightning blades, black flecks on the triangles, the mid-grey inner blades, then the light grey claws.",
+  "techniques": [
+    { "category": "colors", "name": "Stealth grey ladder", "description": "Five evenly spaced grey levels from black, with the lightest used only in small shapes, give a tone-on-tone stealth look." },
+    { "category": "styles", "name": "Lightning zigzag blades", "description": "Blades with stepped zigzag edges read as lightning; in greys they read as dark, controlled energy." },
+    { "category": "patterns", "name": "Dry-brush drips from the top", "description": "Vertical dry-brush streaks hang from the shoulders and thin out downward, adding a raw, painted texture." },
+    { "category": "composition", "name": "Brightest value at the hem", "description": "The lightest grey is placed lowest, so the eye lands at the hem and the chest stays dark and calm." },
+    { "category": "elements", "name": "Claw scratch marks", "description": "Small three-pronged scratch shapes suggest an animal strike with a few straight strokes." }
+  ],
+  "principles": [
+    "In a monochrome design, give the lightest value to the smallest shapes so they act as the accent.",
+    "Evenly spaced value steps read as one controlled system; uneven steps look like mistakes.",
+    "Keep a full-height plain column in the centre when the sides carry heavy texture.",
+    "Raw textures belong on the edges and the shoulders; keep them off the chest."
+  ],
+  "distinctive": "No colour at all and a very compressed value range: a stealth design where the lightning blades and claw marks appear out of a black shirt.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Shapes fitted with straight sides (worst 0.6 px); grunge notches on the triangle strip dropped. Dry-brush streaks and flecks are our own noise thresholded to the measured cover maps, so individual streaks differ."
+  },
+  "tags": ["black", "grey", "monochrome", "stealth", "lightning", "dry brush", "claws", "grunge"]
+}

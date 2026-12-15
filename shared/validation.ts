@@ -137,13 +137,13 @@ export function validateOrder(order: ProductionOrder, profile: GarmentProfile): 
   const issues: ValidationIssue[] = [];
   if (!order.name.trim()) issues.push(issue("name", "required", "Order name is required."));
   if (order.profileId !== profile.id) {
-    issues.push(issue("profileId", "mismatch", "Order does not match the selected garment profile."));
+    issues.push(issue("profileId", "mismatch", "This order does not match the selected layout."));
   }
-  if (!order.designTemplatePath.trim()) {
-    issues.push(issue("designTemplatePath", "required", "Select a design file for this run."));
+  if (!order.designId && !order.designTemplatePath.trim()) {
+    issues.push(issue("designTemplatePath", "required", "Pick a Studio design or a Photoshop design file (PSD or PSB)."));
   }
   if (!order.outputFolder.trim()) {
-    issues.push(issue("outputFolder", "required", "Select an output folder for this run."));
+    issues.push(issue("outputFolder", "required", "Pick the folder where finished files are saved."));
   }
   const formats = order.exportFormats;
   if (!formats || !(formats.savePsd || formats.savePng || formats.saveJpg)) {
@@ -151,19 +151,19 @@ export function validateOrder(order: ProductionOrder, profile: GarmentProfile): 
   }
   const naming = (order.namingTemplate ?? "").trim();
   if (!naming) {
-    issues.push(issue("namingTemplate", "required", "A file naming template is required for this run."));
+    issues.push(issue("namingTemplate", "required", "Enter a file name pattern."));
   } else {
     const attrKeys = new Set(profile.attributes.map((a) => a.key));
     for (const token of extractTokens(naming)) {
       if (token.startsWith("attr_")) continue;
       const builtins = ["order", "garment", "size", "item", "quantity", "customer", "date"];
       if (!builtins.includes(token) && !attrKeys.has(token)) {
-        issues.push(issue("namingTemplate", "unknown_token", `Unknown naming token "{${token}}".`));
+        issues.push(issue("namingTemplate", "unknown_token", `The file name uses an unknown token "{${token}}".`));
       }
     }
   }
   if (order.items.length === 0) {
-    issues.push(issue("items", "empty", "Add at least one garment row."));
+    issues.push(issue("items", "empty", "Add at least one garment row to the order."));
   }
   const enabledSizes = new Set(profile.sizes.filter((s) => s.enabled).map((s) => s.id));
   order.items.forEach((item, index) => {
@@ -194,16 +194,16 @@ export function profileReadyForAutomation(profile: GarmentProfile): ValidationRe
   const base = validateProfile(profile);
   const issues = [...base.issues];
   if (profile.sizes.filter((s) => s.enabled).length === 0) {
-    issues.push(issue("sizes", "empty", "Configure at least one enabled size."));
+    issues.push(issue("sizes", "empty", "Turn on at least one size in the layout."));
   }
   const enabledParts = profile.parts.filter((p) => p.enabled);
   if (enabledParts.length === 0) {
-    issues.push(issue("parts", "empty", "Configure at least one enabled garment part."));
+    issues.push(issue("parts", "empty", "Turn on at least one part in the layout."));
   }
   for (const part of enabledParts) {
     if (!part.photoshopLayer.trim()) {
       issues.push(
-        issue(`parts.${part.id}.photoshopLayer`, "required", `Part "${part.name}" needs a Photoshop layer name.`),
+        issue(`parts.${part.id}.photoshopLayer`, "required", `Part "${part.name}" needs a Photoshop layer name in the layout.`),
       );
     }
   }

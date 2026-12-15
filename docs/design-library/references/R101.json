@@ -1,0 +1,164 @@
+{
+  "id": "R101",
+  "name": "Purple hexagon yoke with yellow frame lines",
+  "design": 101,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/165_980236675149656684.jpg",
+    "comparison": "esport template/rebuilt/101-purple-hexagon-yoke-with-yellow-frame-lines.png",
+    "design_file": "scripts/art/designs_101.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": [
+      "bold",
+      "clean",
+      "technical",
+      "dark"
+    ],
+    "summary": "Flat colour blocking on navy: a large purple hexagon yoke covers the shoulders and points down to the chest, purple side panels and lane frames run down to the hem, and thin yellow bars and lines trace the structure. A chevron lane fades in below the yoke point."
+  },
+  "composition": {
+    "layout": [
+      "framed-shield",
+      "side-frames",
+      "center-spine"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The downward point of the purple hexagon at the centre, about y 62, where the chevron lane begins.",
+    "hierarchy": [
+      "primary: purple #373a71 hexagon yoke",
+      "secondary: yellow #fccb04 top chevron bar, diagonal stripes and frame lines",
+      "tertiary: purple chevron lane fading in on navy, and the side panels"
+    ],
+    "balance": "Top-heavy. The hexagon holds most of the mass across the upper half; the side panels and lane frames balance it below on both sides.",
+    "flow": "The yellow top bar points up at the collar; the hexagon's lower edges pull the eye down to its point; the chevron lane continues the descent to the hem between two strips.",
+    "negative_space": "The hexagon face, x 5 to 95 and y 10 to 55, is one flat purple area for a crest or number. The navy gaps between panels act as dark gutters.",
+    "zones": {
+      "collar": "Yellow chevron bar with two short end bars just above the hexagon.",
+      "chest": "Flat purple hexagon face.",
+      "sides": "Purple upper and lower side panels framed by yellow diagonal stripes and a yellow frame line with hanging needles.",
+      "hem": "Chevron lane at full strength between two purple strips; yellow hem band on each side."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#012754",
+        "role": "base",
+        "share": 0.4
+      },
+      {
+        "hex": "#373a71",
+        "role": "secondary",
+        "share": 0.5
+      },
+      {
+        "hex": "#fccb04",
+        "role": "accent",
+        "share": 0.1
+      }
+    ],
+    "scheme": "complementary",
+    "value_structure": "dark-base",
+    "contrast": "Yellow against navy and purple is the only strong contrast; purple on navy is deliberately close in value, so the colour blocks read softly and the yellow lines carry the structure.",
+    "gradients": [
+      "Chevron lane fade: purple chevrons rise in opacity linearly from 0 at y 61 to full at y 107; drawn as 12 stacked equal steps, each from its top edge to the hem."
+    ],
+    "distribution": "Purple covers about half the panel in large blocks; navy shows as gutters and the lane ground; yellow appears only as thin bars and lines."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-101e12",
+      "kind": "chevron",
+      "placement": "A central lane from the hexagon point (y 61) to the hem, between two strips whose edges lean out slightly (x = 0.122 y + 20.2).",
+      "scale": "fine; period 2.35 units down, stripes 1.36 units tall, arms at 32.4 deg",
+      "treatment": "Purple chevrons on navy, fading in from the top by 13 stacked steps es-ref-101e00 to e12.",
+      "purpose": "Continues the hexagon's downward point as a texture and carries the eye to the hem."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-101",
+      "label": "Purple hexagon yoke with hanging needles",
+      "role": "hero",
+      "geometry": "A wide hexagon with straight fitted sides, flat top, shoulder corners and a lower V point; two thin needles hang from its lower edges.",
+      "placement": "x 0 to 100, y 6 to 70.",
+      "transform": "Drawn whole, symmetric."
+    },
+    {
+      "asset": "es-ref-101b",
+      "label": "Purple lane frames and side panels",
+      "role": "frame",
+      "geometry": "Bands from the sides to the lane strips, and upper and lower side panels separated by navy gutters.",
+      "placement": "x 0 to 35, y 32 to 125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-101c",
+      "label": "Yellow top chevron bar",
+      "role": "accent",
+      "geometry": "Narrow inverted V bar with a short separate bar at each end.",
+      "placement": "Above the hexagon, x 22 to 77, y 4 to 15.",
+      "transform": "Symmetric."
+    },
+    {
+      "asset": "es-ref-101d",
+      "label": "Yellow bars, stripes and frame line",
+      "role": "line",
+      "geometry": "Two parallel diagonal stripes on the shoulder, and a thin frame line forming the hem band, side band and two needles.",
+      "placement": "x 0 to 31, y 12 to 121.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Navy base. The chevron lane fade steps (z1 to z13) first; purple hexagon and side panels (z20); yellow bars and lines on top (z21). Every vertex is the meeting point of two fitted straight lines; mirrored about x 50.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Hexagon yoke",
+      "description": "A large polygon covers the shoulders and ends in a downward point at the chest, giving the jersey a strong top silhouette and a flat crest area."
+    },
+    {
+      "category": "colors",
+      "name": "Close-value colour blocking with bright line accent",
+      "description": "Two dark colours of similar value form the blocks; one bright colour is used only for thin lines, so the structure reads through the lines."
+    },
+    {
+      "category": "patterns",
+      "name": "Hem-rising texture fade",
+      "description": "A fine pattern rises from invisible to full strength over the lower half, so it begins quietly below the main graphic."
+    },
+    {
+      "category": "elements",
+      "name": "Gutter-separated panels",
+      "description": "Panels of the same colour are separated by narrow strips of the base, so one colour still reads as many parts."
+    },
+    {
+      "category": "composition",
+      "name": "Stacked chevron spine",
+      "description": "A vertical lane of chevrons runs from the chest point to the hem, acting as a spine that extends the yoke's point."
+    }
+  ],
+  "principles": [
+    "When the block colours are close in value, use one bright colour only for lines; it becomes the drawing of the jersey.",
+    "Narrow gutters of the base colour let one fill colour read as several panels without adding colours.",
+    "A pattern that fades in below a hero shape continues the hero's direction without crowding it.",
+    "A downward point in a yoke gives the eye a clear landing spot at the chest."
+  ],
+  "distinctive": "One large hexagon carries the design, and the colour blocks are almost the same value as the base, so thin yellow lines do all the drawing.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Every edge is a fitted straight line on the full-resolution reference, rms 0.005 to 0.011 units. The chevron lane fade is 12 equal steps rather than a continuous ramp."
+  },
+  "tags": [
+    "purple",
+    "navy",
+    "yellow",
+    "hexagon",
+    "yoke",
+    "chevron",
+    "colour blocking",
+    "lines"
+  ]
+}

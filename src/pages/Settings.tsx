@@ -1,147 +1,360 @@
 import { useEffect, useState } from "react";
-import type { AppSettings, Category } from "@shared/types";
+import { useLocation } from "react-router-dom";
+import { CheckCircle2, Download, Pencil, Plus, Trash2, Upload, XCircle } from "lucide-react";
+import type { AppSettings, Category, GarmentProfile } from "@shared/types";
+import { profileCategoryIds } from "@shared/defaults";
 import { api } from "../lib/api";
-import { PageHeader } from "../components/PageHeader";
+import { HeroBanner } from "../components/hero";
+import { Banner, PageHeader, PageLoading, useFeedback } from "../components/kit";
+import { fileName, plural } from "../lib/format";
 
 export function SettingsPage() {
+  const { hash } = useLocation();
+  const { confirm, toast } = useFeedback();
   const [settings, setSettings] = useState<AppSettings | null>(null);
+  const [psPath, setPsPath] = useState("");
+  const [detected, setDetected] = useState<{ found: boolean; path: string } | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [profiles, setProfiles] = useState<GarmentProfile[]>([]);
   const [newCategory, setNewCategory] = useState("");
-  const [detected, setDetected] = useState("");
-  const [message, setMessage] = useState("");
+  const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
   const [error, setError] = useState("");
 
   async function load() {
-    const [s, c, ps] = await Promise.all([
-      api().settings.get(),
-      api().categories.list(),
-      api().photoshop.detect(),
-    ]);
+    const [s, c, ps, p] = await Promise.all([api().settings.get(), api().categories.list(), api().photoshop.detect(), api().profiles.list()]);
     setSettings(s);
+    setPsPath(s.photoshopPath);
     setCategories(c);
-    setDetected(ps.found ? ps.path : "Photoshop.exe was not found in Program Files.");
+    setDetected(ps);
+    setProfiles(p);
   }
 
   useEffect(() => {
     load().catch((e: Error) => setError(e.message));
   }, []);
 
-  async function save() {
-    if (!settings) return;
-    await api().settings.update(settings);
-    setMessage("Settings saved.");
+  useEffect(() => {
+    if (!settings || !hash) return;
+    requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" }));
+  }, [settings, hash]);
+
+  async function savePhotoshop(path: string) {
+    try {
+      const next = await api().settings.update({ photoshopPath: path });
+      setSettings(next);
+      setPsPath(next.photoshopPath);
+      setDetected(await api().photoshop.detect());
+      toast("Photoshop location saved.");
+    } catch (e) {
+      setError((e as Error).message);
+    }
   }
 
   async function browsePs() {
     const file = await api().dialogs.openFile({
-      title: "Locate Photoshop.exe",
-      filters: [{ name: "Executable", extensions: ["exe"] }],
+      title: "Find Photoshop.exe",
+      filters: [{ name: "Program", extensions: ["exe"] }],
     });
-    if (file && settings) setSettings({ ...settings, photoshopPath: file });
+    if (file) await savePhotoshop(file);
   }
 
-  async function backup() {
-    const path = await api().workspace.backup();
-    if (path) setMessage(`Backup saved: ${path}`);
-  }
-
-  async function restore() {
-    if (!confirm("Restore replaces the current workspace. Continue?")) return;
-    await api().workspace.restore();
-    setMessage("Workspace restored.");
-    await load();
+  async function toggle(key: "notifyOnJobFinished" | "notifyOnLicenseExpiry", value: boolean) {
+    if (!settings) return;
+    setSettings({ ...settings, [key]: value });
+    try {
+      setSettings(await api().settings.update({ [key]: value }));
+    } catch (e) {
+      setSettings(settings);
+      setError((e as Error).message);
+    }
   }
 
   async function addCategory() {
     setError("");
     try {
-      await api().categories.create(newCategory);
+      const created = await api().categories.create(newCategory);
       setNewCategory("");
+      setCategories(await api().categories.list());
+      toast(`Added “${created.name}”.`);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
+  async function renameCategory() {
+    if (!editing) return;
+    setError("");
+    try {
+      await api().categories.rename(editing.id, editing.name);
+      setEditing(null);
       setCategories(await api().categories.list());
     } catch (e) {
       setError((e as Error).message);
     }
   }
 
-  if (!settings) return <p className="muted">Loading settings…</p>;
+  async function deleteCategory(c: Category) {
+    const ok = await confirm({ title: `Delete “${c.name}”?`, body: "Only categories that no layout uses can be deleted.", confirmLabel: "Delete category", danger: true });
+    if (!ok) return;
+    try {
+      await api().categories.delete(c.id);
+      setCategories(await api().categories.list());
+      toast(`Deleted “${c.name}”.`);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
+  async function backup() {
+    try {
+      const path = await api().workspace.backup();
+      if (path)
+        toast(`Backup saved as ${fileName(path)}.`, { label: "Show", run: () => void api().system.showItem(path) });
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
+  async function restore() {
+    const ok = await confirm({
+      title: "Restore from a backup file?",
+      body: "Every layout, order and run on this PC is replaced by the contents of the backup. Make a backup first if you might need today's data. Your sign-in and license are not affected.",
+      confirmLabel: "Choose backup and restore",
+      danger: true,
+    });
+    if (!ok) return;
+    try {
+      const result = await api().workspace.restore();
+      if (result) {
+        await load();
+        toast("Workspace restored.");
+      }
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
+  if (!settings) return error ? <Banner tone="error">{error}</Banner> : <PageLoading label="Loading settings" />;
+
+  const usedBy = (id: string) => profiles.filter((p) => profileCategoryIds(p).includes(id)).length;
+  const psChanged = psPath.trim() !== settings.photoshopPath.trim();
 
   return (
     <>
-      <PageHeader
-        title="Settings"
-        description="Photoshop path, categories, and workspace options."
-      />
-      {error && <div className="error-banner">{error}</div>}
-      {message && <div className="ok-banner">{message}</div>}
-      <section className="card">
-        <h3>Photoshop</h3>
-        <div className="card-body form-grid">
-          <div className="field span-2">
-            <label>Photoshop.exe path</label>
-            <div className="path-row">
-              <input
-                className="input"
-                value={settings.photoshopPath}
-                onChange={(e) => setSettings({ ...settings, photoshopPath: e.target.value })}
-              />
-              <button className="btn" onClick={browsePs}>
-                Browse
+      <PageHeader title="Settings" />
+      <HeroBanner compact art="settings" eyebrow="This PC" title="Set up SHUZEE on this computer">
+        Photoshop location, notifications, garment categories and backups. These settings apply to this PC only.
+      </HeroBanner>
+      {error ? (
+        <Banner tone="error" title="That did not work" onClose={() => setError("")}>
+          {error}
+        </Banner>
+      ) : null}
+      <div className="settings-layout">
+        <nav className="settings-nav" aria-label="Settings sections">
+          <a href="#/settings#photoshop" onClick={(e) => { e.preventDefault(); document.getElementById("photoshop")?.scrollIntoView(); }}>Photoshop</a>
+          <a href="#/settings#notifications" onClick={(e) => { e.preventDefault(); document.getElementById("notifications")?.scrollIntoView(); }}>Notifications</a>
+          <a href="#/settings#categories" onClick={(e) => { e.preventDefault(); document.getElementById("categories")?.scrollIntoView(); }}>Categories</a>
+          <a href="#/settings#backup" onClick={(e) => { e.preventDefault(); document.getElementById("backup")?.scrollIntoView(); }}>Backup and restore</a>
+        </nav>
+        <div>
+          <section className="card" id="photoshop">
+            <div className="card-head">
+              <div>
+                <h2>Photoshop</h2>
+                <p>SHUZEE finds Photoshop automatically. Set the location only if it is installed somewhere unusual.</p>
+              </div>
+            </div>
+            <div className="card-body">
+              <div className="field">
+                <label htmlFor="ps-path">Photoshop.exe location</label>
+                <div className="path-row">
+                  <input
+                    id="ps-path"
+                    className="input mono"
+                    value={psPath}
+                    placeholder="Found automatically"
+                    onChange={(e) => setPsPath(e.target.value)}
+                  />
+                  <button className="btn" type="button" onClick={() => void browsePs()}>
+                    Browse…
+                  </button>
+                  {psChanged ? (
+                    <button className="btn primary" type="button" onClick={() => void savePhotoshop(psPath)}>
+                      Save
+                    </button>
+                  ) : null}
+                </div>
+                {detected ? (
+                  detected.found ? (
+                    <p className="status-line ok">
+                      <CheckCircle2 aria-hidden="true" /> Using <span className="mono">{detected.path}</span>
+                    </p>
+                  ) : (
+                    <p className="status-line bad">
+                      <XCircle aria-hidden="true" /> Photoshop was not found. Click Browse and pick Photoshop.exe.
+                    </p>
+                  )
+                ) : null}
+              </div>
+            </div>
+          </section>
+
+          <section className="card" id="notifications">
+            <div className="card-head">
+              <div>
+                <h2>Notifications</h2>
+                <p>Shown as Windows notifications, even when SHUZEE is in the background.</p>
+              </div>
+            </div>
+            <div className="card-body" style={{ paddingTop: 4 }}>
+              <label className="switch">
+                <span>
+                  <strong>When a run finishes or fails</strong>
+                  <br />
+                  <span className="hint">Useful for long orders.</span>
+                </span>
+                <input
+                  className="switch-input"
+                  type="checkbox"
+                  role="switch"
+                  checked={settings.notifyOnJobFinished}
+                  onChange={(e) => void toggle("notifyOnJobFinished", e.target.checked)}
+                />
+                <span className="switch-track" aria-hidden="true" />
+              </label>
+              <label className="switch">
+                <span>
+                  <strong>When the plan ends within 7 days</strong>
+                  <br />
+                  <span className="hint">So production never stops by surprise.</span>
+                </span>
+                <input
+                  className="switch-input"
+                  type="checkbox"
+                  role="switch"
+                  checked={settings.notifyOnLicenseExpiry}
+                  onChange={(e) => void toggle("notifyOnLicenseExpiry", e.target.checked)}
+                />
+                <span className="switch-track" aria-hidden="true" />
+              </label>
+            </div>
+          </section>
+
+          <section className="card" id="categories">
+            <div className="card-head">
+              <div>
+                <h2>Garment categories</h2>
+                <p>Used to group layouts and orders. Add any garment type your shop makes.</p>
+              </div>
+            </div>
+            <div className="card-body">
+              <form
+                className="category-row"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void addCategory();
+                }}
+              >
+                <input
+                  className="input"
+                  aria-label="New category name"
+                  placeholder="e.g. Basketball jersey"
+                  value={newCategory}
+                  onChange={(e) => setNewCategory(e.target.value)}
+                />
+                <button className="btn" type="submit" disabled={!newCategory.trim()}>
+                  <Plus aria-hidden="true" /> Add
+                </button>
+              </form>
+              <div className="table-wrap" style={{ marginTop: 12 }}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Used by</th>
+                      <th>
+                        <span className="sr-only">Actions</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {categories.map((c) => {
+                      const n = usedBy(c.id);
+                      return (
+                        <tr key={c.id}>
+                          <td>
+                            {editing?.id === c.id ? (
+                              <form
+                                className="category-row"
+                                onSubmit={(e) => {
+                                  e.preventDefault();
+                                  void renameCategory();
+                                }}
+                              >
+                                <input
+                                  className="input"
+                                  aria-label={`New name for ${c.name}`}
+                                  value={editing.name}
+                                  autoFocus
+                                  onChange={(e) => setEditing({ id: c.id, name: e.target.value })}
+                                  onKeyDown={(e) => e.key === "Escape" && setEditing(null)}
+                                />
+                                <button className="btn sm primary" type="submit">
+                                  Save
+                                </button>
+                                <button className="btn sm ghost" type="button" onClick={() => setEditing(null)}>
+                                  Cancel
+                                </button>
+                              </form>
+                            ) : (
+                              c.name
+                            )}
+                          </td>
+                          <td className="muted">{n ? plural(n, "layout") : "Not used"}</td>
+                          <td className="actions">
+                            <button className="btn sm ghost icon-btn" type="button" aria-label={`Rename ${c.name}`} title="Rename" onClick={() => setEditing({ id: c.id, name: c.name })}>
+                              <Pencil aria-hidden="true" />
+                            </button>
+                            <button
+                              className="btn sm ghost icon-btn"
+                              type="button"
+                              aria-label={`Delete ${c.name}`}
+                              title={n ? "In use by a layout" : "Delete"}
+                              disabled={n > 0}
+                              onClick={() => void deleteCategory(c)}
+                            >
+                              <Trash2 aria-hidden="true" />
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="card" id="backup">
+            <div className="card-head">
+              <div>
+                <h2>Backup and restore</h2>
+                <p>A backup file holds your layouts, orders, runs and these settings. It does not hold your sign-in or license, or your PNG and PSD files.</p>
+              </div>
+            </div>
+            <div className="card-body btn-row">
+              <button className="btn" type="button" onClick={() => void backup()}>
+                <Download aria-hidden="true" /> Save a backup…
+              </button>
+              <span className="spacer" style={{ flex: 1 }} />
+              <button className="btn danger" type="button" onClick={() => void restore()}>
+                <Upload aria-hidden="true" /> Restore from backup…
               </button>
             </div>
-            <p className="muted">{detected}</p>
-          </div>
+          </section>
         </div>
-      </section>
-      <section className="card" style={{ marginTop: 8 }}>
-        <h3>Garment categories</h3>
-        <div className="card-body">
-          <p className="muted">Categories are data, not code. Add any garment type you need.</p>
-          <div className="toolbar">
-            <input className="input" placeholder="New category name" value={newCategory} onChange={(e) => setNewCategory(e.target.value)} />
-            <button className="btn" onClick={addCategory}>
-              Add category
-            </button>
-          </div>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Id</th>
-                </tr>
-              </thead>
-              <tbody>
-                {categories.map((c) => (
-                  <tr key={c.id}>
-                    <td>{c.name}</td>
-                    <td className="muted">{c.id}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-      <section className="card" style={{ marginTop: 8 }}>
-        <h3>Backup and restore</h3>
-        <div className="card-body">
-          <p className="muted">
-            The workspace file includes profiles, orders, jobs, and Photoshop settings. It does not include your
-            license or sign-in token.
-          </p>
-          <div className="row-actions">
-            <button className="btn" onClick={backup}>
-              Backup workspace
-            </button>
-            <button className="btn danger" onClick={restore}>
-              Restore workspace
-            </button>
-            <button className="btn primary" onClick={save}>
-              Save settings
-            </button>
-          </div>
-        </div>
-      </section>
+      </div>
     </>
   );
 }

@@ -1,0 +1,168 @@
+{
+  "id": "R080",
+  "name": "Pink paint drip over pink marble",
+  "design": 80,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/125_1087549010057352281.jpg",
+    "comparison": "esport template/rebuilt/080-pink-paint-drip-over-pink-marble.png",
+    "design_file": "scripts/art/designs_080.py"
+  },
+  "style": {
+    "family": "camo-organic",
+    "moods": [
+      "playful",
+      "bright",
+      "organic",
+      "bold"
+    ],
+    "summary": "A white jersey with a hot pink paint drip pouring from the collar, drawn with white gloss highlights and loose round drops, over a pale pink and white liquid-marble field. Glossy and sweet, like icing over marbled cream."
+  },
+  "composition": {
+    "layout": [
+      "collar-drop",
+      "allover-field"
+    ],
+    "symmetry": "none",
+    "focal_point": "The solid pink band at the collar and the longest drips that hang to about y 77. Pink is the only saturated colour and it is heaviest at the top.",
+    "hierarchy": [
+      "primary: hot pink drip band with long hanging drips and loose drops, top 62 %",
+      "secondary: white gloss highlights inside the drips",
+      "tertiary: pale pink liquid marble with splash drops across the whole panel"
+    ],
+    "balance": "Top-heavy. A solid pink band about 10 units deep at the collar breaks into drips of varied lengths; below y 77 the panel is only pale marble.",
+    "flow": "Downward, by gravity. Each drip narrows then swells into a round bulb at its tip, and loose drops hang below them, so the eye falls from the collar to the marble.",
+    "negative_space": "The chest between drips is pale marble and is broken by the drips; the lower half below the longest drips is the calmest zone, but the marble keeps it textured. Logos sit over the drips in the mock-up.",
+    "zones": {
+      "collar": "Solid hot pink band across the full width.",
+      "chest": "Drips of mixed length hanging over the marble, with loose pink drops.",
+      "sides": "Same drip-and-marble treatment; no side frames.",
+      "hem": "Pale pink and white marble only."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#f6e0ec",
+        "role": "secondary",
+        "share": 0.45
+      },
+      {
+        "hex": "#ffffff",
+        "role": "base",
+        "share": 0.3
+      },
+      {
+        "hex": "#e76b90",
+        "role": "accent",
+        "share": 0.24
+      },
+      {
+        "hex": "#aa8a5d",
+        "role": "lettering",
+        "share": 0.01
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "light-base",
+    "contrast": "Strongest at the drip edges against the pale marble and at the white highlights inside the pink. The marble itself is very low contrast (pale pink against white). The gold #aa8a5d belongs to the mock lettering.",
+    "gradients": [
+      "No smooth gradients. Volume on the drip comes only from flat white highlight shapes (holes in the pink) with needle tips that follow each drip's length."
+    ],
+    "distribution": "Pink fills the top and thins into drips; pale pink and white share the rest evenly (pale 52 to 75 % in every row band and column, no fade)."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-080m",
+      "kind": "marble",
+      "placement": "The whole panel, under the drip.",
+      "scale": "bold, swirls repeating every 100 units, pale share about 59 %",
+      "treatment": "Pale pink #f6e0ec on white, domain-warped noise with rounded liquid ends and thin marbling strokes; white splash drops (es-ref-080w) and pale drops (es-ref-080d) along the edges.",
+      "purpose": "Gives the light body a liquid, creamy surface that matches the drip and keeps the white from being empty."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-080",
+      "label": "Hot pink paint drip",
+      "role": "hero",
+      "geometry": "Solid band with drips that narrow and end in round bulbs; nine regions in all, including loose drops. The motif repeats across the width every 367 px (about 53 units).",
+      "placement": "Top edge down to about y 77.",
+      "transform": "Repeated horizontally, not mirrored."
+    },
+    {
+      "asset": "es-ref-080h",
+      "label": "White gloss highlights on the drip",
+      "role": "accent",
+      "geometry": "Thin white slivers with needle tips running down the length of each drip, 65 in all.",
+      "placement": "Inside the pink drip.",
+      "transform": "Repeated with the drip."
+    },
+    {
+      "asset": "es-ref-080d",
+      "label": "Pale pink splash drops",
+      "role": "texture",
+      "geometry": "Exact circles 0.75 to 1.3 units across.",
+      "placement": "Along the marble edges.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-080w",
+      "label": "White splash drops on the marble",
+      "role": "texture",
+      "geometry": "Exact circles and small dot clusters.",
+      "placement": "Inside the pale marble near its edges.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: white base; pale pink liquid marble; white and pale splash drops; hot pink drip; white gloss highlights on top. The drip is one repeated motif; the marble is drawn once as a seamless field.",
+  "techniques": [
+    {
+      "category": "styles",
+      "name": "Glossy paint drip",
+      "description": "A paint or icing drip falls from the collar, with flat white highlights for gloss and round bulbs at every tip."
+    },
+    {
+      "category": "elements",
+      "name": "Flat gloss highlight cut-outs",
+      "description": "Volume is suggested by thin white slivers cut out of the colour, following each form's length; no gradient is needed."
+    },
+    {
+      "category": "patterns",
+      "name": "Liquid marble body field",
+      "description": "Warped noise cut into two tints with rounded ends and thin marbling strokes gives a poured, liquid surface."
+    },
+    {
+      "category": "colors",
+      "name": "Two-step tint layering",
+      "description": "A strong pink over a pale tint of the same pink on white keeps one hue but gives a clear foreground and background."
+    },
+    {
+      "category": "composition",
+      "name": "Gravity collar drop",
+      "description": "The heaviest colour sits at the collar and breaks into falling forms of mixed length, so the design reads top-down by gravity."
+    }
+  ],
+  "principles": [
+    "Vary the lengths of hanging forms; equal drips read as a fringe, mixed lengths read as liquid.",
+    "Give a flat shape volume with cut-out highlights that follow its long axis; it prints as one colour and still reads glossy.",
+    "Use a pale tint of the hero colour for the background texture so foreground and background stay one family.",
+    "Round every end of an organic texture so it reads as liquid rather than torn."
+  ],
+  "distinctive": "The only design in the range built on a liquid drip. One soft, sweet hue family is used, and highlights carry the gloss instead of shading.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "The drip is fitted from the averaged repeat (worst 0.6 px) and the columns hidden under the lettering are continued straight down. The marble is our own warped noise at the measured 59 % pale share; the reference's marble has longer flowing swirls and some petal-like dotted shapes, while ours is blobbier, with more round drops."
+  },
+  "tags": [
+    "pink",
+    "white",
+    "drip",
+    "paint",
+    "marble",
+    "liquid",
+    "gloss",
+    "playful"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "R064",
+  "name": "Carbon black with grey yoke and red frame",
+  "design": 64,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/097_1004795366876798005.jpg",
+    "comparison": "esport template/rebuilt/064-carbon-black-with-grey-yoke-and-red-frame.png",
+    "design_file": "scripts/art/designs_064.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": ["technical", "premium", "aggressive", "dark"],
+    "summary": "A carbon-fibre black body set inside a grey yoke that wraps the shoulders and upper sides, outlined by thin red frame lines. A red and dark red sweep forms a V at the hem with white blades curving up from the lower sides."
+  },
+  "composition": {
+    "layout": ["framed-shield", "v-yoke", "side-frames"],
+    "symmetry": "mirror",
+    "focal_point": "The red V sweep at the hem (x 18 to 82, y 65 to 125), the largest red mass, with the white blades flashing at its outer ends.",
+    "hierarchy": [
+      "primary: the grey yoke framing a black shield-shaped body (grey covers x 0 to 50 per side down to y 81)",
+      "secondary: red frame lines along the shield edge and the red lower sweep forming a V",
+      "tertiary: white blades at the lower sides, dark red facets in the sweep, carbon weave texture"
+    ],
+    "balance": "Framed. The grey yoke weighs the top and sides; the red sweep weighs the hem; the black centre is held between.",
+    "flow": "Red frame lines run down from the shoulders along the shield edges to the waist, where they meet the red sweep that curves into a V pointing down to the hem centre.",
+    "negative_space": "The black shield body (x 15 to 85, y 10 to 65) is plain carbon; the mock-up places its label box there.",
+    "zones": {
+      "collar": "Grey yoke with a black notch and thin black swoosh at the collar.",
+      "chest": "Carbon black shield framed by red lines.",
+      "sides": "Grey yoke down to the waist, curved black edges, red side lines.",
+      "hem": "Red and dark red V sweep, white blades curving up at the outer ends."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#030303", "role": "base", "share": 0.52 },
+      { "hex": "#a2a2a2", "role": "secondary", "share": 0.28 },
+      { "hex": "#e52027", "role": "accent", "share": 0.12 },
+      { "hex": "#ab2e32", "role": "shadow", "share": 0.03 },
+      { "hex": "#ffffff", "role": "highlight", "share": 0.02 },
+      { "hex": "#2a2a2a", "role": "texture", "share": 0.03 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "split-value",
+    "contrast": "Strongest at the white blades and red lines against black. The grey yoke against black is a broad medium contrast; the carbon texture is very low.",
+    "gradients": ["None. Dark red facets inside the red sweep act as a flat shadow tone."],
+    "distribution": "Grey on the shoulders and upper sides; black centre; red lines along the frame and a red mass at the hem."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d064-pins",
+      "kind": "pinstripe",
+      "placement": "The black body.",
+      "scale": "fine: pitch 0.35 units",
+      "treatment": "#262626 stripes on #030303, 0.45 pitch wide, full opacity.",
+      "purpose": "The base grain of the carbon fibre look."
+    },
+    {
+      "asset": "es-tx-d064-twill",
+      "kind": "weave",
+      "placement": "The black body, over the pinstripes.",
+      "scale": "fine: about 1.3 unit period at -48 deg",
+      "treatment": "Black at 0.4.",
+      "purpose": "Diagonal twill lines that break the pinstripes into a woven look."
+    },
+    {
+      "asset": "es-tx-d064-weave-a",
+      "kind": "weave",
+      "placement": "The black body, three nested layers (es-tx-d064-weave-a, -b, -c).",
+      "scale": "bold: bars about 10 x 4 units at 50 deg on a 12.8 x 10.9 unit lattice",
+      "treatment": "Black at 0.12 each; three nested bar sizes give soft edges.",
+      "purpose": "Large slanted shading bars that read as light across a carbon weave."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-064", "label": "Grey yoke", "role": "frame", "geometry": "Shoulder and side yoke with curved inner edges forming a shield-shaped opening; a thin black swoosh at the collar.", "placement": "x 0 to 50 per side, y 0 to 81.", "transform": "Mirrored about x 50." },
+    { "asset": "es-ref-064b", "label": "Red frame lines and lower sweep", "role": "hero", "geometry": "Thin red lines tracing the shield edge, angled side blades, and a curved sweep forming a V at the hem.", "placement": "x 2 to 50 per side, y 16 to 125.", "transform": "Mirrored." },
+    { "asset": "es-ref-064c", "label": "Dark red sweep facets", "role": "support", "geometry": "Curved facets inside the sweep.", "placement": "Lower centre, y 108 to 125.", "transform": "Mirrored." },
+    { "asset": "es-ref-064d", "label": "White blades", "role": "accent", "geometry": "Two curved tapering blades.", "placement": "Lower outer sides, x 2 to 23, y 80 to 118.", "transform": "Mirrored." }
+  ],
+  "construction": "Bottom to top: black base with pinstripes, twill and three weave layers; grey yoke; red frame lines and sweep; dark red facets; white blades.",
+  "techniques": [
+    { "category": "composition", "name": "Yoke-framed shield body", "description": "A broad neutral yoke wraps the shoulders and sides and leaves a shield-shaped dark body in the centre." },
+    { "category": "patterns", "name": "Carbon fibre weave", "description": "Pinstripes, diagonal twill and large soft slanted bars stack into a carbon-fibre surface on black." },
+    { "category": "patterns", "name": "Layered base texture stack", "description": "Several low-strength textures combined give one rich surface." },
+    { "category": "elements", "name": "Hairline accent frame", "description": "Thin accent-coloured lines trace the boundary between two neutral fields and lift a grey-black split into a designed frame." },
+    { "category": "colors", "name": "Neutral split plus one accent", "description": "Grey and black carry the structure; red does all the colour work in thin lines and one hem mass." }
+  ],
+  "principles": [
+    "A broad neutral frame around a dark body makes the body read as a deliberate shape.",
+    "Thin accent lines along a boundary give a lot of colour presence for little ink.",
+    "Material textures like carbon fibre work best at very low contrast over a dark base.",
+    "Put the largest accent mass at the hem when the chest must stay clear."
+  ],
+  "distinctive": "The carbon-fibre body inside a grey yoke: the only design in this range that imitates a material (carbon weave) rather than a graphic texture.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes fitted (IoU grey 0.972, red 0.930, white 0.840, carbon 0.981). The carbon weave is our own three-tile version from measured pitches, angles and bar lattice; the 3 px skew per column of the reference's weave is dropped. Dark red edges differ slightly where the reference's red has anti-alias rims."
+  },
+  "tags": ["carbon", "black", "grey", "red", "white", "yoke", "shield", "weave"]
+}

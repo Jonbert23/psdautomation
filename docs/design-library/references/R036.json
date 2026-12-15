@@ -1,0 +1,202 @@
+{
+  "id": "R036",
+  "name": "Violet arch with tribal triangles",
+  "design": 36,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/048_849984129707972958.jpg",
+    "comparison": "esport template/rebuilt/036-violet-arch-with-tribal-triangles.png",
+    "design_file": "scripts/art/designs_036.py"
+  },
+  "style": {
+    "family": "ornamental",
+    "moods": [
+      "calm",
+      "elegant",
+      "heritage",
+      "dark"
+    ],
+    "summary": "A deep violet jersey whose upper body carries rows of tribal triangle and zigzag ornament that fade out straight down toward the waist. A thin arch line spans the shoulders, lavender frame lines with a notch run down each side, and magenta wedges fade up from the lower sides."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "collar-drop",
+      "framed-shield"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The notches in the lavender frame lines at about y 48, where the diagonal from the shoulder turns back on itself and drops to the hem.",
+    "hierarchy": [
+      "primary: lavender frame lines, the brightest colour",
+      "secondary: tribal triangle rows on the upper body and the lighter lavender side panels",
+      "tertiary: magenta side wedges and the thin arch line"
+    ],
+    "balance": "Top-heavy texture, framed sides. Ornament fills the upper 40 percent and fades out; below it the centre is flat violet between two straight frame lines about 30 units in from each edge.",
+    "flow": "The arch and the fading ornament hold the eye at the shoulders; the frame lines then carry it straight down to the hem.",
+    "negative_space": "The flat violet centre column from about y 55 to the hem, between the frame lines (x 22 to 78), is the calm number area.",
+    "zones": {
+      "collar": "Full-strength tribal rows under a thin arch line that spans from x 37 to 63 at the top and meets the side edges at y 41.",
+      "chest": "Ornament fading; frame line diagonals run from the side edges down to the notches.",
+      "sides": "Lavender panels with the same ornament in a lighter key, then magenta wedges fading upward.",
+      "hem": "Flat violet centre between the straight frame lines; magenta at the outer edges."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#45207e",
+        "role": "base",
+        "share": 0.55
+      },
+      {
+        "hex": "#7b56b3",
+        "role": "texture",
+        "share": 0.12
+      },
+      {
+        "hex": "#af60dd",
+        "role": "secondary",
+        "share": 0.1
+      },
+      {
+        "hex": "#9444c2",
+        "role": "texture",
+        "share": 0.05
+      },
+      {
+        "hex": "#9213a3",
+        "role": "accent",
+        "share": 0.12
+      },
+      {
+        "hex": "#e3b5fe",
+        "role": "line",
+        "share": 0.06
+      }
+    ],
+    "scheme": "analogous",
+    "value_structure": "dark-base",
+    "contrast": "Strongest where the pale lavender frame lines cross the dark violet. The ornament is mid contrast at the top and fades to none.",
+    "gradients": [
+      "Ornament and its ground fade together straight down: full above y 22, gone at y 82 (linear), drawn as 16 steps of the base violet laid over the pattern.",
+      "Magenta wedges fade along a near-vertical direction from full at the lower outer corner to nothing higher up, in 12 opacity steps."
+    ],
+    "distribution": "Violet everywhere as the base; ornament on the upper half; lavender panels and magenta wedges on the outer sides; pale lavender only as lines."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d036-rowa",
+      "kind": "ornament",
+      "placement": "Upper body above about y 82, full width (rows alternate with es-tx-d036-rowb; ring and centre layers es-tx-d036-rowa-rings, es-tx-d036-rowa-eyes).",
+      "scale": "medium: rows 52.6 px apart on a 459 px panel (about 10.5 units for a pair of rows), repeats every 32 to 34 px across",
+      "treatment": "Light violet #7b56b3 ground cells and dark triangle rings on #45207e, straight edges and sharp corners; fades out downward in 16 steps.",
+      "purpose": "Gives the upper body a woven, heritage surface that ends before the number area."
+    },
+    {
+      "asset": "es-ref-036pg",
+      "kind": "ornament",
+      "placement": "Inside the lavender side panels (es-ref-036pg ground, es-ref-036pr rings, es-ref-036pe centres).",
+      "scale": "medium, same rows as the body",
+      "treatment": "#9444c2 lines on #af60dd, a lighter key of the body pattern.",
+      "purpose": "Carries the ornament into the side panels so frame and body read as one cloth."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-036",
+      "label": "Lavender frame lines",
+      "role": "hero",
+      "geometry": "Lines 7.4 px wide (about 1.6 units): a diagonal from the side edge down to a notch, a short return up, then nearly straight down to the hem; mitred corners.",
+      "placement": "From the side edge at y 12 to the notch at y 48, then down to the hem about 22 units from the edge.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-036r",
+      "label": "Arch line",
+      "role": "line",
+      "geometry": "A thin pale line, slightly flattened compared with a circle.",
+      "placement": "Spans the shoulders from the top edge to the side edges at y 41.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-036p",
+      "label": "Lavender side panels",
+      "role": "frame",
+      "geometry": "Bounded by the arch, a straight edge beside the frame line, and a straight lower edge.",
+      "placement": "Outer 18 units, y 31 to 90.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-036w12",
+      "label": "Magenta wedge fade",
+      "role": "support",
+      "geometry": "A tall wedge in 12 nested fade steps (es-ref-036w01 to es-ref-036w12).",
+      "placement": "Lower sides under the panels, y 65 to the hem.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-036f16",
+      "label": "Pattern fade steps",
+      "role": "texture",
+      "geometry": "16 full-width bands of base violet (es-ref-036f01 to es-ref-036f16) laid over the ornament with rising opacity.",
+      "placement": "From y 24 down to y 82.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Violet base with the tribal row patterns. Fade steps of base violet over them (z1 to z16). Lavender side panels (z20) with their own pattern layers (z21 to z23). Magenta wedge fade steps (z31 to z42). Arch line (z50) and lavender frame lines (z51) on top.",
+  "techniques": [
+    {
+      "category": "patterns",
+      "name": "Collar-down texture fade",
+      "description": "The ornament fades out in straight steps toward the waist, rich at the shoulders and calm where the number sits."
+    },
+    {
+      "category": "patterns",
+      "name": "Same pattern, lighter key in panels",
+      "description": "The side panels repeat the body pattern in lighter tones, so the frame reads as part of the same cloth."
+    },
+    {
+      "category": "elements",
+      "name": "Notched frame line",
+      "description": "A frame line runs diagonally in, turns back at a notch and drops straight down, giving one sharp accent per side."
+    },
+    {
+      "category": "colors",
+      "name": "Analogous purple family",
+      "description": "Violet, lavender and magenta from one hue family give contrast through value and saturation while staying unified."
+    },
+    {
+      "category": "composition",
+      "name": "Shoulder arch",
+      "description": "A thin arch line across the shoulders frames the collar and gives the ornament zone a top boundary like a window."
+    },
+    {
+      "category": "colors",
+      "name": "Hem-rising gradient fade",
+      "description": "Accent wedges at the lower sides fade upward to nothing, so colour builds toward the hem corners."
+    }
+  ],
+  "principles": [
+    "Fade an all-over ornament out above the number zone so the jersey keeps both richness and readability.",
+    "Repeat the body pattern inside the frame panels in a lighter key so panels feel woven in, not stuck on.",
+    "An analogous palette needs one very light value for line work, or the design turns muddy.",
+    "Fades that end at nothing keep secondary colours from forming hard blocks."
+  ],
+  "distinctive": "A calm, ornamental violet kit: tribal triangle rows rather than tech shapes, a shoulder arch, and only pale line work for accent.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Pattern cells are averaged from 30 repeats and fitted (worst 0.6 px); the across repeat is stretched 0.38 to 0.46 percent so the tile is square. Fades are measured as linear (rms 0.014) and drawn in 16 and 12 steps. Frame and arch lines are fitted (rms 0.03 to 0.27 px and 0.18 px)."
+  },
+  "tags": [
+    "violet",
+    "purple",
+    "lavender",
+    "magenta",
+    "tribal",
+    "triangles",
+    "ornament",
+    "arch",
+    "fade"
+  ]
+}

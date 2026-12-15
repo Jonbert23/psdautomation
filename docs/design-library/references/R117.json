@@ -1,0 +1,88 @@
+{
+  "id": "R117",
+  "name": "Black batik lattice with red claws",
+  "design": 117,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/197_658651514288926720.jpg",
+    "comparison": "esport template/rebuilt/117-black-batik-lattice-with-red-claws.png",
+    "design_file": "scripts/art/designs_117.py"
+  },
+  "style": {
+    "family": "ornamental",
+    "moods": ["aggressive", "dark", "heritage", "bold"],
+    "summary": "A black body printed with a grey batik-style ornament lattice of diamonds and petal fans, set inside solid red shoulders and side panels. Curved red claw blades rise along the inner edges of the side panels and two small claw hooks sit under the shoulders."
+  },
+  "composition": {
+    "layout": ["side-frames", "framed-shield"],
+    "symmetry": "mirror",
+    "focal_point": "The long red claw blades curving up from the hem along the black body's edges (about x 8 to 30, y 50 to 125), where red cuts sharply into the patterned black.",
+    "hierarchy": [
+      "primary: solid red #fe000a side panels, shoulders and claw blades",
+      "secondary: black #020202 body silhouette, wide at the shoulders and narrowing to the hem like a goblet",
+      "tertiary: grey #363636 batik ornament lattice"
+    ],
+    "balance": "Framed. Heavy red masses on both sides and the shoulders enclose a black body; the red widens toward the hem as the black narrows.",
+    "flow": "The black body's curved edges and the claws sweep from the hem up and out to the shoulders; the shoulder claws hook back down, so the eye circles the black centre.",
+    "negative_space": "The black body centre, about x 25 to 75 from the collar to y 100, is a quiet patterned area; the low-contrast grey lattice lets a number sit on it.",
+    "zones": {
+      "collar": "Black body meets the collar between red shoulder corners.",
+      "chest": "Black with ornament; small red claw hooks under the shoulders at about x 8 to 18, y 6 to 30.",
+      "sides": "Solid red panels; long red claw blades and a notched needle along the black edge.",
+      "hem": "Black narrows to about x 25 to 75; red fills the corners."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#020202", "role": "base", "share": 0.45 },
+      { "hex": "#fe000a", "role": "accent", "share": 0.38 },
+      { "hex": "#363636", "role": "texture", "share": 0.17 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "split-value",
+    "contrast": "Red against black at the body edge and the claws is the strongest contrast. The grey ornament on black is low contrast.",
+    "gradients": ["None. All flat fills."],
+    "distribution": "Red is in large solid side areas and thin claws; black and grey fill the centre body."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-117b",
+      "kind": "ornament",
+      "placement": "The black body, cut where it runs under the red.",
+      "scale": "bold; columns 17.6 units apart, rows 15.8 units, every other row shifted 4.75 units; diamond motif 7.3 x 15.6 units, petal fan 8.8 x 15.1 units",
+      "treatment": "Grey #363636 lines 0.36 units wide on black, about 33 % grey cover; two motifs alternate in each row (a pointed diamond with nested arches and inner diamonds, a fan of eight teardrop petals round a framed block).",
+      "purpose": "Brings a batik, cultural texture into the dark body while staying tone-on-tone."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-117",
+      "label": "Red shoulders, side panels and claw blades",
+      "role": "hero",
+      "geometry": "Seven regions per side, all smooth Bezier sides: the shoulder, two upper claw hooks, the side panel, the long inner blade, a notched side needle and a short needle under the shoulder claws.",
+      "placement": "x 0 to 49, full height.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Black base; grey ornament lattice (z1), with marks under the red removed; red shoulders, panels and claws (z2) on top, mirrored about x 50.",
+  "techniques": [
+    { "category": "patterns", "name": "Tone-on-tone ornament lattice", "description": "A detailed cultural ornament is printed in a grey close to the black base, so it adds richness without competing with the accent." },
+    { "category": "composition", "name": "Goblet body silhouette", "description": "The dark body is wide at the shoulders and narrows to the hem between solid side panels, giving a tapered athletic shape." },
+    { "category": "elements", "name": "Curved claw blades", "description": "Long curved blades with pointed tips run along the body edge, like claws scratching up the sides." },
+    { "category": "colors", "name": "Neutral body with one hot accent", "description": "Black and dark grey carry the body; one saturated red takes the frame and claws." },
+    { "category": "combinations", "name": "Ornament with aggressive blades", "description": "A traditional ornament in the background and sharp claws in the foreground mix heritage and aggression, kept apart by value." }
+  ],
+  "principles": [
+    "A busy ornament can fill a body if it stays close in value to the base; the accent then still leads.",
+    "Narrowing the dark centre toward the hem tapers the body visually.",
+    "Keep traditional ornament and aggressive shapes in separate value layers so the mix reads as intended.",
+    "Curved claws that follow a panel edge make the edge itself look aggressive."
+  ],
+  "distinctive": "A batik ornament lattice, not a technical pattern, inside an aggressive red claw frame.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Red regions are fitted smooth curves (worst 0.6 px). The ornament lattice uses the measured spacing and motif sizes, but the motifs are our own construction: the reference's diamonds and fans have different interior detail and its grey cover is slightly higher (0.38 vs 0.33)."
+  },
+  "tags": ["black", "red", "grey", "batik", "ornament", "lattice", "claws", "side panels"]
+}

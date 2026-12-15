@@ -4,13 +4,13 @@ import { resolvePresets } from "./presets";
 import type { GarmentProfile } from "./types";
 
 export const PROFILE_STEPS = [
-  { id: "identity", label: "Identity" },
+  { id: "identity", label: "Basics" },
   { id: "parts", label: "Parts" },
   { id: "sizes", label: "Sizes" },
   { id: "presets", label: "Presets" },
   { id: "layout", label: "Layout" },
-  { id: "fields", label: "Custom" },
-  { id: "export", label: "Conflicts" },
+  { id: "fields", label: "Fields" },
+  { id: "export", label: "Output" },
 ] as const;
 
 export type ProfileStepId = (typeof PROFILE_STEPS)[number]["id"];

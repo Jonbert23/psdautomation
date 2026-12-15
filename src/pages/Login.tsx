@@ -1,43 +1,58 @@
 import { useState } from "react";
+import { Loader2 } from "lucide-react";
 import { GoogleIcon } from "../components/GoogleIcon";
+import { Brand } from "../components/BrandMark";
+import { Banner } from "../components/kit";
 import { useLicense } from "../lib/LicenseContext";
 
 export function LoginPage() {
   const { startWebLogin, error, status } = useLicense();
   const [busy, setBusy] = useState(false);
   const [localError, setLocalError] = useState("");
+  const [dismissed, setDismissed] = useState(false);
 
   async function onGoogle() {
     setLocalError("");
+    setDismissed(false);
     setBusy(true);
     try {
       await startWebLogin();
     } catch (err) {
-      setLocalError(err instanceof Error ? err.message : "Sign in failed.");
+      setLocalError(err instanceof Error ? err.message : "Sign-in did not finish. Try again.");
     } finally {
       setBusy(false);
     }
   }
 
+  const replaced = status?.code === "session_replaced";
   const message =
     localError ||
     error ||
-    (status?.code === "session_replaced" ? status.message : "") ||
+    (replaced ? status?.message : "") ||
     (status && !status.usable && status.signedIn ? status.message : "");
 
   return (
     <div className="auth-card">
-      <p className="auth-kicker">PSD Automation</p>
-      <h1 id="auth-overlay-title">Sign in with Google</h1>
-      <p className="muted">
-        Create a custom layout and save time on every order. Build the parts, sizes, and details for a garment
-        once, then reuse that layout whenever a new order comes in.
-      </p>
-      {message ? <div className="error-banner">{message}</div> : null}
+      <Brand />
+      <h1 id="auth-overlay-title">Sign in to SHUZEE</h1>
+      <p>Use the Google account your shop's plan is linked to. Your browser opens to finish signing in, then you come back here.</p>
+      {message && !dismissed ? (
+        <Banner
+          tone={replaced ? "warn" : "error"}
+          title={replaced ? "Signed out on this PC" : "Could not sign in"}
+          onClose={() => setDismissed(true)}
+        >
+          {message}
+        </Banner>
+      ) : null}
       <button className="btn google" type="button" onClick={() => void onGoogle()} disabled={busy}>
-        <GoogleIcon />
-        {busy ? "Waiting for sign-in…" : "Sign in with Google"}
+        {busy ? <Loader2 className="spin" aria-hidden="true" /> : <GoogleIcon />}
+        {busy ? "Waiting for your browser…" : "Continue with Google"}
       </button>
+      {busy ? <p className="hint">Finish signing in in the browser window that just opened. This screen updates by itself.</p> : null}
+      <div className="auth-foot">
+        <span>A new account includes 30 days to try SHUZEE.</span>
+      </div>
     </div>
   );
 }

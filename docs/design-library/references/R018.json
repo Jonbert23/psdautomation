@@ -1,0 +1,204 @@
+{
+  "id": "R018",
+  "name": "Blue swooshes on white honeycomb",
+  "design": 18,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/013_969470257286316054.jpg",
+    "comparison": "esport template/rebuilt/018-blue-swooshes-on-white-honeycomb.png",
+    "design_file": "scripts/art/designs_018.py"
+  },
+  "style": {
+    "family": "sweep-flow",
+    "moods": [
+      "fast",
+      "clean",
+      "bright",
+      "futuristic"
+    ],
+    "summary": "An asymmetric design: a white top-left with a fine honeycomb, and a mass of blue swooshes and streaks that sweeps up diagonally from the lower left to the upper right, getting deeper navy toward the hem. Every blue shape carries its own soft fade, and white needles slice across the blue."
+  },
+  "composition": {
+    "layout": [
+      "diagonal-sash",
+      "asymmetric-sweep",
+      "hem-rise"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The long white-to-blue needle and the white needles crossing the blue at about y 45-55, where the light top meets the blue mass; the sponsor sits right on this line.",
+    "hierarchy": [
+      "primary: the large blue mass and the diagonal streaks rising to the upper right",
+      "secondary: white needles and bright blue claws inside the blue",
+      "tertiary: the honeycomb on the white top and the dark hem bands"
+    ],
+    "balance": "Diagonal counterweight: light and open in the upper left, heavy and dark in the lower right. The diagonal runs at roughly 35-40 deg.",
+    "flow": "From the lower left up and to the right along the streaks, the direction of motion; the needles cut across from left to right.",
+    "negative_space": "The white honeycomb triangle in the upper left and top centre (x 0-60, y 0-40); crest and club mark sit there.",
+    "zones": {
+      "collar": "White with honeycomb, strongest at the top; the blue reaches the top only at the far right.",
+      "chest": "The diagonal boundary: light blue and pale streaks, white needles, sponsor line.",
+      "sides": "Left: streaks start from the left edge at y 50-80. Right: solid blue and navy from y 10 down.",
+      "hem": "Deep navy field, bright blue claws, a flat-topped band, hem lenses and a hem mound."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#fdffff",
+        "role": "base",
+        "share": 0.3
+      },
+      {
+        "hex": "#1a659e",
+        "role": "accent",
+        "share": 0.3
+      },
+      {
+        "hex": "#0f4178",
+        "role": "shadow",
+        "share": 0.2
+      },
+      {
+        "hex": "#4d9cc9",
+        "role": "secondary",
+        "share": 0.08
+      },
+      {
+        "hex": "#ddedf6",
+        "role": "highlight",
+        "share": 0.06
+      },
+      {
+        "hex": "#d3dcde",
+        "role": "texture",
+        "share": 0.06
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "split-value",
+    "contrast": "Strongest where white needles cut into navy. Within the blue mass, shapes are separated by small value steps. The honeycomb on white is faint.",
+    "gradients": [
+      "Every blue shape has its own linear fade, measured along its fitted colour direction and cut into straight bands every 2 RGB levels (hundreds of bands in total).",
+      "The long needle fades from near white to blue along its own curve.",
+      "The honeycomb is strongest at the top and fades to nothing at about y 71."
+    ],
+    "distribution": "White upper left, light blues along the diagonal, mid blue in the middle right, deep navy along the hem and lower right."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d018-honeycomb",
+      "kind": "hex",
+      "placement": "White area, upper part of the panel.",
+      "scale": "fine, columns 3.9 units, rows 2.9 units",
+      "treatment": "Blue-grey #d3dcde lines about 0.23 units; strongest at the top, fading out by y 71; plain white streaks (es-ref-018w, es-ref-018v) cut through it.",
+      "purpose": "Gives the white a technical surface and lets the white streaks read as light beams through it."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-018",
+      "label": "Big blue mass",
+      "role": "hero",
+      "geometry": "One large shape with sweeping polynomial edges and sharp tips.",
+      "placement": "Right and lower body, y 6-125.",
+      "transform": "None (asymmetric)."
+    },
+    {
+      "asset": "es-ref-018d00",
+      "label": "Steel, light blue and pale streaks (es-ref-018d00, es-ref-018s100, es-ref-018s1b00, es-ref-018s300)",
+      "role": "support",
+      "geometry": "Straight-sided diagonal streaks with sharp ends, each with its own fade bands.",
+      "placement": "From the left edge rising to the right, y 45-105.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-018nd00",
+      "label": "Long white-to-blue needle and white needles (es-ref-018nd00, es-ref-018n100, es-ref-018n200)",
+      "role": "accent",
+      "geometry": "Long tapering curved needles; width measured as a power of distance along the ridge.",
+      "placement": "Across the blue mass, y 45-65.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-018nv00",
+      "label": "Navy field, light rim and lower dark swoosh (es-ref-018nv00, es-ref-018lb00, es-ref-018lr00)",
+      "role": "field",
+      "geometry": "Sweeping shapes layered inside the big blue.",
+      "placement": "Middle and right.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-018ca00",
+      "label": "Bright blue claws (es-ref-018ca00, es-ref-018cb00)",
+      "role": "accent",
+      "geometry": "Curved claw shapes with sharp tips, fading.",
+      "placement": "Lower centre, y 95-110.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-018dk00",
+      "label": "Hem shapes (es-ref-018dk00, es-ref-018db00, es-ref-018ft00, es-ref-018btm00, es-ref-018bta00, es-ref-018mnd00, es-ref-018br00)",
+      "role": "field",
+      "geometry": "Deep navy field, a dark band under the claws, a flat-topped band, a hem band, lenses, a mound and a corner swoosh.",
+      "placement": "y 95-125.",
+      "transform": "None."
+    }
+  ],
+  "construction": "White base with the fading honeycomb and the plain white streaks through it. Then 20 shapes in painter's order: the big blue and its light rim, navy, the sweeping swooshes, bright claws, the flat-topped band, hem lenses, the long needle, the three streaks and the white needles. Each shape is cut into straight fade bands that overlap slightly.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Diagonal counterweight",
+      "description": "One diagonal divides a light upper corner from a dark lower mass, giving motion and a natural mark area."
+    },
+    {
+      "category": "colors",
+      "name": "Banded per-shape fade",
+      "description": "Each shape has its own linear fade cut into flat bands, so a stack of one-hue shapes separates by gradient direction rather than by colour."
+    },
+    {
+      "category": "colors",
+      "name": "Single-hue value ladder",
+      "description": "Every colour is a step of one blue from near white to deep navy, so the design is unified and the motion comes from value alone."
+    },
+    {
+      "category": "elements",
+      "name": "Light needle across a dark mass",
+      "description": "Long white tapering needles slice across the blue, giving speed lines and the sharpest contrast at the light-dark boundary."
+    },
+    {
+      "category": "patterns",
+      "name": "Collar-down texture fade",
+      "description": "The honeycomb is strongest at the top and fades out by mid body, texturing only the light area."
+    },
+    {
+      "category": "unique",
+      "name": "Beam streaks through the mesh",
+      "description": "Plain white streaks without honeycomb cross the textured white, reading as light beams in line with the blue streaks."
+    }
+  ],
+  "principles": [
+    "One diagonal light-to-dark split gives motion and a mark area at the same time.",
+    "Within one hue, separate overlapping shapes by giving each its own fade direction.",
+    "Put the sharpest contrast on the boundary between the light and dark zones; that is where the eye goes.",
+    "Texture the light zone and keep the dark zone free of mesh, so each reads clearly."
+  ],
+  "distinctive": "Fully asymmetric, built from many overlapping one-hue shapes, each with its own banded fade; a painted, glossy look without a mirror axis.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "31 edges fitted as polynomial curves (median residual 0.1-0.9 px); fades banded every 2 RGB levels. The honeycomb is an original tile at the measured pitch. Logos and lettering are not drawn."
+  },
+  "tags": [
+    "blue",
+    "navy",
+    "white",
+    "honeycomb",
+    "asymmetric",
+    "diagonal",
+    "swooshes",
+    "streaks",
+    "needles",
+    "monochrome"
+  ]
+}

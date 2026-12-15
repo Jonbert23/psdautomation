@@ -1,0 +1,128 @@
+{
+  "id": "R002",
+  "name": "Steel blue yoke and side blades",
+  "design": 2,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": null,
+    "comparison": "esport template/rebuilt/02-white-honeycomb-blue-blades.png",
+    "design_file": "scripts/art/designs_001_010.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "clean", "fast", "bright"],
+    "summary": "A white honeycomb body framed by stacked steel-blue and light-blue blades that rise from the hem up both sides, capped by a steel-blue shoulder yoke with a wide arched cut-out. Black needle lines ride the inner edge of the blades and point at the chest."
+  },
+  "composition": {
+    "layout": ["side-frames", "collar-drop", "hem-rise"],
+    "symmetry": "mirror",
+    "focal_point": "The two black needle lines. They are the darkest marks on a light panel and both converge on the chest at about y 55-60, framing the logo and sponsor area.",
+    "hierarchy": [
+      "primary: steel blue side blades and the arched shoulder yoke",
+      "secondary: light blue inlays nested inside the blades, black needle lines on their inner edge",
+      "tertiary: the honeycomb and grey swell bands over the white body"
+    ],
+    "balance": "Framed. Each side holds about the outer 30 units of width with heavy blade mass; the centre 40 units stays white. The yoke adds weight across the top 12 units, so the panel reads as a light window in a blue frame.",
+    "flow": "Upward and inward. Blade spikes start at the hem near the centre line (x 25-30) and fan out and up toward the shoulders; the needles then lead back down and in toward the chest.",
+    "negative_space": "A large white honeycomb window from y 12 to y 100 between x 30 and x 70. The arched yoke edge crowns it like a portrait frame; this is where the crest, club mark and sponsor sit.",
+    "zones": {
+      "collar": "Steel blue yoke across the top, its lower edge one wide shallow arch spanning nearly the full width (apex about y 7 at the centre, meeting the sides about y 13).",
+      "chest": "Calm white honeycomb, the darkest honeycomb lines peak here (y 50) so the chest has the most texture.",
+      "sides": "Stacked blades: a big steel blue blade from shoulder to hip, light blue inlay inside it, black needle on its inner edge.",
+      "hem": "Two smaller steel and light blue spikes sweep in from the side and stop short of the centre, leaving the lower middle white."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.52 },
+      { "hex": "#3b72a1", "role": "accent", "share": 0.28 },
+      { "hex": "#b9dbf5", "role": "secondary", "share": 0.1 },
+      { "hex": "#0d0e10", "role": "line", "share": 0.03 },
+      { "hex": "#f2f2f2", "role": "texture", "share": 0.04 },
+      { "hex": "#8c969a", "role": "texture", "share": 0.03 }
+    ],
+    "scheme": "analogous",
+    "value_structure": "light-base",
+    "contrast": "Strongest where the black needles sit against white and steel blue. Weakest inside the body, where the grey bands and honeycomb lines stay within a few percent of white.",
+    "gradients": [
+      "Dark honeycomb lines #8c969a fade linearly from full strength at y 50.75 to nothing about 60 units above and below, drawn as one pattern layer with a vertical fade.",
+      "Grey swell bands repeat every 20.6 units with widths that swell 2.2 -> 18.6 -> 3.1 px inside each repeat, reading as a soft rhythm rather than stripes."
+    ],
+    "distribution": "Blue is pushed to the edges and the top; white owns the centre. Light blue only appears inside steel blue, never on white directly, so it reads as a highlight within the blade."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-swell-bands",
+      "kind": "stripe",
+      "placement": "Whole white body, under the honeycomb.",
+      "scale": "medium, ten bands per 20.6-unit repeat",
+      "treatment": "Light grey #f2f2f2 on white, bottom pattern layer.",
+      "purpose": "Adds a faint vertical rhythm so the white is not flat."
+    },
+    {
+      "asset": "es-tx-honeycomb",
+      "kind": "hex",
+      "placement": "Whole body, over the bands.",
+      "scale": "fine, pitch 3.22 units, pointy-top",
+      "treatment": "White lines 0.24 units wide drawn over the grey bands, so the bands break into hex-shaped dashes.",
+      "purpose": "Knocks the bands into a mesh without adding any new colour."
+    },
+    {
+      "asset": "es-tx-honeycomb-fine",
+      "kind": "hex",
+      "placement": "Same lattice, centred on the chest.",
+      "scale": "fine, same pitch, 0.15-unit lines",
+      "treatment": "Grey #8c969a, strongest at y 50.75 and fading to nothing about 60 units above and below.",
+      "purpose": "Puts the visible texture where the chest is and lets the hem and collar go clean."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-002",
+      "label": "Steel blue yoke and side blades",
+      "role": "hero",
+      "geometry": "One shoulder yoke with a wide circular arch on its lower edge, a long side blade with stepped straight edges and sharp tips, and two lower spikes. All straight lines meeting at sharp corners except the arch.",
+      "placement": "Top band 0-13 units and the outer 30 units of each side, full height.",
+      "transform": "Drawn on the left half and mirrored."
+    },
+    {
+      "asset": "es-ref-002b",
+      "label": "Light blue blade inlays",
+      "role": "support",
+      "geometry": "Narrow light blue blades parallel to the steel blue edges, one long inlay and one lower spike.",
+      "placement": "Inside the side blades, y 48-123.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-002c",
+      "label": "Black needle lines",
+      "role": "line",
+      "geometry": "Two long tapering black needles, one following the yoke edge into the shoulder, one running down the inner blade edge to a point at chest height.",
+      "placement": "Inner edge of the side frame, y 17-112.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "White base, then the grey swell bands, then white honeycomb lines that cut the bands, then the grey honeycomb with its chest-centred fade. On top: the steel blue yoke and blades, the light blue inlays inside them, and the black needle lines last.",
+  "techniques": [
+    { "category": "composition", "name": "Framed calm chest", "description": "Heavy graphics on both sides and across the yoke leave a large plain window for chest marks; the frame does the decorating so the chest can stay quiet." },
+    { "category": "composition", "name": "Arched yoke window", "description": "The yoke's lower edge is one wide shallow arch rather than a V, so the light chest reads as a rounded window crowned by the yoke." },
+    { "category": "elements", "name": "Nested blade inlay", "description": "A lighter tint of the blade colour sits inside the blade, parallel to its edges, giving the blade a bevel without a gradient." },
+    { "category": "elements", "name": "Needle line accent", "description": "A thin, dark, tapering needle follows the inner edge of the blade frame; it sharpens the frame and points the eye at the chest." },
+    { "category": "patterns", "name": "Chest-centred texture fade", "description": "The visible honeycomb is strongest at chest height and fades out toward collar and hem, so the texture supports the chest rather than covering the whole panel evenly." },
+    { "category": "patterns", "name": "Knock-out mesh over bands", "description": "A base-coloured hex mesh is drawn over a faint stripe field, breaking the stripes into hex dashes; two simple patterns combine into one richer surface without new colours." },
+    { "category": "colors", "name": "Tint-shade blade pair", "description": "One hue in a mid shade and a pale tint, on a white base, with a near-black line as the only contrast: a one-hue palette that still has three readable values." }
+  ],
+  "principles": [
+    "A frame of heavy side graphics lets a light chest stay empty without looking unfinished.",
+    "Keep the darkest, thinnest marks on the inner edge of a frame so they lead toward the centre instead of out of the panel.",
+    "Concentrate a background texture where the eye should rest and let it fade elsewhere; even coverage flattens the hierarchy.",
+    "A pale tint nested inside a mid shade of the same hue adds depth without adding a new colour."
+  ],
+  "distinctive": "The wide arched yoke and the double-layer white body (grey swell bands broken by a white honeycomb, plus a separate grey honeycomb fading out from the chest). Most blade designs put the blades on a dark base; this one is light and airy.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes are fitted from the reference within 0.8 px. The three textures are our own measured redraws. Logos, sponsor text and watermark are not drawn."
+  },
+  "tags": ["white", "steel blue", "light blue", "honeycomb", "blades", "arched yoke", "needle lines", "light base"]
+}

@@ -1,5 +1,8 @@
 import { useState } from "react";
+import { Loader2, RefreshCw } from "lucide-react";
 import { PlanPicker } from "../components/PlanPicker";
+import { Brand } from "../components/BrandMark";
+import { Banner } from "../components/kit";
 import { useLicense } from "../lib/LicenseContext";
 import { api } from "../lib/api";
 import type { Plan } from "@shared/plans";
@@ -7,37 +10,70 @@ import type { Plan } from "@shared/plans";
 export function LicenseBlockedPage() {
   const { status, logout, refresh } = useLicense();
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [checking, setChecking] = useState(false);
 
   async function subscribe(plan: Plan) {
     setError("");
-    setBusy(true);
     try {
       await api().billing.subscribe(plan.id);
+      setPending(true);
       await refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not start payment.");
+      setError(err instanceof Error ? err.message : "Could not open the payment page. Try again.");
+    }
+  }
+
+  async function check() {
+    setChecking(true);
+    try {
+      await refresh();
     } finally {
-      setBusy(false);
+      setChecking(false);
     }
   }
 
   return (
     <div className="auth-card wide">
-      <p className="auth-kicker">License</p>
-      <h1 id="auth-overlay-title">Pay to use this PC</h1>
-      <p className="muted">
+      <Brand />
+      <h1 id="auth-overlay-title">Choose a plan to keep using SHUZEE</h1>
+      <p>
         {status?.message ||
-          "A new account includes 30 days. Paying extends that subscription by 1, 6, or 12 months. A longer plan costs less per month."}
+          "Your free period has ended. Pick a plan to continue. Longer plans cost less per month."}
+        {status?.email ? (
+          <>
+            {" "}
+            Signed in as <strong>{status.email}</strong>.
+          </>
+        ) : null}
       </p>
-      {status?.email ? <p className="muted">Signed in as {status.email}</p> : null}
-      {error ? <div className="error-banner">{error}</div> : null}
-      <PlanPicker onSelect={subscribe} ctaLabel={busy ? "Waiting…" : ""} />
-      <div className="row-actions" style={{ marginTop: 8 }}>
-        <button className="btn" type="button" onClick={() => void refresh()}>
-          Refresh license
+      {error ? (
+        <Banner tone="error" title="Payment did not start" onClose={() => setError("")}>
+          {error}
+        </Banner>
+      ) : null}
+      {pending ? (
+        <Banner
+          tone="info"
+          title="Waiting for payment confirmation"
+          actions={
+            <button className="btn sm" type="button" onClick={() => void check()} disabled={checking}>
+              {checking ? <Loader2 className="spin" aria-hidden="true" /> : <RefreshCw aria-hidden="true" />}
+              Check again
+            </button>
+          }
+        >
+          After you pay in the browser, it can take a minute for the payment to be confirmed. This screen unlocks as soon as it is.
+        </Banner>
+      ) : null}
+      <PlanPicker onSelect={subscribe} />
+      <div className="auth-foot">
+        <span style={{ flex: 1 }}>Already paid on another device?</span>
+        <button className="link-btn" type="button" onClick={() => void check()} disabled={checking}>
+          {checking ? "Checking…" : "Refresh license"}
         </button>
-        <button className="btn" type="button" onClick={() => void logout()}>
+        <span aria-hidden="true">·</span>
+        <button className="link-btn" type="button" onClick={() => void logout()}>
           Sign out
         </button>
       </div>

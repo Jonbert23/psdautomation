@@ -1,0 +1,89 @@
+{
+ "id": "O016",
+ "name": "Sage Marble Tideline",
+ "template": "es-sage-marble-tideline",
+ "created": "2026-12-15",
+ "brief": "A light sage design: two-tone liquid marble fills the lower body below a steep tilted sage double rule, like water in a glass; a double shoulder arc and two chest verticals run down into the marble, a halftone mist rises off the waterline, faint topo covers the whole kit, with sage droplet accents and a marble collar strip.",
+ "styles": [
+  "STY-014"
+ ],
+ "techniques": [
+  "COMP-004",
+  "PAT-021",
+  "COL-002",
+  "UNQ-020",
+  "PAT-001",
+  "COMP-001"
+ ],
+ "learned_from": [
+  "R080",
+  "R114",
+  "R102",
+  "R074"
+ ],
+ "assets": [
+  "es-ref-080m",
+  "es-ref-114b",
+  "es-tx-d021-topo",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "R080's pink liquid marble is squashed into a lower band and recoloured pale sage; R114's lavender marble layer sits on it as the darker sage swirl, so the field gets two values; a rotated base-colour rect cuts both along a tilted waterline with a sage double rule (a hard edge on a soft field). R102 and R074 spread marble or camo over the whole panel; here the organic field lives only below the back number and the chest is empty.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "A hard tilted rule over a soft marble field gives a calm design one clear, memorable edge.",
+   "Two sage values within about 40 levels of the base keep the marble a textured colour, not a graphic."
+  ],
+  "did_not_work": [
+   "R102's marble (es-ref-102c) has large solid blobs that read as stains once cropped into a band; replaced with R080's finer marble.",
+   "A pale halftone (es-ref-074c) as the chest texture looked spotty; replaced with a faint topo pattern fading down."
+  ]
+ },
+ "learnings": [
+  "A rotated base-colour rectangle is a clean way to crop a full-panel organic shape along any straight line.",
+  "A tilted line mirrored to the back changes sides: keep its high end below y 0.64.",
+  "A stroked ellipse (fill transparent, stroke ~0.005) far larger than the panel gives a clean shoulder arc; a second at +0.018 makes a double rule.",
+  "An ellipse filled in the base colour does not work as a mask for a shoulder cape: the area above its arc still came out in the base colour. Use other means for a yoke fill."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-004",
+   "text": "A busy bottom can be a soft field under a hard straight edge; tilting the edge about 5 degrees adds movement without touching the lettering."
+  },
+  {
+   "id": "PAT-021",
+   "text": "es-ref-080m stretched into a low band (box h ~0.44) reads as flowing strata; es-ref-102c's solid blobs read as stains when cropped."
+  },
+  {
+   "id": "COL-002",
+   "text": "Base #eef1ea, marble #d6e0d2 and #a9bda4, rule #6f8f6c: two field steps plus one darker line step is enough on a light base."
+  },
+  {
+   "id": "UNQ-020",
+   "text": "A double rule (0.006 + 0.0025 thick, 0.016 apart) gives the cut edge a finished, tailored look."
+  },
+  {
+   "id": "PAT-001",
+   "text": "es-tx-d021-topo at 0.06 opacity fading downward echoes the liquid field without spots."
+  },
+  {
+   "id": "COMP-001",
+   "text": "On an organic design the frame can be soft: an arc across the shoulders plus two straight verticals into the field is enough skeleton; the verticals may run straight through the marble."
+  },
+  {
+   "id": "COMP-004",
+   "text": "A tilted waterline can rise to about y 0.61 at the high side and 0.68 at the centre and still clear both numbers; steeper tilts give the hero more of the body."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Waterline steepened from -5 to -14 degrees and raised (y 0.68 at the centre, about 0.61 at the high side), so the marble owns about a third of the body.",
+   "Line frame: a double shoulder arc (stroked ellipses) and two sage verticals at x 0.28 / 0.72 running from the arc down through the marble.",
+   "Transition: a sage halftone mist (es-tx-d106-dots, 0.38, fading up) in a rotated band just above the waterline.",
+   "Texture: topo at 0.07 panel-wide, so it also reaches the sleeves.",
+   "Accents: three sage droplets of falling size beside the number on each side."
+  ]
+ }
+}

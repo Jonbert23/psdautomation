@@ -1,0 +1,124 @@
+{
+  "id": "R081",
+  "name": "Grey graffiti with white and cyan bands",
+  "design": 81,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/126_746893919481265416.jpg",
+    "comparison": "esport template/rebuilt/081-grey-graffiti-with-white-and-cyan-bands.png",
+    "design_file": "scripts/art/designs_081.py"
+  },
+  "style": {
+    "family": "pattern-allover",
+    "moods": ["raw", "bold", "playful", "dark"],
+    "summary": "A black jersey covered edge to edge in dark grey angular graffiti glyphs. Inside five vertical bands hanging from the collar and one lower block, the same glyph language switches to white and cyan, so the pattern itself draws the stripes."
+  },
+  "composition": {
+    "layout": ["allover-field", "collar-drop", "stacked-bands"],
+    "symmetry": "near-mirror",
+    "focal_point": "The lower central block (x 29 to 71, from y 66 to the hem). It is the widest bright area and sits low and central; the five bands hanging from the collar lead down to it.",
+    "hierarchy": [
+      "primary: white and cyan graffiti inside five collar bands and the lower block",
+      "secondary: the band outlines themselves, ending at different lengths with ragged glyph ends",
+      "tertiary: dark grey graffiti over the whole black ground"
+    ],
+    "balance": "Bands placed symmetrically about the centre to the pixel (each 9.4 units wide, 7.4 units apart) but of different lengths: outer bands longest (A 70, E 65 units), inner bands B 48, D 47, centre band C shortest at 31. The lower block fills the gap under the short centre band.",
+    "flow": "Down the bands from the collar; the shortened centre band and the block's inverted-V top (apex at x 49, y 66, falling 0.5 per unit to each side) pull the eye to the centre-low block.",
+    "negative_space": "The black-and-grey field between the centre band's end (y 31) and the block's top (y 66) in the middle of the chest is the calm area; the mock text sits there. It is still textured, but dark grey on black.",
+    "zones": {
+      "collar": "All five bands start at the top edge; grey graffiti between them.",
+      "chest": "Bands B to D hang into the chest; a calm dark gap in the centre.",
+      "sides": "Outer bands A and E run to about y 65 to 70; grey graffiti at the very edges.",
+      "hem": "The central bright block, flanked by grey graffiti."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#020202", "role": "base", "share": 0.5 },
+      { "hex": "#1b1b1b", "role": "texture", "share": 0.32 },
+      { "hex": "#fcfcfc", "role": "highlight", "share": 0.11 },
+      { "hex": "#1ef1ed", "role": "accent", "share": 0.07 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Strongest in the bands, where white and cyan glyphs sit on black. Weakest in the field, where grey #1b1b1b glyphs are barely lighter than black.",
+    "gradients": [
+      "No gradients. The cyan share rises across the bands from left to right (A 24 %, B 33 %, C 32 %, D 39 %, E 58 % of the bright glyphs), a slight colour drift rather than a fade."
+    ],
+    "distribution": "Grey is everywhere outside the bands. White and cyan appear only inside the bands and the block, mixed glyph by glyph, with cyan about one third of the bright ink overall."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d081-graffiti",
+      "kind": "graffiti",
+      "placement": "The whole panel; grey outside the bands, and in white and cyan inside them (es-ref-081, es-ref-081w, es-ref-081c).",
+      "scale": "bold, strokes about 2.2 units, gaps about 1.25 units, ink cover 52 %",
+      "treatment": "Angular hooks, zigzags, nested chevrons and triangle outlines packed with an even black gap; grey #1b1b1b on black as the field, white #fcfcfc and cyan #1ef1ed inside the bands.",
+      "purpose": "One glyph language carries the whole design; switching its colour is what draws the bands."
+    },
+    {
+      "asset": "es-tx-d081-specks",
+      "kind": "grunge",
+      "placement": "On the glyphs; denser on the bright ones (es-ref-081s).",
+      "scale": "fine specks, 7.8 % of the white and cyan area",
+      "treatment": "Black distress specks cut into the glyphs, top layer.",
+      "purpose": "Makes the bright glyphs look sprayed and worn rather than vector clean."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-081w",
+      "label": "White graffiti in the bands",
+      "role": "hero",
+      "geometry": "Angular glyphs clipped to straight-sided columns 9.4 units wide; glyphs run past each band end by up to 6 units.",
+      "placement": "Five collar bands and the lower block.",
+      "transform": "None; bands placed symmetrically."
+    },
+    {
+      "asset": "es-ref-081c",
+      "label": "Cyan graffiti in the bands",
+      "role": "accent",
+      "geometry": "Same glyph language as the white.",
+      "placement": "Mixed with the white in the bands, more of it on the right.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-081",
+      "label": "Grey graffiti field",
+      "role": "texture",
+      "geometry": "Same glyphs in dark grey.",
+      "placement": "Outside the bands, whole panel.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-081s",
+      "label": "Black distress specks on the bands",
+      "role": "texture",
+      "geometry": "Small irregular specks.",
+      "placement": "On the glyphs.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: black base; dark grey graffiti field; white graffiti clipped to the bands and block; cyan graffiti in the same areas; black distress specks on top.",
+  "techniques": [
+    { "category": "patterns", "name": "Colour-switch pattern bands", "description": "One allover pattern changes colour inside chosen bands, so the stripes are drawn by the pattern itself and no outline is needed." },
+    { "category": "composition", "name": "Uneven-length hanging bands", "description": "Equal-width bands hang from the collar to different lengths, with the centre shortest, leaving a calm notch for the chest logo." },
+    { "category": "patterns", "name": "Low-key pattern on dark base", "description": "The full-panel pattern is only a few levels above black, so it reads as surface while the bright bands carry the design." },
+    { "category": "colors", "name": "Neutral plus one cool accent", "description": "White and one saturated cyan share the bright glyphs on a black and grey ground; the accent is never used alone." },
+    { "category": "unique", "name": "Ragged glyph band ends", "description": "Bright glyphs run past the band's end by a few units, so each band ends in a broken, sprayed edge instead of a straight cut." },
+    { "category": "styles", "name": "Street graffiti glyph field", "description": "Angular hooks, zigzags and chevrons packed with even gaps cover the panel like a tagged wall." }
+  ],
+  "principles": [
+    "Draw shapes by changing the colour of a pattern inside them; the shapes stay part of the texture and need no outline.",
+    "Leave a notch in a set of hanging bands where the logo goes; shortening the middle band keeps the layout symmetric while opening the chest.",
+    "Keep the background pattern within a few levels of the base so a bright version of the same pattern clearly reads as foreground.",
+    "End a band with ragged texture rather than a straight cut when the style is street or grunge."
+  ],
+  "distinctive": "No graphic shapes at all: one graffiti glyph pattern covers the whole panel, and the design is made only by switching that pattern's colour inside bands.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Band positions, widths, lengths and the block's inverted-V top are measured. The graffiti glyphs are our own seeded set matched to stroke width, gap, ink cover and edge directions. Our glyphs come out chunkier and more blocky, with fewer thin hooks than the reference, so the bands look a little less dense and less angular."
+  },
+  "tags": ["black", "grey", "cyan", "white", "graffiti", "bands", "allover", "street", "distress"]
+}

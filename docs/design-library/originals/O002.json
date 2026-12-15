@@ -1,0 +1,46 @@
+{
+ "id": "O002",
+ "name": "Violet Talon Rise",
+ "template": "es-violet-talon-rise",
+ "created": "2026-12-14",
+ "brief": "A light design where everything rises from the hem: an upward chevron stack, converging fan lines and a halftone glow, answered by violet talons at the shoulders.",
+ "styles": [
+  "STY-002"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-017",
+  "ELEM-005",
+  "PAT-003",
+  "PAT-008",
+  "COL-002",
+  "ELEM-013"
+ ],
+ "learned_from": [
+  "R089",
+  "R106",
+  "R107",
+  "R113"
+ ],
+ "assets": [
+  "es-ref-107b",
+  "es-ref-089s",
+  "es-ref-113c",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "The chevron stack (R107) is turned to point up at the hem; speed fans (R089) converge on it in near-black; talon spikes (R113) frame the name; halftone dots (R106) rise as a lilac glow. Each reference used these pieces in other places and roles.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Converging fans plus an upward chevron give the hem one clear focal point.",
+   "Lilac halftone at 0.3 opacity lifts the hem without touching the number."
+  ],
+  "did_not_work": [
+   "First version kept R113's wedges and talons at their own places: it read as R113's layout. Replaced the wedges with fans."
+  ]
+ },
+ "learnings": [
+  "Do not keep two pieces of one reference in their original relationship; it rebuilds that reference.",
+  "Turning a downward element upward and moving it to the hem changes the whole reading of the layout."
+ ]
+}

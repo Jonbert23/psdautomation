@@ -1,0 +1,86 @@
+{
+ "id": "O008",
+ "name": "Crimson Plate Bulwark",
+ "template": "es-crimson-plate-bulwark",
+ "created": "2026-12-15",
+ "brief": "A light stone design in a charcoal armour shell: one stepped plate closes the collar and, turned over, forms a tall segmented hem plate, both on crimson offset rims; charcoal side rails with rivet rows and a crimson inner line frame a light chest window carrying crimson stepped HUD brackets, hatch blocks and a crimson halftone above the hem plate.",
+ "styles": [
+  "STY-003"
+ ],
+ "techniques": [
+  "COMP-001",
+  "COMP-006",
+  "COMP-013",
+  "PAT-013",
+  "PAT-008",
+  "COL-006",
+  "UNQ-006",
+  "COMP-019"
+ ],
+ "learned_from": [
+  "R083",
+  "R070",
+  "R064",
+  "R029"
+ ],
+ "assets": [
+  "es-ref-083",
+  "es-ref-070d",
+  "es-tx-d064-twill",
+  "es-tx-d017-grunge",
+  "es-ref-017k",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "R083's stepped black yoke is used twice: as a shallow collar plate and turned upside down as a tall hem plate, so its stepped edge brackets the chest from both ends (in R083 it is only a yoke). Each plate sits on a crimson copy shifted outward (offset rim) and carries a light split hairline and seam cuts, as in R029's banded armour but without its chevron. R070's rivet dot lines move onto solid charcoal side rails. The window is closed on four sides, unlike R070's open rails or R064's arch.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "A stepped plate reused at collar and hem, each on a crimson offset rim, reads as one armour shell with a clean light window for dark lettering.",
+   "Charcoal rails joined to both plates read as one continuous shell; floating rails looked like goal posts.",
+   "Style pass: crimson stepped brackets, charcoal hatch blocks and a crimson halftone above the hem plate fill the window's lower half without touching the lettering."
+  ],
+  "did_not_work": [
+   "First rails floated between the plates (goal-post look); joined to both plates.",
+   "The collar plate first reached y 0.125 and touched the back name (y 0.11); cut to y 0.10.",
+   "First version was a framed empty window; owner standard asked for more structure and detail inside it."
+  ]
+ },
+ "learnings": [
+  "Pattern hatch tiles (es-tx-d010-hatch) at small sizes blur into a grey haze on the garment; a drawn hatch block (es-ref-017k) stacked in two or three fading copies reads as speed lines.",
+  "A stepped plate turned over at the hem answers the same plate at the collar: one piece, two jobs, one shared angle.",
+  "On a light chest, thin accent brackets and hatch blocks can live inside the number band as long as they stay at the window edges."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-019",
+   "text": "O008 style pass: crimson stepped brackets (down, one inward step, down) inside a light window give HUD structure without crossing the number core."
+  },
+  {
+   "id": "COMP-013",
+   "text": "O008: one stepped plate (R083) used at collar and turned over at the hem keeps every slope in one family."
+  },
+  {
+   "id": "UNQ-006",
+   "text": "O008: a crimson copy of each plate shifted 0.025 outward reads as an armour rim, not a shadow."
+  },
+  {
+   "id": "PAT-013",
+   "text": "O008: carbon twill at 0.07 white inside a charcoal plate (no fill on the pattern layer) gives surface without lightening the plate."
+  },
+  {
+   "id": "COMP-001",
+   "text": "O008: joining the side rails to both plates turns separate frame pieces into a closed shell."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Pale grunge (es-tx-d017-grunge 0.035) over the whole body instead of near-invisible twill.",
+   "Crimson stepped HUD bracket lines inside the window (down from the collar plate, one inward step, down to the hem plate).",
+   "Hem plate made taller (from y 0.60) and segmented: light seam cuts and crimson inset bars.",
+   "Transition: stacked charcoal speed-hatch blocks (R017's es-ref-017k) at the window's lower edges fading upward, plus a crimson halftone haze above the hem plate.",
+   "Accent: crimson diamond trio on the hem plate."
+  ]
+ }
+}

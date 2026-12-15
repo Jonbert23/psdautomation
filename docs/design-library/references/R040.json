@@ -1,0 +1,153 @@
+{
+  "id": "R040",
+  "name": "Blue shard burst on white honeycomb",
+  "design": 40,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/057_1043216701187551853.jpg",
+    "comparison": "esport template/rebuilt/040-blue-shard-burst-on-white-honeycomb.png",
+    "design_file": "scripts/art/designs_040.py"
+  },
+  "style": {
+    "family": "shard-burst",
+    "moods": [
+      "aggressive",
+      "fast",
+      "bright",
+      "bold"
+    ],
+    "summary": "A white upper body with a faint grey honeycomb that fades out downward, and a royal blue lower body that breaks upward into a burst of straight-edged dark blue, sky blue and white shards, rising from the lower left to a solid blue corner at the lower right."
+  },
+  "composition": {
+    "layout": [
+      "split-field",
+      "hem-rise",
+      "diagonal-sash"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The upper edge of the shard burst at about x 60 to 90, y 45 to 55, where the spikiest shards stab up into the white.",
+    "hierarchy": [
+      "primary: royal blue shard mass and the solid lower-right corner",
+      "secondary: sky blue slivers inside the burst",
+      "tertiary: white gaps inside the burst and the faint grey honeycomb above"
+    ],
+    "balance": "Bottom-heavy and tilted. The blue fills the lower half, highest at the right edge (solid from about y 36) and lowest at the left (from about y 62). The white top is the calm counterweight.",
+    "flow": "Shards are long and spiky, angled up and to the right; the eye climbs from the lower left across the burst to the high right corner, then out into the white.",
+    "negative_space": "The white upper body from the collar to about y 50 at the left (y 36 at the right) is calm, with only a faint honeycomb that fades out within the top half.",
+    "zones": {
+      "collar": "White with honeycomb at full strength.",
+      "chest": "White, honeycomb fading; the tips of the highest shards at the right.",
+      "sides": "Left: burst starts around y 55. Right: solid blue rises to about y 36.",
+      "hem": "Royal blue with sky blue and white shards; solid blue at the lower right."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "base",
+        "share": 0.5
+      },
+      {
+        "hex": "#13129c",
+        "role": "accent",
+        "share": 0.38
+      },
+      {
+        "hex": "#2ba9e3",
+        "role": "secondary",
+        "share": 0.08
+      },
+      {
+        "hex": "#c9c9c9",
+        "role": "texture",
+        "share": 0.04
+      }
+    ],
+    "scheme": "analogous",
+    "value_structure": "split-value",
+    "contrast": "Strongest at the shard edges, royal blue against white. Sky blue sits between them in value and softens the burst. The grey honeycomb is very faint.",
+    "gradients": [
+      "Honeycomb line contrast falls linearly from 41 levels at the top edge to nothing by about y 60, drawn as a pattern band centred on the top edge."
+    ],
+    "distribution": "White across the top half; royal blue across the lower half with a ragged shard edge; sky blue in thin slivers inside the burst."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d040-hex",
+      "kind": "hex",
+      "placement": "Upper body, fading out by about y 60.",
+      "scale": "medium: pointy-top cells 5.9 units across, rows 4.2 units, lines 0.33 units",
+      "treatment": "Grey #c9c9c9 lines on white, contrast falling linearly from the top edge.",
+      "purpose": "Gives the calm white area a quiet technical surface that ends before the burst."
+    },
+    {
+      "asset": "es-ref-040b",
+      "kind": "shard",
+      "placement": "Lower half, the burst (es-ref-040b, es-ref-040d sky blue; es-ref-040c, es-ref-040e white gaps).",
+      "scale": "bold: shards up to 40 units long",
+      "treatment": "Straight sides and sharp corners only; colours nested so islands sit on what surrounds them.",
+      "purpose": "Builds the explosion of colour rising into the white."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-040",
+      "label": "Royal blue shard mass",
+      "role": "hero",
+      "geometry": "25 straight-sided regions: long spikes and splinters with sharp corners, merging into a solid lower-right corner.",
+      "placement": "Lower half, from y 36 at the right edge and y 55 at the left to the hem.",
+      "transform": "None; not mirrored."
+    }
+  ],
+  "construction": "White base with the grey honeycomb fading downward. Sky blue shards (z1) drawn slightly larger under the royal blue, royal blue mass (z2), white gaps (z3), a second level of sky blue (z4) and white (z6) islands on top, each in nesting order.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Rising shard horizon",
+      "description": "A solid colour field breaks upward into shards along a ragged, tilted edge, so the split between two fields becomes the graphic."
+    },
+    {
+      "category": "patterns",
+      "name": "Collar-down texture fade",
+      "description": "The honeycomb is visible at the collar and gone before the burst, so the white field has surface without clashing with the shards."
+    },
+    {
+      "category": "elements",
+      "name": "Nested shard islands",
+      "description": "Shards of a second and third colour sit inside the main shard mass, drawn in nesting order, which adds depth to the burst."
+    },
+    {
+      "category": "colors",
+      "name": "Two blues on white",
+      "description": "A deep and a light blue on white: the light blue bridges the value jump between the deep blue and the white."
+    },
+    {
+      "category": "composition",
+      "name": "Tilted field split",
+      "description": "The split between the white and the blue rises from left to right, so the field split itself adds motion."
+    }
+  ],
+  "principles": [
+    "A split between two large fields can be the main graphic when its edge is broken into shards.",
+    "Tilt the boundary between fields so the split adds direction as well as contrast.",
+    "A mid-value accent between a deep colour and white smooths a hard value jump.",
+    "Fade a texture out before it meets a busy graphic."
+  ],
+  "distinctive": "The shard burst is the field boundary: the design is just two fields and the explosion between them, with no frames or lines.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Shards fitted with straight sides (IoU white 0.977, royal blue 0.958, sky blue 0.770, misses on the thin slivers' 1 px edges). JPEG blend slivers and tiny white specks are dropped. Honeycomb darkness per row band within 0.6 levels of the reference."
+  },
+  "tags": [
+    "white",
+    "royal blue",
+    "sky blue",
+    "shards",
+    "burst",
+    "honeycomb",
+    "asymmetric",
+    "split field"
+  ]
+}

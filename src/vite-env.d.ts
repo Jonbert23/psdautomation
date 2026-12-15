@@ -5,6 +5,11 @@ import type { DashboardStats, ActivityEvent, Category, GarmentProfile, Productio
 import type { TemplateSkip } from "@shared/templateSpec";
 import type { AuthStatus, UserProfile } from "@shared/licenseGrant";
 import type { BillingSnapshot, Plan } from "@shared/plans";
+import type { Design } from "@shared/design";
+import type { DesignTemplate } from "@shared/designTemplates";
+import type { TemplateEdits } from "@shared/templateAdmin";
+import type { ImportedAdditions, ImportedLibrary, ImportedRemovals } from "@shared/importedLibrary";
+import type { StudioPanel } from "@shared/studio";
 
 export interface DashboardPayload extends DashboardStats {
   activity: ActivityEvent[];
@@ -26,6 +31,8 @@ export interface DesktopApi {
   categories: {
     list: () => Promise<Category[]>;
     create: (name: string) => Promise<Category>;
+    rename: (id: string, name: string) => Promise<Category>;
+    delete: (id: string) => Promise<void>;
   };
   profiles: {
     list: () => Promise<GarmentProfile[]>;
@@ -51,6 +58,33 @@ export interface DesktopApi {
       downloaded: boolean;
     }>;
   };
+  designs: {
+    list: () => Promise<Design[]>;
+    get: (id: string) => Promise<Design | null>;
+    save: (design: Design) => Promise<Design>;
+    delete: (id: string) => Promise<void>;
+  };
+  /** Design templates: this computer's admin edits (read by everyone; changed only by the template admin). */
+  templates: {
+    edits: () => Promise<TemplateEdits>;
+    canManage: () => Promise<boolean>;
+    save: (template: DesignTemplate) => Promise<TemplateEdits>;
+    delete: (id: string, name: string) => Promise<TemplateEdits>;
+    restore: (ids?: string[]) => Promise<TemplateEdits>;
+    reset: (id: string) => Promise<TemplateEdits>;
+  };
+  /** Elements, patterns and templates the template admin imported from EPS/SVG files on this computer. */
+  imports: {
+    library: () => Promise<ImportedLibrary>;
+    add: (additions: ImportedAdditions) => Promise<ImportedLibrary>;
+    remove: (removals: ImportedRemovals) => Promise<ImportedLibrary>;
+  };
+  studio: {
+    /** The layout's presets at one size, measured (pixel size, visible area, DPI) with image data. */
+    panels: (profile: GarmentProfile, sizeId: string, referenceSizeId: string) => Promise<StudioPanel[]>;
+    /** A design image as a data URL. */
+    image: (filePath: string) => Promise<string>;
+  };
   orders: {
     list: () => Promise<ProductionOrder[]>;
     get: (id: string) => Promise<ProductionOrder | null>;
@@ -61,6 +95,8 @@ export interface DesktopApi {
     list: () => Promise<AutomationJob[]>;
     get: (id: string) => Promise<AutomationJob | null>;
     runOrder: (orderId: string) => Promise<AutomationJob>;
+    /** Built-in runs stop after the current garment. */
+    cancel: (jobId: string) => Promise<void>;
   };
   auth: {
     status: () => Promise<AuthStatus>;
@@ -94,6 +130,13 @@ export interface DesktopApi {
   };
   photoshop: {
     detect: () => Promise<{ found: boolean; path: string }>;
+  };
+  system: {
+    /** Opens a file or folder with the OS default app. Resolves to "" on success, else an error message. */
+    openPath: (target: string) => Promise<string>;
+    showItem: (target: string) => Promise<void>;
+    /** Absolute paths of the .png files directly inside a folder (not recursive). */
+    listPngs: (folder: string) => Promise<string[]>;
   };
   layout: {
     preview: (profile: GarmentProfile, sizeId: string) => Promise<LayoutPreviewPart[]>;

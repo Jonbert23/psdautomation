@@ -1,0 +1,124 @@
+{
+  "id": "R096",
+  "name": "Navy batik yoke with black side bands",
+  "design": 96,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/153_676173331597861833.jpg",
+    "comparison": "esport template/rebuilt/096-navy-batik-yoke-with-black-side-bands.png",
+    "design_file": "scripts/art/designs_096.py"
+  },
+  "style": {
+    "family": "ornamental",
+    "moods": ["heritage", "elegant", "organic", "premium"],
+    "summary": "A navy jersey with a batik floral yoke and side panels (cyan, teal and white flowers, fronds, waves and dots on navy) framed by a black arc and black side bands. White piping and cyan blades run down the sides, and three faint floral stripes run down the plain navy body."
+  },
+  "composition": {
+    "layout": ["collar-drop", "side-frames", "framed-shield"],
+    "symmetry": "mirror",
+    "focal_point": "The batik flowers in the yoke above the black arc and in the side panels. They hold all the bright detail, while the navy body between them is plain.",
+    "hierarchy": [
+      "primary: batik floral yoke and side panels",
+      "secondary: black arc and black side bands framing the navy body, with white piping and cyan blades",
+      "tertiary: three faint floral stripes down the body in a slightly lighter navy"
+    ],
+    "balance": "Framed. Batik fills the top tenth above the arc and the outer fifth on each side; the black arc and bands separate it from a navy shield-shaped body that narrows at the waist and widens at the hem.",
+    "flow": "Along the arc over the shoulders, then down the black bands and white piping, which pinch in at the waist and flare out at the hem, giving an hourglass line.",
+    "negative_space": "The plain navy body inside the black frame is the calm area for sponsor and number; the faint floral stripes (navy #0b4266 on #073559) do not disturb it.",
+    "zones": {
+      "collar": "Batik flowers above a black arc that dips from the shoulders to about y 10 at the centre.",
+      "chest": "Plain navy with faint floral stripes; a V of black and white at the neckline.",
+      "sides": "Batik panels behind black bands, white piping and cyan blades that curve in to the waist and out to the hem.",
+      "hem": "Navy body widening; cyan blades and black bands sweep out to the sides."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#073559", "role": "base", "share": 0.5 },
+      { "hex": "#000000", "role": "secondary", "share": 0.14 },
+      { "hex": "#03afc2", "role": "accent", "share": 0.12 },
+      { "hex": "#067a93", "role": "texture", "share": 0.06 },
+      { "hex": "#fbfcfd", "role": "line", "share": 0.08 },
+      { "hex": "#0b4266", "role": "texture", "share": 0.1 }
+    ],
+    "scheme": "analogous",
+    "value_structure": "dark-base",
+    "contrast": "Strongest inside the batik (white outlines and cyan on navy) and along the white piping against black. Weakest in the floral stripes, a tone-on-tone navy.",
+    "gradients": ["None. All colours are flat."],
+    "distribution": "Cyan, teal and white are confined to the batik zones, the piping and the side blades; black frames; navy fills the body and the batik ground."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-096f1",
+      "kind": "ornament",
+      "placement": "The yoke above the arc and the side panels outside the black bands (cyan marks f1, teal marks f2, white outlines f3).",
+      "scale": "bold, flowers 9 to 15 units, strokes 0.5 to 1 unit",
+      "treatment": "Scalloped five- to seven-petal flowers outlined in white with notched cyan fills, frond fans of tapered cyan and teal strokes, cyan waves, dot runs and white rings, on navy.",
+      "purpose": "Brings a batik textile heritage into the jersey and fills the frame zones with fine detail."
+    },
+    {
+      "asset": "es-ref-096s",
+      "kind": "ornament",
+      "placement": "Three vertical bands down the body (centre and either side), from under the arc to the hem.",
+      "scale": "fine, bands about 13 units wide, marks covering 32 % of each band",
+      "treatment": "Navy #0b4266 marks on navy #073559, sharp band edges.",
+      "purpose": "Carries the batik theme into the body at almost no contrast, like a woven jacquard stripe."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-096",
+      "label": "Black arc, shoulders and side bands",
+      "role": "frame",
+      "geometry": "Smooth arc over the shoulders and curved side bands that pinch at the waist and flare at the hem.",
+      "placement": "From y 10 to the hem, framing the body.",
+      "transform": "Left half, mirrored."
+    },
+    {
+      "asset": "es-ref-096m",
+      "label": "Navy body over the batik",
+      "role": "field",
+      "geometry": "Shield-shaped body inside the black frame.",
+      "placement": "Centre, y 10 to the hem.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-096w",
+      "label": "White piping",
+      "role": "line",
+      "geometry": "Thin curved lines following the black bands.",
+      "placement": "Sides, y 39 to the hem.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-096c",
+      "label": "Cyan side blades",
+      "role": "accent",
+      "geometry": "Curved blades with sharp tips.",
+      "placement": "Lower sides, x 19 to 31, y 89 to 115.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Bottom to top: navy ground; teal, cyan and white batik marks; navy body over the batik; faint floral stripes; black arc and bands; cyan side blades; white piping on top. Everything is mirrored.",
+  "techniques": [
+    { "category": "patterns", "name": "Texture confined to frames", "description": "The busy batik is kept to the yoke and side panels outside a black frame, so the body stays calm." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "Faint floral stripes in a navy only slightly lighter than the base carry the theme into the body without contrast." },
+    { "category": "composition", "name": "Shield-shaped calm body", "description": "The black arc and side bands cut the navy body into a shield that narrows at the waist, making the calm area the main silhouette." },
+    { "category": "styles", "name": "Cultural textile ornament", "description": "Batik flowers, fronds and waves give the jersey a regional textile identity rather than a sports-graphic one." },
+    { "category": "elements", "name": "Hourglass piping lines", "description": "White piping follows the frame in to the waist and out at the hem, tailoring the silhouette." },
+    { "category": "colors", "name": "Analogous cool palette with black frame", "description": "Navy, teal and cyan sit next to each other on the wheel; black and white give the edges." }
+  ],
+  "principles": [
+    "Put an intricate ornament in the frame and leave the body plain; ornament reads as richness only when it has a calm counterpart.",
+    "Carry a theme into a calm area with the same motif a few levels off the base colour.",
+    "Pinch the frame at the waist and flare it at the hem to make a jersey look tailored.",
+    "Frame an ornament zone with a solid dark band so the motif's edge stays clean."
+  ],
+  "distinctive": "The only batik design in this range. A regional textile pattern is framed like a sports yoke, and its motif repeats as a hidden jacquard stripe in the body.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Frame, piping, blades and zone outline are fitted smooth Beziers on a high-resolution copy. The batik is our own seeded flowers, fronds, waves and dots at the measured motif sizes; the reference's batik is denser and more intricate, with finer filigree and smaller motifs packed tighter, so ours reads larger and simpler."
+  },
+  "tags": ["navy", "cyan", "teal", "black", "white", "batik", "floral", "ornament", "yoke", "heritage"]
+}

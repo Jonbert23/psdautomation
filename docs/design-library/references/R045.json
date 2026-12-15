@@ -1,0 +1,109 @@
+{
+  "id": "R045",
+  "name": "Silver bolts on black triangle mosaic",
+  "design": 45,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/062_789537378455861602.jpg",
+    "comparison": "esport template/rebuilt/045-silver-bolts-on-black-triangle-mosaic.png",
+    "design_file": "scripts/art/designs_045.py"
+  },
+  "style": {
+    "family": "fire-energy",
+    "moods": ["dark", "premium", "aggressive", "fast"],
+    "summary": "A black jersey with a faint mosaic of small dark triangles and hex outlines. Shaded silver lightning bolts sit at the shoulders, big silver zigzags with inner zigzags run down the sides, and fans of silver needles rise from the hem corners, all fading to black toward the outer edge."
+  },
+  "composition": {
+    "layout": ["side-frames", "collar-drop", "hem-rise"],
+    "symmetry": "mirror",
+    "focal_point": "The shoulder bolt pair at about y 0 to 20, the brightest silver, pointing in toward the collar.",
+    "hierarchy": [
+      "primary: silver zigzag bolts down both sides",
+      "secondary: shoulder bolt pair and hem needle fans",
+      "tertiary: the dark triangle and hex mosaic"
+    ],
+    "balance": "Framed. Silver stays in the outer 20 units each side from y 30 down, plus the shoulder bolts reaching to about x 40 at the top. The centre 60 units are black mosaic.",
+    "flow": "The shoulder bolts point down and in; the side zigzags carry the eye down in sharp jolts; the needle fans splay outward at the hem.",
+    "negative_space": "The black centre between the side bolts, from y 20 to the hem, is the calm area; the mosaic is dark enough to sit under lettering.",
+    "zones": {
+      "collar": "Silver bolt pair at each shoulder, angled down toward the centre.",
+      "chest": "Black mosaic.",
+      "sides": "Big zigzag with two inner zigzags and a dark channel between, plus two side wedges, y 30 to 75.",
+      "hem": "Fans of long silver needles rising from the hem corners."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#020202", "role": "base", "share": 0.7 },
+      { "hex": "#1d1d1d", "role": "texture", "share": 0.1 },
+      { "hex": "#111111", "role": "texture", "share": 0.04 },
+      { "hex": "#f5f5f5", "role": "accent", "share": 0.1 },
+      { "hex": "#7a7a7a", "role": "shadow", "share": 0.06 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the bright inner edges of the silver bolts on black. The silver fades into the black at the outer edge, so contrast falls away toward the sides. The mosaic is near-invisible.",
+    "gradients": [
+      "Silver fades from #f5f5f5 at the inner edges to near black at the panel edge, drawn as 22 nested darkening steps of black (each one smooth outline clipped to the silver), following a smooth brightness field."
+    ],
+    "distribution": "Black everywhere; silver only in the bolts, zigzags and needles at the shoulders, sides and hem corners; mosaic over all the black."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d045-tri",
+      "kind": "triangle",
+      "placement": "Whole panel (with hex outlines, es-tx-d045-hex).",
+      "scale": "fine: triangles 1.5 to 12 px and dots up to 3.6 px on a 417 px panel; hex outlines radius about 10.6 px (2.5 units); repeat 16.6 by 24.8 units",
+      "treatment": "Triangles #1d1d1d and hex outlines #111111 on #020202, tone-on-tone.",
+      "purpose": "A barely visible mosaic surface that stops the black from looking flat."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-045",
+      "label": "Silver bolts, zigzags and needle fans",
+      "role": "hero",
+      "geometry": "Straight sides meeting at sharp corners: a bolt pair at the shoulders, a big zigzag with two inner zigzags and two side wedges, a fan of long needles.",
+      "placement": "Shoulders y 0 to 20; sides y 30 to 75; hem corners from y 70.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-045s10",
+      "label": "Silver shading steps",
+      "role": "texture",
+      "geometry": "22 nested black overlays (es-ref-045s00 to es-ref-045s21) at 4 to 47 percent, each a smooth level line clipped to the silver.",
+      "placement": "Over the silver, darkest toward the panel edge.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-045g",
+      "label": "Dark channel inside the zigzag",
+      "role": "support",
+      "geometry": "Black zigzag channel between the big zigzag and the inner zigzags.",
+      "placement": "Sides, y 30 to 73.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "Black base with the triangle and hex mosaic. Dark channel (z2), silver shapes (z3), 22 shading steps (z4) darkening the silver toward the panel edge.",
+  "techniques": [
+    { "category": "elements", "name": "Nested zigzag bolts", "description": "A big zigzag bolt with smaller zigzags inside it, separated by a dark channel, gives a layered lightning shape." },
+    { "category": "colors", "name": "Edge-fading metallic", "description": "Silver brightest at its inner edge and fading into black at the panel edge, so shapes glow from the centre outward." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "A mosaic one step above black covers the panel and only shows up close." },
+    { "category": "elements", "name": "Needle fan", "description": "A fan of long tapering needles splaying from the hem corner adds a burst with little area." },
+    { "category": "composition", "name": "Framed calm chest", "description": "Silver stays in the outer bands and shoulders, leaving a wide black centre." },
+    { "category": "combinations", "name": "Monochrome value-only palette", "description": "Black, greys and silver only; hierarchy comes from value and shading alone." }
+  ],
+  "principles": [
+    "Fade a metallic shape into the base at the panel edge so it seems lit from the centre.",
+    "Nest a smaller version of a shape inside a larger one, with a base-colour channel between, to add depth without colour.",
+    "A texture one value step above black keeps a dark kit rich without reducing contrast for lettering.",
+    "Repeat one edge language (sharp zigzags and needles) in all graphic zones so they read as one set."
+  ],
+  "distinctive": "Lightning rendered as shaded silver that fades into black at the edges, over a near-invisible triangle mosaic.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Silver regions fitted with straight sides; faded outer edges run on past the panel edge. Shading uses 22 steps from a fitted brightness field (mean error 8.8 grey levels). The mosaic is an averaged repeat (correlation 0.978) laid as a tile, so the right half repeats instead of mirroring. The 'JERSEY BACKGROUND' text is not drawn."
+  },
+  "tags": ["black", "silver", "lightning", "bolts", "zigzag", "needles", "mosaic", "triangles", "monochrome"]
+}

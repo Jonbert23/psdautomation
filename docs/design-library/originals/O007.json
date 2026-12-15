@@ -1,0 +1,44 @@
+{
+ "id": "O007",
+ "name": "Teal Chevron Lane",
+ "template": "es-teal-chevron-lane",
+ "created": "2026-12-14",
+ "brief": "A light design where teal side panels rise from the hem on both sides of a charcoal chevron lane, under a soft teal chevron lattice at the collar.",
+ "styles": [
+  "STY-002"
+ ],
+ "techniques": [
+  "COMP-001",
+  "COMP-004",
+  "COMP-016",
+  "COL-001",
+  "PAT-001"
+ ],
+ "learned_from": [
+  "R017",
+  "R101",
+  "R110"
+ ],
+ "assets": [
+  "es-set-017s00",
+  "es-set-101e00",
+  "es-set-110l0",
+  "es-tx-honeycomb"
+ ],
+ "novelty": "R017's teal side-panel fade is moved inward and lowered into the visible body; R101's chevron lane becomes a short charcoal spine at the hem between them; R110's navy chevron lattice is recoloured teal and confined to the collar. One accent plus charcoal on white.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Teal panels and the charcoal lane all start below y 0.56, so the whole upper body is calm for the lettering.",
+   "The soft collar lattice repeats the lane's chevron in the same angle family."
+  ],
+  "did_not_work": [
+   "The collar lattice at 0.55 opacity and full height was louder than the hero; cut to y 0.30 at 0.30.",
+   "Panels and lane first started at y 0.40-0.60 and touched the back number; lowered."
+  ]
+ },
+ "learnings": [
+  "On a light base a recoloured lattice needs about half the opacity it would need on a dark base.",
+  "Hem-rising pieces should start below y 0.62, where the back number ends."
+ ]
+}

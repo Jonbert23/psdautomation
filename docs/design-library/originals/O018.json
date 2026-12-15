@@ -1,0 +1,84 @@
+{
+ "id": "O018",
+ "name": "Royal Mandala Sunrise",
+ "template": "es-royal-mandala-sunrise",
+ "created": "2026-12-15",
+ "brief": "A deep navy design where a royal blue mandala, turned upside down, rises from the hem like a sun over a navy halo, flanked by royal tribal blades climbing the sides; double tribal arcs curve from the shoulders down into the blades, a collar arc, a ring halftone glowing over the hem and faintly all over, and royal dot accents.",
+ "styles": [
+  "STY-016"
+ ],
+ "techniques": [
+  "COMP-006",
+  "PAT-003",
+  "COL-008",
+  "COL-020",
+  "COMP-015"
+ ],
+ "learned_from": [
+  "R103",
+  "R068",
+  "R066",
+  "R056"
+ ],
+ "assets": [
+  "es-ref-103",
+  "es-ref-103m",
+  "es-tx-d056-rings",
+  "es-ref-068"
+ ],
+ "novelty": "R103's collar mandala is rotated 180 degrees and moved to the hem, where its flat cut edge sits on the hem line as a rising sun, with its navy silhouette (es-ref-103m) enlarged as a halo; R068's blue hem blades become royal side blades with a navy shadow copy that grow into the sun; R066's curving tribal arcs become thin parenthesis frame lines; R056's hex ring halftone glows in royal blue. The mandala never goes near the lettering.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Turning the collar mandala upside down at the hem turns a cut edge into a horizon: the strongest idea of the batch.",
+   "Tonal shoulder blades two steps above the base frame the name without competing."
+  ],
+  "did_not_work": [
+   "At 0.78 wide the mandala's outer petals were cut by the garment sides; 0.66 wide keeps the halo inside x 0.14-0.86.",
+   "Ring halftone at 0.10 was invisible; 0.14 shows as a soft glow."
+  ]
+ },
+ "learnings": [
+  "A piece drawn against an edge (the collar) can move to another straight edge (the hem) when rotated, and keeps its clean cut.",
+  "Measure the widest point of a hem hero against the visible body x 0.14-0.86, including any halo.",
+  "Curved frame lines suit tribal ornament better than straight verticals: big stroked ellipses whose inner edge stays outside x 0.22 frame even a wide back number.",
+  "Check the inner tips of side blades against the back number's lower corners; they were lowered 0.04 after touching the 2."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-006",
+   "text": "Shoulder blades in a dark tonal step answered by one bright hero at the hem: the bright end wins, the tonal end only frames."
+  },
+  {
+   "id": "PAT-003",
+   "text": "es-tx-d056-rings at 0.14 fading upward from y 0.55 behind a hem hero reads as glow on #0b1030."
+  },
+  {
+   "id": "COL-008",
+   "text": "The rising glow comes from the hero itself (royal blue mandala) plus a halftone behind it, no gradient fill needed."
+  },
+  {
+   "id": "COL-020",
+   "text": "Navy #0b1030, halo #18215e, royal #2f56d9: one blue family, white lettering."
+  },
+  {
+   "id": "COMP-015",
+   "text": "Parenthesis arcs: ellipse box [-0.6,-0.05,0.82,1.0] stroke 0.005 plus an offset thin copy, mirrored; they run from shoulder to hem blades and frame the chest window."
+  },
+  {
+   "id": "COMP-006",
+   "text": "Hem hero plus side blades rising to about y 0.48 owns the lower half; the shoulders then only need lines, not shapes."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Hero enlarged: R068's tribal hem blades (es-ref-068) in royal blue over a navy shadow copy climb the sides to about y 0.48, joining the mandala into one hem mass.",
+   "The tonal shoulder blades (es-ref-068b) were removed, so R068's two pieces are not kept together.",
+   "Line frame: double parenthesis arcs (stroked ellipses) from the shoulders into the blades, kept outside x 0.22 at number height; a thin collar arc.",
+   "Texture: ring halftone at 0.04 panel-wide, plus the 0.16 glow over the hem.",
+   "Accents: three royal dots of falling size on each arc beside the number."
+  ]
+ }
+}

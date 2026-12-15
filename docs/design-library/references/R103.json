@@ -1,0 +1,189 @@
+{
+  "id": "R103",
+  "name": "Cyan mandala over navy halftone splashes",
+  "design": 103,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/167_909445718523334704.jpg",
+    "comparison": "esport template/rebuilt/103-cyan-mandala-over-navy-halftone-splashes.png",
+    "design_file": "scripts/art/designs_103.py"
+  },
+  "style": {
+    "family": "ornamental",
+    "moods": [
+      "bold",
+      "organic",
+      "raw",
+      "bright"
+    ],
+    "summary": "A large cyan and navy mandala crowns the jersey from the collar. Below it, cyan dry-brush splashes fan downward over a navy-to-steel fade, a navy hex-dot halftone grows toward the hem, and white ladder frames stand on both sides."
+  },
+  "composition": {
+    "layout": [
+      "collar-drop",
+      "radial-burst",
+      "side-frames"
+    ],
+    "symmetry": "near-mirror",
+    "focal_point": "The mandala centre at the top of the collar, on the axis; its petals reach about 51 units out and cover the whole upper third.",
+    "hierarchy": [
+      "primary: cyan #01ccfe and navy #010066 mandala across the top 40 % of the panel",
+      "secondary: cyan dry-brush splashes fanning down, and the white #e6e6e6 ladder frames",
+      "tertiary: navy hex-dot halftone and steel #336799 swirls on the fading base"
+    ],
+    "balance": "Top-heavy. The mandala is the heaviest mass; the white ladders add weight low on both sides, and the halftone thickens toward the hem to settle the bottom.",
+    "flow": "The mandala radiates outward and down; the splashes continue its downward rays, fanning about 17 deg either side of vertical; the halftone grows denser as the eye reaches the hem.",
+    "negative_space": "No plain area. The calmest zone is the centre between y 45 and 70, where only splashes and small dots overlap; the side ladders frame it.",
+    "zones": {
+      "collar": "Mandala centre at the top edge with rings, beads and petals.",
+      "chest": "Mandala petal tips, then cyan splashes and steel swirls on dark navy.",
+      "sides": "White ladder frames: a vertical bar at x 15 to 17 with four slanted rungs to the side edge, from y 57 to the hem; a navy stripe under each rung.",
+      "hem": "Large navy hex dots on the steel end of the base fade."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#060a6c",
+        "role": "base",
+        "share": 0.3
+      },
+      {
+        "hex": "#336799",
+        "role": "secondary",
+        "share": 0.18
+      },
+      {
+        "hex": "#01ccfe",
+        "role": "accent",
+        "share": 0.28
+      },
+      {
+        "hex": "#010066",
+        "role": "shadow",
+        "share": 0.16
+      },
+      {
+        "hex": "#e6e6e6",
+        "role": "highlight",
+        "share": 0.08
+      }
+    ],
+    "scheme": "analogous",
+    "value_structure": "dark-base",
+    "contrast": "Cyan against navy inside the mandala and the splashes is the main contrast. The white ladders are the lightest value and sit at the sides. Steel swirls on navy are low contrast.",
+    "gradients": [
+      "Base fade: deep blue #060a6c at about y 38 to steel #336799 at about y 109, linear down the panel; drawn as 26 stacked steel rectangles from y_k to the hem, opacity 1/(27 - k).",
+      "Halftone growth: navy hex dots grow linearly by row from under 1 unit at y 36 to large dots at the hem."
+    ],
+    "distribution": "Cyan concentrates in the mandala and thins into splashes down the body. Navy runs the other way: mandala lines at the top, then dots that grow toward the hem. White is held to the two ladders."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-103d",
+      "kind": "halftone",
+      "placement": "Lower 56 % of the panel, from about y 55 to the hem.",
+      "scale": "medium to bold; rows every 1.45 units, columns every 4.55 units, staggered; dots grow linearly by row",
+      "treatment": "Navy #010066 pointy-top hexagon dots over the fading base and splashes.",
+      "purpose": "Adds weight to the hem and a print texture that grows as the base lightens."
+    },
+    {
+      "asset": "es-ref-103c",
+      "kind": "grunge",
+      "placement": "Whole body outside the mandala and frames; about 24 % cyan cover.",
+      "scale": "bold; long tapered slivers",
+      "treatment": "Cyan dry-brush slivers with splinter teeth, oriented about 17 deg either side of vertical and fanning outward.",
+      "purpose": "Carries the mandala's rays down the body as raw energy."
+    },
+    {
+      "asset": "es-ref-103s",
+      "kind": "grunge",
+      "placement": "Upper and middle body behind the splashes.",
+      "scale": "medium curved brush marks",
+      "treatment": "Steel #336799 near-horizontal curls, about 33 % cover.",
+      "purpose": "A low-contrast second texture that breaks up the dark base behind the cyan."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-103",
+      "label": "Mandala (cyan) with navy silhouette and nested levels",
+      "role": "hero",
+      "geometry": "8 large pointed petals, 8 scalloped petals and 8 inner petals with leaf fans, rings, beads and scroll cups; centre on the axis at the top edge; even-width bands. Built from es-ref-103m (navy silhouette), es-ref-103 (cyan), es-ref-103m2 to m4 (nested levels).",
+      "placement": "Top, x 0 to 100, y 0 to 51.",
+      "transform": "Radially symmetric half mandala cut by the collar."
+    },
+    {
+      "asset": "es-ref-103w",
+      "label": "White ladder frame",
+      "role": "frame",
+      "geometry": "A vertical bar about 2 units wide at x 15.4 to 17.4, and four rungs 4.1 units thick at slope 0.427, spaced 10.5 units, running from the side edge to the bar.",
+      "placement": "Left side, y 57 to 125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-103n",
+      "label": "Navy stripes under the ladder rungs",
+      "role": "line",
+      "geometry": "Thin stripes 1.8 units thick parallel to each rung.",
+      "placement": "Under each rung.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Deep blue base; 26 steel fade steps (z1 to z26); steel swirls (z40); cyan splashes (z41); navy halftone (z42); navy stripes (z43) and white ladders (z44); mandala navy silhouette (z50), cyan (z51) and nested levels (z52 to z54) on top.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Collar-crown ornament",
+      "description": "A large radial ornament is centred on the collar and cut by it, crowning the jersey and pushing its rays down the body."
+    },
+    {
+      "category": "patterns",
+      "name": "Coverage-graded halftone",
+      "description": "A halftone whose dots grow row by row adds weight at the hem and works as a gradient in its own right."
+    },
+    {
+      "category": "patterns",
+      "name": "Directional dry-brush splashes",
+      "description": "Tapered brush slivers follow one direction field so the raw texture still reads as motion away from the hero."
+    },
+    {
+      "category": "colors",
+      "name": "Hem-falling gradient fade",
+      "description": "The base shifts from deep to lighter steel down the body, so the top graphic sits on the darkest ground."
+    },
+    {
+      "category": "elements",
+      "name": "Ladder side frame",
+      "description": "A vertical bar with slanted rungs to the side edge gives a light, open frame that holds the sides without covering them."
+    },
+    {
+      "category": "combinations",
+      "name": "Three textures by zone",
+      "description": "A fine ornament on top, raw brush texture in the middle and a print halftone at the bottom stack three textures by zone, each in its own band."
+    }
+  ],
+  "principles": [
+    "Give each texture its own zone (ornament top, brush middle, halftone hem) so several textures can coexist without noise.",
+    "A radial hero cut by the collar implies a larger shape and pushes energy down the body.",
+    "Let the base value and the pattern density move in opposite directions (base lightens, dots grow) so the hem keeps weight.",
+    "Keep the lightest colour for one structural element so it reads as the frame."
+  ],
+  "distinctive": "The only design in this range where a decorative mandala, not a blade or panel, is the hero, combined with raw brush texture and a growing halftone.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Frames, halftone lattice, dot growth and the base fade are measured (white IoU 0.95; navy dots and stripes 0.86). The mandala is our own drawing on the reference's layout and radii, not traced (area match 0.78); its motifs differ in detail. Splashes and swirls are our own seeded strokes with the measured cover and direction."
+  },
+  "tags": [
+    "cyan",
+    "navy",
+    "steel",
+    "white",
+    "mandala",
+    "halftone",
+    "dry brush",
+    "ladder",
+    "ornament"
+  ]
+}

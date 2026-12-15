@@ -1,0 +1,184 @@
+{
+  "id": "R020",
+  "name": "White with red and blue halftone streaks",
+  "design": 20,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/016_1065382855652869458.jpg",
+    "comparison": "esport template/rebuilt/020-white-with-red-and-blue-halftone-streaks.png",
+    "design_file": "scripts/art/designs_020.py"
+  },
+  "style": {
+    "family": "halftone-pop",
+    "moods": [
+      "fast",
+      "bright",
+      "playful",
+      "clean"
+    ],
+    "summary": "A white shirt covered in slanted streaks made only of halftone dots, in red and deep blue, raining down from the upper right. Soft grey halftone streaks and a field of fine concentric grey rings sit behind them."
+  },
+  "composition": {
+    "layout": [
+      "diagonal-sash",
+      "collar-drop",
+      "allover-field"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The densest cluster of red and blue streaks in the upper right quarter (x 50-100, y 0-50).",
+    "hierarchy": [
+      "primary: red and blue halftone streaks",
+      "secondary: soft grey halftone streaks",
+      "tertiary: fine grey concentric rings"
+    ],
+    "balance": "Top-heavy and right-heavy. Colour streaks fill the top 70 % and thin out toward the lower left; the bottom 30 % is white with only grey streaks and rings.",
+    "flow": "Diagonal, along the streaks, which all lean the same way (about 30 deg from vertical, rising to the right). The eye falls from upper right to lower left.",
+    "negative_space": "The lower left and the hem are almost white, and there are white gaps between streaks everywhere; the mark box sits in a gap at the upper left.",
+    "zones": {
+      "collar": "Dense red and blue streaks right up to the top edge.",
+      "chest": "Streaks thinning toward the left; grey streaks between them.",
+      "sides": "Right side carries colour streaks down to about y 85; left side mostly grey.",
+      "hem": "Grey halftone streaks and the ring field only."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#fefefe",
+        "role": "base",
+        "share": 0.72
+      },
+      {
+        "hex": "#a93131",
+        "role": "accent",
+        "share": 0.08
+      },
+      {
+        "hex": "#140e7b",
+        "role": "secondary",
+        "share": 0.08
+      },
+      {
+        "hex": "#e5e5e5",
+        "role": "texture",
+        "share": 0.09
+      },
+      {
+        "hex": "#f0f0f0",
+        "role": "line",
+        "share": 0.03
+      }
+    ],
+    "scheme": "complementary",
+    "value_structure": "light-base",
+    "contrast": "Deep blue dots on white are the strongest; red dots slightly softer. Grey dots and rings are very low.",
+    "gradients": [
+      "Every streak fades at its ends by shrinking its dots (radii from the ink area per lattice site, smoothed over neighbours): a halftone fade, no blends.",
+      "Overall the colour streaks thin from the upper right to the lower left."
+    ],
+    "distribution": "White ground; red and blue streaks interleaved in the upper two thirds, weighted to the right; grey streaks across the lower half."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-020r",
+      "kind": "wave",
+      "placement": "Whole panel.",
+      "scale": "fine, rings 2.5 units apart around a centre at about (72, 33)",
+      "treatment": "Light grey #f0f0f0 hairlines 0.29 units on white.",
+      "purpose": "A faint radar-like ripple that adds a second, curved direction under the straight streaks."
+    },
+    {
+      "asset": "es-ref-020g",
+      "kind": "halftone",
+      "placement": "Soft streaks across the whole panel, mostly lower half.",
+      "scale": "bold, lattice scale 1.2-1.6",
+      "treatment": "Grey #e5e5e5 dots on a squashed hex lattice.",
+      "purpose": "Carries the streak motif into the lower half at low contrast."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-020",
+      "label": "Red halftone streaks",
+      "role": "hero",
+      "geometry": "Slanted parallelogram-like streaks made of dots on a 60-degree hex lattice (squashed 1.13 in x), dot size shrinking toward the streak ends.",
+      "placement": "Upper 70 %, weighted right.",
+      "transform": "None (asymmetric)."
+    },
+    {
+      "asset": "es-ref-020b",
+      "label": "Blue halftone streaks",
+      "role": "hero",
+      "geometry": "Same construction; some streaks on a finer lattice (scale 0.51).",
+      "placement": "Interleaved with the red, upper 70 %.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-020g",
+      "label": "Soft grey halftone streaks",
+      "role": "texture",
+      "geometry": "Wider grey dot streaks at the same slant.",
+      "placement": "Whole panel.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-020r",
+      "label": "Fine grey ring lines",
+      "role": "line",
+      "geometry": "48 concentric circles.",
+      "placement": "Whole panel.",
+      "transform": "None."
+    }
+  ],
+  "construction": "White base, grey rings, grey halftone streaks, blue halftone streaks, red halftone streaks on top.",
+  "techniques": [
+    {
+      "category": "styles",
+      "name": "Shapes made only of dots",
+      "description": "The hero shapes have no outline and no fill; they exist only as halftone dot clusters, which reads as print, pop and speed."
+    },
+    {
+      "category": "patterns",
+      "name": "Coverage-graded halftone",
+      "description": "Each streak fades by shrinking its dots toward the ends, a print-native fade with no blends."
+    },
+    {
+      "category": "composition",
+      "name": "Parallel slant rain",
+      "description": "Many streaks at one slant, varied in length and colour, fall across the panel like rain, giving motion without a single dominant shape."
+    },
+    {
+      "category": "colors",
+      "name": "Red, white and blue club palette",
+      "description": "Deep blue and brick red on white in equal small amounts, a national palette kept light."
+    },
+    {
+      "category": "patterns",
+      "name": "Curved field under straight marks",
+      "description": "A concentric ring field under straight diagonal streaks adds a second direction, so the background is not static."
+    }
+  ],
+  "principles": [
+    "A shape made only of dots is lighter than a filled shape of the same size; use it to add a lot of colour without weight.",
+    "Fade halftone shapes by dot size, not opacity, so the print stays crisp.",
+    "Keep every streak at one slant; variety should come from length, colour and spacing.",
+    "Concentrate colour toward one corner and let it thin out, so the panel has a direction and a calm end."
+  ],
+  "distinctive": "No solid shapes at all: the whole design is halftone dots in streaks, over a faint ring ripple. It looks printed and light rather than graphic and heavy.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Dots are snapped to the fitted lattice with radii from each site's ink area; rings fitted (residual under 0.2 px). Under the masked mark box, lattice rows are bridged by interpolated dots."
+  },
+  "tags": [
+    "white",
+    "red",
+    "blue",
+    "halftone",
+    "dots",
+    "streaks",
+    "rings",
+    "asymmetric",
+    "pop"
+  ]
+}

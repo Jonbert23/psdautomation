@@ -1,0 +1,76 @@
+{
+ "id": "O032",
+ "name": "Gunmetal Vent Vanguard",
+ "template": "es-gunmetal-vent-vanguard",
+ "created": "2026-12-15",
+ "brief": "A dark gunmetal armour kit: two big twill-textured steel hip plates rise from the hem to about y 0.43 at the sides under a hazard-yellow blade trim with vents and a yellow V hem plate, answered by steel shoulder plates on the mirrored slope with a yellow rim; yellow chest verticals and stepped side brackets run into the plates, yellow echo lines and a yellow halftone fade above them, steel chevron echoes fill the centre lane, scratches over the body, yellow diamonds as accents.",
+ "styles": [
+  "STY-003"
+ ],
+ "techniques": [
+  "COMP-013",
+  "COMP-001",
+  "PAT-007",
+  "PAT-008",
+  "COL-001",
+  "UNQ-003"
+ ],
+ "learned_from": [
+  "R127",
+  "R126",
+  "R029",
+  "R070"
+ ],
+ "assets": [
+  "es-up-e-mxoar4bq-iuokvx",
+  "es-up-b-mxob5erw-7b8q39",
+  "es-up-p-mxob4lpk-aee6lk",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "R127's twill covers its whole body; here it is confined to the steel plates (PAT-007), so the plates read as a different material from the scratched gunmetal body. R126's red hem blocks become full steel hip plates whose top edge copies the slope of an uploaded vent-blade trim (recoloured hazard yellow, stretched to 0.62 of the panel height so its blade sets the plate edge), and the same slope, mirrored, cuts the shoulder plates (COMP-013), so the body reads as one armour shell closing on the chest. R029's base-colour split hairlines run across both plates. R070's stepped rails become thin yellow brackets and chest verticals that end on the plates. The centre lane gets three steel chevron echoes of the trim's V (UNQ-003). Unlike O008 (light window in a charcoal shell with stepped collar and hem plates) the chest is dark and open, and the armour is diagonal plates at the shoulders and hips.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Fitting the hip plates to the uploaded trim's blade (same slope, a 0.018 gap) turns a line-art upload into the outline of flat armour plates.",
+   "One slope for hip and shoulder plates (about 40 degrees, mirrored) makes the shell read as one piece.",
+   "Solid colour steps (steel to near-base) for the chevron echoes join cleanly at the apex; a small diamond fills each apex notch."
+  ],
+  "did_not_work": [
+   "Steel echo lines above the plate edge vanished on gunmetal; redrawn as yellow speed lines fading upward between the side and the chest vertical.",
+   "A halftone box ending at y 0.70 left a hard horizontal edge in the centre lane; extended to the hem.",
+   "Semi-transparent chevron arms doubled their opacity where they overlapped at the apex; replaced by opaque graded colours.",
+   "Twill on the rotated hip-plate rect showed only in its upper part; put on an upright rect behind the trim instead, which covers the whole plate evenly."
+  ]
+ },
+ "learnings": [
+  "Line-art uploads (outline plus vents) work best as the trim of our own flat plates: build the plates from rotated rects whose edge follows the upload's line at a small gap.",
+  "A pattern in gunmetal ink on a gunmetal base is invisible, so a twill rect may overlap plain base around the plates; only the steel shows it.",
+  "Opaque colour steps, not opacity, for crossing or touching lines."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-013",
+   "text": "O032: hip plates and shoulder plates cut on one slope (mirrored, about 40 degrees) read as one armour shell; the brackets' diagonal step uses the same slope."
+  },
+  {
+   "id": "COMP-001",
+   "text": "O032: thin yellow chest verticals (x 0.27/0.73) from the shoulder rim and stepped side brackets (step in at the shared slope at y 0.34) end on the hip plates, tying yoke to hero."
+  },
+  {
+   "id": "PAT-007",
+   "text": "O032: the R127 twill (es-up-p-mxob4lpk-aee6lk, size 0.025, base-colour ink at 0.45) confined to the steel plates makes them read as a separate material from the scratched body."
+  },
+  {
+   "id": "PAT-008",
+   "text": "O032: a faint yellow halftone fading upward from the hem to y 0.42 plus four yellow speed lines parallel to the plate edge bridge the armour and the dark chest."
+  },
+  {
+   "id": "COL-001",
+   "text": "O032: gunmetal and steel with one hazard yellow; yellow only on trims, lines and small accents keeps a flat three-colour armour read."
+  },
+  {
+   "id": "UNQ-003",
+   "text": "O032: three chevron echoes of the hem V in solid steps from steel to near-base fill the centre lane below the back number without competing with it."
+  }
+ ]
+}

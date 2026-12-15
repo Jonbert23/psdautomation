@@ -1,0 +1,77 @@
+{
+ "id": "O025",
+ "name": "Navy Blade Redline",
+ "template": "es-navy-blade-redline",
+ "created": "2026-12-15",
+ "brief": "A light design where navy tribal blades rise up both sides on a thin red rim, answered by a thin red V under the collar, on a pale pine-arch texture.",
+ "styles": [
+  "STY-002"
+ ],
+ "techniques": [
+  "COMP-001",
+  "COMP-006",
+  "COL-021",
+  "PAT-001",
+  "UNQ-006",
+  "UNQ-003"
+ ],
+ "learned_from": [
+  "R068",
+  "R065",
+  "R057",
+  "R002"
+ ],
+ "assets": [
+  "es-ref-068",
+  "es-ref-065b",
+  "es-tx-d057-pines",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "R068's blue hem blades are recoloured navy, moved in to x 0.04 and backed by a red copy shifted up and inward so every blade gets a red leading edge; R068's grey shoulder blades are left out and replaced by R065's red chest V, shrunk into a thin collar chevron above the name; R057's pine arches are the texture. O002 used shoulder talons with a hem chevron stack and fans; O007 used flat teal side panels and a lane: neither has rimmed blades or a collar V.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "The red offset copy behind the navy blades gives the classic red-white-navy palette in one gesture, with red only on edges.",
+   "A thin V under the collar points at the name and fills the top without a yoke."
+  ],
+  "did_not_work": [
+   "Red needle lines (es-ref-002c) between the blades looked like stray scratches; removed.",
+   "Red crescent slashes at the shoulders sat mostly outside the garment cut (x < 0.14); replaced by the collar V."
+  ]
+ },
+ "learnings": [
+  "On a light base, a red rim behind a dark blade reads far better than separate red lines.",
+  "Shoulder pieces left of x 0.14 above the armhole mostly disappear on the garment; use the collar zone instead.",
+  "Hatch blocks clipped to a rect show hard box edges on a light base; use thin parallel lines instead.",
+  "A V yoke must meet above y 0.10, or it touches the back name (which starts at y 0.11)."
+ ],
+ "technique_notes": [
+  {
+   "id": "COL-021",
+   "text": "O025: navy for mass, red only as a 0.012-0.025 offset rim and one thin collar V, white field: reads heritage and sharp."
+  },
+  {
+   "id": "COMP-006",
+   "text": "O025: a single thin collar V (y 0.035-0.12) is enough to answer hem blades and stays above the name box."
+  },
+  {
+   "id": "UNQ-003",
+   "text": "O025: three small copies of the collar V stacked at the hem centre (y 0.72-0.88), alternating red and navy, echo the yoke and fill the lower body below the back number."
+  },
+  {
+   "id": "COL-021",
+   "text": "O025 style pass: red stays on edges and lines only (rims, piping, yoke, V echoes); navy carries every mass."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Blades made taller (from y 0.36) and moved out to x 0.02 so their tips clear the back number.",
+   "Chevron yoke: a navy line and a thinner red line from the shoulders meeting just under the collar (y 0.07/0.09), with three short navy speed lines at each shoulder.",
+   "Side-seam piping: a navy and a thin red vertical at x 0.155/0.172 from the armhole to the hem.",
+   "Three small hem V echoes (red, navy, red) of the collar V on the lower centre line (UNQ-003).",
+   "Navy halftone fades at the collar and at the hem; pine-arch texture raised to 0.045."
+  ]
+ }
+}

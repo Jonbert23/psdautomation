@@ -1,0 +1,152 @@
+{
+  "id": "R107",
+  "name": "Black with gold frame and chevron stack",
+  "design": 107,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/172_1063412531237997631.jpg",
+    "comparison": "esport template/rebuilt/107-black-with-gold-frame-and-chevron-stack.png",
+    "design_file": "scripts/art/designs_107.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": [
+      "aggressive",
+      "bold",
+      "dark",
+      "fast"
+    ],
+    "summary": "All straight-edged needle shapes on black: a gold frame of thin arms runs from the shoulders down both sides, red needle spikes run outside and inside it, and a stack of ten gold V needles fills the lower centre like a down-pointing arrow."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "stacked-bands",
+      "collar-drop"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The gold chevron stack in the lower centre, x 27 to 73 and y 59 to 118; ten repeated V shapes form the largest bright mass.",
+    "hierarchy": [
+      "primary: gold #f9b819 chevron stack",
+      "secondary: gold frame arms from the shoulders and the lower side blades",
+      "tertiary: red #ae1216 needle spikes beside and inside the frame"
+    ],
+    "balance": "Framed with a low centre of weight. The gold frame encloses an empty black upper chest; the chevron stack sits in the lower half.",
+    "flow": "The frame arms run from the shoulders inward and down; the red inner V needles at about y 50 point to the stack; the stacked V's all point down to the hem.",
+    "negative_space": "The black upper chest inside the gold frame, about x 20 to 80 and y 10 to 50, is fully open for a crest and number.",
+    "zones": {
+      "collar": "Gold frame arms start at the top edge on both shoulders, outer and inner arms joined.",
+      "chest": "Open black inside the frame; red inner V needles close it at about y 50.",
+      "sides": "Gold arms run down to needle tips; red side spikes with an elbow; lower gold side blade with a claw notch.",
+      "hem": "The chevron stack ends at about y 118; a red hem spike rises at each side."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#000000",
+        "role": "base",
+        "share": 0.7
+      },
+      {
+        "hex": "#f9b819",
+        "role": "accent",
+        "share": 0.2
+      },
+      {
+        "hex": "#ae1216",
+        "role": "secondary",
+        "share": 0.1
+      }
+    ],
+    "scheme": "analogous",
+    "value_structure": "dark-base",
+    "contrast": "Gold on black is the strongest contrast and marks every hero shape. The dark red on black is much weaker, so the red needles sit behind the gold.",
+    "gradients": [
+      "None. All flat fills."
+    ],
+    "distribution": "Gold forms the frame and the chevron stack; red sits as thin needles beside the gold; black is the large open ground."
+  },
+  "patterns": [],
+  "elements": [
+    {
+      "asset": "es-ref-107b",
+      "label": "Gold chevron stack",
+      "role": "hero",
+      "geometry": "Ten full-width V needles with tapered ends; thickness grows from 2.45 to 2.94 units down the stack and the slopes steepen; centres step 4.7 units.",
+      "placement": "Lower centre, x 27 to 73, y 59 to 118.",
+      "transform": "Drawn whole, symmetric."
+    },
+    {
+      "asset": "es-ref-107",
+      "label": "Gold frame arms and lower side blade",
+      "role": "frame",
+      "geometry": "Thin straight arms from the shoulder down to needle tips (an outer and an inner arm joined at the shoulder), and a lower side blade with a claw notch. Straight lines only.",
+      "placement": "x 0 to 45 per side, the full height.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-107c",
+      "label": "Red needle spikes",
+      "role": "support",
+      "geometry": "A side spike with an elbow, an inner V needle and a hem spike; all straight-sided with sharp tips.",
+      "placement": "x 0 to 43, y 14 to 125, mostly outside or under the gold.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Black base. Red needles first (z0), gold frame (z1) over them, the gold chevron stack (z2) on top. Every edge is straight; tips are where two sides meet.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Stacked chevron spine",
+      "description": "Many identical V shapes stacked closely form one large arrow made of lines, pointing down the body."
+    },
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "Thin frame arms enclose an empty upper chest for a crest and number."
+    },
+    {
+      "category": "elements",
+      "name": "Needle-tip blades",
+      "description": "Long thin straight-sided blades that taper to sharp tips, used as frame arms and spikes."
+    },
+    {
+      "category": "colors",
+      "name": "Bright lead, dark second accent",
+      "description": "A bright accent carries the heroes and a darker second accent sits beside it, adding depth without competing."
+    },
+    {
+      "category": "combinations",
+      "name": "Gold frame with red echo needles",
+      "description": "Dark red needles run parallel to and just outside the gold frame arms, like an offset echo, so the frame looks layered and deeper."
+    },
+    {
+      "category": "unique",
+      "name": "Line-only design",
+      "description": "The whole design is built from thin straight needles with no filled panels or texture, so it reads light and fast on a dark base."
+    }
+  ],
+  "principles": [
+    "A stack of identical thin shapes reads as one bold shape while staying light and fast.",
+    "A second accent darker than the first sits behind it and adds layering instead of competition.",
+    "Thin frame lines can enclose a calm chest as clearly as solid panels, with far less weight.",
+    "Gradually thickening repeats down a stack give it weight at the bottom and a sense of perspective."
+  ],
+  "distinctive": "Only straight needles: no fills, no texture, no curves. The chevron stack is an arrow made of ten separate lines.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Every region is fitted with straight lines (max error 0.6 px); corners flattened in the reference were closed to sharp tips. The grey mock-up hem bar is not drawn. No texture in the reference."
+  },
+  "tags": [
+    "black",
+    "gold",
+    "yellow",
+    "red",
+    "chevron",
+    "needles",
+    "frame",
+    "arrow"
+  ]
+}

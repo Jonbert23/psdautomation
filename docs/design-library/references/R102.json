@@ -1,0 +1,145 @@
+{
+  "id": "R102",
+  "name": "Royal blue marble with white blades",
+  "design": 102,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/166_820499625908940462.jpg",
+    "comparison": "esport template/rebuilt/102-royal-blue-marble-with-white-blades.png",
+    "design_file": "scripts/art/designs_102.py"
+  },
+  "style": {
+    "family": "camo-organic",
+    "moods": [
+      "organic",
+      "clean",
+      "bright",
+      "fast"
+    ],
+    "summary": "A royal blue body covered edge to edge by a light-blue liquid marble, with two narrow white blades cutting in from each side at mid-height and a slim light-blue spike rising from the hem on each side."
+  },
+  "composition": {
+    "layout": [
+      "allover-field",
+      "side-frames"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The white blades on both sides at y 23 to 92; they are the only white and the only hard-edged shapes.",
+    "hierarchy": [
+      "primary: white #fdfefd side blades, two per side",
+      "secondary: light-blue #43afe1 marble over the whole body",
+      "tertiary: light-blue hem spikes"
+    ],
+    "balance": "Even field with light framing. The marble spreads weight evenly; the small blades sit on the side edges and do not cross into the centre.",
+    "flow": "The blades lean inward and down from the side edge, pointing toward the lower centre; the hem spikes point up. The marble veins wander without a set direction.",
+    "negative_space": "None is plain: the marble covers everything at low density (about 15 to 18 % light), so the whole centre reads as a quiet textured ground for a number.",
+    "zones": {
+      "collar": "Marble only.",
+      "chest": "Marble only; calm enough for a crest.",
+      "sides": "Upper blade from (0, 23) to a tip at (16, 75); lower blade from (0, 48) to (9, 92).",
+      "hem": "Light-blue spikes rising from the hem at about x 10 to 21 to a tip near y 98."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#0e64af",
+        "role": "base",
+        "share": 0.76
+      },
+      {
+        "hex": "#43afe1",
+        "role": "texture",
+        "share": 0.18
+      },
+      {
+        "hex": "#fdfefd",
+        "role": "accent",
+        "share": 0.06
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "mid-base",
+    "contrast": "White blades on royal blue are the strongest contrast. The light-blue marble is a soft mid contrast spread everywhere.",
+    "gradients": [
+      "None. The marble is flat two-tone."
+    ],
+    "distribution": "Light blue is spread thinly and evenly over the body; white is concentrated in four narrow blades on the edges."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-102c",
+      "kind": "marble",
+      "placement": "Whole panel, under the blades and spikes.",
+      "scale": "fine to medium; lines 0.2 to 0.5 units wide, light share 0.06 to 0.27 per area",
+      "treatment": "Light blue marks on the base, with the gaps es-ref-102d drawn back in the base colour and small islands es-ref-102e inside the gaps; flat, no opacity.",
+      "purpose": "Gives a liquid, natural surface to the whole body and keeps a mid-blue jersey from looking flat."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-102",
+      "label": "White side blades",
+      "role": "hero",
+      "geometry": "Two straight-sided quads per side closed by the panel edge. Upper: (0, 23.4) (16.1, 75.4) (10.1, 70.2) (0, 37.4). Lower: (0, 48.2) (9.1, 77.6) (9.1, 91.6) (0, 62.3).",
+      "placement": "Left edge, y 23 to 92.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-102b",
+      "label": "Light-blue hem spikes",
+      "role": "accent",
+      "geometry": "A thin spike: straight outer side, a cubic inner side that is vertical at the tip and flares at the hem; tip at about (14.9, 97.6).",
+      "placement": "Hem, x 10 to 21.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Royal blue base. Marble marks (z1), gaps in base colour over them (z2), islands in the gaps (z3). Hem spikes (z9) and white blades (z10) on top, mirrored about x 50.",
+  "techniques": [
+    {
+      "category": "patterns",
+      "name": "Liquid marble body field",
+      "description": "A two-tone marble covers the whole body at low light share, giving an organic surface without any focal graphic."
+    },
+    {
+      "category": "elements",
+      "name": "Edge-anchored blade pair",
+      "description": "Two narrow blades grow from the side edge and lean inward, so the sides gain accent while the centre stays open."
+    },
+    {
+      "category": "colors",
+      "name": "Single-hue value ladder",
+      "description": "Royal blue and light blue form one hue family; white is the only extra value and marks the hero."
+    },
+    {
+      "category": "composition",
+      "name": "Hem-rising spike",
+      "description": "A slim spike rises from the hem toward the blades, answering their downward lean and closing the side frame."
+    },
+    {
+      "category": "combinations",
+      "name": "Hard geometry versus organic texture",
+      "description": "Hard straight-edged blades over a soft irregular field make both read more clearly by contrast of form."
+    }
+  ],
+  "principles": [
+    "An organic field reads calm when its light share stays low and its marks stay thin; keep the hero in a different value.",
+    "Hard straight shapes sit best on an organic field when they are few and confined to the edges.",
+    "Opposing directions (blades leaning down, spikes rising) close a side frame without drawing a full border."
+  ],
+  "distinctive": "Almost no structure: a full-body marble with four small white blades on the edges. It is one of the quietest designs in the set.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Blades and spikes are fitted lines and match. The marble is our own seeded field: the reference's marble is denser and more watery, with broad streaky veins (light share 17.9 %); ours reads more as a cracked cell network at 14.5 % light share, kept lower to limit file size."
+  },
+  "tags": [
+    "royal blue",
+    "light blue",
+    "white",
+    "marble",
+    "liquid",
+    "blades",
+    "organic"
+  ]
+}

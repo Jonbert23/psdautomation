@@ -1,0 +1,135 @@
+{
+  "id": "R088",
+  "name": "Teal HUD columns with green stepped yoke",
+  "design": 88,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/136_687713805646755531.jpg",
+    "comparison": "esport template/rebuilt/088-teal-hud-columns-with-green-stepped-yoke.png",
+    "design_file": "scripts/art/designs_088.py"
+  },
+  "style": {
+    "family": "tech-hud",
+    "moods": ["technical", "futuristic", "clean", "calm"],
+    "summary": "A dark teal shirt with a white geometric top (fine grid, concentric squares, diamonds and chevrons) cut by a stepped yoke edge with a thin green line. Narrow green and white HUD columns of bars, chevrons, triangles and hatching run down both sides over a field of small plus marks."
+  },
+  "composition": {
+    "layout": ["split-field", "side-frames", "v-yoke"],
+    "symmetry": "mirror",
+    "focal_point": "The green stepped yoke line, the brightest colour, which crosses the full width at about y 35 to 43 and dips to a V notch at the centre.",
+    "hierarchy": [
+      "primary: green stepped yoke line with a V notch and needle ends",
+      "secondary: green and white HUD columns down both sides",
+      "tertiary: white geometric top pattern; plus-mark grid on the teal body"
+    ],
+    "balance": "Split and framed. A light top third (white pattern down to about y 34 at the sides, y 35 at the notch) sits over a dark body two thirds; thin HUD columns at the outer 10 % of each side frame the dark field.",
+    "flow": "Across the stepped yoke edge, into its centre notch, then down the HUD columns, whose chevrons and triangles point downward.",
+    "negative_space": "The teal body between the HUD columns, x 12 to 88 from y 44 to the hem, is a large calm field for logo, name and number. Only small low-contrast plus marks cover it.",
+    "zones": {
+      "collar": "White top with a fine grid and a grey pattern of concentric squares, diamonds and chevrons.",
+      "chest": "Teal with plus marks; the green yoke line above it, notched at the centre.",
+      "sides": "HUD columns: 4 green and 5 white bars, down-chevrons, alternating triangles, up-chevrons, white hatching and green teeth, each with a near-black outline.",
+      "hem": "Teal with plus marks; the columns end in needles near the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#1b3638", "role": "base", "share": 0.58 },
+      { "hex": "#fafafa", "role": "secondary", "share": 0.22 },
+      { "hex": "#c8c8c8", "role": "texture", "share": 0.07 },
+      { "hex": "#74ee7b", "role": "accent", "share": 0.04 },
+      { "hex": "#325255", "role": "texture", "share": 0.04 },
+      { "hex": "#03110a", "role": "line", "share": 0.02 },
+      { "hex": "#f1f1f1", "role": "texture", "share": 0.03 }
+    ],
+    "scheme": "analogous",
+    "value_structure": "split-value",
+    "contrast": "Strongest where the green line and white HUD bars sit on teal. The grey top pattern on white and the plus marks on teal are both low contrast.",
+    "gradients": [
+      "No gradients. The top's diamonds and chevrons have soft edges in the reference, drawn as a 4.6 px core over a 7.6 px band at 0.5 opacity."
+    ],
+    "distribution": "White and grey in the top third; teal in the body; green only in thin lines and small HUD marks, always outlined in near-black."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d088-plus",
+      "kind": "grid",
+      "placement": "The whole teal body.",
+      "scale": "fine, plus marks with 2.3-unit arms every 4.0 units across and 3.3 down",
+      "treatment": "Teal #325255 on teal #1b3638, a seamless tile with one mark on the axis.",
+      "purpose": "Reads as a screen or targeting grid and keeps the large dark field from being flat."
+    },
+    {
+      "asset": "es-ref-088f",
+      "kind": "ornament",
+      "placement": "The white top only (soft edges es-ref-088e).",
+      "scale": "bold, cell 30 x 21 units",
+      "treatment": "Grey #c8c8c8 concentric squares, diamonds each ringed by four chevrons; diamonds and chevrons soft-edged.",
+      "purpose": "A geometric, textile-like pattern that marks the top as a separate zone."
+    },
+    {
+      "asset": "es-ref-088d",
+      "kind": "grid",
+      "placement": "The white top, under the ornament.",
+      "scale": "fine, lines every 2.0 units",
+      "treatment": "Very light grey #f1f1f1 lines on white.",
+      "purpose": "Graph-paper grain that links the top to the HUD theme."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-088",
+      "label": "Green yoke line and HUD columns",
+      "role": "hero",
+      "geometry": "Stepped horizontal line with a V notch to the centre and needle ends; vertical columns of bars, chevrons, triangles and teeth.",
+      "placement": "Yoke line at y 35 to 43; columns at the outer 10 % of each side from y 44 to near the hem.",
+      "transform": "Left half, mirrored."
+    },
+    {
+      "asset": "es-ref-088c",
+      "label": "White top with stepped yoke edge",
+      "role": "field",
+      "geometry": "Field with a stepped lower edge and a V notch at the centre.",
+      "placement": "Top 34 % of the panel.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-088h",
+      "label": "White HUD bars, chevrons and hatching",
+      "role": "support",
+      "geometry": "Bars, chevrons and nine slanted hatch bars at a 7.9 px pitch.",
+      "placement": "In the side columns, y 55 to 115.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-088g",
+      "label": "Black outlines of the yoke line and HUD bars (with es-ref-088b, es-ref-088i)",
+      "role": "line",
+      "geometry": "0.8 px near-black outward offsets, a 1.2 px hairline under the white top and gaps round the hatching.",
+      "placement": "Under every bar and mark.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Bottom to top: teal base with the plus tile; black hairline; white top; fine grid; soft and crisp grey ornament; black outlines; green yoke line and HUD columns; black gaps; white HUD bars and hatching on top. The yoke and columns are mirrored; the top patterns are drawn once.",
+  "techniques": [
+    { "category": "composition", "name": "Framed calm chest", "description": "HUD columns at the outer tenth of each side and a yoke above leave a large plain teal field for the number." },
+    { "category": "elements", "name": "HUD instrument columns", "description": "Narrow vertical stacks of bars, chevrons, triangles and teeth read as interface gauges and frame the body like a screen." },
+    { "category": "elements", "name": "Dark outline under every mark", "description": "Each bright mark sits on a thin near-black offset, which keeps it crisp on a mid-dark base." },
+    { "category": "patterns", "name": "Plus-mark grid field", "description": "Small plus marks on a regular lattice in a tint of the base read as a screen grid at low contrast." },
+    { "category": "patterns", "name": "Textile geometric top", "description": "A light top zone carries a grey geometric repeat (squares, diamonds, chevrons) over a fine grid, distinct from the dark body." },
+    { "category": "colors", "name": "Neon accent on a deep tint", "description": "A bright green is used only as thin lines on a deep teal of a neighbouring hue, so it glows without taking area." }
+  ],
+  "principles": [
+    "Keep HUD detail in narrow columns at the edges; the fine marks read as precision only if the centre is left empty.",
+    "Outline small bright marks with a thin dark offset when the base is mid-dark, so they keep a clean edge.",
+    "Use a neon accent only as lines; its glow comes from contrast, not from area.",
+    "Give a light top zone its own pattern so the yoke split reads as two materials."
+  ],
+  "distinctive": "A calm, mostly empty teal body with all the interest packed into a stepped neon yoke line and two thin HUD columns. The textile-like geometric top is unusual next to the screen-like body.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Near-identical. Sides are least-squares line fits (rms up to 0.23 px); repeated marks are one averaged cell on the measured pitch. The plus grid is our own seamless tile, and the soft diamonds and chevrons are approximated with a core over a half-opacity band."
+  },
+  "tags": ["teal", "green", "neon", "white", "HUD", "grid", "yoke", "plus marks", "geometric"]
+}

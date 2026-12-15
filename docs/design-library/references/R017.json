@@ -1,0 +1,171 @@
+{
+  "id": "R017",
+  "name": "Teal honeycomb fade with black blades",
+  "design": 17,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/010_4593249510843788864.jpg",
+    "comparison": "esport template/rebuilt/017-teal-honeycomb-fade-with-black-blades.png",
+    "design_file": "scripts/art/designs_017.py"
+  },
+  "style": {
+    "family": "tech-hud",
+    "moods": ["technical", "futuristic", "fast", "raw"],
+    "summary": "A teal top that fades to grey and white toward the hem, with a white polygon line network at the collar, a honeycomb band across the mid body, and a machine-like lower half: teal side panels with black wedges, dashes and hatching, black blades, teal fan lines rising in, and a teal arrow with a black bar on the centre line. Grey grunge splinters dirty the white hem."
+  },
+  "composition": {
+    "layout": ["hem-rise", "center-spine", "v-yoke", "chest-band"],
+    "symmetry": "near-mirror",
+    "focal_point": "The teal centre arrow and black bar at y 88-125, where the fan lines and the black blades converge; it reads like the nose of a machine.",
+    "hierarchy": [
+      "primary: black blades and the teal centre arrow forming a V into the lower centre",
+      "secondary: teal side panels with black stroke, needle, dashes and hatching; teal fan lines",
+      "tertiary: the white collar line network, the honeycomb band and the grunge"
+    ],
+    "balance": "Top colour, bottom detail. The top 40 % is calm solid teal (with only the thin network at the collar); the lower 60 % carries almost all the shapes, so detail sits low and colour sits high.",
+    "flow": "Down from the collar network through the solid teal and the honeycomb band, then along the side panels and blades inward to the centre arrow at the hem.",
+    "negative_space": "Solid teal from about y 22 to y 45 between the collar network and the honeycomb; the chest marks sit there.",
+    "zones": {
+      "collar": "White polygon line network (81 straight edges between 70 vertices), full white at the top, fading out by y 22.",
+      "chest": "Plain teal, then the honeycomb band at full strength around y 49-58, fading out above and below.",
+      "sides": "Teal side panels starting at y 46 with a 46-deg top edge, a black wedge and tapering stroke, a black needle, white and black dash columns and dark hatching; the panel fades out below y 65.",
+      "hem": "Ground faded to white with grey grunge splinters; teal fan lines and a teal arrow with a white panel, a hooked white line and a black bar on the axis."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#10a0a7", "role": "base", "share": 0.42 },
+      { "hex": "#fdfefe", "role": "secondary", "share": 0.28 },
+      { "hex": "#969699", "role": "shadow", "share": 0.08 },
+      { "hex": "#348088", "role": "texture", "share": 0.05 },
+      { "hex": "#050607", "role": "accent", "share": 0.07 },
+      { "hex": "#bebebe", "role": "texture", "share": 0.08 },
+      { "hex": "#1a2a33", "role": "line", "share": 0.02 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "mid-base",
+    "contrast": "Black blades and bars against pale teal and white are the strongest. White network on teal is strong at the collar. The honeycomb and grunge are mid to low.",
+    "gradients": [
+      "Ground: solid teal to y 36, then teal over a neutral grey over white, both alphas falling down the panel (33 teal and grey opacity bands), white at the hem.",
+      "Collar network: white at 0.95 to y 8, fading to 0 at y 22 (19 steps).",
+      "Honeycomb lines: opacity rising from 0.05 at y 32 to full at y 49-58, falling to 0.05 at y 74 (10 steps).",
+      "Side panel teal fades out below y 65; fan lines fade in along a diagonal; the centre panel shades from white to grey-teal left to right."
+    ],
+    "distribution": "Teal from the collar to mid body, a band of mesh, white and grey at the bottom; black confined to blades, needles, dashes and the centre bar."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-017h09",
+      "kind": "hex",
+      "placement": "A horizontal band across the full width, y 36-80 (opacity steps es-ref-017h00 to h09).",
+      "scale": "medium, columns 3.5 units apart, rows 2.6 units",
+      "treatment": "Dark teal #348088 lines, opacity peaking at the band centre and fading above and below; columns are not centred on the axis.",
+      "purpose": "A tech mesh band that marks the transition from the solid teal top to the detailed lower half."
+    },
+    {
+      "asset": "es-tx-d017-grunge",
+      "kind": "grunge",
+      "placement": "Lower third, fading in from about y 77.",
+      "scale": "medium splinters",
+      "treatment": "Grey #bebebe splinters covering about a third of the area; an original procedural tile.",
+      "purpose": "Roughens the white hem so the fade does not look empty or clean-cut."
+    },
+    {
+      "asset": "es-ref-017n00",
+      "kind": "other",
+      "placement": "Collar, y 0-22 (network steps es-ref-017n00 to n18).",
+      "scale": "bold, polygon cells 5-15 units",
+      "treatment": "White 0.4-unit straight lines meeting at vertices, fading out downward.",
+      "purpose": "A low-poly wire network that reads as digital structure at the collar."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-017x",
+      "label": "Black blades",
+      "role": "hero",
+      "geometry": "Straight-sided black triangles pointing down and in.",
+      "placement": "x 21-39, y 65-98.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-017c",
+      "label": "Teal centre arrow",
+      "role": "hero",
+      "geometry": "A roof-shaped teal arrow with a stem, edges at slopes about 0.5.",
+      "placement": "On the axis, y 84-125.",
+      "transform": "Mirrored halves."
+    },
+    {
+      "asset": "es-ref-017p",
+      "label": "Centre panel with shading, hooked line and bar (es-ref-017p, q00-q20, r00-r18, es-ref-017y, es-ref-017z)",
+      "role": "support",
+      "geometry": "A white panel under the arrow roof shading to grey-teal, a 0.5-unit white line with a tapered hook, and a black bar 1-2.4 units wide.",
+      "placement": "Axis, y 88-120.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-017s00",
+      "label": "Teal side panels (fade steps es-ref-017s00 to s28)",
+      "role": "frame",
+      "geometry": "A panel with a straight top edge at about 46 deg from the side, fading out downward.",
+      "placement": "x 0-20, y 46-104.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-017e",
+      "label": "Black stroke, wedge and needle on the side panel (es-ref-017e, es-ref-017f)",
+      "role": "support",
+      "geometry": "A black wedge between two near-parallel lines, a slightly bowed tapering stroke, and a long needle with a cut foot.",
+      "placement": "Side panel, y 53-108.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-017w",
+      "label": "White and black dash columns (es-ref-017w, es-ref-017d)",
+      "role": "accent",
+      "geometry": "25 white bars and 21 black bars, each about 1.6 x 0.6 units, spaced 1.7 units down slightly slanted columns.",
+      "placement": "Side panel, y 67-108.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-017k",
+      "label": "Dark hatching on the side panel",
+      "role": "texture",
+      "geometry": "Diagonal lines 0.5 units apart in a parallelogram.",
+      "placement": "Top of the side panel, y 51-73.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-017l19",
+      "label": "Teal fan lines (fade steps es-ref-017l00 to l19)",
+      "role": "line",
+      "geometry": "11 teal lines 0.6 units wide that run diagonally and then turn vertical.",
+      "placement": "x 17-45, y 70-125.",
+      "transform": "Mirrored; fading in along a diagonal."
+    }
+  ],
+  "construction": "White ground with grey and teal fade bands and the grunge; honeycomb steps; collar network steps; teal fan lines; teal side panel steps; hatching, dashes, stroke, wedge and needle; the white centre panel and its shading; the teal arrow, hooked line, black blades and the black centre bar on top.",
+  "techniques": [
+    { "category": "colors", "name": "Top-down colour to white fade", "description": "The base colour is solid at the top and fades through a neutral grey to white at the hem, so colour sits high and the lower detail reads on a light ground." },
+    { "category": "patterns", "name": "Mesh transition band", "description": "A honeycomb appears only in a horizontal band, fading in and out, marking the change from calm top to busy bottom." },
+    { "category": "composition", "name": "Detail sinks to the hem", "description": "Nearly all shapes sit in the lower half; the top is colour only. The eye gets calm at the chest and complexity below." },
+    { "category": "elements", "name": "HUD dash columns", "description": "Columns of small evenly spaced bars read as gauges or ticks, an interface language." },
+    { "category": "elements", "name": "Converging fan lines", "description": "Parallel thin lines bend from diagonal to vertical, leading the eye into a central element like a funnel." },
+    { "category": "patterns", "name": "Low-poly line network", "description": "Straight white lines between irregular vertices form a wire mesh, fading out from the collar." },
+    { "category": "unique", "name": "Grunge on the faded hem", "description": "A grey splinter texture is added only where the colour has faded to white, so the light area stays alive." }
+  ],
+  "principles": [
+    "Put colour high and detail low, or the reverse; doing both in one zone overloads it.",
+    "A texture band can mark a transition between two zones better than a hard edge.",
+    "When a fade ends in white, add a faint texture there so the end of the fade does not look unfinished.",
+    "Lines that bend from diagonal to vertical lead the eye into whatever sits at their end."
+  ],
+  "distinctive": "A machine-like lower half (arrow, dashes, hatching, fan lines) under a calm teal top with a low-poly collar network, and three different fades in one design.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Shapes, network and honeycomb are measured. The grunge is an original procedural tile: its splinters are larger and sparser than the reference's fine scratches. Mock-up frame not drawn."
+  },
+  "tags": ["teal", "white", "black", "grey", "honeycomb", "line network", "low poly", "grunge", "hud", "arrow", "fade"]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "R006",
+  "name": "Cream knit with green fair-isle band",
+  "design": 6,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": null,
+    "comparison": "esport template/rebuilt/06-cream-knit-green-fair-isle.png",
+    "design_file": "scripts/art/designs_006.py"
+  },
+  "style": {
+    "family": "ornamental",
+    "moods": ["heritage", "calm", "retro", "clean"],
+    "summary": "A cream body made to look like a knitted sweater: a dark green fair-isle stitch band runs down the centre, broken behind the sponsor, over a faint tan stitch background of snowflake rows, borders and dotted diamonds."
+  },
+  "composition": {
+    "layout": ["center-spine", "allover-field"],
+    "symmetry": "mirror",
+    "focal_point": "The dark green band on the centre line, the only high-contrast area; it frames the sponsor where it breaks.",
+    "hierarchy": [
+      "primary: the fair-isle band down the centre (x 40-60)",
+      "secondary: the faded, inverted band behind the sponsor",
+      "tertiary: the tan stitch background of borders, snowflake rows and diamonds"
+    ],
+    "balance": "All weight on the axis. The sides are nearly blank cream, so the band reads as a scarf or placket down the middle.",
+    "flow": "Vertical, straight down the band; the background rows add a slow horizontal rhythm.",
+    "negative_space": "Two wide cream side fields (x 0-38 and 62-100), holding only faint tan stitches; the crest and club mark sit on them. Behind the sponsor (y 48-68) the band fades to near cream.",
+    "zones": {
+      "collar": "Band starts at the collar; a strip of tan double borders and snowflake rows across the top 33 units.",
+      "chest": "Band breaks at y 48-68 into a faded inverted copy behind the sponsor; large dotted diamonds sit on the sides.",
+      "sides": "Eight large dotted tan diamonds (two rows of four across the panel) between the strips.",
+      "hem": "The border-and-snowflake strip repeats lower down, its snowflake rows shifted half a repeat."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#fef9ec", "role": "base", "share": 0.7 },
+      { "hex": "#e8e2cf", "role": "texture", "share": 0.08 },
+      { "hex": "#0c1908", "role": "accent", "share": 0.08 },
+      { "hex": "#818974", "role": "secondary", "share": 0.04 },
+      { "hex": "#abb29e", "role": "secondary", "share": 0.04 },
+      { "hex": "#d8dec8", "role": "highlight", "share": 0.04 },
+      { "hex": "#efe9d5", "role": "texture", "share": 0.02 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "light-base",
+    "contrast": "Very dark green on pale cream in the band only; the background stitches are barely visible.",
+    "gradients": ["The band behind the sponsor is the same motif at the same phase, inverted and faded to cream tones: a stepped fade done by swapping stitch colours, not by opacity."],
+    "distribution": "Cream fills the panel; the four green tones are confined to a strip one fifth of the width."
+  },
+  "patterns": [
+    {
+      "asset": null,
+      "label": "Knit stitch background (part of es-ref-006)",
+      "kind": "ornament",
+      "placement": "Whole background: a strip of double borders, two snowflake rows and a dotted diamond row at the top and again lower down, eight large dotted diamonds between.",
+      "scale": "fine stitches; snowflake repeat 12.2 units, diamond row repeat 7.9 units",
+      "treatment": "Tan #e8e2cf dots on cream #fef9ec, very low contrast; drawn as shape geometry inside es-ref-006 rather than as a pattern tile.",
+      "purpose": "Makes the cream read as knitted fabric while staying out of the way of lettering."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-006",
+      "label": "Cream knit background stitches",
+      "role": "texture",
+      "geometry": "Dot stitches arranged in border lines, snowflakes and diamonds.",
+      "placement": "Whole panel.",
+      "transform": "Mirror-symmetric about the axis."
+    },
+    {
+      "asset": "es-ref-006l",
+      "label": "Fair-isle band light ground",
+      "role": "field",
+      "geometry": "A straight vertical strip, plus two thin side columns.",
+      "placement": "x 40-60, full height.",
+      "transform": "None (centred)."
+    },
+    {
+      "asset": "es-ref-006da",
+      "label": "Fair-isle dark stitches (upper es-ref-006da and lower es-ref-006db)",
+      "role": "hero",
+      "geometry": "Square pixel stitches forming diamonds, crosses and zigzag rows; the motif repeats every 177 rows (35 units).",
+      "placement": "In the band above and below the sponsor gap.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-006sa",
+      "label": "Sage and olive stitches (es-ref-006sa, es-ref-006sb, es-ref-006oa, es-ref-006ob)",
+      "role": "support",
+      "geometry": "Stitches of the same grid in two mid greens.",
+      "placement": "In the band, between the dark stitches.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-006g",
+      "label": "Faded band behind the sponsor",
+      "role": "support",
+      "geometry": "The band motif inverted, in near-cream tones.",
+      "placement": "y 48-68 on the band.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Cream base with the tan background stitches. The faded inverted band behind the sponsor, the light band ground, then olive and sage stitches, then the dark green stitches on top.",
+  "techniques": [
+    { "category": "styles", "name": "Knit stitch simulation", "description": "Every motif is built from square stitch cells on a strict grid, so the print reads as a knitted sweater." },
+    { "category": "composition", "name": "Centre band with sponsor break", "description": "A strong vertical band down the axis stops where the sponsor goes and picks up again below, framing the sponsor instead of fighting it." },
+    { "category": "colors", "name": "Inverted ghost of the motif", "description": "In the break the same motif continues in faded, inverted tones, so the band stays continuous in rhythm while the area goes calm." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "The background stitches sit only a few levels darker than the cream, adding fabric texture without competing with the band." },
+    { "category": "elements", "name": "Four-tone stitch palette", "description": "The band uses dark, olive, sage and light green stitches; four close values give a rich woven look from one hue." }
+  ],
+  "principles": [
+    "Break a strong centre band where the sponsor sits, and keep its rhythm going faintly in the gap.",
+    "A strict stitch grid and stepped tones signal knitwear more strongly than any single motif.",
+    "Put all the contrast in one narrow strip and the rest of the panel can stay almost blank.",
+    "Four close tones of one hue read as woven depth, not as four colours."
+  ],
+  "distinctive": "A winter-knit fair-isle sweater look printed on a jersey; the only design in the range built from pixel stitches.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "The band repeat was stacked from three copies and folded; folded stitches agree with the reference 85 % (dark stitches IoU 0.88). Lettering and crest are not drawn."
+  },
+  "tags": ["cream", "dark green", "knit", "fair isle", "sweater", "stitch", "centre band", "snowflake", "heritage"]
+}

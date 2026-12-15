@@ -1,0 +1,144 @@
+{
+  "id": "R076",
+  "name": "Royal blue pinstripe body with white chevron on honeycomb",
+  "design": 76,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/115_849984129707972918.jpg",
+    "comparison": "esport template/rebuilt/076-royal-blue-pinstripe-body-with-white-chevron-on-honeycomb.png",
+    "design_file": "scripts/art/designs_076.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": ["fast", "bold", "clean", "technical"],
+    "summary": "An asymmetric split between a white honeycomb top and a royal blue lower body with slanted navy pinstripes that deepens to navy at the hem. A white chevron blade rides the boundary, a blue '>' blade points in at the top right, and light grey blades sit on the honeycomb."
+  },
+  "composition": {
+    "layout": ["split-field", "diagonal-sash", "hem-rise"],
+    "symmetry": "asymmetric",
+    "focal_point": "The white chevron blade on the blue body at mid-height. It is the brightest shape on the darkest field, and its sharp V and long needle tip point up and to the right.",
+    "hierarchy": [
+      "primary: white chevron blade crossing the blue body, y 59 to 91",
+      "secondary: blue body with slanted navy pinstripes fading to navy; blue '>' blade at the top right",
+      "tertiary: light grey blades on the white honeycomb, light blue corner band at the bottom left, two soft dark swooshes"
+    ],
+    "balance": "Bottom-heavy. The white top half is light and open; the blue body rises from the hem to a stepped top edge at about y 52 to 66, sloping down from left to right, so the dark mass sits low and the light top stays airy.",
+    "flow": "Left to right and upward. The '>' blade at the top points left into the panel, the chevron blade and the grey blades both point to the upper right, and the slanted pinstripes lean the same way, so the eye moves in a zigzag from the top right down to the chevron and back up.",
+    "negative_space": "The white honeycomb area in the upper middle, between the '>' blade and the grey blades, is the calm zone for the logo. The lower hem is calm in a dark way: the pinstripes disappear into solid navy.",
+    "zones": {
+      "collar": "White honeycomb; the blue '>' blade starts at the top edge on the right and fades to navy toward the right edge.",
+      "chest": "White honeycomb with large light grey blades on the left and centre.",
+      "sides": "No side frames; the left edge carries the grey blades and the light blue corner band, the right edge the '>' blade.",
+      "hem": "Solid navy, reached by a 20-step fade from the royal blue body; light blue band crossing the bottom left corner."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#fdfdfd", "role": "base", "share": 0.38 },
+      { "hex": "#0664ef", "role": "secondary", "share": 0.22 },
+      { "hex": "#021d48", "role": "shadow", "share": 0.2 },
+      { "hex": "#d9d9d9", "role": "secondary", "share": 0.1 },
+      { "hex": "#011955", "role": "line", "share": 0.06 },
+      { "hex": "#dbdbdb", "role": "texture", "share": 0.04 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "split-value",
+    "contrast": "Strongest where the white chevron cuts across the blue body and where the white top meets the blue edge. Weakest in the honeycomb (grey 219 lines on white) and in the navy pinstripes near the hem, where they merge with the fade.",
+    "gradients": [
+      "Blue body fades from royal blue #0664ef at its top edge to navy #021d48 at the hem, drawn as 20 navy steps at opacity k/20, each clipped to the band of heights where the measured navy share rounds to k/20.",
+      "The '>' blade at the top right fades from blue to navy along x toward the right edge, built the same way.",
+      "Two soft dark swooshes are drawn as the same stroke twice: a wide copy at 40 % navy and a narrower core at 50 %."
+    ],
+    "distribution": "White and light grey own the top half; blue and navy own the bottom half and one blade at the top right. The boundary is a stepped diagonal, so neither half is a clean rectangle."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d076-honeycomb",
+      "kind": "hex",
+      "placement": "The white top field, under the grey blades.",
+      "scale": "medium, columns every 3.21 units, rows every 2.89, lines 0.25 wide",
+      "treatment": "Grey #dbdbdb outline cells on white, flat-topped; a seamless 57.8-unit tile placed at the measured phase; covered by the blue body below.",
+      "purpose": "Gives the white half a technical surface and a reason to read as a separate material from the blue half."
+    },
+    {
+      "asset": "es-ref-076p",
+      "kind": "pinstripe",
+      "placement": "Inside the blue body only.",
+      "scale": "fine, pitch 2.33 units, lines 0.61 wide, slanted 0.2 dx/dy",
+      "treatment": "Navy #011955 lines under the 20-step navy fade, so they vanish into the hem.",
+      "purpose": "Adds speed and direction to the blue field and lets the fade read as light falling off."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-076",
+      "label": "Blue body and '>' blade",
+      "role": "field",
+      "geometry": "Lower body with three straight top edges; separate '>' blade with six sides and a needle tip at the top right.",
+      "placement": "Lower half from about y 52 down; blade from the top edge on the right.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-076c",
+      "label": "White chevron blade",
+      "role": "hero",
+      "geometry": "Six straight sides forming a V with a long needle extension to the upper right.",
+      "placement": "Across the blue body from the left edge, y 59 to 91, x 0 to 82.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-076g",
+      "label": "Light grey blades",
+      "role": "support",
+      "geometry": "A three-sided blade and a five-sided V, straight edges, running off the panel edges.",
+      "placement": "On the honeycomb, y 20 to 71, left and centre.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-076b",
+      "label": "Light blue corner band",
+      "role": "accent",
+      "geometry": "Two-sided diagonal band running off two panel edges.",
+      "placement": "Bottom left corner, y 97 to 125.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-076n01",
+      "label": "Navy fade steps (n01 to n20)",
+      "role": "texture",
+      "geometry": "Twenty copies of the blue shapes clipped to height bands, opacity 0.05 to 1.0.",
+      "placement": "Over the blue body and the '>' blade.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-076w",
+      "label": "Dark navy swooshes (soft edge w, core x)",
+      "role": "accent",
+      "geometry": "Curved strokes up to 3.8 units wide, eased to points at both ends.",
+      "placement": "Lower centre and right of the blue body, y 84 to 109.",
+      "transform": "None; es-ref-076x is the stronger core over the soft copy."
+    }
+  ],
+  "construction": "Bottom to top: light grey blades; white honeycomb ground; blue body and '>' blade; navy pinstripes; 20 navy fade steps; soft swooshes (soft copy then core); light blue corner band; white chevron blade on top. Nothing is mirrored.",
+  "techniques": [
+    { "category": "composition", "name": "Stepped diagonal split", "description": "A light top and a dark bottom meet on a stepped, sloping boundary instead of a straight line, so the split itself carries direction." },
+    { "category": "colors", "name": "Hem-falling gradient fade", "description": "The body colour deepens from a bright mid-tone to near-black navy at the hem, weighting the jersey low and calming the bottom edge." },
+    { "category": "patterns", "name": "Slanted pinstripe field", "description": "Thin dark stripes slanted at a slight angle inside a coloured field add speed; under a fade they disappear smoothly into the dark hem." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "A grey honeycomb on white keeps the light half from looking empty while staying far below the contrast of the graphics." },
+    { "category": "elements", "name": "Bright blade on dark field", "description": "One white blade laid over the darkest field takes the focal role; its V and needle tip set the direction of the whole design." },
+    { "category": "unique", "name": "Opacity-step fade", "description": "A smooth fade is built from 20 copies of the shape at opacity steps of 0.05, each clipped to its band of heights, which prints as a gradient with crisp vector edges." }
+  ],
+  "principles": [
+    "A boundary between two fields can carry the motion of the design; slope and step it instead of drawing it straight.",
+    "Give each colour field its own texture so the split reads as two materials, not just two colours.",
+    "Let the brightest shape sit on the darkest field and point it the way the eye should travel.",
+    "Darken toward the hem so the weight sits low and the top stays open for logos."
+  ],
+  "distinctive": "A fully asymmetric layout in a single blue family, where two different textures (grey honeycomb above, navy pinstripes below) define the two halves, and repeated pointing blades all lean to the upper right.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Near-identical. Edges are total-least-squares line fits (rms under 0.7 px). The honeycomb is our own tile at the measured pitch and phase. Smooth fades are approximated by 20 opacity steps, and the soft swooshes by two layered copies, so very close inspection shows banding the reference does not have."
+  },
+  "tags": ["royal blue", "navy", "white", "honeycomb", "pinstripe", "chevron", "asymmetric", "fade", "split"]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "R097",
+  "name": "Sky shield with navy chevron and honeycomb fade",
+  "design": 97,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/155_1128433250402443304.jpg",
+    "comparison": "esport template/rebuilt/097-sky-shield-with-navy-chevron-and-honeycomb-fade.png",
+    "design_file": "scripts/art/designs_097.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": ["clean", "technical", "bright", "fast"],
+    "summary": "A sky blue shield under a white top, outlined by a navy chevron and flanked by white blade spikes. A fine diamond net runs down the middle, and honeycomb side panels fade from white at the top to dark slate at the hem, framed by navy lines and white stripes with a small lightning bolt."
+  },
+  "composition": {
+    "layout": ["framed-shield", "v-yoke", "side-frames"],
+    "symmetry": "mirror",
+    "focal_point": "The navy chevron's apex at the top centre, the darkest line on the lightest area, which outlines the shield's pointed top under the white collar.",
+    "hierarchy": [
+      "primary: sky blue shield outlined by a navy chevron, with white blade spikes at its upper corners",
+      "secondary: honeycomb side panels fading from white to slate; navy diagonal blades and long side lines",
+      "tertiary: diamond net down the middle; white side stripe and small lightning bolt"
+    ],
+    "balance": "Bottom-heavy at the sides. The white top is light, the shield is a mid sky blue, and the honeycomb panels darken toward the hem on both sides, so the dark weight sits at the lower corners.",
+    "flow": "From the shield's apex down and outward along the navy chevron and the diagonal blades, then down the side panels, whose darkening leads the eye to the hem. The diamond net leads straight down the middle.",
+    "negative_space": "The sky blue upper shield, from y 15 to 45 inside the chevron, is the calm area for crest and sponsor; the number sits over the diamond net, which is fine and light.",
+    "zones": {
+      "collar": "White top field with two spikes pointing into the shield's upper corners.",
+      "chest": "Plain sky blue shield under the navy chevron.",
+      "sides": "Honeycomb panels between a white stripe and navy lines, fading from white to slate #1f2e49 downward along a 15 deg direction.",
+      "hem": "Darkest part of the honeycomb panels; diamond net and navy needles in the centre."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#6cbddb", "role": "base", "share": 0.42 },
+      { "hex": "#ffffff", "role": "secondary", "share": 0.22 },
+      { "hex": "#112b52", "role": "line", "share": 0.08 },
+      { "hex": "#1f2e49", "role": "shadow", "share": 0.15 },
+      { "hex": "#a8eefe", "role": "texture", "share": 0.04 },
+      { "hex": "#d9dde3", "role": "texture", "share": 0.09 }
+    ],
+    "scheme": "analogous",
+    "value_structure": "mid-base",
+    "contrast": "Strongest at the navy lines on sky blue and white, and at the bottom of the side panels where white honeycomb lines sit on slate. Weakest in the diamond net, pale cyan on sky blue.",
+    "gradients": [
+      "Honeycomb side panels fade from white to slate #1f2e49, each channel linear in lightness, along a direction tilted 15 deg; lightness is a quartic along that direction, drawn as 32 stacked steps of the dark colour, with white honeycomb lines over them."
+    ],
+    "distribution": "White at the top and as stripes and spikes; sky blue in the shield and centre; navy only as lines and needles; slate in the lower side panels."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-097x",
+      "kind": "hex",
+      "placement": "Side panels only, between the white stripe and the navy side line (fade steps es-ref-097g00 to g31 under it).",
+      "scale": "medium, cell centres about 4.6 units apart, lines about 0.4 units",
+      "treatment": "White lines over a white-to-slate fade; the cells become visible as the fade darkens.",
+      "purpose": "The panels darken and gain texture toward the hem, weighting the sides and framing the shield."
+    },
+    {
+      "asset": "es-ref-097n",
+      "kind": "grid",
+      "placement": "Down the middle, from about y 55 to the hem, inside a measured outline and under all shapes.",
+      "scale": "fine, two line families at +-53 deg, 7 units apart, lines 0.4 units",
+      "treatment": "Pale cyan #a8eefe lines on sky blue, slightly bent near the top of the net.",
+      "purpose": "A light diamond mesh, like a sports net, gives the centre texture without hurting the number."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-097",
+      "label": "Navy chevron, diagonal blades, needles and side lines",
+      "role": "hero",
+      "geometry": "Straight-sided chevron outlining the shield's pointed top, a long diagonal blade, an inner needle and a long side line; all sharp corners.",
+      "placement": "Chevron from about y 13 at the axis to the shoulders; blades and lines down the sides to the hem.",
+      "transform": "Left half, mirrored."
+    },
+    {
+      "asset": "es-ref-097w",
+      "label": "White top, blades, side stripe and bolt",
+      "role": "frame",
+      "geometry": "White top field with two shield spikes, a diagonal blade, a side stripe and a small lightning bolt; straight sides.",
+      "placement": "Top 13 % and down the sides.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Bottom to top: sky blue base; diamond net in the centre; white top, blades, stripe and bolt; 32 slate fade steps in the side panels; white honeycomb lines on the panels; navy chevron, blades and lines on top. Every piece except the net is mirrored.",
+  "techniques": [
+    { "category": "composition", "name": "Shield-shaped calm body", "description": "A navy chevron and white spikes cut the sky blue centre into a pointed shield, making the calm area the main silhouette." },
+    { "category": "patterns", "name": "Downward-fading tone-on-tone pattern", "description": "Honeycomb side panels go from white at the top to dark slate at the hem, so texture and weight build toward the bottom." },
+    { "category": "patterns", "name": "Diamond net centre", "description": "Two families of fine crossing lines in a pale tint of the base run down the middle, like a sports net behind the number." },
+    { "category": "colors", "name": "Hem-falling gradient fade", "description": "The side panels darken toward the hem along a slight tilt, grounding the jersey." },
+    { "category": "elements", "name": "Shield spike corners", "description": "White spikes from the top field point into the shield's upper corners, sharpening its outline." },
+    { "category": "unique", "name": "Opacity-step fade", "description": "The panel fade is 32 stacked layers of the dark colour, with opacities chosen so the stack follows the measured lightness curve." }
+  ],
+  "principles": [
+    "Darken the side panels toward the hem to frame a light centre and ground the design.",
+    "Use a fine grid in a pale tint of the base behind the number; it adds texture but keeps the number readable.",
+    "Outline a shield with the darkest colour as a thin line, not a fill, so the shield stays light and the outline reads first.",
+    "Let a texture appear through a fade, so it is hidden at the light end and strongest at the dark end."
+  ],
+  "distinctive": "Three textures each in its own zone (plain shield, diamond net centre, fading honeycomb sides) inside one crisp mirrored frame of navy lines and white spikes.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Near-identical. Every side is a trimmed least-squares line (rms 0.15 to 0.7 px), averaged from both halves because the reference is slightly asymmetric at the top. The honeycomb uses the left panel's phase on both sides, and the fade is approximated by 32 opacity steps. #d9dde3 is an estimate of the panel's mid-fade grey, not a measured flat colour."
+  },
+  "tags": ["sky blue", "navy", "white", "slate", "shield", "chevron", "honeycomb", "net", "fade"]
+}

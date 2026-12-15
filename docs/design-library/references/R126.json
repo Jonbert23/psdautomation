@@ -1,0 +1,188 @@
+{
+ "id": "R126",
+ "name": "Silver and Red Hex Spine Claws",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxob5eu6_dsaoxk",
+  "uploaded_as": "Charcoal and Red Grunge Shards (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "aggressive-blade",
+  "moods": [
+   "aggressive",
+   "bold",
+   "dark",
+   "technical"
+  ],
+  "summary": "A black hexagon-mesh spine runs from collar to hem between silver shoulder and side panels; white claw chevrons grip the shoulders, thin red hooks point into the chest, and red hem blocks with white needle spikes rise from the bottom corners."
+ },
+ "composition": {
+  "layout": [
+   "center-spine",
+   "side-frames",
+   "hem-rise",
+   "v-yoke"
+  ],
+  "symmetry": "mirror",
+  "focal_point": "The chest at about x 0.5, y 0.33, where the white shoulder claws and the red hooks all aim, just above the black spine's narrowest point.",
+  "hierarchy": [
+   "primary: red hem blocks with white needle spikes (x 0 to 0.35, y 0.55 to 1.0 per side) and the black spine",
+   "secondary: white claw chevrons at the shoulders and silver side panels",
+   "tertiary: thin red hooks, charcoal hex mesh and grunge scratches"
+  ],
+  "balance": "Bottom-heavy colour (red at the hem corners) against light silver weight at the shoulders; the black spine ties top to bottom.",
+  "flow": "Up the red hem blocks and white spikes, inward along the red hooks, up to the shoulder claws that point back down at the chest.",
+  "negative_space": "The black spine itself (x 0.3 to 0.7 at the waist) is the calm zone for number and name.",
+  "zones": {
+   "collar": "Black spine top between silver shoulder corners (x 0.34 to 0.66).",
+   "chest": "Spine pinches in where shoulder claws and red hooks converge.",
+   "sides": "Silver side panels with black outlined edges and a stepped notch.",
+   "hem": "Red corner blocks with white needle spikes; spine widens to the hem."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#000000",
+    "role": "base",
+    "share": 0.47
+   },
+   {
+    "hex": "#bababa",
+    "role": "secondary",
+    "share": 0.27
+   },
+   {
+    "hex": "#ff0009",
+    "role": "accent",
+    "share": 0.16
+   },
+   {
+    "hex": "#ffffff",
+    "role": "highlight",
+    "share": 0.05
+   },
+   {
+    "hex": "#333333",
+    "role": "texture",
+    "share": 0.05
+   }
+  ],
+  "scheme": "neutral-plus-accent",
+  "value_structure": "split-value",
+  "contrast": "Pure red against black and white at the hem is the loudest pair; white claws on black at the shoulders next; the charcoal hex on black is the faintest.",
+  "gradients": [
+   "None; all fields are flat."
+  ],
+  "distribution": "Black in the spine and as wide outlines; silver at the shoulders and sides; red in the hem corners and two thin hooks; white in the claws and spikes."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "hex",
+   "placement": "Inside the black spine and the black outline bands, under everything else.",
+   "scale": "medium: cells about 0.045 of the panel width",
+   "treatment": "Thin charcoal #333333 hexagon outlines on black, tone-on-tone.",
+   "purpose": "A technical surface for the calm spine that only shows up close."
+  },
+  {
+   "asset": null,
+   "kind": "scratch",
+   "placement": "Mostly on the black spine and over the silver panel edges.",
+   "scale": "fine: long hairline scratches and speck clusters",
+   "treatment": "Charcoal grey on black, dark grey on silver.",
+   "purpose": "Wear that roughens the flat panels."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "White shoulder claw chevrons (not in our library)",
+   "role": "accent",
+   "geometry": "Two stacked angular hooks per shoulder with a sharp inner barb, pointing down and in.",
+   "placement": "Shoulders, x 0 to 0.33, y 0.05 to 0.32.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Silver side panels with black outline (not in our library)",
+   "role": "frame",
+   "geometry": "Large straight-sided panels with an inward notch, separated from the spine by a black band of even width.",
+   "placement": "Shoulder corners and sides, x 0 to 0.33, y 0 to 0.7.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Thin red hooks (not in our library)",
+   "role": "accent",
+   "geometry": "Narrow tapered blades with a hooked top end.",
+   "placement": "Inner edge of the side panels, x 0.23 to 0.34, y 0.37 to 0.6.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Red hem blocks with white needle spikes (not in our library)",
+   "role": "hero",
+   "geometry": "Angular red corner fields with a straight inner edge rising to a point at about y 0.55; a long white needle spike inside each, leaning in.",
+   "placement": "Hem corners, x 0 to 0.35, y 0.55 to 1.0.",
+   "transform": "Mirrored."
+  }
+ ],
+ "construction": "Black base; charcoal hex mesh; grunge scratches; silver shoulder and side panels leaving a black spine and black outline bands; white shoulder claws; red hooks; red hem blocks with white needle spikes; the chest mark on top (a stock-file box in the upload).",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Aggressive blade frame on a dark textured base",
+   "description": "Claws, hooks and needle spikes on all sides close on a black hex spine, the classic esports structure in three inks."
+  },
+  {
+   "category": "composition",
+   "name": "Converging claws on the chest",
+   "description": "Shoulder claws pointing down and red hooks and hem spikes pointing up all meet at the chest."
+  },
+  {
+   "category": "colors",
+   "name": "Red, black and white racing triad with silver",
+   "description": "Black for structure, red for the loud hem mass, white for sharp claws, silver as a quiet light field."
+  },
+  {
+   "category": "patterns",
+   "name": "Tone-on-tone hex mesh in the spine",
+   "description": "Charcoal hexagon outlines on black give the calm spine a surface without contrast."
+  },
+  {
+   "category": "elements",
+   "name": "Wide base-colour outline bands",
+   "description": "Black bands of even width separate silver panels from the spine and from the red, so no two light colours touch."
+  }
+ ],
+ "principles": [
+  "When claws from the shoulders and spikes from the hem aim at one point, the chest becomes the focus without a mark there.",
+  "A dark spine with a quiet texture can be both the calm zone and a strong graphic shape.",
+  "Separating every light field with an even band of the base colour keeps a busy three-ink design clean.",
+  "Putting the loudest colour at the hem corners grounds the design and leaves the chest readable."
+ ],
+ "distinctive": "A creature-like silhouette: a black hex spine pinched by white shoulder claws and red hooks, standing on red hem blocks, with silver panels as the light ground.",
+ "rebuild": {
+  "quality": "excellent",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The black rounded box on the chest is a stock-file label placeholder, not part of the design. The automatic name said 'Grunge Shards'; the shapes are claws, hooks and panels, so corrected at study."
+ },
+ "tags": [
+  "upload",
+  "black",
+  "silver",
+  "grey",
+  "red",
+  "white",
+  "hex",
+  "spine",
+  "claws",
+  "hooks",
+  "spikes",
+  "esports",
+  "scratch"
+ ]
+}

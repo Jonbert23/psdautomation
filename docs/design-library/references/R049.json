@@ -1,0 +1,112 @@
+{
+  "id": "R049",
+  "name": "Teal sea with white great wave and helm",
+  "design": 49,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/069_649644315046806667.jpg",
+    "comparison": "esport template/rebuilt/049-teal-sea-with-white-great-wave-and-helm.png",
+    "design_file": "scripts/art/designs_049.py"
+  },
+  "style": {
+    "family": "camo-organic",
+    "moods": ["organic", "heritage", "calm", "playful"],
+    "summary": "An illustrated teal sea jersey: a white breaking wave with clawed foam rolls in from the right and fills the lower body, a pale ship's wheel is cut by the left edge, and a spray of pale droplets drifts across the upper body."
+  },
+  "composition": {
+    "layout": ["hem-rise", "corner-anchor", "asymmetric-sweep"],
+    "symmetry": "asymmetric",
+    "focal_point": "The wave's main crest at the right, about x 65 to 95, y 40 to 65, where the curl and foam claws are largest.",
+    "hierarchy": [
+      "primary: white wave body and its breaking crest at the right",
+      "secondary: pale ship's wheel at the left edge",
+      "tertiary: pale spray droplets and small foam curls"
+    ],
+    "balance": "Bottom-heavy and diagonal. The white wave fills the lower 30 percent, its top edge rising from about y 113 at the left to y 78 at the right, with the crest climbing higher still; the pale wheel at the left edge (y 47 to 104) counterweights the crest.",
+    "flow": "The wave rises from the lower left to the crest at the right, and the curl's lip rolls back to the left; the spray carries the eye up and left across the open teal.",
+    "negative_space": "The open teal of the upper body (x 20 to 100, y 0 to 40) holds only scattered pale droplets: room for crest, sponsor and number.",
+    "zones": {
+      "collar": "Plain teal with a few droplets.",
+      "chest": "Teal with spray droplets; the top of the crest at the right.",
+      "sides": "Left: the pale wheel, cut by the panel edge. Right: the breaking crest.",
+      "hem": "Solid white wave body with teal streaks near its top edge."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#3e9199", "role": "base", "share": 0.62 },
+      { "hex": "#fefefe", "role": "accent", "share": 0.3 },
+      { "hex": "#95c5cf", "role": "secondary", "share": 0.08 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "mid-base",
+    "contrast": "Strongest at the white wave and foam on teal. The pale teal wheel and spray sit halfway between, so they read as background.",
+    "gradients": [],
+    "distribution": "Teal over the upper two thirds; white across the lower body and in the crest and foam; pale teal in the wheel and spray."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-049s",
+      "kind": "dot",
+      "placement": "Upper body, x 6 to 73, y 10 to 85.",
+      "scale": "fine: teardrop droplets about 0.3 to 2 units",
+      "treatment": "Pale teal #95c5cf teardrops with varied size and angle, scattered with local density.",
+      "purpose": "Spray that carries the wave's motion into the open teal and keeps it from looking empty."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-049",
+      "label": "White breaking wave",
+      "role": "hero",
+      "geometry": "A white body under a curved crest line; a big curling spiral at the right with its lip rolling left over a teal hollow; a smaller curl at the lower left.",
+      "placement": "Lower body, top edge from y 113 at the left to y 78 at the right, crest higher at the right.",
+      "transform": "None; not mirrored."
+    },
+    {
+      "asset": "es-ref-049i",
+      "label": "White foam claws, streams and spray",
+      "role": "support",
+      "geometry": "Clawed foam fingers along each crest, longer toward the lip and leaning forward; trailing foam streams and small spiral curls.",
+      "placement": "Along the wave crests, y 39 to 107.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-049h",
+      "label": "Teal streaks in the wave",
+      "role": "texture",
+      "geometry": "Thin tapered streaks following the curl and the wave face.",
+      "placement": "Inside the white near its crest.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-049w",
+      "label": "Pale ship's wheel",
+      "role": "support",
+      "geometry": "A regular 8-spoke wheel with an outer and inner ring, turned handles with rounded tips, seen slightly in perspective.",
+      "placement": "Left edge, centre just outside the panel at about y 77; radius about 25 units.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Teal base. Pale spray droplets (z1), pale wheel (z2), white wave body and curls (z3), teal streaks in the wave (z4), white foam claws, streams and spray (z5) on top.",
+  "techniques": [
+    { "category": "composition", "name": "Rising crest from the hem", "description": "A large white field rises from the hem toward one side and ends in a breaking crest, so the lower body is solid and the upper body open." },
+    { "category": "elements", "name": "Edge-cropped emblem", "description": "A large emblem placed with its centre outside the panel edge shows only a part, adding scale and depth without taking the centre." },
+    { "category": "patterns", "name": "Scattered spray particles", "description": "Small pale teardrops scattered over the open area carry motion from the main graphic into the calm space." },
+    { "category": "colors", "name": "Single-hue value ladder", "description": "Teal, pale teal and white: one hue at three values, with the middle value kept for background motifs." },
+    { "category": "styles", "name": "Illustrated theme motif", "description": "A figurative scene (wave, wheel) replaces abstract shapes, giving the kit a clear theme." }
+  ],
+  "principles": [
+    "Put background motifs in a value between base and accent so they stay behind the hero.",
+    "Crop a large emblem with the panel edge to suggest scale without blocking the centre.",
+    "Small particles that drift from the hero into the empty area link the two and keep the space alive.",
+    "A theme illustration works on a jersey when it is confined to one zone and leaves a calm field for lettering."
+  ],
+  "distinctive": "A figurative maritime illustration (breaking wave, ship's wheel, spray) instead of abstract sports shapes.",
+  "rebuild": {
+    "quality": "weak",
+    "own_texture": true,
+    "known_differences": "Only the wave's placement and white coverage were measured; the wave itself is our own stylised drawing (curls, foam claws, streaks), so its crest and foam look different from the reference. The wheel is a fitted parametric model (IoU 0.90). The reference's swordfish over the wheel is left out and the wheel continued under it. Spray droplets are new teardrops matched to each cell's count, size and angle."
+  },
+  "tags": ["teal", "white", "wave", "sea", "ship wheel", "helm", "spray", "illustration", "maritime", "asymmetric"]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "R060",
+  "name": "White flow with blue swooshes",
+  "design": 60,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/090_1087549010042711828.jpg",
+    "comparison": "esport template/rebuilt/060-white-flow-with-blue-swooshes.png",
+    "design_file": "scripts/art/designs_060.py"
+  },
+  "style": {
+    "family": "sweep-flow",
+    "moods": ["clean", "fast", "bright", "calm"],
+    "summary": "A white panel covered in a light grey feather-blade flow that streams diagonally down to the right, with twelve thin, tapering cyan swooshes riding the same flow. Minimal colour, all movement."
+  },
+  "composition": {
+    "layout": ["allover-field"],
+    "symmetry": "none",
+    "focal_point": "No single focus: the eye picks up the cyan swooshes one after another, the longest crossing the lower middle (x 30 to 90, y 72 to 95).",
+    "hierarchy": [
+      "primary: twelve cyan swooshes, thin and tapering at both ends",
+      "secondary: grey feather flow (27 percent of the panel) with wide blades and thin lines",
+      "tertiary: white bar, chevron and slash marks inside the wide grey blades"
+    ],
+    "balance": "Even, all-over. Swooshes are spread across all heights and alternate between left and right edges.",
+    "flow": "Everything streams from upper left to lower right, slightly curved, so the eye drifts diagonally down the panel.",
+    "negative_space": "The white between the grey streams; the upper centre (x 15 to 75, y 15 to 55) has fewer swooshes, which is where the sponsor and logos sit in the mock-up.",
+    "zones": {
+      "collar": "A swoosh runs in from the top left; grey streams start at the top edge.",
+      "chest": "Grey flow with two swooshes entering from the edges.",
+      "sides": "Swooshes enter and leave across both side edges.",
+      "hem": "Denser swooshes in the lower right."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.69 },
+      { "hex": "#e6e6e6", "role": "texture", "share": 0.27 },
+      { "hex": "#22ade2", "role": "accent", "share": 0.04 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "The only real contrast is the cyan swooshes on white. The grey flow on white is very soft.",
+    "gradients": ["None. Tapering widths on swooshes and blades give the sense of speed instead of fades."],
+    "distribution": "Grey and cyan both spread evenly over the whole panel; cyan is under 5 percent."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-060b",
+      "kind": "wave",
+      "placement": "Whole panel.",
+      "scale": "medium: repeats every 39 units down, about 10 streamlines per repeat; thin lines 0.5 units, blades up to 6.6 units wide",
+      "treatment": "Flat #e6e6e6 on white; white bars, chevron stacks and slash pairs cut inside the wide blades (es-ref-060c).",
+      "purpose": "A tone-on-tone feathered flow that gives direction and texture without colour."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-060", "label": "Cyan swooshes", "role": "hero", "geometry": "Twelve tapering strokes, each a smooth spline centreline with smooth edge offsets; slightly curved, sharp at both ends.", "placement": "Spread over the whole panel, many entering or leaving at the side edges.", "transform": "None; asymmetric." },
+    { "asset": "es-ref-060b", "label": "Grey feather flow", "role": "texture", "geometry": "Streamlines along a measured direction field, with thin lines and wide feather blades.", "placement": "Whole panel.", "transform": "None." },
+    { "asset": "es-ref-060c", "label": "White marks in the feathers", "role": "accent", "geometry": "Bars 0.64 x 1.8 to 3.2 units on a 1 unit pitch at about 70 deg to the flow, chevron stacks and slash pairs.", "placement": "Inside the wide grey blades.", "transform": "None." }
+  ],
+  "construction": "Bottom to top: white base; grey feather flow; white marks inside the blades; cyan swooshes on top.",
+  "techniques": [
+    { "category": "patterns", "name": "Directional flow field", "description": "All texture strokes follow one smooth direction field, so the panel streams in one direction like wind or water." },
+    { "category": "colors", "name": "Sparse accent on light neutral", "description": "A single saturated colour under 5 percent of the panel is enough when the rest is white and pale grey." },
+    { "category": "elements", "name": "Tapered swoosh strokes", "description": "Thin strokes sharp at both ends ride on top of the flow and suggest speed." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "A pale grey texture on white adds depth to a light kit without lowering legibility." },
+    { "category": "unique", "name": "Cut-out tech marks in organic blades", "description": "Small white bars and chevrons cut into soft feather blades mix a tech detail into an organic flow." }
+  ],
+  "principles": [
+    "When every stroke follows one direction field, a busy texture still reads as calm movement.",
+    "A very small share of a saturated accent can carry a light kit's identity if it sits on top of the texture.",
+    "Taper strokes at both ends so they feel like they pass through the panel rather than stop on it.",
+    "Light all-over textures leave room for logos anywhere, because nothing in them fights dark lettering."
+  ],
+  "distinctive": "The lightest, most restrained design in this range: a white kit with a pale grey feather stream and a few thin cyan swooshes, without frames, panels or a focal shape.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Cyan swooshes are fitted (width rms under 0.5 px); the one under the lettering is bridged. The grey feather flow is our own generated texture following the measured direction field, repeat and mark sizes, so individual feathers differ from the reference."
+  },
+  "tags": ["white", "grey", "cyan", "flow", "swoosh", "feather", "light", "allover"]
+}

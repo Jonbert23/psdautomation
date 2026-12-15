@@ -1,0 +1,181 @@
+{
+  "id": "R034",
+  "name": "Turquoise frames with zebra swirl hem",
+  "design": 34,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/046_1076852960895627196.jpg",
+    "comparison": "esport template/rebuilt/034-turquoise-frames-with-zebra-swirl-hem.png",
+    "design_file": "scripts/art/designs_034.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": [
+      "bright",
+      "technical",
+      "playful",
+      "fast"
+    ],
+    "summary": "A turquoise jersey with angular charcoal and white side frames, comb-like teeth bars at the yoke and a set of slatted bars on the lower sides. Three tone-on-tone textures layer the base: a pixel maze and diagonal hatch over the chest, and overlapping zebra-swirl rosettes rising from the hem."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "collar-drop",
+      "hem-rise"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The charcoal side frames at about y 35 to 60, where angular brackets with long needle tails point inward and down toward the centre.",
+    "hierarchy": [
+      "primary: charcoal side frames and the angular charcoal brackets with needle tails",
+      "secondary: white frame strokes, yoke teeth bars and lower-side slat bars",
+      "tertiary: tone-on-tone maze, hatch and zebra swirl textures in the turquoise"
+    ],
+    "balance": "Framed. Charcoal and white frames fill the outer 15 to 20 units each side from y 30 down; charcoal wedges and teeth bars cap the shoulders. The centre 60 units stay turquoise, with texture carrying the difference between chest and hem.",
+    "flow": "The needle tails of the brackets run inward and down at about 45 degrees and point to the lower centre; the swirl density rises toward the hem, so the eye settles low.",
+    "negative_space": "The turquoise centre from y 20 to 75 is calm: only the faint maze and hatch band (centred at y 37, 13 units each way) and very little swirl.",
+    "zones": {
+      "collar": "Charcoal shoulder wedges with white comb teeth bars along their lower edge; a thin white collar line.",
+      "chest": "Turquoise with a faint pixel maze and a band of clustered diagonal hatch.",
+      "sides": "Charcoal frames with white strokes; brackets with needle tails at y 35 to 75; white and charcoal slat bars at y 80 to 105.",
+      "hem": "Zebra-swirl rosettes rising to 60 to 70 percent ink cover at the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#51cbca",
+        "role": "base",
+        "share": 0.55
+      },
+      {
+        "hex": "#38bdbb",
+        "role": "texture",
+        "share": 0.15
+      },
+      {
+        "hex": "#24292b",
+        "role": "secondary",
+        "share": 0.2
+      },
+      {
+        "hex": "#f3fdfd",
+        "role": "accent",
+        "share": 0.08
+      },
+      {
+        "hex": "#45c2c1",
+        "role": "texture",
+        "share": 0.02
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "mid-base",
+    "contrast": "Strongest where white strokes sit on charcoal and where charcoal meets the turquoise. The textures are deliberately weak: inks one value step below the base.",
+    "gradients": [
+      "Zebra swirl density rises from about 5 percent ink at y 70 to 44 percent at y 87, about 53 percent at y 92 to 104 and 62 to 71 percent at y 108 to 121, built from two overlapping hem bands of the same rosette tile (40 and 60 units tall)."
+    ],
+    "distribution": "Turquoise over the centre; charcoal and white in the outer frames, the shoulder wedges and the slat bars; texture inks spread through the turquoise in bands."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d034-swirl",
+      "kind": "other",
+      "placement": "Hem band rising from about y 70, two stacked bands for the fade.",
+      "scale": "bold: rosettes about 7 units in radius, stripe period 2.2 units",
+      "treatment": "Teal #38bdbb on turquoise, tone-on-tone; overlapping discs filled with bent stripes like zebra markings.",
+      "purpose": "Weights the lower body with an organic texture that contrasts with the angular frames."
+    },
+    {
+      "asset": "es-tx-d034-hatch",
+      "kind": "stripe",
+      "placement": "Band across the chest centred at y 37, 13 units each way.",
+      "scale": "fine: dashes at 33 degrees, spacing 0.88 units",
+      "treatment": "#45c2c1 dashes in clusters, tone-on-tone.",
+      "purpose": "A faint technical band that marks the chest without blocking it."
+    },
+    {
+      "asset": "es-tx-d034-maze",
+      "kind": "maze",
+      "placement": "Upper body, y 4 to 47.",
+      "scale": "fine: staircase step 0.55 units, line 0.17 units",
+      "treatment": "#45c2c1 outlines of pixel blobs, tone-on-tone.",
+      "purpose": "A digital surface under the yoke that fades out above the waist."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-034",
+      "label": "Charcoal side frames, brackets and shoulder wedges",
+      "role": "hero",
+      "geometry": "Straight-sided angular frames with a few curves; brackets end in long needle tails pointing inward and down.",
+      "placement": "Shoulders and outer 20 units of each side, y 0 to the hem.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-034b",
+      "label": "White frame strokes and teeth bars",
+      "role": "support",
+      "geometry": "Even white strokes tracing the frames; comb teeth bars of short parallel slats at the yoke; slanted slat bars on the lower sides.",
+      "placement": "Along the frames, under the shoulder wedges, and at y 80 to 105.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "Turquoise base. Pixel maze and hatch patterns over the chest; two zebra-swirl bands from the hem. White strokes and teeth bars (z5), charcoal frames and brackets (z6) on top.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "Charcoal side frames take the outer edges and leave a wide turquoise centre for the number and crest."
+    },
+    {
+      "category": "combinations",
+      "name": "Three textures by zone",
+      "description": "Three different faint textures in separate horizontal bands (maze at the yoke, hatch at the chest, swirl at the hem) give each zone its own surface on one colour."
+    },
+    {
+      "category": "patterns",
+      "name": "Hem-rising texture fade",
+      "description": "Two overlapping bands of one texture tile make its cover rise toward the hem, a fade without a gradient."
+    },
+    {
+      "category": "elements",
+      "name": "Comb teeth bars",
+      "description": "Rows of short parallel slats along a frame edge read as vents or a comb, adding technical rhythm."
+    },
+    {
+      "category": "elements",
+      "name": "Needle-tip line ends",
+      "description": "Brackets end in long tapered needles pointing inward, which carry the frame's energy toward the centre."
+    },
+    {
+      "category": "colors",
+      "name": "Mid-tone base with dark and light frame",
+      "description": "A mid-value turquoise base lets both a near-black and a white frame colour contrast with it equally."
+    }
+  ],
+  "principles": [
+    "A mid-value base can carry both a dark and a light accent, giving three clear value levels.",
+    "Give each horizontal zone its own faint texture so zones read apart while the colour stays one.",
+    "Pair angular frames with an organic texture so the two languages contrast instead of competing.",
+    "Overlap two bands of the same texture to build a density fade that stays crisp vector."
+  ],
+  "distinctive": "Organic zebra-swirl rosettes rising under hard angular frames, and three separate tone-on-tone textures in one turquoise base.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Charcoal and white shapes are fitted (worst 0.6 px). The swirl rosettes are our own (bent stripes in discs on a 50-unit tile) tuned to the measured stripe period and ink cover; hatch and maze follow measured angle and spacing. The faint large light triangles behind the chest band (about 3 percent) and the mock-up border are not drawn."
+  },
+  "tags": [
+    "turquoise",
+    "teal",
+    "charcoal",
+    "white",
+    "zebra",
+    "swirl",
+    "maze",
+    "hatch",
+    "frames",
+    "teeth"
+  ]
+}

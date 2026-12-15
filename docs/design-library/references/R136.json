@@ -1,0 +1,176 @@
+{
+ "id": "R136",
+ "name": "Black and Gold Flame Contours",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxo8w2da_q7pscb",
+  "uploaded_as": "Charcoal and Gold Grunge Shards (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "fire-energy",
+  "moods": [
+   "premium",
+   "dark",
+   "elegant",
+   "fast",
+   "technical"
+  ],
+  "summary": "On black with a faint charcoal honeycomb, gold-outlined flame shapes filled with a gold dot grid hang from the shoulders, fine gold contour lines fan down from a peak on the centre line, and solid white flame tongues form a rising chevron at the lower body."
+ },
+ "composition": {
+  "layout": [
+   "v-yoke",
+   "hem-rise",
+   "radial-burst"
+  ],
+  "symmetry": "mirror",
+  "focal_point": "The white flame peak on the centre line at about y 0.37, where the white chevron starts and the gold contour lines fan out.",
+  "hierarchy": [
+   "primary: white flame tongues forming the rising chevron",
+   "secondary: gold dotted flame shapes at the shoulders",
+   "tertiary: fine gold contour lines and the charcoal honeycomb"
+  ],
+  "balance": "Gold texture weight at the top, white weight at the bottom; the two meet on the diagonal so the panel balances corner to corner.",
+  "flow": "From the hem up the white flame arms to the peak on the centre line, then out and down along the gold contour lines.",
+  "negative_space": "The black area under the peak (x 0.6 to 1, y 0.45 to 0.75) holds only thin gold lines and the faint hex, a calm place for the number.",
+  "zones": {
+   "collar": "Gold dotted flame shapes and outlines leaning down and out.",
+   "chest": "The flame peak on the centre line and the first gold contour lines.",
+   "sides": "Gold dotted shapes down to y 0.67 and white flame tongues slanting about 50 deg.",
+   "hem": "White flame tongues and dense gold contour lines."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#000000",
+    "role": "base",
+    "share": 0.84
+   },
+   {
+    "hex": "#3a3a3a",
+    "role": "texture",
+    "share": 0.05
+   },
+   {
+    "hex": "#ffb808",
+    "role": "accent",
+    "share": 0.035
+   },
+   {
+    "hex": "#ffffff",
+    "role": "highlight",
+    "share": 0.075
+   }
+  ],
+  "scheme": "neutral-plus-accent",
+  "value_structure": "dark-base",
+  "contrast": "Solid white on black is the strongest contrast and carries the hero; gold appears only as hairlines and dots, so it is bright but light in area; charcoal hex on black is the weakest.",
+  "gradients": [
+   "A density fade: gold dot fill is heavy in the shoulder shapes and absent lower down, where only open gold outlines remain."
+  ],
+  "distribution": "Gold dots and outlines in the top two thirds; white only in the lower half and the centre chevron; charcoal hex over everything."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "hex",
+   "placement": "Whole panel under everything.",
+   "scale": "medium: cells about 0.05 of the panel width",
+   "treatment": "Charcoal #3a3a3a hairline honeycomb on black, very low contrast.",
+   "purpose": "A technical surface for the black ground, readable only up close."
+  },
+  {
+   "asset": null,
+   "kind": "dot",
+   "placement": "Inside the gold-outlined flame shapes at the shoulders and upper sides.",
+   "scale": "fine regular dot grid",
+   "treatment": "Gold dots clipped inside each outlined shape, black between the dots.",
+   "purpose": "Fills the flame shapes with a lighter gold tone than a solid fill, so gold stays an accent."
+  },
+  {
+   "asset": null,
+   "kind": "topo",
+   "placement": "Fanning down from the centre peak to the hem and outer sides.",
+   "scale": "fine single gold hairlines",
+   "treatment": "Smooth flowing contour lines, some closing into thin flame loops.",
+   "purpose": "Links the shoulder flames and the white chevron with motion lines."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "White flame tongues (not in our library)",
+   "role": "hero",
+   "geometry": "Solid wavy-edged flame shapes with hooked notches and pointed tips.",
+   "placement": "One arm from the centre peak (x 1, y 0.37) down to x 0.6, y 0.7; three more at the lower body x 0 to 0.8, y 0.52 to 1, slanted about 50 deg.",
+   "transform": "Mirrored; front and back arms join into a chevron on the axis."
+  },
+  {
+   "asset": null,
+   "label": "Gold outlined dotted flame shapes (not in our library)",
+   "role": "support",
+   "geometry": "Torn flame or camo shapes with jagged notches, gold outline, gold dot fill.",
+   "placement": "Shoulders and upper sides, y 0 to 0.67, leaning down and outward.",
+   "transform": "Mirrored."
+  }
+ ],
+ "construction": "Black base; charcoal hairline honeycomb; gold contour lines fanning from the centre peak; gold outlined flame shapes with a clipped gold dot fill; solid white flame tongues on top.",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Black and gold metallic premium",
+   "description": "Gold used only as hairlines and dots on black keeps the premium feel; white flames add the energy."
+  },
+  {
+   "category": "patterns",
+   "name": "Texture clipped into a shape",
+   "description": "The gold dot grid sits only inside the outlined flame shapes, so the shapes read as tinted rather than solid."
+  },
+  {
+   "category": "elements",
+   "name": "Outline instead of fill",
+   "description": "Gold flame shapes are outlines with a dot fill and the contour lines are single hairlines, so the large gold area stays light."
+  },
+  {
+   "category": "colors",
+   "name": "Metallic hairline on a dark palette",
+   "description": "Gold at about 3% of the panel, in lines and dots only, gives the accent without heaviness."
+  },
+  {
+   "category": "composition",
+   "name": "Rising chevron from a centre peak",
+   "description": "White flame arms rise to one peak on the centre line, and the contour lines fan out from that same point."
+  },
+  {
+   "category": "combinations",
+   "name": "Strict mesh under free flame shapes",
+   "description": "A strict honeycomb under free flame shapes and flowing lines sets order against energy."
+  }
+ ],
+ "principles": [
+  "A dot fill clipped inside an outline tints a large shape without making the accent colour heavy.",
+  "Let one solid colour carry the hero and keep the second accent to lines and dots, so they never compete.",
+  "Starting the fan of lines and the chevron from the same point on the axis makes the whole panel read as one burst."
+ ],
+ "distinctive": "Gold-outlined flame shapes filled with a gold dot grid, combined with solid white flame tongues and gold contour hairlines over a charcoal honeycomb.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The front panel holds one half of the design: its right edge (x 1.0) is the centre line, and the back panel is its exact mirror, so the two halves meet as one symmetric piece. No stock badge or lettering in this upload apart from the template's name and number fields. The automatic name said 'Charcoal and Gold Grunge Shards'; the shapes are flowing flames and contour lines, not grunge shards, so it was corrected at study."
+ },
+ "tags": [
+  "upload",
+  "black",
+  "gold",
+  "white",
+  "flame",
+  "dots",
+  "contour",
+  "honeycomb",
+  "chevron",
+  "premium"
+ ]
+}

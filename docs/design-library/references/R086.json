@@ -1,0 +1,180 @@
+{
+  "id": "R086",
+  "name": "Navy glitch stripes on grey pinstripes",
+  "design": 86,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/133_983755112330355599.jpg",
+    "comparison": "esport template/rebuilt/086-navy-glitch-stripes-on-grey-pinstripes.png",
+    "design_file": "scripts/art/designs_086.py"
+  },
+  "style": {
+    "family": "stripe-classic",
+    "moods": [
+      "fast",
+      "clean",
+      "technical",
+      "futuristic"
+    ],
+    "summary": "A white jersey crossed by a diagonal sash of ten navy stripes that comb out into fine needles in the middle, as if glitching. Grey diagonal pinstripes, light horizontal lines and zigzag dot rows fill the white ground at a low contrast."
+  },
+  "composition": {
+    "layout": [
+      "diagonal-sash"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The combed, glitching zone in the middle of the sash, around the centre of the chest, where the left set of bands splits into needles and the right set begins; the needles create a dark, vibrating blur.",
+    "hierarchy": [
+      "primary: ten navy diagonal bands rising from the lower left to the upper right, with combed needle ends",
+      "secondary: grey diagonal pinstripes running the same way, some fading to nothing",
+      "tertiary: light horizontal pinstripe rows and zigzag dot rows in patches"
+    ],
+    "balance": "A single diagonal across the body from the lower left to the upper right, with the white corners (upper left and lower right) left open. The grey pinstripes are densest near the corners and so balance the navy sash.",
+    "flow": "Along the diagonal, upward to the right. Every line in the design runs at the same angle (normal at 48.85 deg), so there is one direction only; the combs make the stripes appear to move or dissolve along it.",
+    "negative_space": "The upper left and lower right white areas on each side of the sash are the calm zones. The upper left suits a crest or sponsor; the lower right a number, with only faint grey lines behind it.",
+    "zones": {
+      "collar": "Navy bands run off the top edge on the right; grey pinstripes and horizontal rows on the left.",
+      "chest": "The combed middle of the sash crosses the centre.",
+      "sides": "Navy bands meet the left edge between about y 70 and 112.",
+      "hem": "Grey diagonal pinstripes over white; the lower right is the quietest area."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#fcfcfc",
+        "role": "base",
+        "share": 0.62
+      },
+      {
+        "hex": "#1e2e62",
+        "role": "accent",
+        "share": 0.2
+      },
+      {
+        "hex": "#94969f",
+        "role": "line",
+        "share": 0.08
+      },
+      {
+        "hex": "#c9cacf",
+        "role": "texture",
+        "share": 0.05
+      },
+      {
+        "hex": "#a9abb2",
+        "role": "texture",
+        "share": 0.05
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Strongest where the solid navy bands cross white. The comb needles reduce contrast in the middle into a blur. The grey lines and dots are low contrast background.",
+    "gradients": [
+      "No colour gradients. Each navy band fades by geometry: it splits into four needles (outer slits first, the middle slit 2.2 units later), each narrowing straight to its tip over 35 to 36 units.",
+      "Grey pinstripes fade the same way: each tapers from full width to nothing where it ends."
+    ],
+    "distribution": "Navy is confined to the diagonal sash; greys spread over the white in patches and lines that follow the same diagonal or run horizontal."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-086d",
+      "kind": "pinstripe",
+      "placement": "26 diagonal lines over the whole panel, parallel to the sash.",
+      "scale": "fine, varied widths",
+      "treatment": "Grey #94969f, each a trapezoid in width: full, then tapering to nothing.",
+      "purpose": "Repeats the sash's angle at low contrast and gives the white ground motion."
+    },
+    {
+      "asset": "es-ref-086c",
+      "kind": "pinstripe",
+      "placement": "Horizontal rows in patches over the white.",
+      "scale": "fine, pitch 1.79 units",
+      "treatment": "Light grey #c9cacf, only some stretches of each row visible.",
+      "purpose": "A second, horizontal grain that makes the diagonal read more strongly by contrast."
+    },
+    {
+      "asset": "es-tx-d086-dots",
+      "kind": "dot",
+      "placement": "Between the horizontal lines, in patches (cleared elsewhere by es-ref-086b).",
+      "scale": "fine, dots 0.63 units apart in two zigzag sub-rows 0.4 apart",
+      "treatment": "Grey #a9abb2 dots as a seamless tile, hidden outside measured stretches.",
+      "purpose": "Adds a digital, scanline texture that suits the glitch idea."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-086",
+      "label": "Navy glitch stripes",
+      "role": "hero",
+      "geometry": "Ten bands 2.97 units wide in two interleaved sets of five (pitch 6.36, the right set shifted half a pitch); each ends in a four-needle comb that fades over 35 units.",
+      "placement": "Diagonal across the body from the lower left to the upper right, top 90 % of the panel.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-086b",
+      "label": "Dot-free ground",
+      "role": "field",
+      "geometry": "White cover that hides the dot tile outside the measured dot stretches.",
+      "placement": "Whole panel under the lines.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: white base; dot tile; dot-free ground cover; light horizontal rows; grey diagonal pinstripes; navy glitch stripes on top. Nothing is mirrored.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Single shared angle",
+      "description": "Every diagonal in the design runs at one angle, so the sash, pinstripes and combs read as one directed movement."
+    },
+    {
+      "category": "unique",
+      "name": "Combed needle stripe ends",
+      "description": "Each band splits into four needles that taper to points, so the stripes dissolve rather than end, which reads as a glitch or motion blur."
+    },
+    {
+      "category": "composition",
+      "name": "Interleaved offset stripe sets",
+      "description": "Two sets of stripes, shifted half a pitch, start and stop at different places; where one fades the other begins, so the sash looks continuous but broken."
+    },
+    {
+      "category": "patterns",
+      "name": "Tapering pinstripe fade",
+      "description": "Grey pinstripes narrow to nothing at their ends, so lines fade without transparency."
+    },
+    {
+      "category": "patterns",
+      "name": "Scanline dot rows",
+      "description": "Horizontal lines and zigzag dot rows in light grey give the white ground a digital screen texture."
+    },
+    {
+      "category": "colors",
+      "name": "Neutral plus one cool accent",
+      "description": "Only navy carries colour; greys and white make up everything else, which keeps the sash dominant."
+    }
+  ],
+  "principles": [
+    "End stripes by splitting them into tapering needles when the design needs speed or a digital glitch; a straight cut looks static.",
+    "Repeat the hero angle in the background lines at low contrast so the whole panel moves one way.",
+    "Offset two stripe sets by half a pitch and stagger their ends to make a band that reads continuous and broken at once.",
+    "A second grain at a different angle (horizontal under diagonal) makes the main direction read more strongly."
+  ],
+  "distinctive": "The navy stripes dissolve into combs of needles in the middle of the sash, a glitch effect built only from straight geometry. The background mixes three fine textures, all very light.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Near-identical. The frame was squared up from a slightly tilted reference; band centres are within 0.05 units, pinstripe profiles within rms 0.11. The dot rows are our own seamless tile at the measured lattice, hidden outside the measured stretches."
+  },
+  "tags": [
+    "white",
+    "navy",
+    "grey",
+    "diagonal",
+    "sash",
+    "stripes",
+    "glitch",
+    "pinstripe",
+    "dots",
+    "scanline"
+  ]
+}

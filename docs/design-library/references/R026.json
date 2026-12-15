@@ -1,0 +1,184 @@
+{
+  "id": "R026",
+  "name": "Charcoal with red and gold slash lines over shard camo",
+  "design": 26,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/025_658651514289459062.jpg",
+    "comparison": "esport template/rebuilt/026-charcoal-with-red-and-gold-slash-lines-over-shard-camo.png",
+    "design_file": "scripts/art/designs_026.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": [
+      "aggressive",
+      "dark",
+      "raw",
+      "fast"
+    ],
+    "summary": "A charcoal body framed by two black side panels filled with grey shard camo and scratches. Thin red and gold slash lines with needle tips run along the inner edge of each panel and separate the busy camo from the plain centre."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "hem-rise"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The red and gold line pairs at mid-height, where they bend inward toward the centre and their needle tips point at the chest.",
+    "hierarchy": [
+      "primary: red slash lines, the only saturated colour",
+      "secondary: gold slash lines running parallel just inside the red",
+      "tertiary: black side panels with charcoal and grey shard camo and scratches"
+    ],
+    "balance": "Framed. Each side panel takes the outer 30 units of width from y 27 to the hem; the line pair reaches about 40 units in. The centre 20 to 30 units stay plain charcoal, widest at the top.",
+    "flow": "The lines start at the shoulders (y about 13), run down and inward in long straight runs with sharp jogs, and pinch toward the centre around y 70 to 95 before running out at the hem. The eye follows them top to bottom and is pulled toward the middle of the body.",
+    "negative_space": "The whole centre column and the top band above y 27 are plain charcoal: room for a crest, number and sponsor.",
+    "zones": {
+      "collar": "Plain charcoal; the lines begin as needle tips just below the shoulder line.",
+      "chest": "Plain charcoal between the two line pairs.",
+      "sides": "Black panels of shard camo, edged by the gold line on the inside.",
+      "hem": "Lines and panels reach the hem; the centre channel narrows there."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#1d181a",
+        "role": "base",
+        "share": 0.6
+      },
+      {
+        "hex": "#020202",
+        "role": "shadow",
+        "share": 0.15
+      },
+      {
+        "hex": "#4d4e55",
+        "role": "texture",
+        "share": 0.12
+      },
+      {
+        "hex": "#f30506",
+        "role": "accent",
+        "share": 0.07
+      },
+      {
+        "hex": "#f1c575",
+        "role": "secondary",
+        "share": 0.06
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Strongest where the red and gold lines cross the black panel edge. Weakest between the charcoal base and the black and charcoal camo shards, which sit within a few value steps of each other.",
+    "gradients": [],
+    "distribution": "Charcoal fills the centre and top. Black, charcoal and grey share the side panels at about 38, 34 and 28 percent. Red and gold appear only as thin lines along the panel edges."
+  },
+  "patterns": [
+    {
+      "asset": null,
+      "kind": "camo",
+      "placement": "Inside the black side panels only, from y 27 to the hem.",
+      "scale": "medium: shards about 6 to 12 units across",
+      "treatment": "Flat angular shards in charcoal and grey over black, edges mostly at 40 to 45 degrees rising toward the centre; black and grey scratch streaks at the same angle on top; a few patches of steep grey hatch lines 0.45 units wide. Drawn as shape pieces, not a repeat tile.",
+      "purpose": "Gives the frame a rough, worn surface so the plain centre reads as calm by contrast."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-026",
+      "label": "Red slash lines",
+      "role": "hero",
+      "geometry": "Three thin straight-sided strokes per side meeting at sharp corners, with needle tips; one gentle curve. They jog inward in steps.",
+      "placement": "Along the inner edge of the side panel, from y 13 to the hem, within the outer 41 units.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-026g",
+      "label": "Gold slash lines",
+      "role": "support",
+      "geometry": "Four thin strokes per side, parallel to the red, same sharp jogs and needle tips.",
+      "placement": "Just inside and beside the red lines; the outer gold line forms the panel's inner edge.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-026p",
+      "label": "Black side panels",
+      "role": "frame",
+      "geometry": "Vertical panel closed at the top by a level edge at y 27 and on the inside by the outer gold line.",
+      "placement": "Outer 30 units of each side, y 27 to the hem.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-026c",
+      "label": "Camo shards (charcoal, grey) and hatched patches",
+      "role": "texture",
+      "geometry": "Convex 5 to 6 sided shards and small hatched patches; es-ref-026s holds the grey shards, es-ref-026h the hatched patches.",
+      "placement": "Clipped inside the side panels.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-026k",
+      "label": "Scratch streaks (black and grey)",
+      "role": "texture",
+      "geometry": "Thin tapered streaks at about 40 degrees; es-ref-026l holds the grey streaks.",
+      "placement": "Across the shards inside the side panels.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "Charcoal base. Black side panels (z1), then charcoal shards (z2), grey shards (z3), hatched patches (z4), black scratches (z5) and grey scratches (z6), all clipped to the panels. Gold slash lines (z7) sit on top of the panel edge and red slash lines (z8) on top of all.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "Busy side panels take the outer thirds and leave a plain centre column, so the chest stays clear for a number and crest."
+    },
+    {
+      "category": "elements",
+      "name": "Edge-tracing accent lines",
+      "description": "Thin bright lines run along the edge of a textured panel, so the boundary between busy and calm is sharp and the accent colour carries the design with little ink."
+    },
+    {
+      "category": "patterns",
+      "name": "Texture confined to frames",
+      "description": "The camo is clipped inside the side panels only, so texture adds grit without touching the area that has to stay readable."
+    },
+    {
+      "category": "patterns",
+      "name": "Low-key pattern on dark base",
+      "description": "Camo built from black, charcoal and one mid grey stays within a narrow value range, so it reads as surface rather than as a second graphic."
+    },
+    {
+      "category": "elements",
+      "name": "Needle-tip line ends",
+      "description": "Lines end in long sharp points rather than square cuts, which reads as speed and aggression with no extra shapes."
+    },
+    {
+      "category": "unique",
+      "name": "Stepped jog lines",
+      "description": "Each slash line runs straight, jogs inward at a sharp corner and runs straight again, giving a stepped, electric path instead of a smooth curve."
+    }
+  ],
+  "principles": [
+    "A textured frame needs a clean bright edge line, or the boundary between busy and calm turns muddy.",
+    "Keep camo in a narrow value range on a dark base so it reads as surface and leaves the accent colour in charge.",
+    "Pair a saturated accent line with a softer parallel line in a warm neutral so the accent gains weight without adding area.",
+    "Lines that converge toward the centre low on the body pull the eye down and in, which suits a tall front panel."
+  ],
+  "distinctive": "Red plus a soft gold rather than white as the second line colour, and a rough shard camo with scratches confined to sharply edged side panels.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Red and gold lines are fitted to the reference (worst fit 0.60 px). The camo is our own: angular shards on a jittered grid tuned to the measured cover fractions and edge angle, with scratches and hatched patches, so individual shards differ from the reference. The EPS box is not drawn."
+  },
+  "tags": [
+    "charcoal",
+    "red",
+    "gold",
+    "camo",
+    "scratches",
+    "side panels",
+    "slash lines",
+    "needle tips"
+  ]
+}

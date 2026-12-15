@@ -1,0 +1,133 @@
+{
+  "id": "R010",
+  "name": "Black tiger body with gold yoke and side stripes",
+  "design": 10,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/002_880313058412699389.jpg",
+    "comparison": "esport template/rebuilt/010-black-tiger-body-with-gold-yoke-and-side-stripes.png",
+    "design_file": "scripts/art/designs_010.py"
+  },
+  "style": {
+    "family": "camo-organic",
+    "moods": ["aggressive", "bold", "dark", "premium"],
+    "summary": "An hourglass black body filled with a grey tiger-stripe texture under a fine diagonal hatch, outlined by thin gold lines that also draw a peaked yoke at the shoulders. White side areas carry five parallel black diagonal stripes with grey drop shadows, angled down toward the centre like chevron arms."
+  },
+  "composition": {
+    "layout": ["side-frames", "v-yoke", "split-field"],
+    "symmetry": "mirror",
+    "focal_point": "The narrow waist of the black body at about y 60-75, where the gold lines come closest and the white stripes point at it from both sides.",
+    "hierarchy": [
+      "primary: the black tiger body with its hourglass outline",
+      "secondary: the gold yoke and body lines",
+      "tertiary: black diagonal side stripes with grey shadows"
+    ],
+    "balance": "Split value: a dark hourglass in the middle and two white side fields, roughly equal in area. The stripes give the white sides weight so the dark body does not dominate.",
+    "flow": "Down the gold yoke from the collar peak to the shoulders, then along the gold body lines to the waist; the side stripes slope down and in (slope 0.81, about 39 deg) and push the eye toward the waist.",
+    "negative_space": "The upper chest of the black body (x 30-70, y 15-50); the texture is low contrast there, and the mock-up label box sits on it.",
+    "zones": {
+      "collar": "Black shoulders with a gold line peaking at the collar centre and running down to the shoulder points at about y 16.",
+      "chest": "Black tiger texture, wide at the top.",
+      "sides": "White fields from about y 18 down, each with five black diagonal stripes 5.5 units tall, 10.8 units apart, and a grey shadow offset down and left.",
+      "hem": "The black body widens again toward the hem; the gold lines end near y 98."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#070707", "role": "base", "share": 0.38 },
+      { "hex": "#383838", "role": "texture", "share": 0.18 },
+      { "hex": "#fefefe", "role": "secondary", "share": 0.3 },
+      { "hex": "#e7b13a", "role": "accent", "share": 0.05 },
+      { "hex": "#bbbbbb", "role": "shadow", "share": 0.04 },
+      { "hex": "#000000", "role": "line", "share": 0.05 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "split-value",
+    "contrast": "White against black at the body edge and at every side stripe; gold lines sit on that boundary. The tiger texture inside the black is low contrast.",
+    "gradients": ["None blended. The grey stripe shadows are flat (base at 0.27 over white)."],
+    "distribution": "Black in the centre and in the side stripes; white at the sides; gold only as thin lines on the boundary."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d010-tiger",
+      "kind": "camo",
+      "placement": "Inside the black body.",
+      "scale": "medium, wavy horizontal bands 4.55 units apart",
+      "treatment": "Grey #383838 between black tiger strokes that taper and break up; our own procedural version.",
+      "purpose": "Animal texture that gives the black body life and an aggressive character without colour."
+    },
+    {
+      "asset": "es-tx-d010-hatch",
+      "kind": "stripe",
+      "placement": "Over the tiger texture across the body.",
+      "scale": "fine, 0.93-unit period at about 47 degrees",
+      "treatment": "Black lines at 0.65 opacity over the grey, darkening it to near black between lines.",
+      "purpose": "Knocks the grey back and adds a fine screen, so the tiger stripes read as surface not as graphic."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-010",
+      "label": "Black tiger body",
+      "role": "field",
+      "geometry": "An hourglass body outline in smooth curves: wide shoulders, narrow waist, widening hem.",
+      "placement": "Centre, full height.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-010g",
+      "label": "Gold yoke and body lines",
+      "role": "line",
+      "geometry": "Even bands 1.0-1.5 units wide: a peaked yoke line from the collar to the shoulders, and curved lines down the body edge that taper toward their lower ends.",
+      "placement": "Along the boundary between black and white, y 6-98.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-010k",
+      "label": "Black diagonal side stripes",
+      "role": "support",
+      "geometry": "Five parallel bands per side, slope 0.81, 5.5 units tall, rows 10.8 units apart, ends cut straight.",
+      "placement": "White side fields, y 50-118, x 0-25.",
+      "transform": "Mirrored, so the stripes form chevron arms pointing to the centre."
+    },
+    {
+      "asset": "es-ref-010s",
+      "label": "Grey stripe shadows",
+      "role": "support",
+      "geometry": "The stripes offset by about 1.5 units left and 1 unit down.",
+      "placement": "Under the black stripes.",
+      "transform": "Mirrored; base colour at 0.27 over white."
+    },
+    {
+      "asset": "es-ref-010m",
+      "label": "Plain black margin beside the gold lines",
+      "role": "line",
+      "geometry": "The gold lines grown by 1.4 units in plain black.",
+      "placement": "Under the gold lines.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Tiger texture with the hatch over it as the base. A plain black margin along the gold lines, the white light area (body and stripe ground), the grey stripe shadows, the black side stripes, then the gold lines on top.",
+  "techniques": [
+    { "category": "composition", "name": "Hourglass body silhouette", "description": "The dark centre field narrows at the waist and widens at shoulder and hem, giving the panel an athletic torso shape." },
+    { "category": "elements", "name": "Offset drop shadow", "description": "Each side stripe has a flat grey copy shifted down and to the side, giving lift with no gradient." },
+    { "category": "elements", "name": "Edge-tracing accent lines", "description": "Thin gold lines run exactly on the boundary between the black body and the white sides, so the accent colour defines the shape with very little ink." },
+    { "category": "patterns", "name": "Animal stripe under a hatch screen", "description": "A grey tiger texture is darkened by a fine diagonal hatch over it, so the texture reads as a subtle surface inside a dark field." },
+    { "category": "composition", "name": "Parallel stripe arms", "description": "Evenly spaced parallel diagonal stripes on each side, mirrored, read as chevron arms pointing to the centre." },
+    { "category": "colors", "name": "Gold line on black and white", "description": "A metallic gold kept to thin lines on a black-and-white split looks premium and keeps the strong value contrast intact." },
+    { "category": "unique", "name": "Clean margin beside accent lines", "description": "The texture is kept off a narrow strip next to each gold line, so the line never touches busy texture and stays crisp." }
+  ],
+  "principles": [
+    "Keep a clean margin of plain base colour next to a thin accent line; texture touching a line makes it look ragged.",
+    "Use one slope and one spacing for repeated stripes so they read as a single system.",
+    "A thin metallic line on the boundary between two large value fields defines the shape and adds prestige at once.",
+    "Push texture back with a fine screen over it when it must stay subordinate to the graphics."
+  ],
+  "distinctive": "A tiger-stripe body inside an hourglass outline, with drop-shadowed diagonal stripes on white: animal texture combined with clean graphic stripes.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Shapes fitted from the reference. The tiger texture is our own procedural version (run lengths close to the reference); the hatch is measured. The 'EPS BACKGROUND VECTOR' box and mock-up frame are not drawn."
+  },
+  "tags": ["black", "gold", "white", "tiger", "animal", "hatch", "hourglass", "diagonal stripes", "drop shadow"]
+}

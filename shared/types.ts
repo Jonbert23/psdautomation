@@ -1,3 +1,6 @@
+import type { Design } from "./design";
+import type { TemplateEdits } from "./templateAdmin";
+
 export const SCHEMA_VERSION = 1 as const;
 
 export type AttributeType =
@@ -176,8 +179,10 @@ export interface ProductionOrder {
   customerName: string;
   notes: string;
   status: OrderStatus;
-  /** Design PSD/PSB for this run only — not stored on the profile. */
+  /** Design PSD/PSB for this run only — not stored on the profile. Used when designId is empty. */
   designTemplatePath: string;
+  /** Studio design to render with the built-in renderer. When set, Photoshop is not used. */
+  designId?: string;
   /** Output folder for this run only — not stored on the profile. */
   outputFolder: string;
   /** Save formats for this run only — not stored on the profile. */
@@ -214,6 +219,10 @@ export interface AutomationJob {
   startedAt?: string;
   completedAt?: string;
   logPath?: string;
+  /** Which engine produced the files. Runs saved before Studio existed are Photoshop runs. */
+  engine?: "builtin" | "photoshop";
+  /** Set when the operator asked to stop; the run ends after the current garment. */
+  cancelRequested?: boolean;
   items: JobItem[];
   createdAt: string;
 }
@@ -263,6 +272,9 @@ export interface AppDatabase {
   categories: Category[];
   profiles: GarmentProfile[];
   orders: ProductionOrder[];
+  designs: Design[];
+  /** Admin edits and deletions of the built-in design templates, on this computer. */
+  templateEdits?: TemplateEdits;
   jobs: AutomationJob[];
   activity: ActivityEvent[];
   settings: AppSettings;

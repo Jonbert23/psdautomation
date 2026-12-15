@@ -1,0 +1,115 @@
+{
+  "id": "R008",
+  "name": "White chevron band with royal sides",
+  "design": 8,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": null,
+    "comparison": "esport template/rebuilt/08-white-chevron-band-royal-sides.png",
+    "design_file": "scripts/art/designs_008.py"
+  },
+  "style": {
+    "family": "ornamental",
+    "moods": ["heritage", "clean", "bold", "bright"],
+    "summary": "A white shirt with a band of nested blue chevron ornaments down the centre, broken for the sponsor, the same ornament repeated in light grey as two background columns, and royal blue side panels with a curved inner edge and a thin yellow piping."
+  },
+  "composition": {
+    "layout": ["center-spine", "side-frames"],
+    "symmetry": "mirror",
+    "focal_point": "The blue chevron band on the axis (x 36-64); its high contrast and repeated arrows pull the eye down the centre.",
+    "hierarchy": [
+      "primary: the blue ornament band, above and below the sponsor gap",
+      "secondary: royal side panels with yellow piping",
+      "tertiary: the light grey ornament columns on the white"
+    ],
+    "balance": "Three vertical strong zones: the centre band and the two side panels, with lighter grey columns between them.",
+    "flow": "Vertical. The stacked chevrons read as a woven border running from collar to hem.",
+    "negative_space": "A white gap across the band from y 51 to y 67 holds the sponsor; the white between the band and the grey columns holds crest and badge.",
+    "zones": {
+      "collar": "Band and grey columns start at the collar; no yoke.",
+      "chest": "Band breaks at y 51-67 for the sponsor; side panels begin on the outer edge at about y 33.",
+      "sides": "Royal panels, 12 units wide at the hem, whose inner edge is a circle arc that curves out to the side above y 67; the piping is an even 1.2 units parallel to it.",
+      "hem": "Band and side panels run to the hem."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.52 },
+      { "hex": "#120e6f", "role": "accent", "share": 0.14 },
+      { "hex": "#020785", "role": "secondary", "share": 0.18 },
+      { "hex": "#e7e7e7", "role": "texture", "share": 0.13 },
+      { "hex": "#ddd164", "role": "line", "share": 0.03 }
+    ],
+    "scheme": "complementary",
+    "value_structure": "light-base",
+    "contrast": "Deep blue on white in the band and side panels. The grey ornament columns are very low contrast. Yellow piping is a thin warm accent against royal.",
+    "gradients": ["None. Flat fills only."],
+    "distribution": "Blue at the axis and the outer edges; white and pale grey between; yellow only as a thin line on the side panel edge."
+  },
+  "patterns": [
+    {
+      "asset": null,
+      "label": "Grey chevron ornament columns (es-ref-008g)",
+      "kind": "chevron",
+      "placement": "Two columns centred at x 17 and x 83, full height.",
+      "scale": "bold, one cell 10 units tall",
+      "treatment": "Light grey #e7e7e7 on white, the same geometry as the blue band, phase offset.",
+      "purpose": "Repeats the band motif quietly so the white sides carry texture tied to the hero."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-008o",
+      "label": "Blue chevron ornament band",
+      "role": "hero",
+      "geometry": "Cells 10 units tall: three nested chevron strokes a side (parallel sides, dx/dy 0.89), outer corners cut flat, diamonds on the axis and at the sides, small triangle fans.",
+      "placement": "x 36-64, collar to y 51 and y 67 to hem.",
+      "transform": "Each cell mirrored both ways."
+    },
+    {
+      "asset": "es-ref-008g",
+      "label": "Grey chevron ornament column",
+      "role": "texture",
+      "geometry": "Same cells as the band.",
+      "placement": "Columns at x 17 and x 83.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-008",
+      "label": "Royal side panels",
+      "role": "frame",
+      "geometry": "A strip whose inner edge is a circle arc (radius about 76 units, centred outside the panel) running into a vertical at y 67.",
+      "placement": "Outer 12 units of each side, from about y 33 to the hem.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-008p",
+      "label": "Yellow piping on the royal side panels",
+      "role": "line",
+      "geometry": "An even 1.2-unit band concentric with the panel edge.",
+      "placement": "Along the inner edge of each side panel.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "White base, grey ornament columns, the blue ornament band with its sponsor gap, the royal side panels, then the yellow piping.",
+  "techniques": [
+    { "category": "composition", "name": "Centre band with sponsor break", "description": "A strong ornament band down the axis stops for the sponsor and resumes below, framing it." },
+    { "category": "patterns", "name": "Hero motif echoed as ghost columns", "description": "The same ornament appears again in pale grey in background columns, so the texture is tied to the hero." },
+    { "category": "elements", "name": "Concentric piping", "description": "A thin contrasting band runs at an exact even width along a curved panel edge, giving the panel a sewn, finished edge." },
+    { "category": "colors", "name": "Royal and gold accent pair", "description": "Deep blue with a small amount of muted yellow on white reads as classic club colours." },
+    { "category": "styles", "name": "Folk chevron ornament", "description": "Nested chevrons with diamonds and fans, cut with flat corners, read as woven textile border rather than as speed graphics." }
+  ],
+  "principles": [
+    "Repeat the hero motif in a pale tone elsewhere so the background is related to it, not generic.",
+    "Keep piping at an exact even width; any change in width along a curve looks like an error.",
+    "Break a centre band at the sponsor line so the sponsor gets clean space framed by the design.",
+    "A small warm accent against a large cool field works best as a line, not as an area."
+  ],
+  "distinctive": "A folk-textile chevron border used as the centre stripe, with ghost copies in grey, combined with classic football side panels.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Ornament averaged from 8 blue and 4 grey repeats and made symmetric (edge fit rms 0.09 px); the template centres the ornament, which sits 1.2 px right of centre in the reference. Lettering, badges and crest are not drawn."
+  },
+  "tags": ["white", "royal blue", "yellow piping", "chevron", "ornament", "folk", "centre band", "side panels"]
+}

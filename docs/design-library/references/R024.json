@@ -1,0 +1,164 @@
+{
+  "id": "R024",
+  "name": "Grey claws on carbon honeycomb",
+  "design": 24,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/022_969470257290772307.jpg",
+    "comparison": "esport template/rebuilt/024-grey-claws-on-carbon-honeycomb.png",
+    "design_file": "scripts/art/designs_024.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "technical", "dark", "premium"],
+    "summary": "A black carbon-fibre-like base (swelling vertical stripes cut by a honeycomb) with a glowing honeycomb V in the chest, framed by layered grey and white claw blades. A dark grey chevron caps the collar, hatched panels sit on the sides, and white sweeps fading to grey rise from the hem."
+  },
+  "composition": {
+    "layout": ["v-yoke", "side-frames", "hem-rise", "framed-shield"],
+    "symmetry": "mirror",
+    "focal_point": "The chest V at about y 38, where the light honeycomb glows brightest between the grey claws.",
+    "hierarchy": [
+      "primary: grey and light grey claw blades forming a V around the chest",
+      "secondary: white hem sweeps, the lower grey blade and the dark grey collar chevron",
+      "tertiary: hatched side panels, carbon stripes and the honeycomb glow"
+    ],
+    "balance": "Framed. A black V-shaped chest (wide at the shoulders, pointed at about y 100) is surrounded by grey and white layers that get lighter toward the hem.",
+    "flow": "From the collar chevron down the claws, which converge toward the centre, to the white sweeps at the hem that rise back up the sides.",
+    "negative_space": "The black chest V (x 25-75, y 12-70) with only the soft honeycomb glow; crest, club mark and sponsor sit there.",
+    "zones": {
+      "collar": "Dark grey #414141 chevron; above its lower edge the whole base is 7 % lighter.",
+      "chest": "Black carbon with the light honeycomb glowing from y 5, strongest at y 38, gone by y 71.",
+      "sides": "Layered claws: dark grey side band, mid grey claws, light grey claws; a hatched panel whose ground fades diagonally.",
+      "hem": "White sweep fading to grey toward the hem (255 -> 189), under a lower grey blade; the V closes near y 100."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#000000", "role": "base", "share": 0.42 },
+      { "hex": "#141414", "role": "texture", "share": 0.12 },
+      { "hex": "#7c7c7c", "role": "highlight", "share": 0.03 },
+      { "hex": "#414141", "role": "shadow", "share": 0.06 },
+      { "hex": "#b5b5b5", "role": "accent", "share": 0.12 },
+      { "hex": "#e5e5e5", "role": "secondary", "share": 0.07 },
+      { "hex": "#ffffff", "role": "secondary", "share": 0.14 },
+      { "hex": "#4a4a4a", "role": "line", "share": 0.04 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "split-value",
+    "contrast": "White sweeps and light claws against black are the strongest, at the lower sides. The chest is low contrast. Greys step evenly between.",
+    "gradients": [
+      "Light honeycomb lines fade in from y 5, peak at y 38 and vanish by y 71.",
+      "White sweep darkens 2.6 levels per unit below y 100, drawn as 26 flat grey bands (es-ref-024f00 to f25).",
+      "Hatch panel ground fades along a diagonal, drawn as bands every 6 levels.",
+      "Top zone: everything above the chevron edge is lifted by white at 0.07."
+    ],
+    "distribution": "Black in the chest V and outer top; greys in layered claws around it; white at the lower sides."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d024-stripes",
+      "kind": "stripe",
+      "placement": "All the black.",
+      "scale": "fine, period 2.24 units; widths swell and thin every 10 stripes",
+      "treatment": "#141414 stripes on black, a light stripe on the seam.",
+      "purpose": "Carbon-fibre-like grain that moves slowly across the panel."
+    },
+    {
+      "asset": "es-tx-d024-hex",
+      "kind": "hex",
+      "placement": "All the black: dark lines everywhere cut the stripes; light #7c7c7c lines glow in the chest (es-ref-024h steps).",
+      "scale": "fine, cells 3.78 x 2.9 units, lines 0.26 units",
+      "treatment": "Black lines over the stripes; light lines faded vertically.",
+      "purpose": "A tech mesh that only lights up in the chest V."
+    },
+    {
+      "asset": "es-ref-024k",
+      "kind": "stripe",
+      "placement": "Side panels, x 0-20, y 36-82.",
+      "scale": "fine, 1.06-unit period",
+      "treatment": "Dark grey #4a4a4a hatch lines on a diagonally fading light ground.",
+      "purpose": "A metallic, machined panel that adds a fifth value to the side layers."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-024",
+      "label": "Grey claws",
+      "role": "hero",
+      "geometry": "Straight-sided claw blades with sharp tips, curving in toward the chest.",
+      "placement": "x 9-34, y 21-70.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-024l",
+      "label": "Light grey claws",
+      "role": "support",
+      "geometry": "Thinner claws layered over the grey ones.",
+      "placement": "x 0-33, y 22-103.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-024w",
+      "label": "Dark grey chevron",
+      "role": "frame",
+      "geometry": "A wide chevron with straight sides.",
+      "placement": "Collar, y 10-41.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-024s",
+      "label": "Dark grey side band",
+      "role": "support",
+      "geometry": "A straight-sided band.",
+      "placement": "x 0-22, y 26-59.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-024v",
+      "label": "White sweep with fade bands (es-ref-024v, es-ref-024f00 to f25)",
+      "role": "field",
+      "geometry": "A broad sweep rising from the hem with straight sides; banded grey fade toward the hem.",
+      "placement": "x 0-45, y 70-125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-024m",
+      "label": "Lower grey blade",
+      "role": "support",
+      "geometry": "A long straight-sided blade over the sweep.",
+      "placement": "x 0-43, y 70-121.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-024z",
+      "label": "Lighter top zone",
+      "role": "texture",
+      "geometry": "A full-width band above the chevron edge.",
+      "placement": "y 0-21.",
+      "transform": "White at 0.07."
+    }
+  ],
+  "construction": "Black base, carbon stripes, dark hex lines, light hex glow; the lighter top zone; the chevron; side band; white sweep and its fade bands; claws, light claws and the lower grey blade; the hatch panel lines on top.",
+  "techniques": [
+    { "category": "patterns", "name": "Carbon stripe and mesh base", "description": "Fine vertical stripes cut by a dark honeycomb read as carbon fibre; a modulated stripe width adds slow movement." },
+    { "category": "patterns", "name": "Chest-centred texture fade", "description": "Light honeycomb lines glow only in the chest V and fade out above and below." },
+    { "category": "colors", "name": "Stealth grey ladder", "description": "Black, four greys and white in even steps build depth by value alone; the lightest values sit at the lower sides." },
+    { "category": "elements", "name": "Layered claw stack", "description": "Several claw blades in different greys overlap, each a step lighter, so the frame reads as layered armour." },
+    { "category": "elements", "name": "Hatched metal panel", "description": "A side panel of fine parallel lines on a fading ground reads as machined metal." },
+    { "category": "composition", "name": "Converging V under the collar", "description": "Claws from both shoulders converge to a point low on the body, shaping the chest into a V shield." },
+    { "category": "unique", "name": "Lifted top zone", "description": "Everything above the collar chevron is lightened slightly, so the chevron edge reads as a change of light, not just a shape." }
+  ],
+  "principles": [
+    "Stack the same shape type in several values to build depth without colour.",
+    "Keep the chest the darkest and calmest zone, and put the lightest values at the edges or hem.",
+    "A slight overall lift above a yoke line separates shoulder and body more subtly than a hard colour change.",
+    "Modulate the width of a fine stripe slowly across the panel so the base never looks mechanical."
+  ],
+  "distinctive": "A greyscale armour look: carbon base, layered grey claws, a hatched metal panel and a lifted collar zone, all in neutral values that suit any accent colour.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes fitted with straight sides (worst 0.14 units); stripes, honeycomb and fades measured and redrawn as flat bands. Crest, club mark and sponsor are not drawn."
+  },
+  "tags": ["black", "grey", "white", "carbon", "honeycomb", "claws", "chevron", "hatch", "monochrome", "armour"]
+}

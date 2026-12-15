@@ -1,0 +1,156 @@
+{
+  "id": "R043",
+  "name": "Grey scanline shards in white and black",
+  "design": 43,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/060_658651514288926553.jpg",
+    "comparison": "esport template/rebuilt/043-grey-scanline-shards-in-white-and-black.png",
+    "design_file": "scripts/art/designs_043.py"
+  },
+  "style": {
+    "family": "grunge-distressed",
+    "moods": [
+      "raw",
+      "aggressive",
+      "technical",
+      "retro"
+    ],
+    "summary": "A plain light grey jersey whose lower half is a field of angular white and black strokes, worn with grey scratches. Horizontal scan lines fade the field upward into the grey: stripes grow from thin to solid between about y 47 and y 76."
+  },
+  "composition": {
+    "layout": [
+      "hem-rise",
+      "allover-field"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The scan-line edge at about y 47 to 60, where the strokes break into stripes and dissolve into the grey.",
+    "hierarchy": [
+      "primary: angular white and black stroke field on the lower half",
+      "secondary: the horizontal scan-line fade",
+      "tertiary: grey scratches and specks over the strokes"
+    ],
+    "balance": "Bottom-heavy. The top 37 percent of the panel is plain grey; all graphic weight sits below about y 47 and is solid below y 76.",
+    "flow": "The strokes zigzag in every direction at sharp angles, and the scan lines pull the eye upward as they thin out into the grey.",
+    "negative_space": "The entire upper body from the collar to about y 46 is plain grey: room for crest, sponsor and name.",
+    "zones": {
+      "collar": "Plain grey.",
+      "chest": "Plain grey down to about y 46, then the top of the scan-line fade.",
+      "sides": "Strokes run off both side edges below y 47.",
+      "hem": "Solid angular stroke field with scratches."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#cacaca",
+        "role": "base",
+        "share": 0.59
+      },
+      {
+        "hex": "#fefefe",
+        "role": "accent",
+        "share": 0.24
+      },
+      {
+        "hex": "#1d191a",
+        "role": "secondary",
+        "share": 0.17
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "mid-base",
+    "contrast": "Strongest where white and black strokes touch. Both contrast with the mid grey base by a similar amount, so neither reads as background.",
+    "gradients": [
+      "Scan-line fade: 23 horizontal stripe rows from about y 47 to y 76; stripes grow from 1 px to 10 px while the grey gaps shrink from 11.6 px to 2.6 px (linear in the row index), then the strokes are solid. Drawn as full-width grey bands over the strokes."
+    ],
+    "distribution": "Grey over the top half and in the gaps; white and black strokes interlocking across the lower half; grey scratches over about 5.5 percent of the strokes."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-043c",
+      "kind": "stripe",
+      "placement": "Full width, about y 46 to 76.",
+      "scale": "fine: row pitch about 12.6 to 13 px on a 1201 px panel (about 1.3 units)",
+      "treatment": "Grey base-colour bands laid over the strokes, thinning downward so the strokes show through more and more.",
+      "purpose": "A scan-line fade that dissolves the stroke field into the plain top, like a screen glitch."
+    },
+    {
+      "asset": "es-ref-043d",
+      "kind": "scratch",
+      "placement": "Over the strokes only.",
+      "scale": "fine: streaks 1 to 9 units long, 0.15 to 0.22 wide, running down to the right at 15 to 75 degrees; small specks",
+      "treatment": "Base grey, about 5.5 percent cover, even in height.",
+      "purpose": "Wears the strokes so they read as printed and distressed."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-043",
+      "label": "Black angular strokes",
+      "role": "hero",
+      "geometry": "Eight straight-sided bands with sharp zigzag turns, like maze or rune strokes.",
+      "placement": "Lower half, interlocking with the white strokes, running off the edges.",
+      "transform": "None; not mirrored."
+    },
+    {
+      "asset": "es-ref-043b",
+      "label": "White angular strokes",
+      "role": "hero",
+      "geometry": "Fourteen straight-sided bands with sharp turns, wider than the black.",
+      "placement": "Lower half, under the black.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Grey base. White strokes (z1), black strokes (z2), grey scan-line bands (z3) over both, grey scratches and specks (z4) on top.",
+  "techniques": [
+    {
+      "category": "patterns",
+      "name": "Scan-line fade",
+      "description": "Horizontal base-colour stripes that thin out row by row dissolve a graphic field into the plain area above, a fade made of hard lines."
+    },
+    {
+      "category": "composition",
+      "name": "Plain top, busy bottom",
+      "description": "All graphics sit in the lower half; the upper body is left completely plain for lettering."
+    },
+    {
+      "category": "elements",
+      "name": "Interlocking angular strokes",
+      "description": "Two colours of zigzag strokes interlock like a maze, so the field reads as one dense graphic."
+    },
+    {
+      "category": "patterns",
+      "name": "Scratch wear overlay",
+      "description": "Scratches in the base colour over the graphics make them look worn without adding a colour."
+    },
+    {
+      "category": "colors",
+      "name": "Mid-tone base with dark and light frame",
+      "description": "A mid grey base with both white and black graphics gives three value levels, each contrasting equally."
+    }
+  ],
+  "principles": [
+    "A fade made of hard horizontal stripes reads as digital and stays crisp in print.",
+    "Wear marks in the base colour distress a graphic without adding a colour.",
+    "A mid-tone base lets white and black graphics share equal weight.",
+    "Concentrating all graphics in one half gives the other half to lettering with no conflict."
+  ],
+  "distinctive": "A graphic field that dissolves upward through scan lines rather than a gradient or halftone, in a pure grey, white and black palette.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Strokes are straight-sided fits on a cleaned label map; scan-line rows are fitted to sub-pixel accuracy (rms 0.2 px). The scratches and specks are our own, with the measured angles, lengths and cover, so their placement differs (IoU grey 0.93, white 0.79, black 0.75). The EPS box and mock-up border are not drawn."
+  },
+  "tags": [
+    "grey",
+    "white",
+    "black",
+    "scan lines",
+    "glitch",
+    "scratches",
+    "angular",
+    "strokes",
+    "hem rise"
+  ]
+}

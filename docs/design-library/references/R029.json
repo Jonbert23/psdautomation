@@ -1,0 +1,161 @@
+{
+  "id": "R029",
+  "name": "Black with green and white armour bands",
+  "design": 29,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/031_658651514288926589.jpg",
+    "comparison": "esport template/rebuilt/029-black-with-green-and-white-armour-bands.png",
+    "design_file": "scripts/art/designs_029.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": [
+      "bold",
+      "aggressive",
+      "technical",
+      "fast"
+    ],
+    "summary": "A black jersey cut by straight-edged green and white bands like armour plates: green wedges at the collar, long tapering stripes down the arms, a three-band white chevron under the chest and a green halftone that grows toward the hem."
+  },
+  "composition": {
+    "layout": [
+      "v-yoke",
+      "side-frames",
+      "hem-rise"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The white chevron in three bands at about y 52 to 58, pointing down at the centre and closing the black chest area from below.",
+    "hierarchy": [
+      "primary: long green and white stripes running from the shoulders down the sides",
+      "secondary: the white centre chevron and the green collar wedges",
+      "tertiary: five short green side bars and the green halftone on the lower body"
+    ],
+    "balance": "Framed. The stripes and white side panel take the outer 25 units each side; the black chest area is a near-hexagon bounded by the collar wedges above and the chevron below. The halftone adds weight to the lower half.",
+    "flow": "From the green collar wedges the eye follows the stripes outward and down the arms; the chevron brings it back to the centre; the growing dots push it toward the hem.",
+    "negative_space": "The black hexagon between collar wedges and chevron (y 12 to 50, x 20 to 80) is the calm chest. The black below the chevron stays calm until the dots begin at about y 78.",
+    "zones": {
+      "collar": "Green wedge from the neckline and green bars with stepped ends across the shoulders.",
+      "chest": "Black hexagon framed by a thin green chevron line above the white chevron.",
+      "sides": "Long white stripe, long green stripe tapering from 3.4 to 0.8 units, white side panel with a thin tail, five short green bars.",
+      "hem": "Green halftone dots growing in size row by row; green hem corners."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#000000",
+        "role": "base",
+        "share": 0.55
+      },
+      {
+        "hex": "#1dcb14",
+        "role": "accent",
+        "share": 0.27
+      },
+      {
+        "hex": "#fefefe",
+        "role": "secondary",
+        "share": 0.18
+      }
+    ],
+    "scheme": "two-tone",
+    "value_structure": "dark-base",
+    "contrast": "Maximal everywhere: pure black against white and against saturated green. The halftone softens contrast at the hem by mixing green into black.",
+    "gradients": [
+      "Green halftone from y 78 to the hem: a square dot grid whose dot area grows with each row (about 4.7 px squared at the top to about 54 px squared at the hem), drawn under all shapes."
+    ],
+    "distribution": "Black in the chest and lower centre, green in the collar wedges, arm stripes, side bars, hem corners and dots, white in the stripes, side panels and chevron."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-029d",
+      "kind": "halftone",
+      "placement": "Lower body from y 78 to the hem, full width, under the shapes.",
+      "scale": "fine grid: columns every 1.63 units, rows every 1.71 units; dots grow toward the hem",
+      "treatment": "Green on black, round dots on a square grid with one column on the axis. Dot area rises smoothly row by row.",
+      "purpose": "Adds weight and a fade into the hem without a colour gradient."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-029",
+      "label": "Green armour bands",
+      "role": "hero",
+      "geometry": "All straight sides with exact corners: collar wedge, stepped bar, thin chevron line, long stripe tapering to the hem, hem corner.",
+      "placement": "Collar, shoulders, down the arms to the hem.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-029c",
+      "label": "White stripe, side panel and centre chevron",
+      "role": "support",
+      "geometry": "A long white stripe, a white side panel with a thin tail to the hem, and a centre chevron in three bands split by black hairlines.",
+      "placement": "Inside the green stripes, from y 26 to the hem; chevron across the centre at y 52 to 58.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-029b",
+      "label": "Green side bars",
+      "role": "accent",
+      "geometry": "Five short parallel bars with slanted end cuts, offsets stepping evenly.",
+      "placement": "Outer edge at y 45 to 58.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "Black base. Green halftone (z2) under everything; dots fully inside a shape are dropped. Green bands (z10), green side bars (z11), white stripes, side panel and chevron (z12) on top.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "Collar wedges above and a chevron below close a black hexagon at the chest, a calm field bounded on all sides."
+    },
+    {
+      "category": "patterns",
+      "name": "Hem-rising texture fade",
+      "description": "Halftone dots grow row by row toward the hem, fading the accent colour into the base at the bottom."
+    },
+    {
+      "category": "elements",
+      "name": "Tapering stripe to hem",
+      "description": "A long stripe narrows steadily as it runs down the side, which adds speed and lightens the lower edge."
+    },
+    {
+      "category": "elements",
+      "name": "Split-band chevron",
+      "description": "A chevron cut into parallel bands by thin base-colour hairlines looks lighter and more technical than one solid chevron."
+    },
+    {
+      "category": "colors",
+      "name": "Neutral split plus one accent",
+      "description": "A three-colour palette of pure black, white and one strong hue gives maximal contrast and a clear hierarchy."
+    },
+    {
+      "category": "unique",
+      "name": "Stepped repeat bars",
+      "description": "Short bars repeated with an even offset step act like a gauge or vent on the side."
+    }
+  ],
+  "principles": [
+    "Straight edges with exact sharp corners read as armour; keep every corner crisp and every side truly straight.",
+    "A halftone that grows toward the hem gives weight at the bottom and fades the accent without a gradient.",
+    "Close the calm chest on all four sides (collar shapes above, a chevron below, stripes beside) so it reads as a deliberate field.",
+    "Use the base colour as hairlines inside a bright shape to split it into bands and lighten it."
+  ],
+  "distinctive": "Hard-edged armour-plate bands in only three colours, with a thin-hairline split chevron and a dot field whose growth is measured row by row.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Every side is a least-squares line through the reference edge (worst point 0.03 to 0.08 units). Halftone grid and dot area follow the measured fit. The EPS box is left out; only black lies under it."
+  },
+  "tags": [
+    "black",
+    "green",
+    "white",
+    "armour",
+    "chevron",
+    "halftone",
+    "stripes",
+    "bars"
+  ]
+}

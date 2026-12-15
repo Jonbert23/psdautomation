@@ -1,0 +1,116 @@
+{
+  "id": "R004",
+  "name": "Plain cream ghost swirls",
+  "design": 4,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": null,
+    "comparison": "esport template/rebuilt/04-brown-swirl-ornaments.png",
+    "design_file": "scripts/art/designs_001_010.py"
+  },
+  "style": {
+    "family": "ornamental",
+    "moods": ["organic", "elegant", "retro", "calm"],
+    "summary": "Thick brown flowing swirls, like carved wood grain or flame, rise up both sides of a cream pinstriped body. A tan drop shadow lifts each swirl off the ground, and a column of small line-art diamond ornaments runs down the centre."
+  },
+  "composition": {
+    "layout": ["side-frames", "center-spine"],
+    "symmetry": "mirror",
+    "focal_point": "The large brown swirl masses on the lower sides (y 50-115), the heaviest and darkest areas; the centre ornaments are the second stop.",
+    "hierarchy": [
+      "primary: brown flowing swirls on both sides",
+      "secondary: the line-art diamond ornaments on the centre line",
+      "tertiary: tan drop shadows and the plain cream ghost swirls where the pinstripes stop"
+    ],
+    "balance": "Framed and slightly bottom-heavy. The swirls are thin and tendril-like near the shoulders and swell into broad tongues at the hips.",
+    "flow": "Upward S-curves. Each swirl rises from the hem, bends outward, then curls back toward the shoulder, so the eye travels up the sides like smoke.",
+    "negative_space": "A wide cream centre between x 30 and x 70 from collar to hem, interrupted only by the four small ornaments spaced 30 units apart on the axis.",
+    "zones": {
+      "collar": "A dark brown round neck disc with a cream outline ring at the top centre; thin swirl tips at the shoulders.",
+      "chest": "Cream pinstripes with faint ghost swirls; one ornament at about y 6 and one at y 36.",
+      "sides": "Stacked brown swirl tongues with tan shadows, the full height.",
+      "hem": "Swirls end in broad curled feet near x 20 and x 80; ornament four sits at about y 96."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ebe2be", "role": "base", "share": 0.5 },
+      { "hex": "#faf1d0", "role": "texture", "share": 0.12 },
+      { "hex": "#5a1e10", "role": "accent", "share": 0.26 },
+      { "hex": "#c7b492", "role": "shadow", "share": 0.1 },
+      { "hex": "#280b01", "role": "line", "share": 0.02 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "light-base",
+    "contrast": "Brown on cream is the only strong contrast, and it lives at the sides. The pinstripes and ghost swirls stay within a few levels of the cream.",
+    "gradients": [
+      "No blended fades. Depth comes from a flat tan copy of every brown swirl shifted straight down 1.4 units (7 px of 626)."
+    ],
+    "distribution": "One warm hue family from cream to near-black brown. The dark brown is massed at the sides; the light end fills the middle."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-pinstripes-fine",
+      "kind": "pinstripe",
+      "placement": "The whole cream ground, except inside the ghost swirls.",
+      "scale": "fine, 0.94-unit repeat, 0.37-unit stripes",
+      "treatment": "Light cream #faf1d0 on cream #ebe2be, tone-on-tone. The stripes stop inside the ghost swirl shapes, leaving plain cream swirls.",
+      "purpose": "Wood-grain feel, and a ground in which the ghost swirls can echo the brown ones without any new ink."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-004a",
+      "label": "Brown flowing swirls",
+      "role": "hero",
+      "geometry": "23 smooth Bezier tongues and hairlines with tapering tails; no straight lines or sharp corners except the tips.",
+      "placement": "Both sides, full height, the outer 30 units of width.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-004b",
+      "label": "Tan swirl shadows",
+      "role": "support",
+      "geometry": "The exact brown swirl shapes.",
+      "placement": "Under the brown swirls, offset 1.4 units straight down.",
+      "transform": "Mirrored; the same outline as the swirls, translated."
+    },
+    {
+      "asset": "es-ref-004",
+      "label": "Plain cream ghost swirls",
+      "role": "texture",
+      "geometry": "19 swirl-shaped areas with no pinstripes, echoing the brown swirls further in.",
+      "placement": "Between the brown swirls and the centre, and across the upper body.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-004o",
+      "label": "Line-art ornaments down the centre",
+      "role": "accent",
+      "geometry": "Each ornament is three stacked diamonds inside a zigzag outline, a V and six short bars; all strokes 0.40 units at exactly 45 degrees.",
+      "placement": "On the centre line, four of them 30 units apart, the first partly hidden by the neck.",
+      "transform": "Each ornament is mirrored top to bottom about its own middle."
+    }
+  ],
+  "construction": "Cream base, light cream pinstripes with plain ghost swirl gaps, the centre ornaments, the tan shadow copy of the swirls, then the brown swirls on top.",
+  "techniques": [
+    { "category": "elements", "name": "Offset drop shadow", "description": "A flat copy of the hero shape in a mid tone, shifted straight down a small fixed distance, gives the shape lift with no gradient." },
+    { "category": "patterns", "name": "Ghost shapes in the texture", "description": "The background pattern simply stops inside echo shapes, so faint copies of the hero appear in the ground without any new colour." },
+    { "category": "composition", "name": "Centre ornament column", "description": "Small repeated motifs evenly spaced down the centre line give the calm middle a spine without filling it." },
+    { "category": "colors", "name": "Single warm hue ladder", "description": "Every colour is a step on one brown-to-cream ladder, so the design feels unified and vintage." },
+    { "category": "styles", "name": "Carved wood-grain swirl", "description": "Thick tapering S-curves stacked like wood grain or smoke give an organic, hand-carved look far from the usual sharp blades." }
+  ],
+  "principles": [
+    "A flat offset copy reads as depth as long as every shape shifts by the same distance in the same direction.",
+    "Let the base pattern drop out in echo shapes to repeat the hero quietly in the background.",
+    "A small motif repeated at even intervals on the axis keeps a calm centre from feeling empty.",
+    "One hue ladder from light to dark is enough for a full design when the values are far apart."
+  ],
+  "distinctive": "Organic, hand-carved swirls in brown and cream with an art-deco diamond ornament column: a heritage, almost furniture-like look with no esports sharpness at all.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "The thin black jersey outline in the reference is a mock-up guide and is not drawn. Edges were smoothed and fitted within 0.6 px; ornament sizes were averaged over three copies (IoU 0.86)."
+  },
+  "tags": ["cream", "brown", "swirl", "wood grain", "drop shadow", "ornament", "pinstripe", "art deco", "heritage"]
+}

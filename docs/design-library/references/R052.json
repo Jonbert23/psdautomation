@@ -1,0 +1,96 @@
+{
+  "id": "R052",
+  "name": "Blue grunge zigzags with halftone",
+  "design": 52,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/072_796433515394301562.jpg",
+    "comparison": "esport template/rebuilt/052-blue-grunge-zigzags-with-halftone.png",
+    "design_file": "scripts/art/designs_052.py"
+  },
+  "style": {
+    "family": "grunge-distressed",
+    "moods": ["raw", "aggressive", "bright", "fast"],
+    "summary": "A five-colour blue collage of torn, brushy shapes: a white diagonal river through the middle, dark navy and deep-blue torn spikes in the upper right, and white zigzag outlines along the hem, all sprinkled with halftone patches and grunge flecks."
+  },
+  "composition": {
+    "layout": ["diagonal-sash", "hem-rise"],
+    "symmetry": "asymmetric",
+    "focal_point": "The navy torn spike mass in the upper right (x 45 to 90, y 0 to 60), the darkest value, sitting right beside the white river.",
+    "hierarchy": [
+      "primary: the white diagonal field running from upper left to lower right, and the navy spike mass beside it",
+      "secondary: white zigzag outlines and broken blue shards rising from the hem (y 80 to 125)",
+      "tertiary: halftone dot patches, a white ladder of 18 rungs on the navy strip, and grunge flecks everywhere"
+    ],
+    "balance": "Diagonal counterweight: the dark mass sits top right, the sky-blue and blue torn fields sit lower left; the white river divides them.",
+    "flow": "The eye travels along the diagonal river from top left down to the right, then is caught by the zigzags along the hem.",
+    "negative_space": "The white river on the upper left and centre (x 5 to 55, y 15 to 70) is the calmest area, with only light flecks; it serves as the space for a name or number.",
+    "zones": {
+      "collar": "Sky-blue and blue torn shapes at top left; navy spikes at top right with a halftone patch.",
+      "chest": "White river at left, navy spike mass at right with the white ladder strip.",
+      "sides": "Left side torn sky and blue strokes; right side blue shards.",
+      "hem": "White zigzag outlines over deep blue and blue shards, with halftone fading in the gaps."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#f7fcfc", "role": "base", "share": 0.3 },
+      { "hex": "#60c8e8", "role": "secondary", "share": 0.2 },
+      { "hex": "#3293ce", "role": "accent", "share": 0.22 },
+      { "hex": "#16619c", "role": "shadow", "share": 0.15 },
+      { "hex": "#19345e", "role": "line", "share": 0.13 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "split-value",
+    "contrast": "Strongest where navy spikes meet the white river (upper middle). Weakest between sky and blue in the lower left.",
+    "gradients": ["No smooth gradients. Halftone dot patches whose dot size follows local ink coverage act as graded transitions between neighbouring blues."],
+    "distribution": "White runs diagonally through the middle; sky blue lower left and top left; blue and deep blue in the lower half and right edge; navy concentrated top right."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-052h3",
+      "kind": "halftone",
+      "placement": "Patches at the top centre, the middle right below the navy mass, the left edge at mid height, and along the hem.",
+      "scale": "medium: square grids, pitch 8.1 to 10.2 px of a 588 px wide reference, turned 0 or -8.6 deg",
+      "treatment": "Dots in sky, blue, deep blue and navy (es-ref-052h1, h2, h3, h4), each over a lighter field; dot size graded by local coverage.",
+      "purpose": "Softens the edges between torn colour fields and adds a print texture."
+    },
+    {
+      "asset": "es-ref-052g0",
+      "kind": "grunge",
+      "placement": "Whole panel.",
+      "scale": "fine flecks and short scratches",
+      "treatment": "Five fleck layers, one per colour (es-ref-052g0 to g4), each scattered over a different host colour at the reference's density.",
+      "purpose": "Distresses every edge and field so the collage reads as printed and worn."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-052", "label": "Sky-blue layer", "role": "field", "geometry": "Torn, brushy outline: straight runs meeting at sharp corners with curves where it bends.", "placement": "Covers most of the panel under the white river.", "transform": "None; asymmetric." },
+    { "asset": "es-ref-052b", "label": "Blue layer", "role": "field", "geometry": "Torn shards and zigzag-edged areas.", "placement": "Lower half and right edge.", "transform": "None." },
+    { "asset": "es-ref-052c", "label": "Deep blue layer", "role": "support", "geometry": "Narrow torn spikes and the zigzag fills.", "placement": "Hem and right side.", "transform": "None." },
+    { "asset": "es-ref-052d", "label": "Navy layer", "role": "hero", "geometry": "Torn spike mass with points aimed down and left, plus a narrow diagonal strip.", "placement": "Upper right, x 12 to 100, mostly y 0 to 60.", "transform": "None." },
+    { "asset": "es-ref-052r", "label": "Ladder rungs", "role": "accent", "geometry": "18 equal white rungs, 3.4 px wide, 19 px long, 11.87 px apart, axis 63.75 deg, ends parallel to the strip.", "placement": "On the navy diagonal strip, middle right (x 66 to 88, y 41 to 65).", "transform": "None." }
+  ],
+  "construction": "Colour fields are stacked light to dark: white panel, sky, blue, deep blue, navy. The white zigzags and river are the gaps left in these stacks. Halftone patches sit between the layers they blend; ladder rungs on the navy strip; grunge flecks on top in every colour.",
+  "techniques": [
+    { "category": "colors", "name": "Single-hue value ladder", "description": "Five steps of one blue from near-white to navy carry the whole design; the darkest step is used sparingly as the focal mass." },
+    { "category": "composition", "name": "Diagonal river split", "description": "A broad light diagonal divides darker torn fields on either side, giving direction and a calm area at once." },
+    { "category": "patterns", "name": "Coverage-graded halftone", "description": "Halftone dots grow and shrink with local ink coverage, making a print-style transition between two flat colours." },
+    { "category": "elements", "name": "Zigzag outline hem", "description": "White zigzag gaps between dark shards rising from the hem add a sharp, energetic base line." },
+    { "category": "patterns", "name": "Multi-colour grunge flecks", "description": "Flecks in every palette colour scattered over other colours distress all edges evenly." },
+    { "category": "unique", "name": "Ladder rung strip", "description": "A row of short, evenly spaced white rungs on a dark strip adds a small mechanical detail inside a hand-torn collage." }
+  ],
+  "principles": [
+    "Stacking flat colours light to dark and leaving gaps makes the lightest colour into shapes for free.",
+    "A single hue in five values keeps a chaotic collage unified.",
+    "The darkest value should hold one compact mass; scattered dark pieces would break focus.",
+    "One small regular detail inside a torn, random field gives the eye a point of order."
+  ],
+  "distinctive": "The most collage-like design in the range: a torn, painted monochrome blue layout with a broad white diagonal river and a sharp zigzag hem, held together by halftone and flecks rather than any clean geometric shape.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Colour shapes are fitted from the reference stack outlines (worst fit 0.14 units). Halftone dot sizes are graded from smoothed coverage, not copied dot for dot. Grunge flecks are our own seeded scatter. The reference has a second white ladder of rungs near the top centre (x 30 to 45, y 5 to 25) that the rebuild does not draw; only the middle-right ladder is rebuilt."
+  },
+  "tags": ["blue", "monochrome", "grunge", "halftone", "zigzag", "collage", "asymmetric", "diagonal"]
+}

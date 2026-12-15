@@ -1,0 +1,103 @@
+{
+  "id": "R057",
+  "name": "Pink shard shoulders with black blades",
+  "design": 57,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/085_687713805650555159.jpg",
+    "comparison": "esport template/rebuilt/057-pink-shard-shoulders-with-black-blades.png",
+    "design_file": "scripts/art/designs_057.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "bright", "bold", "raw"],
+    "summary": "A white body with a faint pine-arch pattern, framed by curved black and pink side blades that sweep in at the waist. The shoulders explode in a black shard burst full of white lightning and pink zigzags, and the lower sides carry a pink crack network on white."
+  },
+  "composition": {
+    "layout": ["side-frames", "collar-drop"],
+    "symmetry": "near-mirror",
+    "focal_point": "The shoulder bursts (x 0 to 32 each side, y 0 to 39), the densest and highest-contrast zones, sitting right beside the collar.",
+    "hierarchy": [
+      "primary: black and pink curved side blades that pinch in at mid height (x 0 to 38) and the shard bursts at the shoulders",
+      "secondary: pink comb line with 12 tapered teeth along the upper blade, halftone blades fading black to pink",
+      "tertiary: pink crack network in the lower sides, pine-arch pattern on the white body, thin white frame lines"
+    ],
+    "balance": "Framed and top-heavy: the busiest zones are the shoulders; the blades thin out toward the hem, where the cracks keep a lighter weight.",
+    "flow": "From the burst at each shoulder the eye follows the curved blades down and inward to the waist, then out again along the lower blades to the hem.",
+    "negative_space": "The white body between the blades (x 25 to 75, y 10 to 110) holds only the faint pine pattern; it narrows at the waist like an hourglass and carries the wordmark and number.",
+    "zones": {
+      "collar": "Collar opening bounded by an ellipse; shard bursts on both sides.",
+      "chest": "White with pine arches; comb teeth along the inner edge of the upper blades.",
+      "sides": "Curved black blades with pink edges and halftone blades fading to pink.",
+      "hem": "Pink cracks on white in the outer lower sides; blades run off the hem; a thin white frame line along the side and hem."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#fdfdfd", "role": "base", "share": 0.5 },
+      { "hex": "#010000", "role": "secondary", "share": 0.25 },
+      { "hex": "#f80562", "role": "accent", "share": 0.17 },
+      { "hex": "#e0dbdd", "role": "texture", "share": 0.08 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Strongest in the shoulder bursts (white bolts on black) and at black blade edges on white. Weakest in the pine pattern, light grey on white (mean 244 against 243).",
+    "gradients": ["Halftone blades fade black to pink across the blade (direction about 160 deg), drawn as thin straight bands in 6 pink opacity steps clipped to the blade."],
+    "distribution": "White centre; black in the blades and bursts; pink on blade edges, in the burst zigzags, the comb, the halftone blades and the cracks."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d057-pines",
+      "kind": "ornament",
+      "placement": "The white body.",
+      "scale": "medium: arches 13.85 x 11.84 units, tile 83 units",
+      "treatment": "Light grey #e0dbdd lines on white at full opacity: pointed arches each holding a pine of stacked chevrons over a striped trunk.",
+      "purpose": "A very quiet tone-on-tone surface that keeps the white body from looking bare."
+    },
+    {
+      "asset": "es-ref-057k",
+      "kind": "shard",
+      "placement": "Lower outer sides on white, x 0 to 17, y 80 to 125.",
+      "scale": "bold: cells about 7 units across, crack widths 0.4 to 1.8 units",
+      "treatment": "Pink jagged crack network on Voronoi cells, covering 21.6 percent of its zone.",
+      "purpose": "Carries the accent colour into the lower sides with a broken, energetic texture."
+    },
+    {
+      "asset": "es-ref-057e",
+      "kind": "dot",
+      "placement": "Inside the shoulder bursts.",
+      "scale": "fine",
+      "treatment": "White diamond-dot patches on black, under the bolts and zigzags.",
+      "purpose": "Adds mid-tone texture to the black burst ground."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-057", "label": "Black side blades and burst ground", "role": "hero", "geometry": "Smooth organic curves: blades sweep in to a waist and out to the hem; shoulder zone bounded by a spline.", "placement": "x 0 to 38, full height.", "transform": "Mirrored about x 50." },
+    { "asset": "es-ref-057d", "label": "Pink blades and comb line", "role": "support", "geometry": "Curved pink edge blades; a pink line with 12 straight-sided tapered teeth, pitch about 1.65 units.", "placement": "Along the black blades; comb at y 24 to 40.", "transform": "Mirrored." },
+    { "asset": "es-ref-057c", "label": "White burst bolts (with es-ref-057b pink zigzags)", "role": "accent", "geometry": "White lightning zigzags 0.62 units wide, pink zigzag bands 1.07 units, nested pink and white chevrons.", "placement": "Shoulder zones, y 0 to 39.", "transform": "Mirrored." },
+    { "asset": "es-ref-057h0", "label": "Halftone fade levels (es-ref-057h0 to h5)", "role": "support", "geometry": "Two blade shapes filled with straight bands across the blade.", "placement": "Mid sides, y 56 to 125.", "transform": "Mirrored." },
+    { "asset": "es-ref-057f", "label": "White frame lines", "role": "line", "geometry": "A vertical line 0.66 units wide at x 2.4 and a horizontal line at y 121, with a small down-pointing marker.", "placement": "Outer side and hem.", "transform": "Mirrored." }
+  ],
+  "construction": "Bottom to top: white base with pine-arch pattern; black blades and burst ground; dot patches; pink burst zigzags; white bolts; pink blades and comb; halftone fade levels; pink cracks; white frame lines.",
+  "techniques": [
+    { "category": "composition", "name": "Hourglass side frames", "description": "Curved side blades pinch in at the waist and widen at shoulders and hem, framing the centre like a torso and leaving a tall calm field." },
+    { "category": "composition", "name": "Shoulder burst", "description": "The densest, highest-contrast texture sits in the shoulder zones beside the collar, so energy is concentrated where the eye starts." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "A light grey ornament pattern on white gives surface to a large light field without lowering its brightness." },
+    { "category": "patterns", "name": "Accent crack network", "description": "A jagged crack network in the accent colour on the base turns a plain area into a broken, shattered surface." },
+    { "category": "elements", "name": "Comb-tooth edge", "description": "A row of small tapered teeth along a blade edge adds a serrated, mechanical rhythm." },
+    { "category": "colors", "name": "Neutral split plus one accent", "description": "White and black carry the structure; a single hot pink marks every edge and texture." }
+  ],
+  "principles": [
+    "Concentrate the busiest texture in one zone so the rest of the kit can stay calm.",
+    "Curved side frames that narrow at the waist follow the body and make the centre feel shaped, not boxed.",
+    "A pattern at almost the same value as its base adds richness without reducing readability.",
+    "Give each texture its own zone: burst at the shoulders, cracks at the hem, pattern in the body."
+  ],
+  "distinctive": "Three very different textures (shard burst, crack network, pine-arch ornament) each kept to its own zone, around an hourglass of curved black and pink blades.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Blades, comb, halftone blades and frame lines are measured (dark IoU 0.94 on the left half). The shoulder burst, cracks and pine pattern are our own seeded versions tuned to the reference's coverage. The rebuild's burst is lighter and less dense than the reference's packed shards. The rebuild's pine arches are slightly more visible than the reference's faint pattern. The collar ring of the mock-up is left out."
+  },
+  "tags": ["pink", "black", "white", "blades", "burst", "cracks", "pine", "hourglass"]
+}

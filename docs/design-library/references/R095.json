@@ -1,0 +1,111 @@
+{
+  "id": "R095",
+  "name": "Teal grid bars with white shards",
+  "design": 95,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/151_1087549010067894462.jpg",
+    "comparison": "esport template/rebuilt/095-teal-grid-bars-with-white-shards.png",
+    "design_file": "scripts/art/designs_095.py"
+  },
+  "style": {
+    "family": "shard-burst",
+    "moods": ["raw", "fast", "bright", "technical"],
+    "summary": "A teal jersey with interlocking white angular bars across the top, each traced by an offset grey outline, and torn white brush shards bursting up from the hem. Thin white hairlines and patchy halftone trails of white, dark teal and grey dots drift over everything."
+  },
+  "composition": {
+    "layout": ["collar-drop", "hem-rise"],
+    "symmetry": "asymmetric",
+    "focal_point": "The white shards rising from the lower right, the largest bright mass, whose torn tips point up to the upper right toward the bars.",
+    "hierarchy": [
+      "primary: white brush shards rising from the hem, densest on the right",
+      "secondary: white angular bars with grey offset outlines across the top 37 %",
+      "tertiary: white hairlines across the middle and halftone dot trails"
+    ],
+    "balance": "Framed top and bottom. White bars weight the top, shards weight the bottom (heavier at the lower right), and a teal band across the middle (about y 45 to 65) stays mostly open.",
+    "flow": "Upward and to the right. The shard tips lean the same way as the bars' main diagonals (about 67 and 115 deg), and the hairlines run diagonally between the two zones, linking them.",
+    "negative_space": "The teal band across the chest, roughly y 40 to 65, is the calm area for the sponsor; only faint dot trails and the hairlines cross it.",
+    "zones": {
+      "collar": "Interlocking white bars, like stencil letters or a maze, each with a grey offset outline.",
+      "chest": "Teal with halftone trails and the start of the hairlines.",
+      "sides": "No side frames; bars and shards run off both edges.",
+      "hem": "Torn white shards with ragged dry-brush edges, a white mass at the lower right."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#12a3a7", "role": "base", "share": 0.55 },
+      { "hex": "#fbfdfd", "role": "secondary", "share": 0.3 },
+      { "hex": "#c6cccd", "role": "line", "share": 0.04 },
+      { "hex": "#1d7c81", "role": "texture", "share": 0.04 },
+      { "hex": "#d9f3f3", "role": "texture", "share": 0.03 },
+      { "hex": "#d3d6d6", "role": "texture", "share": 0.03 },
+      { "hex": "#101414", "role": "lettering", "share": 0.01 }
+    ],
+    "scheme": "two-tone",
+    "value_structure": "mid-base",
+    "contrast": "Strongest at the white bars and shards on teal. The grey offset outlines and the grey and dark teal dots are low contrast on their grounds; #101414 belongs to the mock lettering.",
+    "gradients": [
+      "No smooth gradients. The halftone dots gather along smoke-like trails and patches, so texture density changes across the panel without a fade."
+    ],
+    "distribution": "White in the top bars and the lower shards; teal in between and around them; dots scattered on both, light and dark teal on teal, grey and dark teal on white."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-095d1",
+      "kind": "halftone",
+      "placement": "Trails and patches over the teal (light dots d1, dark teal dots d2) and over the white (grey dots d3, dark teal dots d4).",
+      "scale": "fine, square lattices at 1.05 units pitch turned 15, 30, 45 and 75 deg",
+      "treatment": "Dots placed along the level lines of a noise field so they form dotted smoke trails; about 1,800 dots; light, dark and grey versions per ground.",
+      "purpose": "Adds a printed, worn layer that crosses both teal and white and ties the two zones together."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-095",
+      "label": "White angular bars and brush shards",
+      "role": "hero",
+      "geometry": "Top: interlocking bars with straight sides snapped to five angles (0, 67, 90, 115, 136 deg). Bottom: torn shards with straight and curved sides and ragged tips.",
+      "placement": "Bars across the top 37 %; shards rising from the hem to about y 55, heaviest on the right.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-095g",
+      "label": "Grey offset outlines",
+      "role": "line",
+      "geometry": "Even 0.6-unit strokes with mitred corners, offset from each bar.",
+      "placement": "Around the top bars.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-095h",
+      "label": "White hairlines",
+      "role": "line",
+      "geometry": "A bent line through a corner, 0.2 to 0.3 units wide, and a 0.15-unit straight line at 115 deg.",
+      "placement": "Across the middle, x 20 to 80, y 49 to 103.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: teal base; light and dark halftone dots on teal; white bars and shards; grey and dark teal dots on the white; grey offset outlines; white hairlines on top. Nothing is mirrored.",
+  "techniques": [
+    { "category": "elements", "name": "Offset outline echo", "description": "Each white bar is traced by a thin grey outline set a little away from it, giving a flat shape a printed double edge." },
+    { "category": "composition", "name": "Top and hem bookends", "description": "Hard geometric bars at the top and torn shards at the hem frame a calm band across the chest." },
+    { "category": "combinations", "name": "Soft grunge versus hard geometry", "description": "Clean snapped-angle bars above are set against ragged brush shards below in the same white." },
+    { "category": "patterns", "name": "Smoke-trail halftone", "description": "Halftone dots follow winding level lines of a noise field, so the dots form drifting trails instead of an even screen." },
+    { "category": "colors", "name": "Two-tone with tinted texture", "description": "Teal and white carry the design; the dot textures use a light and a dark tint of teal and a grey, never a new hue." },
+    { "category": "unique", "name": "Snapped angle set", "description": "The top bars use only five edge angles, so the maze of bars reads as one deliberate system." }
+  ],
+  "principles": [
+    "Bookend a calm chest band with two different textures of the same colour: hard shapes at one end, torn shapes at the other.",
+    "Echo a flat shape with a thin offset outline to give it depth and a printed feel without shading.",
+    "Shape a halftone into trails or patches rather than an even screen when the style is worn or street.",
+    "Make texture colours tints of the ground they sit on so the texture adds wear without adding hue."
+  ],
+  "distinctive": "Two opposite white languages on one teal shirt: stencil-like maze bars with offset outlines at the top and torn brush shards at the hem, with halftone smoke drifting over both.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Bars and outlines are straight-line fits snapped to the measured angles, continued under the logos; shards are fitted to within 0.6 px. The thin teal channel beside the gear crest is simplified. The halftone trails are our own dots placed by the reference's blurred coverage, so trails sit in the right places but individual dots differ; the reference's shard edges carry more fine dry-brush fray."
+  },
+  "tags": ["teal", "white", "grey", "shards", "brush", "bars", "maze", "halftone", "outline"]
+}

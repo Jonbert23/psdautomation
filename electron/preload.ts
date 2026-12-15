@@ -7,6 +7,8 @@ contextBridge.exposeInMainWorld("api", {
   categories: {
     list: () => ipcRenderer.invoke("categories:list"),
     create: (name: string) => ipcRenderer.invoke("categories:create", name),
+    rename: (id: string, name: string) => ipcRenderer.invoke("categories:rename", id, name),
+    delete: (id: string) => ipcRenderer.invoke("categories:delete", id),
   },
   profiles: {
     list: () => ipcRenderer.invoke("profiles:list"),
@@ -22,6 +24,30 @@ contextBridge.exposeInMainWorld("api", {
     list: () => ipcRenderer.invoke("support:list"),
     download: (tutorial: unknown) => ipcRenderer.invoke("support:download", tutorial),
   },
+  designs: {
+    list: () => ipcRenderer.invoke("designs:list"),
+    get: (id: string) => ipcRenderer.invoke("designs:get", id),
+    save: (design: unknown) => ipcRenderer.invoke("designs:save", design),
+    delete: (id: string) => ipcRenderer.invoke("designs:delete", id),
+  },
+  templates: {
+    edits: () => ipcRenderer.invoke("templates:edits"),
+    canManage: () => ipcRenderer.invoke("templates:canManage"),
+    save: (template: unknown) => ipcRenderer.invoke("templates:save", template),
+    delete: (id: string, name: string) => ipcRenderer.invoke("templates:delete", id, name),
+    restore: (ids?: string[]) => ipcRenderer.invoke("templates:restore", ids),
+    reset: (id: string) => ipcRenderer.invoke("templates:reset", id),
+  },
+  imports: {
+    library: () => ipcRenderer.invoke("imports:library"),
+    add: (additions: unknown) => ipcRenderer.invoke("imports:add", additions),
+    remove: (removals: unknown) => ipcRenderer.invoke("imports:remove", removals),
+  },
+  studio: {
+    panels: (profile: unknown, sizeId: string, referenceSizeId: string) =>
+      ipcRenderer.invoke("studio:panels", profile, sizeId, referenceSizeId),
+    image: (filePath: string) => ipcRenderer.invoke("studio:image", filePath),
+  },
   orders: {
     list: () => ipcRenderer.invoke("orders:list"),
     get: (id: string) => ipcRenderer.invoke("orders:get", id),
@@ -32,6 +58,7 @@ contextBridge.exposeInMainWorld("api", {
     list: () => ipcRenderer.invoke("jobs:list"),
     get: (id: string) => ipcRenderer.invoke("jobs:get", id),
     runOrder: (orderId: string) => ipcRenderer.invoke("jobs:runOrder", orderId),
+    cancel: (jobId: string) => ipcRenderer.invoke("jobs:cancel", jobId),
   },
   auth: {
     status: () => ipcRenderer.invoke("auth:status"),
@@ -75,6 +102,11 @@ contextBridge.exposeInMainWorld("api", {
   photoshop: {
     detect: () => ipcRenderer.invoke("photoshop:detect"),
   },
+  system: {
+    openPath: (target: string) => ipcRenderer.invoke("system:openPath", target),
+    showItem: (target: string) => ipcRenderer.invoke("system:showItem", target),
+    listPngs: (folder: string) => ipcRenderer.invoke("system:listPngs", folder),
+  },
   layout: {
     preview: (profile: unknown, sizeId: string) => ipcRenderer.invoke("layout:preview", profile, sizeId),
     open: (profile: unknown, sizeId: string) => ipcRenderer.invoke("layout:open", profile, sizeId),
@@ -93,4 +125,19 @@ contextBridge.exposeInMainWorld("api", {
     },
     restart: () => ipcRenderer.invoke("update:restart"),
   },
+});
+
+/** Used only by the hidden render window (render.html). */
+contextBridge.exposeInMainWorld("renderWorker", {
+  onTask: (handler: (task: unknown) => Promise<unknown>) => {
+    ipcRenderer.on("render:task", async (_event, message: { id: number; task: unknown }) => {
+      try {
+        const result = await handler(message.task);
+        ipcRenderer.send("render:done", { id: message.id, ok: true, result });
+      } catch (error) {
+        ipcRenderer.send("render:done", { id: message.id, ok: false, error: error instanceof Error ? error.message : String(error) });
+      }
+    });
+  },
+  ready: () => ipcRenderer.send("render:ready"),
 });

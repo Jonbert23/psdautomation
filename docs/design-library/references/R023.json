@@ -1,0 +1,97 @@
+{
+  "id": "R023",
+  "name": "Brown shattered blades on grey streaks",
+  "design": 23,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/021_676173331598208053.jpg",
+    "comparison": "esport template/rebuilt/023-brown-shattered-blades-on-grey-streaks.png",
+    "design_file": "scripts/art/designs_023.py"
+  },
+  "style": {
+    "family": "shard-burst",
+    "moods": ["aggressive", "raw", "organic", "bold"],
+    "summary": "A white shirt with a fine grey diagonal streak texture, framed by dark brown and tan side masses that look like shattered rock or bark: jagged splinters break off their inner edges and point into the white body."
+  },
+  "composition": {
+    "layout": ["side-frames", "hem-rise"],
+    "symmetry": "mirror",
+    "focal_point": "The jagged inner edges of the brown masses at mid height (y 45-90), where splinters reach furthest into the white.",
+    "hierarchy": [
+      "primary: dark brown shattered side masses",
+      "secondary: tan bands under and around them",
+      "tertiary: the grey diagonal streak texture on white"
+    ],
+    "balance": "Framed and bottom-heavy. Thin splintered strips at the shoulders widen into heavy masses below the waist, reaching x 29 at the hem.",
+    "flow": "Up from the heavy hem masses along the splinters, which lean up and in, then across the streak texture, which runs diagonally at about 31 deg.",
+    "negative_space": "A white body window from the collar to about y 90 between x 25 and x 75, narrowing toward the hem; the sponsor and logos sit in its upper half.",
+    "zones": {
+      "collar": "Narrow brown and tan splinter strips at the shoulder edges.",
+      "chest": "White with grey streaks.",
+      "sides": "Jagged dark masses with tan bands, splinters breaking inward at y 45-90.",
+      "hem": "The masses at their widest, tan wedges cutting through the dark brown."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.5 },
+      { "hex": "#e6e6e6", "role": "texture", "share": 0.12 },
+      { "hex": "#3f2210", "role": "accent", "share": 0.24 },
+      { "hex": "#a57c52", "role": "secondary", "share": 0.14 }
+    ],
+    "scheme": "analogous",
+    "value_structure": "light-base",
+    "contrast": "Dark brown against white is strong; tan steps between them. Grey streaks on white are low.",
+    "gradients": ["None. Flat fills only."],
+    "distribution": "White centre with grey streaks; brown and tan only at the sides, heavier toward the hem."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d023-streaks",
+      "kind": "scratch",
+      "placement": "Whole white body.",
+      "scale": "medium, 18 stripe slots 1.9 units apart in a cell; streaks of varied length at 30.8 deg",
+      "treatment": "Grey #e6e6e6 broken streaks on white, never touching, smoothed edges.",
+      "purpose": "Adds a brushed, fast diagonal surface to the white without competing with the brown."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-023",
+      "label": "Dark brown shattered blades",
+      "role": "hero",
+      "geometry": "Seven straight-sided regions per side with sharp corners and jagged splinter tips.",
+      "placement": "Outer 29 units of each side, full height, heavier below the waist.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-023b",
+      "label": "Tan blade bands",
+      "role": "support",
+      "geometry": "Straight-sided bands lying under and around the dark shapes, sharing their edges exactly.",
+      "placement": "Outer 34 units of each side.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "White base with the grey streak texture, the tan bands, then the dark brown blades exactly on top of their shared edges.",
+  "techniques": [
+    { "category": "elements", "name": "Shattered splinter edge", "description": "The inner edge of a side mass breaks into jagged splinters that point into the body, reading as cracked rock, bark or broken glass." },
+    { "category": "composition", "name": "Framed calm chest", "description": "Heavy side masses leave a white window for the marks, narrowing toward the hem." },
+    { "category": "colors", "name": "Earth tone pair", "description": "Dark brown with tan on white reads as earthy and natural, an unusual palette for sport that stands out." },
+    { "category": "patterns", "name": "Brushed diagonal streaks", "description": "Broken grey streaks at one angle give the white a fast brushed surface." },
+    { "category": "elements", "name": "Two-tone layered blades", "description": "A lighter tone sits under the dark shapes and shows only at their edges and gaps, giving depth with two flat colours." }
+  ],
+  "principles": [
+    "Jagged, irregular inner edges on a side frame look raw and natural; clean edges look technical. Choose by mood.",
+    "A lighter layer that shares edges with the dark layer above adds depth without halos or gaps.",
+    "Let side masses widen toward the hem so the body window tapers and the shirt feels grounded.",
+    "A faint diagonal streak texture keeps a white body from looking empty without adding colour."
+  ],
+  "distinctive": "Earth-brown shattered masses on white: a natural, rock-like take on the side-blade layout.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Blades fitted with straight sides (worst 0.6 px). The streak texture is traced from one averaged cell; the square tile makes its repeat 1.2 % wider and 1.2 % shorter than measured. Lettering and logos are not drawn."
+  },
+  "tags": ["white", "brown", "tan", "earth", "shattered", "splinters", "streaks", "rock", "bark"]
+}

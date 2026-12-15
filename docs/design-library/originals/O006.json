@@ -1,0 +1,44 @@
+{
+ "id": "O006",
+ "name": "Gold Pinstripe Crown",
+ "template": "es-gold-pinstripe-crown",
+ "created": "2026-12-14",
+ "brief": "A black and gold design where gold pinstripe columns frame the chest from collar and hem and fade out where the number sits, under a thin gold hex halftone at the collar and a gold glow rising from the hem.",
+ "styles": [
+  "STY-006"
+ ],
+ "techniques": [
+  "COMP-001",
+  "COMP-016",
+  "COL-008",
+  "COL-012",
+  "PAT-001"
+ ],
+ "learned_from": [
+  "R016",
+  "R061",
+  "R077",
+  "R105"
+ ],
+ "assets": [
+  "es-set-016g01",
+  "es-set-077h0",
+  "es-set-105g01",
+  "es-tx-d061-pins"
+ ],
+ "novelty": "R016's gold stripe groups, moved in to x 0.10-0.36, become a frame that empties itself at number height; R077's red hex halftone is recoloured gold and pressed into a thin collar band; R105's gradient shield becomes a gold hem glow under the stripes; R061's fine pins are the texture.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "A stripe fade that is strongest at collar and hem frames the lettering and leaves the middle third completely calm.",
+   "Gold at 0.22 opacity as a hem glow ties the stripe ends together."
+  ],
+  "did_not_work": [
+   "The full-height collar halftone (to y 0.33) sat behind the team name and muddied it; kept above y 0.12 at 0.35 opacity."
+  ]
+ },
+ "learnings": [
+  "A collar texture must stop above the name box (y 0.13), or it fights the lettering.",
+  "A fade-out in the middle of a stripe group is a ready-made calm chest."
+ ]
+}

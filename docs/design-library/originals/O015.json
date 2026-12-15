@@ -1,0 +1,87 @@
+{
+ "id": "O015",
+ "name": "Lime Graffiti Bastion",
+ "template": "es-lime-graffiti-bastion",
+ "created": "2026-12-15",
+ "brief": "An acid-lime design where black frame zones packed with tone-on-tone graffiti hold a plain lime chest, crossed by lime slash lines, with scratches and specks worn into the hem.",
+ "styles": [
+  "STY-013"
+ ],
+ "techniques": [
+  "COMBO-007",
+  "COMP-002",
+  "COL-001",
+  "PAT-007",
+  "PAT-017",
+  "PAT-008",
+  "COMP-019"
+ ],
+ "learned_from": [
+  "R053",
+  "R081",
+  "R104",
+  "R116"
+ ],
+ "assets": [
+  "es-ref-053",
+  "es-tx-d081-graffiti",
+  "es-ref-116c",
+  "es-ref-116k",
+  "es-tx-d081-specks",
+  "es-tx-d061-grunge",
+  "es-tx-d106-dots",
+  "es-tx-d010-hatch",
+  "es-ref-053k"
+ ],
+ "novelty": "R053's black frame (shield-shaped calm body) is moved in to x 0.07 so it shows on the garment and filled with R081's graffiti glyphs in the next darker grey, the way R104 keeps graffiti inside black zones; R116's slash-stripe frames are recoloured lime so they only show where they cross the black, and R116's black grunge is moved off its red shield onto the lime hem at 0.5. The base itself is the accent (acid lime), which no reference does.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Graffiti clipped into the frame silhouette stays raw but never reaches the lettering.",
+   "Lime slash lines over black read as a precise frame over the grunge (COMBO-007); over the lime chest they disappear, so no extra marks touch the calm area.",
+   "Black lettering on acid lime has the strongest contrast of the four."
+  ],
+  "did_not_work": [
+   "Scratches first started at y 0.55 and showed round the back number; lowered to y 0.64.",
+   "The graffiti glyphs are rounder and chunkier than R081's; acceptable as fill inside a frame, not as the only interest."
+  ]
+ },
+ "learnings": [
+  "A pattern placed inside a frame shape is an easy way to clip grunge to zones without cutting new pieces.",
+  "An accent-coloured line that matches the base only shows where it crosses the dark frame: a free clipping effect.",
+  "A thick-plus-thin rail pair reads as street tape and keeps a grunge frame orderly.",
+  "On a bright light base, 0.06 grunge is enough for a worn surface; more turns the lime muddy."
+ ],
+ "technique_notes": [
+  {
+   "id": "PAT-007",
+   "text": "O015: es-tx-d081-graffiti inside es-ref-053 at #3a3a3a on #151515 keeps all glyphs inside the frame zones."
+  },
+  {
+   "id": "COMBO-007",
+   "text": "O015: es-ref-116c in the base colour (lime) over a black frame: lines appear only on the frame, never on the chest."
+  },
+  {
+   "id": "PAT-017",
+   "text": "O015: es-ref-116k at 0.5 in near-black on lime below y 0.64 wears the hem without touching the back number."
+  },
+  {
+   "id": "PAT-008",
+   "text": "O015: es-tx-d106-dots in black at 0.14 rising from the hem on acid lime gives a print-shop fade under the scratches."
+  },
+  {
+   "id": "COMP-019",
+   "text": "O015: rails that stop with a diagonal kick into the hem band read as a frame that is joined to the structure, not floating."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Added a black graffiti hem band (y 0.90) under a hairline, so the frame closes at the hem and the hero owns more area.",
+   "Added a street-tape frame: thick and thin black rails at x 0.268/0.284, a yoke bar above the name, kick lines into the hem.",
+   "Added black hatch blocks inside the chest edges, a black dot haze and specks rising from the hem, all-over grunge at 0.06.",
+   "Added lime bracket accents (R053) on the black shoulders."
+  ]
+ }
+}

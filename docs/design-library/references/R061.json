@@ -1,0 +1,113 @@
+{
+  "id": "R061",
+  "name": "Gold and white lightning on charcoal hex",
+  "design": 61,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/091_969470257295313516.jpg",
+    "comparison": "esport template/rebuilt/061-gold-and-white-lightning-on-charcoal-hex.png",
+    "design_file": "scripts/art/designs_061.py"
+  },
+  "style": {
+    "family": "fire-energy",
+    "moods": ["aggressive", "premium", "dark", "bold"],
+    "summary": "A charcoal body with a fine hex mesh, pinstripes and dark grunge clouds, and one large column of jagged lightning shards in light gold, dark gold, white and see-through grey rising up the right side, with a striped dark-gold field at the right edge."
+  },
+  "composition": {
+    "layout": ["corner-anchor", "diagonal-sash", "hem-rise"],
+    "symmetry": "asymmetric",
+    "focal_point": "The light gold bolts in the lower right (x 50 to 75, y 70 to 115), where gold, white and black meet in the densest stack of jagged points.",
+    "hierarchy": [
+      "primary: light gold lightning shards rising from the lower centre to the upper right corner",
+      "secondary: dark gold lightning and the dark-gold stripe field (x 78 to 100, y 49 to 102), white shards",
+      "tertiary: see-through grey shard facets, the hex mesh, pinstripes and grunge on the base"
+    ],
+    "balance": "Asymmetric: all the bright weight is on the right 65 percent, leaning diagonally from the lower centre to the top right; the left third is plain textured charcoal.",
+    "flow": "The bolts strike upward and to the right, from the hem near the centre to the top right corner; the eye follows them up and out.",
+    "negative_space": "The left two-thirds of the chest (x 0 to 55, y 10 to 60) is textured charcoal only; crest, club logo and sponsor sit there.",
+    "zones": {
+      "collar": "Gold bolt tips reach the top edge at the right; left collar plain.",
+      "chest": "Left: plain hex charcoal. Right: white and gold shards.",
+      "sides": "Right side: dark gold stripe field and bolts. Left side: grey see-through shards near the hem only.",
+      "hem": "Bolt roots and grey shards along the bottom from x 0 to 75."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#343434", "role": "base", "share": 0.58 },
+      { "hex": "#fdeb9c", "role": "accent", "share": 0.12 },
+      { "hex": "#a67d3b", "role": "secondary", "share": 0.15 },
+      { "hex": "#fefefe", "role": "highlight", "share": 0.05 },
+      { "hex": "#999999", "role": "texture", "share": 0.04 },
+      { "hex": "#000000", "role": "shadow", "share": 0.06 }
+    ],
+    "scheme": "analogous",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the light gold and white shards against charcoal. Weakest at the see-through grey shards (white at about 13 percent over the base) and the hex lines (7.8 levels lighter than the ground).",
+    "gradients": ["No smooth gradients. Depth comes from stacked shard layers (grey, light grey, white, dark gold, light gold) and see-through grey shards that let the texture show through."],
+    "distribution": "Gold and white confined to the right two-thirds in a diagonal column; base texture everywhere."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d061-hex",
+      "kind": "hex",
+      "placement": "Whole base.",
+      "scale": "fine: cells 5 units across, rows 4.4 units, lines 0.37 units",
+      "treatment": "White at 0.04, pointy-top outlines, drawn above the grunge so the lines stay light over dark clouds.",
+      "purpose": "A barely visible esports mesh on the charcoal."
+    },
+    {
+      "asset": "es-tx-d061-pins",
+      "kind": "pinstripe",
+      "placement": "Whole base.",
+      "scale": "fine: period 1.0 unit, dark half 50 percent",
+      "treatment": "Black at 0.1, vertical.",
+      "purpose": "Adds a fabric-like vertical grain under the hex."
+    },
+    {
+      "asset": "es-tx-d061-grunge",
+      "kind": "grunge",
+      "placement": "Whole base.",
+      "scale": "bold: clouds 7 to 20 units with ragged edges, 22 percent of the ground",
+      "treatment": "Black at 0.2, soft-edged clouds.",
+      "purpose": "Breaks the flat charcoal into a worn, stone-like surface."
+    },
+    {
+      "asset": "es-ref-061f",
+      "kind": "stripe",
+      "placement": "Right edge, x 78 to 100, y 49 to 102.",
+      "scale": "fine: period 1.45 units, gold bands 0.86 units",
+      "treatment": "Dark gold bands at 37.7 deg starting just inside a dark-gold strip and running off the panel.",
+      "purpose": "A speed-stripe block that fills the space beside the bolts in the same gold."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-061g", "label": "Light gold lightning", "role": "hero", "geometry": "Jagged shards with straight sides meeting at sharp corners, several hooked points.", "placement": "From the hem (x 35) up to the top right corner.", "transform": "None; asymmetric." },
+    { "asset": "es-ref-061e", "label": "Dark gold lightning", "role": "support", "geometry": "Wider jagged shapes behind the light gold, offset to act as its shadow side.", "placement": "Right side, x 35 to 100.", "transform": "None." },
+    { "asset": "es-ref-061d", "label": "White lightning shards", "role": "accent", "geometry": "Small sharp shards and needles.", "placement": "Near the top right (y 5 to 25) and middle (y 50 to 65), and at the hem.", "transform": "None." },
+    { "asset": "es-ref-061c", "label": "Light grey shard facets", "role": "support", "geometry": "Thin grey facets along the bolt edges.", "placement": "Along the bolt column.", "transform": "None." },
+    { "asset": "es-ref-061", "label": "See-through grey shards", "role": "texture", "geometry": "Broad shard shapes in white at about 0.17 over the base, so the texture shows through.", "placement": "Behind the bolts and along the hem to the left.", "transform": "None." }
+  ],
+  "construction": "Bottom to top: charcoal base with grunge, pinstripes and hex mesh; see-through grey shards; light grey facets; white shards; dark gold lightning; dark gold stripe field; light gold lightning on top.",
+  "techniques": [
+    { "category": "composition", "name": "Corner-anchored diagonal strike", "description": "One large graphic rises diagonally from the lower centre to one top corner, leaving the opposite chest plain." },
+    { "category": "patterns", "name": "Layered base texture stack", "description": "Grunge clouds, pinstripes and a hex mesh, each at very low strength, combine into one rich dark surface." },
+    { "category": "colors", "name": "Two-tone metallic accent", "description": "A light and a dark gold act as lit and shadow sides of the same shapes, suggesting metal without gradients." },
+    { "category": "elements", "name": "See-through shard layer", "description": "Shards in low-opacity white let the base texture show through, giving a glassy back layer behind the solid bolts." },
+    { "category": "elements", "name": "Accent stripe block", "description": "A block of angled stripes in the accent colour fills the space beside the hero and repeats its colour at lower weight." },
+    { "category": "styles", "name": "Edge-strike lightning", "description": "Lightning enters from the hem and exits at a corner, so it frames rather than crosses the chest." }
+  ],
+  "principles": [
+    "One large asymmetric graphic needs an equally large calm area opposite it for balance.",
+    "Several weak textures stacked at low strength read richer than one strong texture.",
+    "A light and a dark version of one accent colour give shapes volume without gradients.",
+    "Semi-transparent back shapes add depth because the texture behind them stays visible."
+  ],
+  "distinctive": "A single gold lightning column climbing to the top right corner over a charcoal base with three layered textures (grunge, pinstripe, hex), giving a metallic, premium look rather than a bright esports look.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Shapes fitted within 0.6 px (IoU light gold 0.87, dark gold 0.86, white 0.87; grey shards 0.61, light grey facets 0.34). Hex, pinstripe and grunge are our own drawings on the measured repeats. The second, lighter shard tone, the light grunge inside the shards and a few white needles are not drawn."
+  },
+  "tags": ["gold", "charcoal", "white", "lightning", "hex", "grunge", "asymmetric", "corner"]
+}

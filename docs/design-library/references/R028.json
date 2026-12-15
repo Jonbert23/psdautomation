@@ -1,0 +1,217 @@
+{
+  "id": "R028",
+  "name": "Navy shield with sky blue wing spikes",
+  "design": 28,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/030_926334217089511461.jpg",
+    "comparison": "esport template/rebuilt/028-navy-shield-with-sky-blue-wing-spikes.png",
+    "design_file": "scripts/art/designs_028.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": [
+      "bold",
+      "clean",
+      "technical",
+      "futuristic"
+    ],
+    "summary": "A tall navy shield runs from collar to hem on a pale ice ground, filled with concentric diamond lines that fade downward. Sky blue wings with spikes stab in toward the shield's diamond centre, and striped deep-navy panels fill the lower sides."
+  },
+  "composition": {
+    "layout": [
+      "framed-shield",
+      "center-spine",
+      "side-frames"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The centre of the concentric diamonds at about x 50, y 43, where the two blue wing spikes point.",
+    "hierarchy": [
+      "primary: the navy shield with its pentagon top and diamond lines",
+      "secondary: sky blue wing spikes and the blue rim that outlines the shield",
+      "tertiary: deep navy side panels with slanted stripes"
+    ],
+    "balance": "Centre-heavy. The shield takes about the middle 72 units at the top and narrows to about 50 units below the wings; the side panels fill the outer 26 units from y 59 down. Pale ice shows only in the top corners and in thin channels between shield and side panels.",
+    "flow": "The diamond lines draw the eye to their centre at chest height; the wing spikes reinforce it from both sides. From there the eye drops down the straight shield sides to the hem as the diamonds fade.",
+    "negative_space": "The lower shield from y 75 to the hem, where the diamond lines have faded to near-flat navy, is the calm number area. The pale ice top corners frame the collar.",
+    "zones": {
+      "collar": "Pentagon top of the shield, blue rimmed, on pale ice.",
+      "chest": "Diamond centre with the wing spikes pointing in from the shoulders.",
+      "sides": "Thin pale ice and blue channels, then deep navy panels with stripes descending outward at 24 degrees.",
+      "hem": "Plain navy shield centre between the striped panels."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#0e2663",
+        "role": "base",
+        "share": 0.45
+      },
+      {
+        "hex": "#060c42",
+        "role": "secondary",
+        "share": 0.15
+      },
+      {
+        "hex": "#27a2ec",
+        "role": "accent",
+        "share": 0.12
+      },
+      {
+        "hex": "#def5fd",
+        "role": "highlight",
+        "share": 0.1
+      },
+      {
+        "hex": "#000d46",
+        "role": "texture",
+        "share": 0.08
+      },
+      {
+        "hex": "#1978bb",
+        "role": "secondary",
+        "share": 0.03
+      },
+      {
+        "hex": "#0a2767",
+        "role": "texture",
+        "share": 0.04
+      },
+      {
+        "hex": "#020621",
+        "role": "line",
+        "share": 0.03
+      }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "dark-base",
+    "contrast": "Strongest where the pale ice meets the near-black outline and sky blue rim. Weakest in the diamond lines and side stripes, which sit one or two value steps from their ground.",
+    "gradients": [
+      "The diamond lines fade from full strength above about y 73 at the axis to gone near the hem, drawn as eight separate line pieces each a step closer to the shield colour.",
+      "Side stripes grow wider toward the hem (4.8 px plus 0.23 px per stripe), a width gradient rather than a colour fade."
+    ],
+    "distribution": "Navy in the centre shield, deeper navy in the lower side panels, sky blue in the wings and rim lines, pale ice in the top corners and thin channels."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-028d0",
+      "kind": "other",
+      "placement": "Inside the shield, concentric diamonds centred at x 50, y 43 (es-ref-028d0 to es-ref-028d7).",
+      "scale": "fine: line centres every 7.1 px, lines 3.2 px on a 417 px panel (pitch about 1.7 units)",
+      "treatment": "Tone-on-tone #000d46 on #0e2663, sides at 48.6 degrees; fades downward in eight steps.",
+      "purpose": "Creates a target at chest height and gives the shield depth, then leaves the lower shield calm."
+    },
+    {
+      "asset": "es-ref-028t",
+      "kind": "stripe",
+      "placement": "Lower side panels from y 59 to the hem.",
+      "scale": "medium: 20 stripes every 15.3 px, widening toward the hem",
+      "treatment": "#0a2767 on #060c42, 24 degrees descending to the side.",
+      "purpose": "Adds speed to the side panels and points away from the centre, opposite to the inward wing spikes."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-028n",
+      "label": "Navy shield",
+      "role": "hero",
+      "geometry": "Pentagon top with flat shoulders and a central peak, then straight sides narrowing slightly to the hem.",
+      "placement": "Centre column, y 6 to the hem.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-028b",
+      "label": "Sky blue wings and shield rim",
+      "role": "support",
+      "geometry": "Straight-sided wing spikes stabbing inward and upward toward the diamond centre; a thin blue line traces the shield edge and the side-panel edge.",
+      "placement": "Shoulders to chest (y 30 to 50) and along every shield edge.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-028m",
+      "label": "Mid blue wing facets",
+      "role": "accent",
+      "geometry": "Small straight-sided facets inside the wing.",
+      "placement": "Upper outer wing, y 36 to 55.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-028s",
+      "label": "Deep navy side panels",
+      "role": "frame",
+      "geometry": "Tall panel with a slanted top edge, outlined in blue.",
+      "placement": "Outer 26 units, y 59 to the hem.",
+      "transform": "Mirrored copy on the right."
+    },
+    {
+      "asset": "es-ref-028",
+      "label": "Dark outline silhouette",
+      "role": "line",
+      "geometry": "Near-black #020621 shape under all blues, showing as an even 2.5 px border.",
+      "placement": "Behind shield, wings and panels.",
+      "transform": "Mirrored copy on the right."
+    }
+  ],
+  "construction": "Pale ice base. Dark outline silhouette (z10), deep navy side panels (z11) and their stripes (z12), sky blue wings and rim (z13), mid blue facets (z14), navy shield (z15) inset 2.5 px from the bright edges, diamond line steps (z16) on top.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Shield-shaped calm body",
+      "description": "A tall shield from collar to hem holds the centre; the frame around it is light, so the shield is the dark hero."
+    },
+    {
+      "category": "patterns",
+      "name": "Concentric target lines",
+      "description": "Concentric diamonds centred at chest height make a focal target without any extra shapes."
+    },
+    {
+      "category": "patterns",
+      "name": "Collar-down texture fade",
+      "description": "The diamond lines fade toward the hem in stepped colour pieces, busy at the chest and calm where the number sits."
+    },
+    {
+      "category": "elements",
+      "name": "Inward-pointing spikes",
+      "description": "Wing spikes point at the focal centre from both shoulders, so the edges direct attention inward."
+    },
+    {
+      "category": "colors",
+      "name": "Single-hue value ladder",
+      "description": "One blue hue used at five values from pale ice to near-black; contrast comes from value alone and the palette stays unified."
+    },
+    {
+      "category": "elements",
+      "name": "Even outline offset",
+      "description": "Every bright shape sits on a dark silhouette that shows as an even thin border, giving a sticker-like clean edge."
+    },
+    {
+      "category": "unique",
+      "name": "Widening stripe progression",
+      "description": "Side stripes keep a fixed pitch but grow wider toward the hem, a quiet gradient made from width."
+    }
+  ],
+  "principles": [
+    "A pattern that converges on one point creates a focal centre without adding a graphic.",
+    "Fade a tone-on-tone pattern toward the area that must stay readable, so busy and calm share one surface.",
+    "Pair inward-pointing edge shapes with outward-running side stripes so the body has a clear centre and still feels fast.",
+    "One hue at many values keeps a bold design unified; let the lightest value be the ground only where it frames."
+  ],
+  "distinctive": "The calm area is dark, not light: the hero is the navy shield itself, and pale ice appears only in slivers. The concentric diamond target is unique in this range.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Flat colours are fitted straight-sided regions; diamonds and stripes are measured (pitch, width, angle, fade). The colour swatches under the shield are left out and the shield edge runs straight past them."
+  },
+  "tags": [
+    "navy",
+    "sky blue",
+    "ice",
+    "shield",
+    "diamonds",
+    "concentric",
+    "wings",
+    "spikes",
+    "stripes"
+  ]
+}

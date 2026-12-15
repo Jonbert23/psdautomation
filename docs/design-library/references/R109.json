@@ -1,0 +1,166 @@
+{
+  "id": "R109",
+  "name": "Red-orange blades on a charcoal honeycomb",
+  "design": 109,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/176_880313058412982033.jpg",
+    "comparison": "esport template/rebuilt/109-red-orange-blades-on-a-charcoal-honeycomb.png",
+    "design_file": "scripts/art/designs_109.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": [
+      "aggressive",
+      "dark",
+      "fast",
+      "futuristic"
+    ],
+    "summary": "Six glowing red-to-orange blade stripes per side curve in from the edges over a charcoal honeycomb that is lit at the centre and fades to black at the edges. A grey gradient shield yoke hangs from the collar to a point at the chest, crossed by two orange zigzag lines."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "collar-drop",
+      "v-yoke"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The yoke point at (50, 55) where the grey shield ends above the brightest part of the honeycomb, with the orange zigzags converging on it.",
+    "hierarchy": [
+      "primary: red #fb0901 to orange #fa7a14 blade stripes on both sides",
+      "secondary: grey gradient shield yoke with orange zigzag lines",
+      "tertiary: charcoal honeycomb with brown lines, vignetted"
+    ],
+    "balance": "Framed. The blade sets mirror each other at the sides; the yoke takes the top centre; the lit honeycomb fills the lower centre.",
+    "flow": "Blades sweep in from the outer edges toward the centre and then down; their colour runs from bright orange near the centre to black at the edges, so the eye is pulled inward. The yoke points down to the chest.",
+    "negative_space": "The honeycomb centre below the yoke point, x 30 to 70 and y 58 to 100, is the calm area for a number; the vignette makes it the brightest part of the background.",
+    "zones": {
+      "collar": "Grey shield yoke, darkest at its outer edge and lightest at the centre line, with two orange zigzag lines.",
+      "chest": "Yoke point at y 55 and the lit honeycomb below it.",
+      "sides": "Six straight-sided blades per side, needle tips that fade before they meet.",
+      "hem": "Lowest blades curl in toward the centre at the hem; honeycomb fades to black."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#2a3034",
+        "role": "base",
+        "share": 0.38
+      },
+      {
+        "hex": "#6a3717",
+        "role": "texture",
+        "share": 0.12
+      },
+      {
+        "hex": "#fb0901",
+        "role": "accent",
+        "share": 0.12
+      },
+      {
+        "hex": "#fa7a14",
+        "role": "highlight",
+        "share": 0.08
+      },
+      {
+        "hex": "#000000",
+        "role": "shadow",
+        "share": 0.18
+      },
+      {
+        "hex": "#666666",
+        "role": "secondary",
+        "share": 0.12
+      }
+    ],
+    "scheme": "analogous",
+    "value_structure": "dark-base",
+    "contrast": "Orange blade ends against near-black are the strongest contrast. The blades fade to black toward the side edges, so contrast is highest near the centre. Brown honeycomb lines on charcoal are low contrast.",
+    "gradients": [
+      "Blade colour: each stripe ramps from red to orange along its length (10 stacked orange steps) and from bright to black toward the edge (12 stacked black steps).",
+      "Yoke: grey from level 26 at its outer edge to 102 at the centre line, by x only; 14 opaque steps.",
+      "Vignette: honeycomb brightest at (50, 61), darkening to black at the edges with a flattened elliptical falloff; 14 stacked black steps."
+    ],
+    "distribution": "Warm colour is only in the blades and zigzags; the rest is charcoal, brown lines and grey, with black at the edges."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d109-hex",
+      "kind": "hex",
+      "placement": "Whole background under the yoke and blades.",
+      "scale": "medium; flat-top cells, column pitch 3.88 and row 4.07 units, lines 1.0 unit",
+      "treatment": "Brown #6a3717 lines on charcoal #2a3034, darkened by the vignette steps es-ref-109v01 to v14.",
+      "purpose": "A warm-toned technical surface that glows at the centre and keeps the blades' colour family."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-109",
+      "label": "Red-orange blade stripes and zigzag lines",
+      "role": "hero",
+      "geometry": "Eight straight-sided shapes per side: six blades and two zigzag lines; needle tips where the centre line contrast ends. Colour steps es-ref-109o01 to o10 (orange) and es-ref-109f01 to f12 (black fade).",
+      "placement": "Sides, the full height; zigzags on the yoke.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-109y",
+      "label": "Grey gradient shield yoke",
+      "role": "frame",
+      "geometry": "Three fitted lines: top-left edge, a steep side and a slant to the centre point (50, 54.75). Steps es-ref-109y01 to y14.",
+      "placement": "Top centre, x 1 to 99, y 0 to 55.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Charcoal base with brown honeycomb texture; vignette steps (z1 to z14); grey yoke steps (z20 to z34); red blades (z40); orange steps (z41 to z50); black fade steps on the blades (z61 to z72). Mirrored about x 50.",
+  "techniques": [
+    {
+      "category": "colors",
+      "name": "Glowing blade gradient",
+      "description": "Blades ramp from red to orange along their length and fade to black toward the edge, so they look lit from the centre."
+    },
+    {
+      "category": "patterns",
+      "name": "Radial texture glow",
+      "description": "The base pattern is brightest at the chest and darkens toward all edges, focusing the eye and lifting the number area."
+    },
+    {
+      "category": "composition",
+      "name": "Shield yoke to chest point",
+      "description": "A shield hangs from the collar and ends in a point at the chest, marking the centre above the number area."
+    },
+    {
+      "category": "elements",
+      "name": "Fading needle tips",
+      "description": "Blade tips fade into the background before the sides meet, which reads as speed rather than a hard point."
+    },
+    {
+      "category": "colors",
+      "name": "Warm-tinted texture lines",
+      "description": "The pattern lines take a dark version of the accent hue, so the background belongs to the same family as the blades."
+    }
+  ],
+  "principles": [
+    "Light a design from the centre: brighten the chest and fade the edges to black so the eye stays in the middle.",
+    "Tint background pattern lines with a dark version of the accent so texture and heroes share one palette.",
+    "Gradients along and across a blade make a flat stripe read as glowing.",
+    "A grey yoke with its own gradient separates the top from a warm field without adding a new hue."
+  ],
+  "distinctive": "Glow is the theme: blades lit from the centre, a vignetted honeycomb and a graded grey yoke. Colour lives only in thin blades.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Stripes and yoke are fitted lines (IoU 0.855 and 0.803, mainly from the soft needle tips and fades); gradients are stepped (10, 12, 14 steps) rather than smooth. The honeycomb is our own lattice matched to the measured pitch and line coverage. The lettering is not drawn."
+  },
+  "tags": [
+    "red",
+    "orange",
+    "charcoal",
+    "grey",
+    "honeycomb",
+    "blades",
+    "glow",
+    "vignette",
+    "yoke"
+  ]
+}

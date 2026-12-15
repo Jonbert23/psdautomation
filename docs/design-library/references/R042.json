@@ -1,0 +1,127 @@
+{
+  "id": "R042",
+  "name": "Navy HUD bars and wave sweeps on sky tribal triangles",
+  "design": 42,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/059_924504629756802532.jpg",
+    "comparison": "esport template/rebuilt/042-navy-hud-bars-and-wave-sweeps-on-sky-tribal-triangles.png",
+    "design_file": "scripts/art/designs_042.py"
+  },
+  "style": {
+    "family": "tech-hud",
+    "moods": ["technical", "futuristic", "heritage", "clean"],
+    "summary": "A pale sky jersey covered in a tribal triangle pattern, crossed at the chest by a navy HUD bar and a symmetric navy band with gold lines. Steel, white and cyan wave sweeps curve out of navy corners at the top left and the bottom, and the navy corners carry the same pattern turned a quarter."
+  },
+  "composition": {
+    "layout": ["chest-band", "asymmetric-sweep", "corner-anchor"],
+    "symmetry": "asymmetric",
+    "focal_point": "The navy HUD bar at the upper right (about y 27 to 37), with its stepped ends, white stubs and gold lines; it sits just above the symmetric band at y 42 to 50.",
+    "hierarchy": [
+      "primary: navy HUD bar and the symmetric navy chest band",
+      "secondary: steel, white and cyan wave sweeps with navy corners top left and bottom",
+      "tertiary: tribal triangle pattern on the sky ground and the turned pattern on the navy"
+    ],
+    "balance": "A level band across the chest holds the centre; the top-left sweep and the bottom sweep form a diagonal counterweight around it. The HUD bar adds weight at the upper right to answer the top-left sweep.",
+    "flow": "The top sweep curves from the top centre down to the left edge; the band carries the eye level across the chest; the bottom sweep rises from the lower left and curves down to the lower right. The overall path is a gentle S.",
+    "negative_space": "A clear sky margin 12.5 px wide around the bar and band, and the ground-coloured area above y 44 between them, keeps the bars legible. The patterned sky areas above and below are mid-busy.",
+    "zones": {
+      "collar": "Navy corner at the top left with steel, white and cyan sweeps; pattern on the sky to the right.",
+      "chest": "HUD bar at the upper right, cyan parallelogram, dark rules, then the symmetric navy band with gold lines.",
+      "sides": "Tribal triangle columns pointing alternately in and out.",
+      "hem": "Cyan and steel sweeps curving across, navy below them with the turned pattern."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#b6e8fe", "role": "base", "share": 0.42 },
+      { "hex": "#64aac6", "role": "texture", "share": 0.1 },
+      { "hex": "#003e6c", "role": "secondary", "share": 0.22 },
+      { "hex": "#1771a5", "role": "secondary", "share": 0.08 },
+      { "hex": "#24c0e6", "role": "accent", "share": 0.08 },
+      { "hex": "#ffffff", "role": "highlight", "share": 0.03 },
+      { "hex": "#d1b689", "role": "line", "share": 0.01 },
+      { "hex": "#1f6890", "role": "texture", "share": 0.04 },
+      { "hex": "#001737", "role": "line", "share": 0.02 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Strongest at the navy bars and corners on the pale sky. Gold lines are thin and warm against the cool blues. The pattern is mid contrast, with darker centre columns.",
+    "gradients": [],
+    "distribution": "Sky ground with pattern over most of the panel; navy in the chest band, the HUD bar and two corners; steel, white and cyan in the sweeps; gold only as 2 px lines on the bars and sweeps."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-042p",
+      "kind": "ornament",
+      "placement": "Sky ground, full height, stopping 12.5 px short of the bars (es-ref-042p light lines, es-ref-042q darker centre columns, es-ref-042v wave columns).",
+      "scale": "bold: triangle cells about 32 units wide and 15 units deep, columns repeating every 146 px down (about 29 units)",
+      "treatment": "Light #64aac6 lines on sky; centre columns darker #1f6890. Each cell has zigzag bands, nested chevrons, rules, a dot row and a hatched inner triangle; comb and wave columns between.",
+      "purpose": "A heritage textile surface that gives the light ground depth and contrasts with the hard HUD bars."
+    },
+    {
+      "asset": "es-ref-042t",
+      "kind": "ornament",
+      "placement": "On the navy corners, turned a quarter.",
+      "scale": "same cell size",
+      "treatment": "#1f5c8c on navy, tone-on-tone.",
+      "purpose": "Carries the textile pattern into the dark areas so they are not flat."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-042",
+      "label": "Navy HUD bar and chest band",
+      "role": "hero",
+      "geometry": "Straight sides at 0, 90, 35 and 145 degrees; stepped, chamfered ends. The band is symmetric; the bar sits to the right.",
+      "placement": "Bar at x 30 to 100, y 27 to 37; band full width at y 42 to 50.",
+      "transform": "None; drawn whole."
+    },
+    {
+      "asset": "es-ref-042i",
+      "label": "Gold bar lines, dark rims and white stubs",
+      "role": "line",
+      "geometry": "2 px gold lines following the chamfers (es-ref-042i); 1 px dark rims (es-ref-042k); short white stubs (es-ref-042h); dark rules (es-ref-042r); a cyan parallelogram (es-ref-042c).",
+      "placement": "On and beside the bar and band.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-042s",
+      "label": "Steel, white and cyan wave sweeps",
+      "role": "support",
+      "geometry": "Smooth bands of even width curving in parallel; a white sweep (es-ref-042w), cyan bands (es-ref-042z) and gold wave lines (es-ref-042o).",
+      "placement": "Top left from the top centre to the left edge; bottom from the lower left curving to the lower right.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-042n",
+      "label": "Navy corners",
+      "role": "field",
+      "geometry": "Curved-edged corner fields bounded by the sweeps.",
+      "placement": "Top left corner and the bottom of the panel.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Sky base. Wave columns (z0), light pattern (z1), dark centre columns (z2), a clear ground margin round the bars (z3), dark rules and cyan parallelogram (z4), steel sweeps (z5), white sweep (z6), navy corners (z8) with turned pattern (z9), gold wave lines (z10), cyan bands (z11), then navy bar and band (z20), dark rims (z21), white stubs (z22) and gold bar lines (z23).",
+  "techniques": [
+    { "category": "composition", "name": "HUD chest bar", "description": "A hard-edged bar with chamfered, stepped ends across the chest reads as a screen interface and holds the sponsor." },
+    { "category": "combinations", "name": "Heritage pattern with tech bars", "description": "A tribal textile pattern on the ground under sharp HUD bars: old and new languages layered, kept apart by a clear margin." },
+    { "category": "patterns", "name": "Clear margin round a graphic", "description": "The pattern stops a fixed distance short of the bars, so busy ground never touches the main shapes." },
+    { "category": "patterns", "name": "Same pattern, turned on dark fields", "description": "The dark corners carry the ground pattern turned a quarter and tone-on-tone, which links them to the light field." },
+    { "category": "colors", "name": "Gold hairline on cool palette", "description": "A thin warm gold line on an all-blue palette adds a premium accent with almost no area." },
+    { "category": "elements", "name": "Parallel wave sweep stack", "description": "Several even bands in different blues curve in parallel out of a corner, giving flow without breaking the stripe rhythm." }
+  ],
+  "principles": [
+    "Leave a clear margin between a busy pattern and the main graphic so each stays legible.",
+    "A warm hairline in a cool palette draws the eye to edges without adding weight.",
+    "Turning the same pattern for the dark areas keeps the whole surface one system.",
+    "A level chest band anchors an asymmetric layout of sweeps around it."
+  ],
+  "distinctive": "The only design here to layer a tribal textile pattern under HUD interface bars, with gold hairlines and the pattern repeated, turned, on the navy corners.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": false,
+    "known_differences": "Flat shapes fitted (IoU navy 0.97, cyan 0.95, steel 0.84, white 0.83). The pattern is one averaged cell placed on fitted columns; thin pattern lines match less closely (IoU 0.48 on the sky, 0.34 on the navy). Lettering and logo are left out, as are the wave columns of the turned navy pattern."
+  },
+  "tags": ["sky blue", "navy", "cyan", "steel", "gold", "hud", "tribal", "triangles", "waves", "chest band"]
+}

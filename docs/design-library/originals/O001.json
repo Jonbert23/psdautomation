@@ -1,0 +1,48 @@
+{
+ "id": "O001",
+ "name": "Copper Circuit Cage",
+ "template": "es-copper-circuit-cage",
+ "created": "2026-12-14",
+ "brief": "A dark tech design where copper circuit columns form a cage around a calm chest, under a dark collar yoke that carries the team name.",
+ "styles": [
+  "STY-007"
+ ],
+ "techniques": [
+  "COMP-001",
+  "COMP-016",
+  "PAT-002",
+  "PAT-001",
+  "COL-001",
+  "ELEM-011"
+ ],
+ "learned_from": [
+  "R083",
+  "R084",
+  "R098",
+  "R101",
+  "R116"
+ ],
+ "assets": [
+  "es-ref-083b",
+  "es-ref-084",
+  "es-ref-116c",
+  "es-ref-101c",
+  "es-tx-d098-cubes"
+ ],
+ "novelty": "Circuit columns (from a white racing design) become the hero in copper on charcoal; an orange blade band (R084) is reused as a near-black collar yoke; grunge slash frames (R116) become clean tone-on-tone side texture; the cube lattice (R098) fades down from the collar. No reference pairs a HUD cage with a tonal yoke this way.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "Copper on charcoal with every other layer within two value steps of the base: the cage reads as the only graphic.",
+   "The thin chevron bar (R101) as a collar line ties the top together."
+  ],
+  "did_not_work": [
+   "First version: the columns sat at x 0-0.10 and the jersey cut-out hid them; moved in by 0.125.",
+   "A collar arc (R106 106s) floated without the collar edge it was drawn for; replaced."
+  ]
+ },
+ "learnings": [
+  "Below the armholes only about x 0.14-0.86 of the panel is visible on the garment; side frames must sit inside that.",
+  "A piece drawn to sit against another shape's edge does not stand alone; reuse pieces that are self-contained."
+ ]
+}

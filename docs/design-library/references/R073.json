@@ -1,0 +1,95 @@
+{
+  "id": "R073",
+  "name": "Black and white split with red tech lines",
+  "design": 73,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/110_665758757441928332.jpg",
+    "comparison": "esport template/rebuilt/073-black-and-white-split-with-red-tech-lines.png",
+    "design_file": "scripts/art/designs_073.py"
+  },
+  "style": {
+    "family": "tech-hud",
+    "moods": ["technical", "futuristic", "bold", "clean"],
+    "summary": "The panel is split down the centre, white on the left and black on the right. Each upper side carries angular red and contrast-colour circuit lines with 45 deg ends, hatching and a stepped corner; grey hexagons cluster at the top and the hem, and a grey dot halftone fades down the chest across both halves."
+  },
+  "composition": {
+    "layout": ["split-field", "side-frames", "collar-drop"],
+    "symmetry": "mirror",
+    "focal_point": "The red hexagon outlines and stripes inside the circuit lines at the upper sides (x 5 to 25 per side, y 15 to 45).",
+    "hierarchy": [
+      "primary: the white and black halves, split exactly at x 50",
+      "secondary: red and contrast tech lines down the upper sides (y 0 to 72), built only from 0, 45 and 90 deg segments",
+      "tertiary: grey hexagons (upper centre and hem), the fading dot halftone, hatching bars"
+    ],
+    "balance": "Value-balanced: each half carries the same shapes in the opposite ink, so the white and black halves weigh the same. Detail is top-heavy; hexagons return at the hem.",
+    "flow": "Circuit lines drop from the shoulders and step inward at 45 deg; the halftone fades downward; the hexagons lead the eye from the collar to the hem corners.",
+    "negative_space": "The mid body on both halves (y 55 to 85) is plain white and plain black where the dots have faded out; space for a number split across the seam.",
+    "zones": {
+      "collar": "Stepped black corner on the white half (white corner on the black half), large grey hexagons near the seam.",
+      "chest": "Dot halftone at full size fading out by y 80; red stripes at x 10 to 15.",
+      "sides": "Circuit lines with red hexagon outlines; ten hatching bars at x 1.5 to 5.4.",
+      "hem": "Clusters of grey hexagons of mixed sizes rising from the lower outer corners."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.42 },
+      { "hex": "#000000", "role": "base", "share": 0.42 },
+      { "hex": "#e1090b", "role": "accent", "share": 0.05 },
+      { "hex": "#808080", "role": "texture", "share": 0.07 },
+      { "hex": "#595959", "role": "texture", "share": 0.04 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "split-value",
+    "contrast": "Strongest at the centre seam and at red on both fields. The grey hexagons and dots are drawn once at partial opacity, so they read light grey on white and dark grey on black: the same contrast on both halves.",
+    "gradients": ["Dot halftone: a square lattice (pitch 3.07 units) whose dot diameter falls linearly row by row until the dots vanish at y 80; drawn once at #595959, 0.302 opacity over both halves."],
+    "distribution": "White left, black right; red only in the upper side circuits; grey hexagons at the top centre and lower corners."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-073d",
+      "kind": "halftone",
+      "placement": "Upper 64 percent of both halves, fading downward.",
+      "scale": "medium: 3.07 unit pitch, dots up to 2.8 units",
+      "treatment": "#595959 at 0.302 opacity, so it reads grey on white and dark grey on black; the seam column is left empty.",
+      "purpose": "Adds a screen texture across the split that fades before the number area."
+    },
+    {
+      "asset": "es-ref-073h",
+      "kind": "hex",
+      "placement": "Upper centre near the seam (pointy-top) and lower outer corners (flat-top).",
+      "scale": "bold: 18 hexagons of mixed sizes",
+      "treatment": "#808080 at 0.604, so the same piece reads light on white and dark on black.",
+      "purpose": "Scattered esports hex accents that cross the split and anchor the hem."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-073k", "label": "Black right half", "role": "field", "geometry": "Rectangle x 50 to 100.", "placement": "Right half.", "transform": "None." },
+    { "asset": "es-ref-073b", "label": "Black corner, tech lines and hatching (white half)", "role": "frame", "geometry": "Stepped top-left corner, circuit bands with 45 deg ends, ten hatching bars at 45 deg; all sides at 0, 45, 90 or 135 deg.", "placement": "Left half, x 0 to 35, y 0 to 72.", "transform": "Its colour-swapped mirror is es-ref-073w." },
+    { "asset": "es-ref-073w", "label": "White corner, tech lines and hatching (black half)", "role": "frame", "geometry": "Mirror of es-ref-073b in white.", "placement": "Right half, x 65 to 100, y 0 to 72.", "transform": "Mirrored and colour-swapped." },
+    { "asset": "es-ref-073", "label": "Red tech lines, stripes and hexagon outlines", "role": "hero", "geometry": "Three red bars at 45 deg, circuit bands and hexagon outlines, all on the 45 deg grid.", "placement": "Upper sides, x 0 to 18 per side, y 8 to 60.", "transform": "Mirrored about x 50; red stays red on both halves." }
+  ],
+  "construction": "Bottom to top: white base; black right half; dot halftone at 0.302; grey hexagons at 0.604; black lines on the white half; white lines on the black half; red lines on top.",
+  "techniques": [
+    { "category": "composition", "name": "Hard centre split", "description": "The panel is divided at x 50 into white and black; each half then carries a mirror of the other's graphics." },
+    { "category": "colors", "name": "Colour-swapped mirror", "description": "The right half mirrors the left with black and white exchanged, while the accent keeps its colour on both halves." },
+    { "category": "patterns", "name": "Opacity texture across a split", "description": "One neutral texture at partial opacity sits over both halves and reads light on white and dark on black, tying them together." },
+    { "category": "elements", "name": "45-degree circuit lines", "description": "Bands built only from 0, 45 and 90 deg segments with 45 deg cut ends read as circuit traces or HUD lines." },
+    { "category": "patterns", "name": "Collar-falling halftone fade", "description": "Dots shrink row by row from the collar until they vanish above the number zone." },
+    { "category": "elements", "name": "Scattered hex accents", "description": "Hexagons of mixed sizes in loose clusters add an esports motif at the collar and hem without a full pattern." }
+  ],
+  "principles": [
+    "Swap the neutrals across a mirror and keep the accent fixed so both halves feel equal and the accent links them.",
+    "A semi-transparent grey reads correctly on both a light and a dark field, so one texture can cross a split.",
+    "Restricting lines to a 45 deg grid gives an instant technical look and keeps every joint clean.",
+    "Fade textures out before the number zone so a split kit stays legible across the seam."
+  ],
+  "distinctive": "A strict black-white split where the right half is the left mirrored with black and white swapped, while red tech lines, grey hexagons and a fading dot screen stay the same on both halves.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Near-identical. All lines rebuilt on the 45 deg grid from measured constants (fit within 0.6 px); hexagons and dot sizes fitted individually. None of note."
+  },
+  "tags": ["black", "white", "red", "grey", "split", "tech", "circuit", "hexagons", "halftone"]
+}

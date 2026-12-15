@@ -1,0 +1,144 @@
+{
+  "id": "R021",
+  "name": "Black topo with purple stripes and claws",
+  "design": 21,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/017_1087549010066360944.jpg",
+    "comparison": "esport template/rebuilt/021-black-topo-with-purple-stripes-and-claws.png",
+    "design_file": "scripts/art/designs_021.py"
+  },
+  "style": {
+    "family": "grunge-distressed",
+    "moods": ["raw", "dark", "aggressive", "technical"],
+    "summary": "A black shirt with a grey topographic contour map, white-edged purple stripes that dissolve into grunge (one from the collar down the centre, two rising from the hem), purple claws stabbing in from the sides with white chevrons bracketing the chest, and a purple halftone over the lower body."
+  },
+  "composition": {
+    "layout": ["center-spine", "side-frames", "hem-rise", "collar-drop"],
+    "symmetry": "near-mirror",
+    "focal_point": "The pair of white chevrons and purple claws at chest height (y 35-65); they bracket the sponsor like brackets around a word.",
+    "hierarchy": [
+      "primary: purple claws and white chevrons framing the chest",
+      "secondary: the white-edged purple stripes and their grunge ends",
+      "tertiary: the topo map and the purple halftone"
+    ],
+    "balance": "A staggered rhythm: one stripe enters from the top centre, two enter from the bottom at x 27 and x 73, and the claws fill the middle band at the sides. Weight is spread evenly in thirds.",
+    "flow": "Down the centre stripe until it breaks up, across to the chevrons at the chest, then down to the lower stripes rising from the hem.",
+    "negative_space": "The black chest band between the claws (x 28-72, y 30-60), where only the topo lines show; the sponsor sits between the chevrons.",
+    "zones": {
+      "collar": "Centre stripe solid from the collar to about y 17, then eaten by grunge, gone by about y 40; topo lines brightest here.",
+      "chest": "Claws from the sides (y 30-72) with light inner crescents; white chevrons with grey slivers point outward like brackets.",
+      "sides": "Topo map, halftone starting below the claws.",
+      "hem": "Two purple stripes rising from the hem, solid below y 98, dissolving upward to about y 80; purple halftone dots over the lower half."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#030304", "role": "base", "share": 0.66 },
+      { "hex": "#464646", "role": "texture", "share": 0.08 },
+      { "hex": "#614d9e", "role": "accent", "share": 0.16 },
+      { "hex": "#6e6494", "role": "secondary", "share": 0.05 },
+      { "hex": "#f9f9f9", "role": "line", "share": 0.04 },
+      { "hex": "#cecece", "role": "highlight", "share": 0.01 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "White stripe edges and chevrons on black are the strongest; purple on black is medium; the topo lines are low.",
+    "gradients": [
+      "Stripe grunge: the purple cover inside each stripe falls by a measured profile (1 to about 0.05 over 13 units), drawn as two-scale noise thresholded per row.",
+      "White stripe edges split into three tapering dry-brush strands at their ends.",
+      "Topo lines are brightest at the collar and fade down to near black by y 80."
+    ],
+    "distribution": "Black everywhere; purple in three stripes, two claws and a halftone haze over the lower half; white only as thin edges and chevrons."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d021-topo",
+      "kind": "topo",
+      "placement": "Whole panel: one full layer at 0.26 and one fading down from the collar.",
+      "scale": "medium, lines 0.34 units, mean spacing 2.1 units",
+      "treatment": "Grey #464646 contour lines on black; an own procedural map.",
+      "purpose": "A map-like organic texture that suggests terrain and tactics, giving the black depth."
+    },
+    {
+      "asset": "es-ref-021d",
+      "kind": "halftone",
+      "placement": "Lower body, y 62-125.",
+      "scale": "fine, square grid 1.1 units, dots up to 0.7 units",
+      "treatment": "Purple-grey #6e6494 dots whose density follows a smoothed blotchy cover map.",
+      "purpose": "A purple haze that ties the lower stripes and claws together."
+    },
+    {
+      "asset": "es-ref-021g",
+      "kind": "grunge",
+      "placement": "Ends of the stripes (es-ref-021g lower, es-ref-021j centre, with black flecks es-ref-021h and es-ref-021k).",
+      "scale": "medium blotches with fine specks",
+      "treatment": "Purple broken up by black noise, cover falling along the stripe.",
+      "purpose": "Makes the stripes look like worn paint that dissolves into the base."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-021",
+      "label": "Purple side claws",
+      "role": "hero",
+      "geometry": "Curved claw shapes with sharp tips pointing in toward the chest; organic edges.",
+      "placement": "x 0-27, y 30-72.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-021i",
+      "label": "Light inner crescent of the claws",
+      "role": "support",
+      "geometry": "A crescent inside each claw.",
+      "placement": "Inside the claws.",
+      "transform": "Mirrored; white at 0.07."
+    },
+    {
+      "asset": "es-ref-021v",
+      "label": "White chevrons with grey sliver (es-ref-021v, es-ref-021e)",
+      "role": "accent",
+      "geometry": "Thin chevron brackets pointing outward, with a grey sliver along their inside.",
+      "placement": "x 15-27, y 35-62.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-021s",
+      "label": "Purple stripes",
+      "role": "support",
+      "geometry": "Straight vertical bands 14.5 units wide, the centre one on the axis and the lower ones at x 27 and 73.",
+      "placement": "Centre stripe from the collar; lower stripes from the hem.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-021w",
+      "label": "White stripe edge lines with dry-brush ends",
+      "role": "line",
+      "geometry": "1.07-unit white lines on both edges of each stripe, splitting into three tapering strands at their ends.",
+      "placement": "Stripe edges.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Black base with the topo layers, the purple halftone, the purple stripes, their grunge ends and black flecks, the white edge lines, the claws with their light crescents, then the white chevrons and grey slivers.",
+  "techniques": [
+    { "category": "patterns", "name": "Topographic contour base", "description": "A contour-map texture in low-contrast grey on black gives organic depth and a tactical, terrain feel." },
+    { "category": "elements", "name": "Grunge-dissolved stripe ends", "description": "Solid stripes break up into grunge and specks along their length, so they look like worn paint and enter from the edge rather than ending abruptly." },
+    { "category": "elements", "name": "Dry-brush line split", "description": "A line splits into three tapering strands at its end, like a dry brush stroke." },
+    { "category": "composition", "name": "Bracket chevrons round the sponsor", "description": "Two small chevrons pointing outward sit either side of the chest, framing the sponsor like brackets." },
+    { "category": "composition", "name": "Staggered stripe entry", "description": "One stripe enters from the top centre and two from the bottom sides, so the stripes alternate and never cross the chest." },
+    { "category": "colors", "name": "Single accent on dark base", "description": "One mid purple on black with white only as line keeps the dark mood and gives one clear accent." }
+  ],
+  "principles": [
+    "Let stripes enter from the edges and dissolve before the chest, so the chest stays clean without the stripes looking cut off.",
+    "Fade a graphic by breaking it up with grunge when the mood is raw; use smooth fades only for clean moods.",
+    "Small brackets either side of the chest frame the sponsor more precisely than large shapes.",
+    "Stagger elements between top and bottom so the panel feels balanced without a mirror of every element vertically."
+  ],
+  "distinctive": "Topographic contours combined with grunge-dissolved stripes and dry-brush ends: a raw street look rather than the usual clean blades.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Claws and chevrons fitted (worst 0.58 px). The grunge, halftone break-up and topo map are our own procedural versions tuned to the measured cover profiles; the topo lines follow different paths from the reference. Lettering and logo are not drawn."
+  },
+  "tags": ["black", "purple", "white", "topo", "contour", "grunge", "dry brush", "halftone", "claws", "chevrons", "stripes"]
+}

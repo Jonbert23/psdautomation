@@ -1,0 +1,176 @@
+{
+ "id": "R137",
+ "name": "Black and Red Pinstripe Arch",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxo8ojpg_l4uqei",
+  "uploaded_as": "Black and Red Grunge Linework (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "sweep-flow",
+  "moods": [
+   "aggressive",
+   "bold",
+   "retro",
+   "fast",
+   "dark"
+  ],
+  "summary": "A red field rises from the hem into a pointed arch on the centre line, edged with thick black outlines and a white pinline, while thin red and charcoal hot-rod pinstripe flourishes curl over the black upper body and a dark red halftone fade sits inside the arch."
+ },
+ "composition": {
+  "layout": [
+   "split-field",
+   "hem-rise",
+   "center-spine"
+  ],
+  "symmetry": "mirror",
+  "focal_point": "The tip of the red pointed arch on the centre line at about y 0.27, framed by the white pinline running down beside it.",
+  "hierarchy": [
+   "primary: red hem field and pointed centre arch",
+   "secondary: black outline swooshes and the white pinline",
+   "tertiary: red and charcoal pinstripe flourishes and the halftone fade"
+  ],
+  "balance": "Bottom-heavy: red fills the lower 30 to 45% and rises in the middle; the black top carries only thin lines.",
+  "flow": "Up the arch to its tip on the centre line, then out along the curling pinstripes to the shoulders, and back down the outer red arc.",
+  "negative_space": "The black upper body (x 0 to 0.7, y 0.05 to 0.7) between the flourishes is the calm field for the name and number.",
+  "zones": {
+   "collar": "Black with a charcoal arc meeting on the centre line at y 0.2 and a charcoal flourish tip.",
+   "chest": "Red pinstripe hooks and C-curves on black; the arch tip rising on the centre line.",
+   "sides": "A red arc stroke from the outer edge at y 0.55 curling up; the red field edge scalloping up to a needle spike at x 0.66, y 0.53.",
+   "hem": "Red field with black outline swooshes that curve outward and end in hooked flicks."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#000000",
+    "role": "base",
+    "share": 0.63
+   },
+   {
+    "hex": "#fe0000",
+    "role": "accent",
+    "share": 0.31
+   },
+   {
+    "hex": "#ba0000",
+    "role": "shadow",
+    "share": 0.04
+   },
+   {
+    "hex": "#333333",
+    "role": "line",
+    "share": 0.01
+   },
+   {
+    "hex": "#ffffff",
+    "role": "highlight",
+    "share": 0.01
+   }
+  ],
+  "scheme": "neutral-plus-accent",
+  "value_structure": "split-value",
+  "contrast": "Pure red against black at the field edge is the loudest; the white pinline gives a single bright line at the edge; charcoal lines on black are almost hidden.",
+  "gradients": [
+   "A halftone fade in dark red #ba0000 inside the arch near the centre line (x 0.85 to 1, y 0.55 to 1), dense at the axis and thinning outward, plus a dark red shadow sweep along the lower swooshes."
+  ],
+  "distribution": "Red in one connected field (hem plus arch) and in thin flourishes above; black as the top field and as thick outlines inside the red; white only as one pinline."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "halftone",
+   "placement": "Inside the red arch near the centre line and along the lower swooshes.",
+   "scale": "fine dot screen",
+   "treatment": "Dark red dots on pure red, tone-on-tone, fading outward.",
+   "purpose": "Adds depth inside the flat red field without a new colour."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Red hem field with pointed centre arch (not in our library)",
+   "role": "field",
+   "geometry": "A large field whose top edge rises into a tall ogive arch on the axis and scallops down to the outer edge, with a needle spike where the two curves meet.",
+   "placement": "Arch from x 0.72, y 0.68 to the tip at x 1, y 0.27; outer field from y 0.72 to the hem.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Black outline swooshes (not in our library)",
+   "role": "line",
+   "geometry": "Thick tapered black strokes that follow the arch and curve outward at the hem, ending in hooked flicks.",
+   "placement": "Arch edge and lower body, y 0.6 to 1.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "White pinline (not in our library)",
+   "role": "accent",
+   "geometry": "One thin white line inset along the black edge of the red field, tapering to points.",
+   "placement": "Along the outer field edge and up beside the arch.",
+   "transform": "Mirrored."
+  },
+  {
+   "asset": null,
+   "label": "Red and charcoal pinstripe flourishes (not in our library)",
+   "role": "support",
+   "geometry": "Thin hot-rod pinstriping curls: hooks, C-curves and long arcs that taper to needle ends.",
+   "placement": "Black upper body: hook at x 0.15 to 0.65, y 0.15 to 0.3; C-curve at x 0.17 to 0.65, y 0.35 to 0.47; long stroke from x 0.77 at the collar to x 0.55, y 0.3; charcoal arc from the shoulder to the centre at y 0.2.",
+   "transform": "Mirrored."
+  }
+ ],
+ "construction": "Black base; charcoal shoulder arcs; red and charcoal pinstripe flourishes; red hem field with the pointed arch; dark red halftone and shadow sweep inside the red; black outline swooshes; white pinline on the field edge.",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Hot-rod pinstripe flourishes",
+   "description": "Thin curling lines that taper to points, in the manner of custom-car pinstriping, decorate the calm black field above a solid red mass."
+  },
+  {
+   "category": "colors",
+   "name": "Red, black and white racing triad",
+   "description": "Black for structure, pure red for the mass and white only as one pinline give the motorsport punch."
+  },
+  {
+   "category": "composition",
+   "name": "Arch-crowned field rising on the axis",
+   "description": "The red field rises into a tall pointed arch on the centre line, so the hem mass also becomes a spine."
+  },
+  {
+   "category": "patterns",
+   "name": "Halftone inside the accent",
+   "description": "A dark red dot screen inside the red arch gives depth tone-on-tone without a new colour."
+  },
+  {
+   "category": "elements",
+   "name": "Edge-tracing accent line",
+   "description": "A single white pinline follows the boundary between red and black, sharpening the edge."
+  }
+ ],
+ "principles": [
+  "Thin flourishes in the accent colour on a calm dark field echo a solid mass elsewhere without crowding the name and number.",
+  "A field edge that rises to a point on the axis turns a hem mass into a centre spine as well.",
+  "One white pinline on a colour boundary is enough highlight for a two-ink design."
+ ],
+ "distinctive": "Hot-rod style red pinstripe curls over black, above a red hem field that rises into a pointed ogive arch with a tone-on-tone halftone inside.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The front panel holds one half of the design: its right edge (x 1.0) is the centre line, and the back panel is its exact mirror, so the two halves meet as one symmetric piece. No stock badge or lettering in this upload apart from the template's name and number fields. The automatic name said 'Black and Red Grunge Linework'; there is no grunge, the lines are smooth pinstripe flourishes and outline swooshes, so it was corrected at study."
+ },
+ "tags": [
+  "upload",
+  "black",
+  "red",
+  "white",
+  "pinstripe",
+  "arch",
+  "swoosh",
+  "halftone",
+  "hot-rod",
+  "split"
+ ]
+}

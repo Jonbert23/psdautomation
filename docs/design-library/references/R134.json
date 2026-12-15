@@ -1,0 +1,182 @@
+{
+ "id": "R134",
+ "name": "Orange and Maroon Roaring Beast",
+ "analyzed": "2026-12-15",
+ "source": {
+  "upload": "itpl_mxoahgp5_r4jm9n",
+  "uploaded_as": "Orange and White Ink Splash (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "grunge-distressed",
+  "moods": [
+   "aggressive",
+   "raw",
+   "bright",
+   "bold",
+   "fast"
+  ],
+  "summary": "A maroon silhouette of a roaring beast's head fills the upper chest, built into a field of slanted orange and red dry-brush strokes, pale grey torn patches at the lower body and white speckle flecks everywhere."
+ },
+ "composition": {
+  "layout": [
+   "allover-field",
+   "collar-drop",
+   "v-yoke"
+  ],
+  "symmetry": "mirror",
+  "focal_point": "The open roaring jaw at about x 0.7 to 0.85, y 0.1 to 0.3, where maroon, white fangs and red meet closest to the centre line.",
+  "hierarchy": [
+   "primary: maroon beast head silhouette",
+   "secondary: red brush shards streaming from the head toward the centre hem",
+   "tertiary: orange brush field, grey torn patches and white flecks"
+  ],
+  "balance": "Top-heavy: the dark maroon mass sits in the upper half (y 0.05 to 0.6) and the lower half is lighter orange and grey.",
+  "flow": "Strokes slant up and inward toward the centre line, so the eye rises from the outer hem to the head and its jaw.",
+  "negative_space": "None is truly calm; the lower body (y 0.6 to 1) is lighter in value and holds the number area, while the stock sponsor mark sat across y 0.48.",
+  "zones": {
+   "collar": "Orange and red brush strokes, the top of the beast's head.",
+   "chest": "Maroon head with white flecks; the jaw near the centre line.",
+   "sides": "Slanted orange brush strokes with red shards.",
+   "hem": "Orange strokes broken by large pale grey torn patches; red shards meeting in a point at the centre."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#ff8500",
+    "role": "base",
+    "share": 0.35
+   },
+   {
+    "hex": "#ff4e00",
+    "role": "secondary",
+    "share": 0.15
+   },
+   {
+    "hex": "#ff0001",
+    "role": "accent",
+    "share": 0.1
+   },
+   {
+    "hex": "#a00008",
+    "role": "shadow",
+    "share": 0.15
+   },
+   {
+    "hex": "#cccccc",
+    "role": "texture",
+    "share": 0.17
+   },
+   {
+    "hex": "#ffffff",
+    "role": "highlight",
+    "share": 0.08
+   }
+  ],
+  "scheme": "analogous",
+  "value_structure": "mid-base",
+  "contrast": "White flecks on the maroon head are the strongest contrast; orange beside red-orange is the weakest and reads as one warm field.",
+  "gradients": [
+   "A warm value ramp built from flat inks: light orange at the hem, red-orange and red in the strokes, maroon in the head, so the panel darkens toward the upper chest."
+  ],
+  "distribution": "Orange everywhere as ground; red in long shards between the head and the centre hem; maroon only in the head; grey patches in the lower half; white flecks densest on the head."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "grunge",
+   "placement": "Whole panel.",
+   "scale": "bold: brush strokes 0.05 to 0.4 of the panel long, slanted about 60 deg",
+   "treatment": "Two oranges and red as flat torn-edge strokes, all at one slant, layered without outlines.",
+   "purpose": "Gives speed and a raw hand-made surface that the beast seems to burst out of."
+  },
+  {
+   "asset": null,
+   "kind": "noise",
+   "placement": "Whole panel, densest on the head.",
+   "scale": "fine flecks, about 0.005 to 0.02 of the panel width",
+   "treatment": "Flat white irregular specks scattered over every layer.",
+   "purpose": "Breaks up the maroon mass and ties the layers together with one sparkle."
+  },
+  {
+   "asset": null,
+   "kind": "grunge",
+   "placement": "Lower half (y 0.5 to 1).",
+   "scale": "large torn patches",
+   "treatment": "Flat pale grey #cccccc behind and between the orange strokes.",
+   "purpose": "Lightens the lower body so the dark head stays the clear hero."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Maroon roaring beast head (not in our library)",
+   "role": "hero",
+   "geometry": "Silhouette of a roaring big-cat or bear head with open jaw and fangs, built from brush shards rather than a closed outline.",
+   "placement": "Upper chest x 0.2 to 0.85, y 0.07 to 0.6, jaw toward the centre line.",
+   "transform": "Mirrored on the back panel, so the two heads roar at each other across the axis."
+  },
+  {
+   "asset": null,
+   "label": "Red brush shards (not in our library)",
+   "role": "support",
+   "geometry": "Long tapering streaks with ragged ends.",
+   "placement": "From the head down to the centre hem, meeting in a point at about y 0.8 on the axis.",
+   "transform": "Mirrored."
+  }
+ ],
+ "construction": "Orange base; red-orange and orange slanted brush strokes; pale grey torn patches in the lower half; red shards; maroon beast head silhouette; white speckle flecks over everything; stock badges and a white sponsor wordmark on top (not part of the design).",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Raw grunge and street",
+   "description": "Dry-brush strokes, torn patches and speckle carry the surface, and the hero is made from the same rough marks."
+  },
+  {
+   "category": "colors",
+   "name": "Analogous hue family",
+   "description": "Orange, red-orange, red and maroon only (plus grey and white), so the whole panel reads as one hot field with value doing the hierarchy."
+  },
+  {
+   "category": "patterns",
+   "name": "Directional brush field",
+   "description": "Every stroke shares one slant of about 60 deg, which turns the chaos into one direction of speed."
+  },
+  {
+   "category": "elements",
+   "name": "Hero made from the texture's marks",
+   "description": "The beast head is built from the same brush shards as the background, only darker, so it emerges from the field rather than sitting on it."
+  },
+  {
+   "category": "composition",
+   "name": "Plain bottom, busy top",
+   "description": "The dark hero sits high and the lower body is lighter with grey patches, the reverse of a hem-heavy jersey."
+  }
+ ],
+ "principles": [
+  "A hero built from the same marks as the background, only darker, reads as emerging from the field.",
+  "One shared slant for every stroke turns a chaotic grunge field into a single direction of motion.",
+  "In an analogous palette, the darkest step should belong only to the hero so it is found instantly."
+ ],
+ "distinctive": "A roaring beast head drawn entirely in maroon brush shards inside a hot orange dry-brush field, sprinkled with white flecks.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The front panel holds one half of the design: its right edge (x 1.0) is the centre line, and the back panel is its exact mirror, so the two halves meet as one symmetric piece. The upload carries stock mock-up marks that are not part of the design: a 'sports' wordmark, a gold trophy badge and a red lion crest at the shoulders and a large 'SPONSor.' wordmark across the chest. The gold in the auto colour list comes only from the stock badge. The automatic name said 'Orange and White Ink Splash'; the white is a small fleck layer and the hero is a maroon beast, so it was corrected at study. Whether the beast is a big cat or a bear is not certain from the silhouette."
+ },
+ "tags": [
+  "upload",
+  "orange",
+  "red",
+  "maroon",
+  "grey",
+  "beast",
+  "animal",
+  "roar",
+  "brush",
+  "grunge",
+  "speckle"
+ ]
+}

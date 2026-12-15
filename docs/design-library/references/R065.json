@@ -1,0 +1,84 @@
+{
+  "id": "R065",
+  "name": "Black with red talons and white chevrons",
+  "design": 65,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/098_848154542355314439.jpg",
+    "comparison": "esport template/rebuilt/065-black-with-red-talons-and-white-chevrons.png",
+    "design_file": "scripts/art/designs_065.py"
+  },
+  "style": {
+    "family": "aggressive-blade",
+    "moods": ["aggressive", "fast", "bold", "dark"],
+    "summary": "A black body with large curved red talons hooking down from both shoulders, a red V across the chest, and two red needles that become vertical stripes. Seven thin white hairlines run in from the sides and step up into a stack of white chevrons on the centre line."
+  },
+  "composition": {
+    "layout": ["v-yoke", "center-spine", "collar-drop", "stacked-bands"],
+    "symmetry": "mirror",
+    "focal_point": "The stack of white chevrons on the centre line (x 43 to 57, y 70 to 125), where seven hairlines from both sides converge into solid arrow shapes.",
+    "hierarchy": [
+      "primary: red talons from the shoulders and the red V meeting at (50, 66)",
+      "secondary: seven white hairlines stepping into a centre chevron stack, framed by two red vertical stripes",
+      "tertiary: white crescent slashes inside the talons at chest height"
+    ],
+    "balance": "Top-heavy red at the shoulders, balanced by the white chevron stack in the lower centre.",
+    "flow": "The talons sweep down and inward to the red V, the V points to the chevron stack, and the chevrons point down to the hem.",
+    "negative_space": "The upper chest between the talons (x 25 to 75, y 5 to 50) is plain black.",
+    "zones": {
+      "collar": "Black, with the talon roots at the top corners.",
+      "chest": "Plain black above the red V; white crescent slashes at each side.",
+      "sides": "Talon curves, then the hairlines entering from the edges.",
+      "hem": "Hairlines and the white chevron stack between two red stripes cut by black bands."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#000000", "role": "base", "share": 0.7 },
+      { "hex": "#fb0200", "role": "accent", "share": 0.2 },
+      { "hex": "#fbfbfb", "role": "highlight", "share": 0.1 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "High everywhere: red and white on black. The hairlines are the finest, lowest-weight elements.",
+    "gradients": ["No colour gradients. The hairlines grow wider toward the centre (width 0.017 x + 0.1 px), so they swell from hairline to solid chevron arm, a width fade."],
+    "distribution": "Red in the upper sides and the V; white in the crescents and the lower centre; black dominant."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-065d",
+      "kind": "chevron",
+      "placement": "Lower body, x 6 to 94, y 68 to 125.",
+      "scale": "medium: seven lines 5.6 units apart",
+      "treatment": "White lines that widen toward the centre, then step up into thick chevron arms that meet their mirror on the centre line; each crossing cuts a black band through the red stripes.",
+      "purpose": "Turns thin speed lines into a bold centre arrow stack, linking sides and centre."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-065", "label": "Red talons and needles", "role": "hero", "geometry": "Large curved talons with sharp hook tips from each shoulder; two needles that become vertical stripes. Edges are single lines or single cubics.", "placement": "x 0 to 38 per side, full height.", "transform": "Mirrored about x 50." },
+    { "asset": "es-ref-065b", "label": "Red V across the chest", "role": "support", "geometry": "Thin V band with tapered outer ends meeting at the centre.", "placement": "x 3.5 to 96.5, y 53 to 84, apex at about (50, 66).", "transform": "Drawn whole." },
+    { "asset": "es-ref-065c", "label": "White crescent slashes", "role": "accent", "geometry": "Thin curved slashes with a step near their lower end, following the inside of the talons.", "placement": "x 15 to 35, y 19 to 61.", "transform": "Mirrored." },
+    { "asset": "es-ref-065d", "label": "White hairlines stepping into chevrons", "role": "line", "geometry": "Seven lines, each widening linearly, stepping up into a chevron arm at x about 43.", "placement": "Lower body.", "transform": "Drawn whole." }
+  ],
+  "construction": "Bottom to top: black; red talons and stripe pieces (separate pieces between the black bands); red V; white crescent slashes; white hairlines and chevrons on top.",
+  "techniques": [
+    { "category": "elements", "name": "Hooked shoulder talons", "description": "Large curved claws hook down from the shoulders and set an aggressive frame for the chest." },
+    { "category": "elements", "name": "Hairline-to-chevron step", "description": "Thin lines from the sides widen and step up into solid chevrons on the centre line, so speed lines become a focal arrow." },
+    { "category": "composition", "name": "Stacked chevron spine", "description": "A column of chevrons down the lower centre points to the hem and anchors the vertical axis." },
+    { "category": "combinations", "name": "Lines cutting a stripe", "description": "Where each hairline crosses a red stripe, a black band cuts the stripe, so lines and stripe weave together." },
+    { "category": "colors", "name": "High-contrast three-ink", "description": "Black, red and white only, each at full saturation and value, for maximum punch." }
+  ],
+  "principles": [
+    "Let thin lines grow into a solid shape where they meet, so the convergence point becomes the focus.",
+    "When a line crosses a solid band, cutting a gap around it makes the two read as woven, not stacked.",
+    "Heavy curved shapes at the top balance light linear detail at the bottom.",
+    "A V across the chest pointing to a centre stack creates one continuous downward path."
+  ],
+  "distinctive": "Seven hairlines that swell and step into a stack of chevrons at the centre, cutting the red stripes as they pass, below large red shoulder talons.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Near-identical: every edge fitted on the reference's pixels (worst point 0.54 px). None of note."
+  },
+  "tags": ["black", "red", "white", "talons", "chevrons", "hairlines", "v", "stripes"]
+}

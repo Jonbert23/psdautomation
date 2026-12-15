@@ -1,0 +1,128 @@
+{
+  "id": "R033",
+  "name": "Charcoal burst with yellow claw slashes",
+  "design": 33,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/044_660621839112934699.jpg",
+    "comparison": "esport template/rebuilt/033-charcoal-burst-with-yellow-claw-slashes.png",
+    "design_file": "scripts/art/designs_033.py"
+  },
+  "style": {
+    "family": "shard-burst",
+    "moods": ["aggressive", "raw", "dark", "fast"],
+    "summary": "An all-over charcoal field of grey shards and grunge streaks radiating from a point just below the chest centre. Curved yellow claw slashes sweep round that point in two groups, upper left and lower right, with halftone dots and small olive rings worked into the greys."
+  },
+  "composition": {
+    "layout": ["radial-burst", "allover-field"],
+    "symmetry": "rotational",
+    "focal_point": "The burst centre at about x 51, y 59, where the shard streaks converge; the yellow slashes curve round it.",
+    "hierarchy": [
+      "primary: yellow claw slashes, the only colour",
+      "secondary: radiating grey shards and streaks",
+      "tertiary: grey halftone, olive rings in the upper shards, dark halftone inside the lower yellow hook"
+    ],
+    "balance": "Diagonal counterweight. One group of yellow slashes arcs from the top left down toward the centre; the other hooks from the centre right down to the lower right. Each group balances the other through the burst centre.",
+    "flow": "Shard streaks pull the eye in toward the centre from every edge; the yellow slashes then swing it round in a broken circle, like a spin.",
+    "negative_space": "The burst centre itself is the calmest area: the streaks are thinnest there and the slashes stay clear of it (x 30 to 75, y 45 to 65), which suits a sponsor. Mid-grey areas around it stay low contrast.",
+    "zones": {
+      "collar": "Shards and the top ends of the upper-left slashes; olive rings in the upper shards.",
+      "chest": "Burst centre and the inner ends of both slash groups.",
+      "sides": "Long shards running out to the edges; single yellow spikes on the far left and right.",
+      "hem": "Halftone rising in the greys; the lower yellow hook with dark dots inside it."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#2b2c2f", "role": "base", "share": 0.4 },
+      { "hex": "#383a3e", "role": "secondary", "share": 0.2 },
+      { "hex": "#1b1b1c", "role": "shadow", "share": 0.17 },
+      { "hex": "#525459", "role": "texture", "share": 0.13 },
+      { "hex": "#f7db46", "role": "accent", "share": 0.07 },
+      { "hex": "#8a8462", "role": "texture", "share": 0.01 },
+      { "hex": "#6c5714", "role": "texture", "share": 0.02 }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "dark-base",
+    "contrast": "Strongest where yellow crosses the darkest shards. The four greys sit close together, so the burst reads as texture and the yellow carries all the contrast.",
+    "gradients": [
+      "Halftone over the lower burst: cover rises from 0 at about y 90 to 26 percent at y 108 and falls to 8 percent at the hem.",
+      "Dark halftone inside the lower yellow hook on the same lattice, darkening the hook toward its tip."
+    ],
+    "distribution": "Four greys over the whole panel in radiating shards; yellow in about ten curved slashes in two groups; olive rings only in the upper shards."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-033b",
+      "kind": "shard",
+      "placement": "Whole panel (es-ref-033b mid, es-ref-033c gaps, es-ref-033d light, es-ref-033e dark).",
+      "scale": "bold: shards up to 40 units long, pointing at the burst centre",
+      "treatment": "Flat greys within a narrow value range, organic fitted outlines.",
+      "purpose": "Builds the explosion and draws the eye to the centre."
+    },
+    {
+      "asset": "es-ref-033f",
+      "kind": "grunge",
+      "placement": "Whole panel (es-ref-033f, es-ref-033g, es-ref-033h), densest away from the centre.",
+      "scale": "fine chips and streaks",
+      "treatment": "Radial streak noise in the three greys, thresholded to measured cover maps.",
+      "purpose": "Roughens the shard edges and adds motion toward the centre."
+    },
+    {
+      "asset": "es-ref-033i",
+      "kind": "halftone",
+      "placement": "Over the burst, strongest in the lower body.",
+      "scale": "fine: lattice about 7.6 px on a 436 px panel (about 1.7 units)",
+      "treatment": "Grey #5f6268 dots, strength varying smoothly by area.",
+      "purpose": "Adds a printed texture layer and weights the lower body."
+    },
+    {
+      "asset": "es-ref-033j",
+      "kind": "dot",
+      "placement": "Upper shards, upper left and top centre.",
+      "scale": "fine rings on the halftone lattice",
+      "treatment": "Olive #8a8462 rings, a muted tint of the yellow.",
+      "purpose": "Brings a trace of the accent colour into the grey field."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-033",
+      "label": "Yellow claw slashes",
+      "role": "hero",
+      "geometry": "Curved tapered strokes with sharp ends, like claw marks swung in an arc; some broken into short pieces; single straight spikes at the sides.",
+      "placement": "Upper-left group from the top edge to the chest; lower-right group from the centre right to the hem.",
+      "transform": "None; not mirrored."
+    },
+    {
+      "asset": "es-ref-033k",
+      "label": "Dark halftone in the lower yellow hook",
+      "role": "texture",
+      "geometry": "Dots on the shared lattice.",
+      "placement": "Inside the lower right hook, x 61 to 87, y 94 to the hem.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Charcoal base. Mid shards (z2), base-grey gaps (z3), light shards (z4), dark shards (z5). Grunge chips in mid, base and dark grey (z8 to z10). Grey halftone (z12) and olive rings (z13). Yellow slashes (z20) with dark halftone inside the lower hook (z21) on top.",
+  "techniques": [
+    { "category": "composition", "name": "Off-centre radial burst", "description": "Shards and streaks converge on one point below the chest centre, so the whole field points at the sponsor area." },
+    { "category": "elements", "name": "Rotational claw arcs", "description": "Curved claw slashes in two opposite groups swing round the focal point, giving spin and balance without mirror symmetry." },
+    { "category": "patterns", "name": "Layered grunge stack", "description": "Shards, grunge chips, halftone and rings stacked in close greys, so each layer adds surface but none becomes a graphic." },
+    { "category": "colors", "name": "Grey ladder with one hot accent", "description": "Four close greys carry the field and one saturated yellow carries every focal shape." },
+    { "category": "colors", "name": "Muted accent tint in texture", "description": "Rings and dots in a dull olive version of the yellow tie the texture to the accent without competing with it." },
+    { "category": "unique", "name": "Halftone inside the accent shape", "description": "Dark dots inside one yellow hook make the accent itself fade toward its tip." }
+  ],
+  "principles": [
+    "A burst centre placed where the sponsor sits makes the whole field point at it.",
+    "Two opposite groups of curved accents balance an asymmetric layout through the focal point.",
+    "When many textures stack, keep them in one narrow value range and let one accent colour lead.",
+    "A muted tint of the accent inside the textures links background and foreground."
+  ],
+  "distinctive": "The only rotational composition in this range: claw arcs spinning round a burst centre over a four-grey shard and grunge field, with halftone even inside the accent.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Shards and yellow slashes are fitted (worst 0.8 and 0.59 px). Halftone lattice and phase are measured. The grunge chips are our own radial streak noise thresholded to the measured cover, and the rings are drawn from their density only, so small texture details differ. Sponsor and logo are not drawn."
+  },
+  "tags": ["charcoal", "yellow", "burst", "shards", "grunge", "halftone", "claw", "radial", "asymmetric"]
+}

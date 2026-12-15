@@ -1,0 +1,77 @@
+{
+  "id": "R066",
+  "name": "Navy with fading cyan tribal arcs",
+  "design": 66,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/099_577234877236149872.jpg",
+    "comparison": "esport template/rebuilt/066-navy-with-fading-cyan-tribal-arcs.png",
+    "design_file": "scripts/art/designs_066.py"
+  },
+  "style": {
+    "family": "ornamental",
+    "moods": ["futuristic", "organic", "dark", "bold"],
+    "summary": "A navy body with smooth cyan tribal arcs that fade in out of the navy: an X yoke and arch over the chest, curling arcs at the shoulders, long side bands and blades rising from the hem, and three small chevrons down the middle."
+  },
+  "composition": {
+    "layout": ["v-yoke", "side-frames", "hem-rise", "center-spine"],
+    "symmetry": "mirror",
+    "focal_point": "The arch under the X yoke at chest height (x 20 to 80, y 18 to 35), the brightest and widest curve, framing the chest like a mask.",
+    "hierarchy": [
+      "primary: X yoke and arch over the upper chest, brightening downward",
+      "secondary: long side bands and blades rising from the hem, brightest at the bottom",
+      "tertiary: three curling shoulder arcs per side, two faint waist arcs, three small centre chevrons"
+    ],
+    "balance": "Framed top and bottom: bright arch above, bright side bands and hem below, a dark navy oval in between.",
+    "flow": "The eye follows the arch round the chest, then down the curving side bands to the bright hem; the small chevrons lead down the centre.",
+    "negative_space": "The navy oval inside the arch and side bands (x 25 to 75, y 35 to 100) is plain; the three small chevrons sit low in it (y 60 to 78), leaving the chest above them free.",
+    "zones": {
+      "collar": "X yoke arms rising to the collar, almost invisible at the top where the fade is weakest.",
+      "chest": "Arch at y 18 to 35; plain navy below.",
+      "sides": "Shoulder arcs curling outward; long side bands sweeping in at the waist and out at the hem.",
+      "hem": "Side bands and blades at near full cyan."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#01142c", "role": "base", "share": 0.68 },
+      { "hex": "#00f6e7", "role": "accent", "share": 0.2 },
+      { "hex": "#047a80", "role": "secondary", "share": 0.12 }
+    ],
+    "scheme": "complementary",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at full cyan near the hem and the lower edge of the arch. Weakest at the top of the X yoke and the waist arcs, which barely rise out of the navy.",
+    "gradients": [
+      "Every cyan shape is cyan at a linear alpha over navy, one formula per family: X yoke and arch 0.05 + 0.0044 y px (brighter downward).",
+      "Shoulder arcs brighten downward and outward (alpha rises with both y and x).",
+      "Waist arcs, side bands and blades fade in from zero near mid height to full at the hem.",
+      "Chevrons fade in steeply downward. Drawn as nested opacity steps of the same shapes, each step cut by a straight line across the fade."
+    ],
+    "distribution": "Cyan in the upper arch and yoke, curling shoulders, and the lower sides and hem; navy in the centre oval."
+  },
+  "patterns": [],
+  "elements": [
+    { "asset": "es-ref-066", "label": "Cyan tribal arcs (es-ref-066 with its opacity steps)", "role": "hero", "geometry": "12 smooth organic regions per half: X yoke and arch, three curling shoulder arcs, two waist arcs, long side bands with blade tips, three small chevrons; edges fitted within 0.6 px.", "placement": "Whole panel; arch y 18 to 35, side bands y 40 to 125, chevrons on the centre line y 60 to 78.", "transform": "Mirrored about x 50; the right half's fade is measured slightly darker." }
+  ],
+  "construction": "Navy base, then one family of cyan shapes drawn as nested opacity steps: each step holds every shape clipped to where its linear fade reaches that level.",
+  "techniques": [
+    { "category": "colors", "name": "Single-colour alpha glow", "description": "All graphics are one cyan at linear alphas over navy, so the shapes seem to emerge from the dark." },
+    { "category": "colors", "name": "Hem-rising gradient fade", "description": "Side bands fade in from nothing at mid height to full colour at the hem, so the kit brightens toward the bottom." },
+    { "category": "styles", "name": "Smooth tribal arcs", "description": "Tribal-style curling arcs with smooth, organic edges instead of sharp blades." },
+    { "category": "composition", "name": "Arch-framed chest", "description": "A broad arch under a yoke wraps the top of the chest, so the plain area below reads as framed." },
+    { "category": "unique", "name": "Opacity-step fade", "description": "Fades are nested opacity steps of the clean fitted shapes, so edges stay exact while the value changes." }
+  ],
+  "principles": [
+    "Letting shapes fade in from the base colour makes a bold motif feel lighter and more atmospheric.",
+    "Fade direction sets where the eye goes: brighten toward the parts you want seen first.",
+    "Organic curves framing a dark oval give a calm number zone without straight frame lines.",
+    "Small repeated chevrons on the centre line add a vertical anchor to a curve-based design."
+  ],
+  "distinctive": "Smooth tribal arcs in cyan that fade in from navy with a different linear fade per shape family, giving an arch-and-mask silhouette that glows brighter toward the chest arch and the hem.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": false,
+    "known_differences": "Near-identical. The three chevrons sit 6.7 to 8.3 px right of centre in the reference; the rebuild places them on the centre line. The fades are stepped, so slight banding can show."
+  },
+  "tags": ["navy", "cyan", "tribal", "arcs", "fade", "glow", "curves"]
+}

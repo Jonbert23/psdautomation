@@ -1,0 +1,128 @@
+{
+  "id": "R078",
+  "name": "White topo with purple graffiti disc",
+  "design": 78,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/122_687713805646386679.jpg",
+    "comparison": "esport template/rebuilt/078-white-topo-with-purple-graffiti-disc.png",
+    "design_file": "scripts/art/designs_078.py"
+  },
+  "style": {
+    "family": "grunge-distressed",
+    "moods": ["playful", "raw", "bold", "organic"],
+    "summary": "A white jersey with a fine grey topographic contour map. A huge dark purple disc filled with white graffiti chevrons, violet strokes and orange slivers fills the upper left, edged by a black crescent, cut by a white swoosh, and followed by two purple claw blades below."
+  },
+  "composition": {
+    "layout": ["corner-anchor", "asymmetric-sweep"],
+    "symmetry": "asymmetric",
+    "focal_point": "The graffiti disc in the upper left. It holds all the dark value and all the busy marks, and its curved right edge with the black crescent draws a strong arc across the upper body.",
+    "hierarchy": [
+      "primary: dark purple graffiti disc, about the left three quarters of the top two thirds",
+      "secondary: black crescent on its right edge, white swoosh cutting its lower edge, two dark purple claw blades below",
+      "tertiary: grey topographic contours on the white ground"
+    ],
+    "balance": "Diagonal counterweight. Heavy dark mass at the upper left, light white topo at the right and lower body, with the two claw blades at the lower right echoing the disc's arc.",
+    "flow": "Clockwise around the disc: down its curved right edge (the crescent widens from 2.5 px low down to 43 px at the top), along the swoosh's sharp tip, then into the claw blades curving toward the lower right.",
+    "negative_space": "The white topo field at the right and the lower centre is the calm area. The disc is too busy for text; a logo or number sits best on the white to the right of the crescent or below the swoosh.",
+    "zones": {
+      "collar": "The disc runs off the top edge from the left to about x 80; the right top corner is white topo.",
+      "chest": "Left chest is graffiti; right chest is white topo framed by the crescent.",
+      "sides": "Left side dark down to about y 105; right side white.",
+      "hem": "White topo with the two purple claw blades sweeping across from x 16 to the right edge."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.5 },
+      { "hex": "#1f0642", "role": "secondary", "share": 0.3 },
+      { "hex": "#6308b8", "role": "accent", "share": 0.03 },
+      { "hex": "#c36a54", "role": "accent", "share": 0.01 },
+      { "hex": "#000000", "role": "shadow", "share": 0.03 },
+      { "hex": "#b3b0b8", "role": "texture", "share": 0.06 },
+      { "hex": "#fefdfe", "role": "highlight", "share": 0.07 }
+    ],
+    "scheme": "analogous",
+    "value_structure": "split-value",
+    "contrast": "Strongest inside the disc, where white graffiti marks sit on near-black purple, and at the disc's edge against the white ground. Weakest in the topo field, where thin grey lines barely mark the white.",
+    "gradients": [
+      "No smooth gradients. The black crescent tapers in width from 43 px at the top to nothing at y 430 px, which reads as a shadow falling off along the disc edge."
+    ],
+    "distribution": "Dark purple is gathered into one large disc and two blades; violet and orange are tiny accents inside the disc only; white and grey topo own the rest."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-078t",
+      "kind": "topo",
+      "placement": "The whole white ground, hidden under the disc.",
+      "scale": "fine, lines 0.30 units wide, line cover about 12 % of the white",
+      "treatment": "Grey #b3b0b8 contour lines from smooth noise, bottom layer, one piece.",
+      "purpose": "Gives the large white area a quiet, organic surface that contrasts with the hard graffiti."
+    },
+    {
+      "asset": "es-ref-078w",
+      "kind": "graffiti",
+      "placement": "Inside the disc only, clipped to it.",
+      "scale": "bold, bars 1.2 to 3.2 units wide",
+      "treatment": "White chevrons and bars at the measured edge angles (40 to 60 deg most common), clusters of small white dots; violet stroke groups (es-ref-078v), orange V slivers in chevron corners (es-ref-078o) and dark distress specks (es-ref-078d) layered with it.",
+      "purpose": "Fills the dark disc with high-contrast street-art energy."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-078",
+      "label": "Dark purple graffiti disc and swoosh cut",
+      "role": "hero",
+      "geometry": "Large disc whose edge is three smooth curves: the outer arc, the white swoosh's upper edge and its right edge, meeting at a sharp swoosh tip and a needle tip on a thin purple strip.",
+      "placement": "Upper left, x 0 to 82, y 0 to 107.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-078k",
+      "label": "Black crescent round the disc",
+      "role": "line",
+      "geometry": "Band along the outer arc tapering from 43 px wide at the top to a point.",
+      "placement": "Right edge of the disc, x 57 to 82, y 0 to 86.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-078c",
+      "label": "Dark purple claw blades",
+      "role": "support",
+      "geometry": "Two curved claws with sharp tips, following the disc's arc.",
+      "placement": "Lower body, x 16 to 100, y 90 to 125.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-078v",
+      "label": "Violet graffiti strokes",
+      "role": "accent",
+      "geometry": "Groups of parallel strokes about 1.3 units wide at 10 to 30 deg.",
+      "placement": "Inside the disc.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: white base; grey topo contours; dark purple disc; violet strokes; white chevrons, bars and dots; orange slivers; dark distress specks; black crescent and the claw blades on top. Nothing is mirrored.",
+  "techniques": [
+    { "category": "composition", "name": "Oversized corner disc", "description": "One huge curved shape anchored in a corner carries all the dark weight; its arc edge sweeps across the body and frames the open side." },
+    { "category": "patterns", "name": "Texture inside a solid shape", "description": "A loud graffiti fill is clipped to one shape, so the energy is contained and the rest of the jersey stays calm." },
+    { "category": "patterns", "name": "Tone-on-tone base texture", "description": "Fine grey topo contours on white give the open ground a soft organic surface at low contrast." },
+    { "category": "elements", "name": "Tapered crescent edge shadow", "description": "A black band along the curved edge narrows to nothing, reading as a shadow that gives the flat disc depth." },
+    { "category": "elements", "name": "Echo claw blades", "description": "Smaller claw blades repeat the hero curve further along the body, carrying the arc on after the main shape ends." },
+    { "category": "combinations", "name": "Soft grunge versus hard geometry", "description": "Organic contour lines on the open ground are set against hard angular graffiti inside the disc; each texture makes the other read more clearly." },
+    { "category": "colors", "name": "Tiny complement inside a dark field", "description": "A small share of warm orange (under 1 %) inside the cool purple field gives sparks of contrast without changing the scheme." }
+  ],
+  "principles": [
+    "Contain a loud texture inside one bold silhouette; the silhouette reads first and the texture adds detail inside it.",
+    "Pair one busy texture with one quiet texture of a different character so both zones stay distinct.",
+    "Repeat the curve of the hero shape in a smaller element further along so the motion continues past the hero.",
+    "A shadow band that tapers along an edge gives a flat shape depth without any gradient."
+  ],
+  "distinctive": "The only design in this range built around one oversized off-centre disc. Street-art graffiti inside it is set against a calm topographic map outside.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Disc edge, crescent and claw blades are measured and fitted (worst 1.3 px). The topo map and the graffiti are our own seeded marks tuned to the measured shares. Our graffiti uses thinner outlined chevrons and fewer bold filled brush bars than the reference, so the disc reads lighter and less dense; the reference's marks are chunkier with rough brush edges."
+  },
+  "tags": ["white", "purple", "violet", "orange", "graffiti", "topographic", "disc", "asymmetric", "claws"]
+}

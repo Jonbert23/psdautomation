@@ -1,0 +1,173 @@
+{
+  "id": "R014",
+  "name": "White star lattice with black steps and blue forks",
+  "design": 14,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/006_1087549010038744469.jpg",
+    "comparison": "esport template/rebuilt/014-white-star-lattice-with-black-steps-and-blue-forks.png",
+    "design_file": "scripts/art/designs_014.py"
+  },
+  "style": {
+    "family": "geometric-panel",
+    "moods": [
+      "technical",
+      "clean",
+      "futuristic",
+      "bold"
+    ],
+    "summary": "A white body covered in a pale grey eight-point star lattice, enclosed by black side panels whose curved inner edges end in pixel-like stepped squares. Light blue forked sweeps curve inside the panels, and black blades with light blue hairlines and chevron inlays fill the lower corners."
+  },
+  "composition": {
+    "layout": [
+      "side-frames",
+      "framed-shield"
+    ],
+    "symmetry": "mirror",
+    "focal_point": "The light blue forked sweeps at mid height (y 40-100): the only colour, curving inward like brackets around the chest.",
+    "hierarchy": [
+      "primary: black side panels with stepped square edges",
+      "secondary: light blue forked sweeps",
+      "tertiary: the grey star lattice, light blue hairlines and the lower blade cluster"
+    ],
+    "balance": "Framed. The black panels make a large rounded white shield shape from collar to hem, widest at mid chest; weight sits on the outer edges and in the lower corners.",
+    "flow": "Around the curved inner edges of the black panels, top to bottom, with the blue forks pulling the eye in at mid height; the lower blades point inward toward the hem centre.",
+    "negative_space": "A large white lens from x 10 to x 90 at mid height, covered only by the pale lattice; marks and sponsor sit in its upper half.",
+    "zones": {
+      "collar": "Black panel corners with stepped squares and a small black shard at the top, light blue hairlines at the shoulders.",
+      "chest": "White star lattice inside the curved frame.",
+      "sides": "Black panels curving in, the blue fork sweeping up from the lower side toward the chest with a second shorter prong.",
+      "hem": "Black blades and a spike converge toward the centre; a black chevron with a light blue triangle at the lower side."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "base",
+        "share": 0.52
+      },
+      {
+        "hex": "#e6e6e6",
+        "role": "texture",
+        "share": 0.16
+      },
+      {
+        "hex": "#191919",
+        "role": "accent",
+        "share": 0.22
+      },
+      {
+        "hex": "#70c7da",
+        "role": "highlight",
+        "share": 0.1
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Black against white at the panel edges; light blue on white is soft. The grey lattice on white is low.",
+    "gradients": [
+      "None. Flat fills only."
+    ],
+    "distribution": "White and grey lattice fill the centre; black at the sides and lower corners; light blue in the two forks and as thin lines."
+  },
+  "patterns": [
+    {
+      "asset": "es-tx-d014-star-lattice",
+      "kind": "ornament",
+      "placement": "Whole white body.",
+      "scale": "medium, lattice 8.8 x 5.3 units, a star on every lattice point",
+      "treatment": "Grey #e6e6e6 on white: eight kites and four curved chevrons per star; tile 52.6 units.",
+      "purpose": "Gives the white a crystalline, technical surface while staying quiet behind marks."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-014",
+      "label": "Black stepped side panels and blades",
+      "role": "hero",
+      "geometry": "Top and bottom side panels with curved inner edges that break into two steps of squares (3.7 and 2.2 units); a top shard; a long lower blade with a spike and a black chevron; all straight sides except the panel curves.",
+      "placement": "Outer edges, full height, and the lower corners.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-014a",
+      "label": "Light blue forked sweep",
+      "role": "support",
+      "geometry": "One curved shape with two prongs, four cubic edges meeting at sharp tips and a notch.",
+      "placement": "x 0-36, y 41-104.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-014l",
+      "label": "Light blue hairlines",
+      "role": "line",
+      "geometry": "Straight thin lines (0.32-0.41 units) in diamond paths.",
+      "placement": "Near the shoulder and at the lower blade cluster.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-014t",
+      "label": "Light blue chevron inlay",
+      "role": "accent",
+      "geometry": "A small triangle inside the black chevron.",
+      "placement": "Lower side, y 105-111.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "White base with the grey star lattice; light blue fork and hairlines; black panels, blades and chevron; the light blue triangle inlay on top.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Framed calm chest",
+      "description": "Black side panels curve in from both sides to enclose a white lens that holds the marks."
+    },
+    {
+      "category": "elements",
+      "name": "Pixel-step edge",
+      "description": "A curved panel edge ends in a staircase of square blocks, giving a digital, pixelated break-up to a smooth shape."
+    },
+    {
+      "category": "elements",
+      "name": "Forked sweep",
+      "description": "A curved accent splits into two prongs, adding direction and a second line without another element."
+    },
+    {
+      "category": "patterns",
+      "name": "Tone-on-tone base texture",
+      "description": "A geometric star lattice in light grey on white adds detail at low contrast."
+    },
+    {
+      "category": "colors",
+      "name": "Neutral plus one cool accent",
+      "description": "A neutral black-and-white frame lifted by one soft cool colour kept to a few shapes."
+    },
+    {
+      "category": "combinations",
+      "name": "Curves against squares",
+      "description": "Smooth curved panels and forks are paired with square steps and straight blades, so each makes the other look sharper."
+    }
+  ],
+  "principles": [
+    "Break a smooth edge into square steps to add a digital feel without changing the overall shape.",
+    "Pair one curved system with one straight system so each reads more clearly by contrast.",
+    "A single soft accent colour on a neutral frame stays elegant when it appears in few, large shapes.",
+    "A pale geometric lattice can fill a light body completely and still leave it readable."
+  ],
+  "distinctive": "The stepped square edges on curved black panels, a digital pixel motif, combined with an eight-point star lattice.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "Lattice cell averaged from all repeats and redrawn (IoU 0.92); shapes fitted within 0.55 px. The mark, crest and sponsor are not drawn."
+  },
+  "tags": [
+    "white",
+    "black",
+    "light blue",
+    "star lattice",
+    "pixel steps",
+    "fork",
+    "side panels",
+    "technical"
+  ]
+}

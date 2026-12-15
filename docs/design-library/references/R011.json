@@ -1,0 +1,113 @@
+{
+  "id": "R011",
+  "name": "Navy bars with white sweeps and red blades",
+  "design": 11,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/003_688628599321108149.jpg",
+    "comparison": "esport template/rebuilt/011-navy-bars-with-white-sweeps-and-red-blades.png",
+    "design_file": "scripts/art/designs_011.py"
+  },
+  "style": {
+    "family": "sweep-flow",
+    "moods": ["fast", "bold", "clean", "bright"],
+    "summary": "A navy shirt whose body is filled with columns of stepped blue spindles that line up into slow zigzag waves. A white Y-shaped sweep runs from the collar down each side to the hem with a branch to the armpit, and thin red crescent blades curve inside it."
+  },
+  "composition": {
+    "layout": ["side-frames", "allover-field"],
+    "symmetry": "mirror",
+    "focal_point": "The red crescents at mid height (y 40-80): the only warm colour, curved like parentheses around the chest.",
+    "hierarchy": [
+      "primary: white Y sweeps framing the body",
+      "secondary: red crescent blades inside the sweeps",
+      "tertiary: the stepped blue bar columns and their zigzag rows"
+    ],
+    "balance": "Framed. The white sweeps make a curved body outline from shoulder to hem; the navy field inside carries even texture.",
+    "flow": "Down the curved white sweeps from the shoulders to the hem; the zigzag rows of the bar pattern move the eye gently across.",
+    "negative_space": "The body has no plain area; the bar texture covers it at medium contrast, and the sponsor sits on it. The yoke and collar (top 37 units, above the sweep's top edge) are plain navy.",
+    "zones": {
+      "collar": "Plain navy yoke and a superellipse collar curve; the white sweeps start at the collar edge.",
+      "chest": "Bar columns with stepped spindles; zigzag rows at about y 9, 26, 43 ... (repeat 17.3 units).",
+      "sides": "White Y sweep: one arm to the armpit, one down the side; a long red crescent inside it at y 40-80 and a shorter one lower down.",
+      "hem": "The sweep widens toward the hem and the lower red blade points up from it."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#01014b", "role": "base", "share": 0.42 },
+      { "hex": "#043195", "role": "texture", "share": 0.3 },
+      { "hex": "#ffffff", "role": "secondary", "share": 0.22 },
+      { "hex": "#fd0102", "role": "accent", "share": 0.06 }
+    ],
+    "scheme": "triadic",
+    "value_structure": "dark-base",
+    "contrast": "White sweeps against navy carry the structure; red against navy and white is the saturated accent. The blue bars on navy are mid contrast.",
+    "gradients": ["None blended. The bars imply a fade by stepping width: wide spindle, medium spindle, then two hairlines, along each column."],
+    "distribution": "Navy and blue in the body, white as two curved frames, red only in four thin crescents."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-011p",
+      "kind": "stripe",
+      "placement": "The body below the yoke, between and under the sweeps.",
+      "scale": "medium, columns 2.55 units apart, vertical repeat 17.3 units",
+      "treatment": "Blue #043195 on navy. Each column is a stepped spindle: wide 1.7 units, then medium 1.0, then two 0.17-unit hairlines. Spindle centres step 1 unit down per column for four columns and back up for four, so rows form a zigzag. Drawn as a piece.",
+      "purpose": "Gives the navy a woven, rippling texture that reads as motion without any curves."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-011",
+      "label": "White Y-shaped side sweeps",
+      "role": "hero",
+      "geometry": "Smooth Bezier sweep from the collar to the hem with a branch to the armpit; tapered ends.",
+      "placement": "Outer 36 units of each side, y 5-125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-011r",
+      "label": "Red crescent blades",
+      "role": "accent",
+      "geometry": "Two thin crescents a side, curved with the sweep, sharp at both ends.",
+      "placement": "Inside the white sweep, x 13-23, y 40-125.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-011y",
+      "label": "Plain navy yoke and collar",
+      "role": "field",
+      "geometry": "Navy area above the sweep's top edge, cut by a superellipse collar.",
+      "placement": "Top 37 units.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-011p",
+      "label": "Stepped blue bar columns",
+      "role": "texture",
+      "geometry": "Vertical spindle columns as described in patterns.",
+      "placement": "Body.",
+      "transform": "Mirrored about the gap on the axis."
+    }
+  ],
+  "construction": "Navy base with the blue bar columns, the plain navy yoke over their top, the white sweeps, then the red crescents.",
+  "techniques": [
+    { "category": "composition", "name": "Curved side-frame sweeps", "description": "Smooth white sweeps outline the body from shoulder to hem, framing the chest with curves rather than blades." },
+    { "category": "patterns", "name": "Stepped-width bar fade", "description": "Bars step from wide to medium to hairline along their length, implying a fade with only flat shapes." },
+    { "category": "patterns", "name": "Phase-shifted columns form waves", "description": "Identical columns are shifted up and down in steps across the panel, so their features line up into zigzag waves." },
+    { "category": "elements", "name": "Crescent accent inside a sweep", "description": "A thin bright crescent following the curve of a larger sweep adds a second, sharper line to the frame." },
+    { "category": "colors", "name": "Red, white and blue club palette", "description": "Navy base, white structure and a little red read as a national or classic club palette; red stays in small thin shapes." }
+  ],
+  "principles": [
+    "Shift a repeated element in phase across columns to turn straight bars into a wave without drawing curves.",
+    "A plain yoke above a textured body gives the eye a rest and separates shoulders from torso.",
+    "Keep the most saturated colour in the thinnest shapes so it accents without taking over.",
+    "Curved frames give the same chest-framing benefit as blades with a calmer, sportier mood."
+  ],
+  "distinctive": "The stepped spindle bar pattern whose phase shift creates zigzag waves across a navy body; most designs use a single static texture.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "The mock-up outlines were inpainted before measuring, and shape edges under them were rebuilt from the fitted sides. The bar pattern is drawn in place as a piece. Logos, lettering and the star rule are not drawn."
+  },
+  "tags": ["navy", "blue", "white", "red", "sweeps", "crescent", "bars", "zigzag", "wave"]
+}

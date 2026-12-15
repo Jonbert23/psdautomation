@@ -1,0 +1,183 @@
+{
+  "id": "R067",
+  "name": "Red shard burst on grey chevron lines",
+  "design": 67,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/102_1099441327816326500.jpg",
+    "comparison": "esport template/rebuilt/067-red-shard-burst-on-grey-chevron-lines.png",
+    "design_file": "scripts/art/designs_067.py"
+  },
+  "style": {
+    "family": "shard-burst",
+    "moods": [
+      "aggressive",
+      "raw",
+      "bold",
+      "fast"
+    ],
+    "summary": "A white panel with a dense explosion of sharp red shards rising from the hem, especially the lower left, overlaid by a translucent dark-red shard layer. Above it, the white upper body carries thin warm-grey chevron lines in checkered groups."
+  },
+  "composition": {
+    "layout": [
+      "hem-rise",
+      "allover-field"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The largest red wedge in the middle (x 30 to 85, y 55 to 75), pointing right, and the dense shard cluster at the lower left.",
+    "hierarchy": [
+      "primary: red shard burst covering the lower two-thirds, highest at the left (from y 33) and lower at the right (from y 60)",
+      "secondary: translucent dark shards (#42110b at 0.545) over the lower half, darkening the red to #791515",
+      "tertiary: thin grey chevron lines in checkered groups of seven, and faint ghost shard shapes in the upper field"
+    ],
+    "balance": "Bottom-heavy with a diagonal edge: the burst's top boundary rises from the lower right to the upper left.",
+    "flow": "Shards point outward in every direction from a source near the lower left; the eye moves up and right along the burst edge into the calm line field.",
+    "negative_space": "The upper body (y 0 to 35 at the left, to 55 at the right) is white with only thin grey lines; it holds the chest logos and number.",
+    "zones": {
+      "collar": "White with checkered grey chevron line groups.",
+      "chest": "Line field; the burst's tips reach into it at the left.",
+      "sides": "Left side red from y 33; right side red from about y 60.",
+      "hem": "Dense red and dark translucent shards fully covering the bottom."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#fdfdfd",
+        "role": "base",
+        "share": 0.42
+      },
+      {
+        "hex": "#ba1f23",
+        "role": "accent",
+        "share": 0.3
+      },
+      {
+        "hex": "#42110b",
+        "role": "shadow",
+        "share": 0.15
+      },
+      {
+        "hex": "#a99895",
+        "role": "line",
+        "share": 0.07
+      },
+      {
+        "hex": "#bfaeab",
+        "role": "line",
+        "share": 0.03
+      },
+      {
+        "hex": "#f3eeec",
+        "role": "texture",
+        "share": 0.03
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Strongest at red shard edges on white. The translucent dark layer produces a deep red (#791515) where it overlaps red and a warm grey (#977c79) where it overlaps white. Weakest in the faint line groups.",
+    "gradients": [
+      "No smooth gradients. The line field's dark groups get darker below a set height, giving a stepped deepening toward the burst."
+    ],
+    "distribution": "Red and dark shards in the lower two-thirds, rising to the left; grey lines across the whole panel behind them, stopping in a thin white band round every shard."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-067h",
+      "kind": "chevron",
+      "placement": "Whole panel behind the shards: es-ref-067b upper dark groups, es-ref-067h lower dark groups, es-ref-067c faint groups.",
+      "scale": "fine: lines 0.42 units thick, 1.2 units apart, columns 22 units wide, groups of seven",
+      "treatment": "Warm grey lines at slope 0.512 flipping direction each column (herringbone); groups checkered dark and faint; the field stops 0.62 units short of every shard.",
+      "purpose": "A quiet, rhythmic herringbone surface for the calm upper body."
+    },
+    {
+      "asset": "es-ref-067d",
+      "kind": "shard",
+      "placement": "Upper line field, x 5 to 98, y 0 to 65.",
+      "scale": "bold: shapes 14 to 30 units",
+      "treatment": "Darker lines (#9c8b88) only inside large faint triangle shapes.",
+      "purpose": "Echoes the shard burst as ghosts in the line field, so the burst seems to continue upward."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-067",
+      "label": "Red shard burst",
+      "role": "hero",
+      "geometry": "Exact sharp polygons: wedges, triangles and needle spikes with straight sides meeting at sharp corners.",
+      "placement": "Lower two-thirds, y 33 to 125.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-067g",
+      "label": "Translucent dark shards",
+      "role": "support",
+      "geometry": "A second set of sharp shards in one translucent dark red.",
+      "placement": "Lower half, y 66 to 125.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-067e",
+      "label": "White band round the shards",
+      "role": "line",
+      "geometry": "A 0.62 unit halo following every shard outline.",
+      "placement": "Round the burst.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: white base; grey chevron line groups (upper, lower, faint); darker lines in ghost shard shapes; white halo band; red shards; translucent dark shards at 0.545.",
+  "techniques": [
+    {
+      "category": "composition",
+      "name": "Hem-rising burst",
+      "description": "An explosion of shards rises from the hem with a rising diagonal top edge, leaving the upper body calm."
+    },
+    {
+      "category": "elements",
+      "name": "See-through shard layer",
+      "description": "A second set of shards in one translucent dark colour produces two new tones (dark red and warm grey) where it overlaps."
+    },
+    {
+      "category": "patterns",
+      "name": "Checkered herringbone lines",
+      "description": "Thin line groups that flip direction each column and alternate dark and faint make a woven, rhythmic field."
+    },
+    {
+      "category": "elements",
+      "name": "Halo gap",
+      "description": "The background texture stops a little short of the hero shapes, leaving a thin white band that separates them cleanly."
+    },
+    {
+      "category": "patterns",
+      "name": "Ghost echo hatch",
+      "description": "Faint versions of the hero shapes appear in the background lines, extending the burst without adding colour."
+    },
+    {
+      "category": "colors",
+      "name": "Warm-tinted neutrals",
+      "description": "The background lines are warm greys (#a99895, #bfaeab) tinted toward the red, so the neutral field belongs to the accent instead of looking cold beside it."
+    }
+  ],
+  "principles": [
+    "One translucent layer over two backgrounds gives two extra tones for the price of one ink.",
+    "A thin gap between a texture and the hero shapes keeps busy layers from merging.",
+    "A burst that rises higher on one side than the other gives direction to an otherwise chaotic shape.",
+    "Repeating the hero's shape faintly in the calm zone links the two zones."
+  ],
+  "distinctive": "A red shard explosion with a translucent dark shard layer on top, set against a checkered herringbone of thin warm-grey lines, the only design here that pairs a burst with a fine line weave.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Shards fitted as exact polygons (99 percent of outline within 1.6 px); the line field is measured. The ghost shard shapes in the upper field are our own seeded triangles. The rebuild's upper line field reads more regular and crisper than the reference, where the ghost shapes and soft line darkening are more visible."
+  },
+  "tags": [
+    "red",
+    "white",
+    "grey",
+    "shards",
+    "burst",
+    "herringbone",
+    "lines",
+    "asymmetric"
+  ]
+}

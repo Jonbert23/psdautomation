@@ -1,0 +1,104 @@
+{
+  "id": "R106",
+  "name": "Purple fang chevrons with white claws",
+  "design": 106,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/171_658651514289008373.jpg",
+    "comparison": "esport template/rebuilt/106-purple-fang-chevrons-with-white-claws.png",
+    "design_file": "scripts/art/designs_106.py"
+  },
+  "style": {
+    "family": "pattern-allover",
+    "moods": ["aggressive", "bold", "bright", "fast"],
+    "summary": "A purple body covered in staggered columns of black chevrons, each chevron built from a comb of thin spikes. White shoulders cut the top into a shield shape, white claw spikes point down the sides, a black swoosh arcs over the collar, and a dark halftone rises from the hem."
+  },
+  "composition": {
+    "layout": ["allover-field", "framed-shield", "side-frames"],
+    "symmetry": "near-mirror",
+    "focal_point": "The white claws on both sides at about y 45 to 82, the brightest shapes where the white shoulders meet the purple field.",
+    "hierarchy": [
+      "primary: purple #8017ec and black #201617 spike-chevron field",
+      "secondary: white shoulders and claws",
+      "tertiary: black collar swoosh and the dark hem halftone"
+    ],
+    "balance": "An even all-over field held by a white frame at the top and sides; the dark hem halftone weights the bottom.",
+    "flow": "Each chevron points down, so the columns read as downward arrows; the staggered columns create a diagonal rhythm. The white claws lean down and inward.",
+    "negative_space": "No plain area. The chevron field is regular enough that a large number would sit on it with an outline; the white shoulders give calm at the top corners.",
+    "zones": {
+      "collar": "White shoulder corners with a black swoosh arcing over the purple shield top, x 9 to 50 per side, y 0 to 16.",
+      "chest": "Purple shield of chevrons between the white shoulders, about x 10 to 90.",
+      "sides": "White side panels ending in two downward claw spikes per side, to about y 82.",
+      "hem": "Chevrons darken under a black halftone that fades in from y 85 to full at y 118."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#8017ec", "role": "base", "share": 0.45 },
+      { "hex": "#201617", "role": "secondary", "share": 0.33 },
+      { "hex": "#ffffff", "role": "accent", "share": 0.22 }
+    ],
+    "scheme": "two-tone",
+    "value_structure": "mid-base",
+    "contrast": "White against the black spikes at the claw edges is the strongest. Purple against black in the field is high but even, so it reads as texture. The hem halftone lowers contrast at the bottom.",
+    "gradients": ["Hem halftone: dark dots on a 30 deg lattice (pitch 0.276 units) fade in from y 84.9 to full strength at y 118.3, darkening the purple."],
+    "distribution": "Purple and black are interleaved evenly through the chevron field; white holds the shoulders and sides only."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-106",
+      "kind": "chevron",
+      "placement": "The whole body under the white frame.",
+      "scale": "bold; columns 12.9 units apart, each column one step 10 units lower than its left neighbour, period 19.1 units down a column",
+      "treatment": "Black chevrons made of 12 spikes per column at 1.03-unit pitch, each spike 15.9 units tip to tip and 1.1 units wide, centres on a V; flat black on purple.",
+      "purpose": "Carries the whole design: downward arrows with a comb texture that looks fast and sharp."
+    },
+    {
+      "asset": "es-tx-d106-dots",
+      "kind": "halftone",
+      "placement": "Hem band, fading in from y 85.",
+      "scale": "fine; pitch 0.276 units, dot radius 0.46 x pitch",
+      "treatment": "Dark #201617 dots on a 30 deg lattice, applied as the field's texture with a rising fade.",
+      "purpose": "Darkens and settles the hem."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-106w",
+      "label": "White shoulders and claws",
+      "role": "frame",
+      "geometry": "A white shoulder and side panel with straight and cubic edges; its inner edge outlines a purple shield and ends in two downward claw spikes.",
+      "placement": "x 0 to 50 per side, y 0 to 82.",
+      "transform": "Mirrored."
+    },
+    {
+      "asset": "es-ref-106s",
+      "label": "Black collar swoosh",
+      "role": "accent",
+      "geometry": "A thin tapered arc, thick in the middle and pointed at both ends.",
+      "placement": "Over the collar, x 9 to 91, y 0 to 16.",
+      "transform": "Mirrored."
+    }
+  ],
+  "construction": "Purple base with the black spike-chevron field (z1) and the hem halftone as texture; white shoulders and claws (z3); black collar swoosh (z4).",
+  "techniques": [
+    { "category": "patterns", "name": "Spike-comb chevrons", "description": "Each chevron is a row of thin parallel spikes on a V, so the pattern has both an arrow shape and a sharp comb texture." },
+    { "category": "composition", "name": "Staggered pattern columns", "description": "Each column of the repeat is shifted down from its neighbour, which turns a vertical repeat into a diagonal rhythm." },
+    { "category": "composition", "name": "Shoulder frame cutting a shield", "description": "Solid light shoulders and sides leave the field showing as a shield shape on the chest." },
+    { "category": "colors", "name": "Halftone hem darkening", "description": "A dark halftone fades in toward the hem and settles the bottom of a bright field." },
+    { "category": "elements", "name": "Collar swoosh", "description": "A thin tapered arc over the collar closes the top of the frame." }
+  ],
+  "principles": [
+    "A pattern built from thin repeated spikes reads sharp and fast even at a regular rhythm.",
+    "A solid light frame over an all-over pattern gives the pattern a silhouette and the jersey a structure.",
+    "Shift alternating columns of a repeat to add diagonal motion without changing the motif.",
+    "Darken the hem with a fading halftone to ground a bright, busy field."
+  ],
+  "distinctive": "The pattern itself is the hero: chevrons made of spike combs over the whole body, framed by plain white rather than by graphics.",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "The chevron cell is an averaged fit of 16 to 18 repeats (rms 0.098) and the white frame is fitted lines and cubics (max error 0.05 to 0.35 units). The halftone dots are tuned to match the reference rows rather than traced."
+  },
+  "tags": ["purple", "black", "white", "chevron", "spikes", "comb", "halftone", "claws", "shoulders"]
+}

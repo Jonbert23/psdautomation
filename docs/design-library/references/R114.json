@@ -1,0 +1,104 @@
+{
+  "id": "R114",
+  "name": "Purple liquid marble pour",
+  "design": 114,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/188_4592123642097585728.jpg",
+    "comparison": "esport template/rebuilt/114-purple-liquid-marble-pour.png",
+    "design_file": "scripts/art/designs_114.py"
+  },
+  "style": {
+    "family": "camo-organic",
+    "moods": ["organic", "elegant", "calm", "bright"],
+    "summary": "A white jersey with deep purple liquid marble pouring down the right side and across the hem, and a pale lavender marble layer under it that spreads over the lower left. The top-left two thirds stay white."
+  },
+  "composition": {
+    "layout": ["corner-anchor", "asymmetric-sweep", "hem-rise"],
+    "symmetry": "asymmetric",
+    "focal_point": "The dense purple swirls on the right edge around y 40 to 90, where purple reaches 40 to 50 % local cover.",
+    "hierarchy": [
+      "primary: deep purple #4d3485 marble ribbons on the right and across the hem",
+      "secondary: lavender #cecbe7 marble beside the purple and over the lower left",
+      "tertiary: open white field"
+    ],
+    "balance": "Asymmetric, weighted to the right edge and the lower right corner; the large white upper left balances the heavy purple by area.",
+    "flow": "The ribbons fold and flow in a broad sweep around the top-left corner: down the right side, then left across the hem; lavender carries the motion out to the lower left.",
+    "negative_space": "The upper left two thirds, about x 0 to 60 and y 0 to 60, is plain white: the area for crest, sponsor and number.",
+    "zones": {
+      "collar": "White on the left; purple ribbons start at the right of the collar.",
+      "chest": "White, with purple ribbons along the right edge.",
+      "sides": "Right side carries the pour; left side white until lavender ribbons start near y 55.",
+      "hem": "Purple and lavender ribbons across the full width."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#ffffff", "role": "base", "share": 0.74 },
+      { "hex": "#cecbe7", "role": "secondary", "share": 0.15 },
+      { "hex": "#4d3485", "role": "accent", "share": 0.11 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "light-base",
+    "contrast": "Deep purple on white is the strongest contrast, along the right edge. Lavender on white is soft and reads as a shadow layer.",
+    "gradients": ["None in the vector. The density of marble ribbons falls off from the right edge and the hem toward the upper left, acting as a soft spatial gradient."],
+    "distribution": "Purple is a band down the right edge spreading across the hem; lavender lies beside the purple and alone in the lower left; white fills the rest."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-114",
+      "kind": "marble",
+      "placement": "Right side and across the hem; local purple cover 40 to 50 % on the right edge.",
+      "scale": "bold; ribbons a few units wide, folds 5 to 20 units across",
+      "treatment": "Flat deep purple folded liquid ribbons with tapering ends.",
+      "purpose": "The hero: a fluid pour that gives the jersey movement and an organic, premium look."
+    },
+    {
+      "asset": "es-ref-114b",
+      "kind": "marble",
+      "placement": "Beside the purple, offset down-left, and alone over the lower left from y 55.",
+      "scale": "bold, same ribbons",
+      "treatment": "Flat lavender, a copy of the field shifted 0.8 units down-left and cut at a wider threshold, under the purple.",
+      "purpose": "Acts as a soft shadow of the purple and carries the marble into the lower left in a lighter value."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-114",
+      "label": "Purple marble pour",
+      "role": "hero",
+      "geometry": "Smoothed zero-line outlines of a stirred paint field; folded ribbons, no straight edges.",
+      "placement": "x 45 to 100, full height.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-114b",
+      "label": "Lavender marble layer",
+      "role": "support",
+      "geometry": "Same ribbon family, offset and wider.",
+      "placement": "Whole panel, mostly lower half.",
+      "transform": "None."
+    }
+  ],
+  "construction": "White base; lavender layer (z1); purple layer (z2) on top, so lavender shows as a shifted rim beside the purple and alone where the purple thins out.",
+  "techniques": [
+    { "category": "patterns", "name": "Liquid marble pour from one edge", "description": "Marble is concentrated along one edge and the hem and thins out across the body, so the organic field has direction and leaves open space." },
+    { "category": "colors", "name": "Offset shadow layer", "description": "A lighter tint of the main colour sits under it, shifted slightly, so each ribbon has a soft shadow and the layer can spread on its own." },
+    { "category": "composition", "name": "Open corner for branding", "description": "The graphic hugs one side and the hem, leaving a large plain corner for crest, sponsor and number." },
+    { "category": "styles", "name": "Single-hue organic minimal", "description": "One hue in two values on white with only an organic texture gives a calm, premium look without any sharp graphics." },
+    { "category": "combinations", "name": "Density gradient instead of colour gradient", "description": "The amount of marble falls off across the body, so the eye reads a fade without any colour blending." }
+  ],
+  "principles": [
+    "An organic texture needs a direction (from an edge, a corner or the hem) to read as designed rather than random.",
+    "A lighter offset copy of a layer gives depth with no gradients.",
+    "Leaving most of a light jersey plain makes a single organic graphic look premium.",
+    "Fading by density instead of by colour keeps flat print colours while still creating a soft transition."
+  ],
+  "distinctive": "Fully organic and asymmetric on white, with a large clean area: the only liquid pour in this range, and the lightest, calmest look.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "The marble is our own seeded stirred field with the measured placement and shares (72.9 / 16.0 / 11.1 % white / lavender / purple vs 74.1 / 14.6 / 11.3). The reference's lavender runs in longer horizontal ribbons across the lower left and its purple swirls are thinner and more continuous; ours folds more tightly. The sponsor marks are not drawn."
+  },
+  "tags": ["purple", "lavender", "white", "marble", "liquid", "pour", "asymmetric", "organic"]
+}

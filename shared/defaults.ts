@@ -94,13 +94,14 @@ export function emptyDatabase(): AppDatabase {
     categories: seedCategories(),
     profiles: [],
     orders: [],
+    designs: [],
     jobs: [],
     activity: [
       {
         id: createId("act"),
         at: nowIso(),
         type: "system",
-        message: "Workspace initialized. Create a garment profile to begin.",
+        message: "Workspace ready. Create a layout to begin.",
       },
     ],
     settings: defaultSettings(),

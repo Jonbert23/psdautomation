@@ -1,0 +1,98 @@
+{
+  "id": "R059",
+  "name": "Black tech chevrons with grey bars",
+  "design": 59,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/088_619737598760362775.jpg",
+    "comparison": "esport template/rebuilt/059-black-tech-chevrons-with-grey-bars.png",
+    "design_file": "scripts/art/designs_059.py"
+  },
+  "style": {
+    "family": "tech-hud",
+    "moods": ["technical", "futuristic", "dark", "premium"],
+    "summary": "A black panel lit from the top by soft grey vertical bars, with a centre spine of six stacked chevron outlines and nested chevron frame lines, all at one shared diagonal slope. Broken light streaks and dashed lines fall down toward the hem, like a screen or a lit tower."
+  },
+  "composition": {
+    "layout": ["center-spine", "v-yoke", "collar-drop"],
+    "symmetry": "mirror",
+    "focal_point": "The stack of six chevron outlines on the centre line (x 39 to 61, y 2 to 55), the brightest and most regular element.",
+    "hierarchy": [
+      "primary: six stacked chevron outlines down the centre spine",
+      "secondary: nested chevron frame lines and bands either side, at the same slope, and the grey ground lit from the top",
+      "tertiary: broken light streaks, dashed lines, diagonal hatch at the top and a faint chevron hatch in the lower centre"
+    ],
+    "balance": "Top-heavy. Light and line density are greatest in the top half and fade to near black toward the hem.",
+    "flow": "The chevrons point down the spine; the eye follows them and the falling streaks from the collar toward the hem.",
+    "negative_space": "The lower third (y 85 to 125) is near black with only thin streaks; the chest beside the spine (x 10 to 35 and 65 to 90, y 60 to 90) is dark and holds a number or name.",
+    "zones": {
+      "collar": "Brightest grey ground and diagonal hatch (22 percent black) above the first chevrons.",
+      "chest": "Chevron stack and frame lines; grey bands stepping darker outward and downward.",
+      "sides": "Thin vertical streaks and short frame brackets.",
+      "hem": "Near black; a faint chevron hatch in the lower centre (y 68 to 122) and seam dashes down the centre."
+    }
+  },
+  "color": {
+    "palette": [
+      { "hex": "#060606", "role": "base", "share": 0.62 },
+      { "hex": "#c8c8c8", "role": "secondary", "share": 0.28 },
+      { "hex": "#f5f5f5", "role": "line", "share": 0.1 }
+    ],
+    "scheme": "monochrome",
+    "value_structure": "dark-base",
+    "contrast": "Strongest at the chevron outlines (full white lines on grey) near the top. Weakest at the 20 percent streaks near the hem.",
+    "gradients": [
+      "Grey ground: 19 vertical bands, each stepped darker along the diagonal, drawn as 14 nested layers of one grey at rising opacity (0.06 to 0.70); brightest at the top centre.",
+      "Lines grouped by strength 1.0 / 0.7 / 0.45 / 0.2, so brightness falls off with distance from the spine and the top."
+    ],
+    "distribution": "Grey light concentrated at the top centre; white lines over it; black everywhere below mid height."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-059s",
+      "kind": "stripe",
+      "placement": "Top zone above the first diagonal.",
+      "scale": "fine: period about 1.4 units",
+      "treatment": "Dark stripes at slope 0.955, half filled, 22 percent black.",
+      "purpose": "Adds a screen-like scan texture to the brightest area."
+    },
+    {
+      "asset": "es-ref-059t",
+      "kind": "chevron",
+      "placement": "Lower centre, x 42 to 58, y 68 to 122.",
+      "scale": "fine: period about 1.4 units",
+      "treatment": "Mirrored dark stripes forming chevrons, 45 percent black, over a faint grey glow.",
+      "purpose": "Echoes the chevron stack as a ghost lower down the spine."
+    }
+  ],
+  "elements": [
+    { "asset": "es-ref-059", "label": "Chevron stack and top lines", "role": "hero", "geometry": "Six chevron outlines 63.9 px tall on a 104.4 px step, sides at slope 0.938, lines 0.62 units.", "placement": "Centre spine, x 39 to 61, y 2 to 55.", "transform": "Mirrored about x 50." },
+    { "asset": "es-ref-059u", "label": "Frame lines, bright (opacity 0.7)", "role": "line", "geometry": "Nested chevron frames and bands at slope 0.938.", "placement": "Upper half, x 15 to 85.", "transform": "Mirrored." },
+    { "asset": "es-ref-059v", "label": "Band lines and dashes (0.45) with es-ref-059w faint lines and streaks (0.2)", "role": "line", "geometry": "Long diagonals, brackets, broken vertical streaks; dashes 11.6 px long on a 22.08 px period.", "placement": "Whole height, densest at the top.", "transform": "Mirrored." },
+    { "asset": "es-ref-059y", "label": "Dark edge under the lines", "role": "line", "geometry": "A 0.13 unit near-black rim each side of every bright line.", "placement": "Under all lines.", "transform": "Mirrored." },
+    { "asset": "es-ref-059b", "label": "Grey ground steps (es-ref-059b to 059o)", "role": "field", "geometry": "Vertical bands cut into steps along the 0.938 diagonal.", "placement": "Upper 88 percent, brightest at the top centre.", "transform": "Mirrored." },
+    { "asset": "es-ref-059x", "label": "Centre seam dashes", "role": "line", "geometry": "Dashed vertical line on the centre seam.", "placement": "x 50, y 0 to 111.", "transform": "None." }
+  ],
+  "construction": "Bottom to top: black; 14 nested grey ground layers; top and lower-centre hatches; dark rims; faint lines and streaks; band lines, dashes and seam dashes; bright frame lines; chevron stack on top.",
+  "techniques": [
+    { "category": "composition", "name": "Stacked chevron spine", "description": "A column of identical chevrons down the centre line gives a strong vertical axis and points the eye downward." },
+    { "category": "composition", "name": "Single-angle line system", "description": "Every diagonal shares one slope (0.938), so dozens of lines read as one ordered structure." },
+    { "category": "colors", "name": "Top-lit fade to black", "description": "Grey light is strongest at the collar and steps down to black toward the hem, like a lit screen." },
+    { "category": "elements", "name": "Dark-rimmed light lines", "description": "Each bright line has a thin near-black edge, which makes it read as a glowing line rather than paint." },
+    { "category": "patterns", "name": "Ghost echo hatch", "description": "A faint hatch repeats the hero chevron shape lower down at low strength, extending the spine without new elements." },
+    { "category": "unique", "name": "Opacity-step fade", "description": "The grey ground is built from 14 nested layers of one grey, each at a computed opacity, to approximate a smooth light." }
+  ],
+  "principles": [
+    "One shared angle for every diagonal turns many thin lines into a single readable system.",
+    "Fading light from the collar toward the hem keeps the kit's energy high and its lower body calm.",
+    "A thin dark edge beside a bright line makes it glow on a mid-grey ground.",
+    "Repeating the hero shape faintly elsewhere links zones without adding new motifs."
+  ],
+  "distinctive": "A pure light-and-line tech design with no solid colour shapes: everything is grey light, white hairlines and dashes on black, ordered by one diagonal slope and a chevron spine.",
+  "rebuild": {
+    "quality": "good",
+    "own_texture": true,
+    "known_differences": "Lines, chevrons, slopes, dashes and hatches are measured. The grey ground is a stepped segmentation, so the rebuild shows visible rectangular blocks where the reference has softer vertical light bars. The lens-flare glints of the reference are left out."
+  },
+  "tags": ["black", "grey", "white", "tech", "chevrons", "lines", "hud", "spine", "glow"]
+}

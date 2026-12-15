@@ -1,0 +1,154 @@
+{
+  "id": "R092",
+  "name": "Sky blue flames with halftone haze",
+  "design": 92,
+  "analyzed": "2026-12-14",
+  "source": {
+    "reference": "esport template/images/143_1087549010067894525.jpg",
+    "comparison": "esport template/rebuilt/092-sky-blue-flames-with-halftone-haze.png",
+    "design_file": "scripts/art/designs_092.py"
+  },
+  "style": {
+    "family": "fire-energy",
+    "moods": [
+      "playful",
+      "bright",
+      "clean",
+      "bold"
+    ],
+    "summary": "A white jersey with flat sky blue cartoon flames rising from the hem to about the waist, a light grey halftone haze drifting at the top, and small four-point sparkles in blue on the white and white on the flames."
+  },
+  "composition": {
+    "layout": [
+      "hem-rise"
+    ],
+    "symmetry": "asymmetric",
+    "focal_point": "The flame tips along a ragged line at about y 50 to 60, where blue meets white. The tallest tips and the sparkles near them pull the eye.",
+    "hierarchy": [
+      "primary: sky blue flames covering the lower 60 % with white tongues inside them",
+      "secondary: four-point sparkles in clusters (blue on white, white on the flames)",
+      "tertiary: light grey halftone haze across the top"
+    ],
+    "balance": "Bottom-heavy. The solid blue mass sits in the lower half; the upper half is white with only a faint grey haze and a few sparkles.",
+    "flow": "Upward. The flame tongues lick up and slightly sideways from the hem; the haze above reads like smoke rising off them.",
+    "negative_space": "The white upper half, from the collar to about y 50, is the calm area for crest, sponsor and number. The halftone haze is light grey #e8e8e8 and does not disturb it.",
+    "zones": {
+      "collar": "White with a dense light grey halftone haze.",
+      "chest": "White with a scattered haze and blue sparkle clusters.",
+      "sides": "No side treatment; flames reach both edges.",
+      "hem": "Solid blue flames with white negative tongues and white sparkles."
+    }
+  },
+  "color": {
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "base",
+        "share": 0.55
+      },
+      {
+        "hex": "#25b5e7",
+        "role": "accent",
+        "share": 0.37
+      },
+      {
+        "hex": "#e8e8e8",
+        "role": "texture",
+        "share": 0.08
+      }
+    ],
+    "scheme": "neutral-plus-accent",
+    "value_structure": "light-base",
+    "contrast": "Strongest at the flame edges, blue on white. The halftone haze is very low contrast; the sparkles are small but clean.",
+    "gradients": [
+      "Halftone haze: dot size follows smooth noise within a density that falls from dense at the top edge to a light scatter by y 50 and nothing by y 72. Dots are capped at radius 0.7 units on a lattice of about 1.5 units."
+    ],
+    "distribution": "Blue fills the lower part as one flame mass; grey haze sits at the top; the two never overlap much, leaving white in between."
+  },
+  "patterns": [
+    {
+      "asset": "es-ref-092b",
+      "kind": "halftone",
+      "placement": "Top 60 % of the panel, densest at the collar.",
+      "scale": "fine, lattice steps about 1.5 and 1.4 units, dots up to 1.4 units across",
+      "treatment": "Light grey #e8e8e8 dots on white, sizes from smooth noise inside a density that fades downward.",
+      "purpose": "A soft smoke or haze above the flames that gives the white top some surface."
+    }
+  ],
+  "elements": [
+    {
+      "asset": "es-ref-092",
+      "label": "Sky blue flames",
+      "role": "hero",
+      "geometry": "One organic outline of flame tongues with curved sides and sharp, slightly hooked tips; white tongues cut into the blue.",
+      "placement": "Lower 60 %, tips between about y 50 and 60, full width.",
+      "transform": "None; asymmetric."
+    },
+    {
+      "asset": "es-ref-092c",
+      "label": "Blue sparkles",
+      "role": "accent",
+      "geometry": "Four-point stars with concave sides in three sizes (5.0, 2.0 and 0.9 units), in clusters.",
+      "placement": "Three clusters on the white upper half.",
+      "transform": "None."
+    },
+    {
+      "asset": "es-ref-092d",
+      "label": "White sparkles on the flames",
+      "role": "accent",
+      "geometry": "Same four-point stars in white.",
+      "placement": "Four clusters on the blue, y 75 to 104.",
+      "transform": "None."
+    }
+  ],
+  "construction": "Bottom to top: white base; grey halftone haze; blue flames; blue and white sparkles on top. Nothing is mirrored.",
+  "techniques": [
+    {
+      "category": "styles",
+      "name": "Flat cartoon flames",
+      "description": "Fire is drawn as one flat colour with hooked tongues and negative white tongues inside, with no shading."
+    },
+    {
+      "category": "composition",
+      "name": "Plain top, busy bottom",
+      "description": "The hero rises from the hem to the waist and stops, leaving the whole upper half open for logos."
+    },
+    {
+      "category": "patterns",
+      "name": "Collar-falling halftone fade",
+      "description": "A light halftone is densest at the collar and scatters out by mid-body, reading as smoke or atmosphere."
+    },
+    {
+      "category": "elements",
+      "name": "Sparkle accents in swapped colours",
+      "description": "Small four-point stars appear in the accent on the white and in white on the accent, linking the two zones."
+    },
+    {
+      "category": "colors",
+      "name": "Single accent on white",
+      "description": "One cool, saturated colour on white, with only a pale grey for texture, keeps the design light and fresh."
+    }
+  ],
+  "principles": [
+    "Let the hero rise from one edge and stop before the middle, so the opposite half stays free for logos.",
+    "Swap the accent and the base in small repeated accents so the two zones feel connected.",
+    "A pale halftone at the edge opposite the hero balances the panel without adding weight.",
+    "Flat flames read best with varied tongue heights and some white tongues cut back into the mass."
+  ],
+  "distinctive": "A cool, light take on flames: flat sky blue fire on white with sparkles, playful rather than aggressive. It is one of the simplest palettes in this range (one colour, white and a pale grey).",
+  "rebuild": {
+    "quality": "excellent",
+    "own_texture": true,
+    "known_differences": "The flame outline matches the cleaned reference with 0.98 area overlap; the one tip hidden by the lettering is continued along its edges. The halftone haze is our own seeded noise on the measured lattice and size distribution, and the sparkles are our own star shape placed in the measured clusters."
+  },
+  "tags": [
+    "white",
+    "sky blue",
+    "flames",
+    "fire",
+    "halftone",
+    "sparkles",
+    "stars",
+    "playful"
+  ]
+}

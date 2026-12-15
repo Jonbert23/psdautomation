@@ -1,0 +1,83 @@
+{
+ "id": "O014",
+ "name": "Cyan Halftone Arch",
+ "template": "es-cyan-halftone-arch",
+ "created": "2026-12-15",
+ "brief": "A dark navy design where a solid cyan shoulder hood with long claw legs arches over the chest, and a cyan dot floor rises from the hem toward it.",
+ "styles": [
+  "STY-012"
+ ],
+ "techniques": [
+  "COMBO-019",
+  "COMP-015",
+  "COL-023",
+  "PAT-008",
+  "UNQ-016",
+  "COL-008"
+ ],
+ "learned_from": [
+  "R031",
+  "R063",
+  "R084",
+  "R106"
+ ],
+ "assets": [
+  "es-ref-106w",
+  "es-ref-063b",
+  "es-tx-d084-screen",
+  "es-ref-090d",
+  "es-ref-104d1",
+  "es-tx-d106-dots",
+  "es-tx-d039-solid"
+ ],
+ "novelty": "R063's collar halftone (dots fading down the chest) is turned upside down and moved to the hem, so the dots grow toward the hem and are gone by y 0.62; R106's white shoulder-and-claw frame becomes the one solid cyan hero, moved in to x 0.04 so its claw legs stay on the visible body; R031's pairing of a halftone fade with solid claws is kept as the principle only. One ink (cyan) on navy does everything, with R084's line screen as the tone-on-tone ground.",
+ "review": {
+  "verdict": "kept",
+  "worked": [
+   "Solid hood plus a dot floor gives STY-012 its counterpart: the dots never need to carry a shape alone.",
+   "The claw legs end exactly where the dot floor starts, so the two read as one structure.",
+   "The dot floor's diamond rhythm (from R063's hex-dot band) reads like perspective tiles."
+  ],
+  "did_not_work": [
+   "The hood's inner edge comes close to the ends of a long team name at x 0.2; acceptable with the app's default name width but worth watching."
+  ]
+ },
+ "learnings": [
+  "A collar halftone turned 180 degrees becomes a hem-rising floor whose smallest dots meet the number zone, a clean way to obey 'no big dots in the number box'.",
+  "A large solid accent area at the shoulders works on a dark base if the chest inside it is the plain base value.",
+  "Dot terminals on thin rails make a line frame belong to a halftone design.",
+  "Navy dots cut into the solid accent hood (halftone inside the accent) break up a large flat area without a new colour."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMBO-019",
+   "text": "O014: one cyan ink for both the solid hood and the halftone floor; the navy base supplies the second value."
+  },
+  {
+   "id": "PAT-008",
+   "text": "O014: es-ref-063b rotated 180 in a box at y 0.60-1.00 leaves only the smallest dots near y 0.62, under the back number."
+  },
+  {
+   "id": "COMP-015",
+   "text": "O014: R106's shoulder frame used as a chest window; its top arch sits above y 0.13, so the name lies inside the window."
+  },
+  {
+   "id": "UNQ-016",
+   "text": "O014: es-ref-104d1 dot dashes in the base navy over the cyan hood shoulders read as halftone cut into the accent."
+  },
+  {
+   "id": "COL-008",
+   "text": "O014: es-tx-d039-solid as a pattern with an opacity fade (cyan 0.14 from the hem) gives a glow without a gradient fill."
+  }
+ ],
+ "revision": {
+  "date": "2026-12-15",
+  "why": "owner: designs too sparse",
+  "changes": [
+   "Dot floor enlarged to start at y 0.55; claw legs lengthened to y 0.68.",
+   "Added cyan rails at x 0.25 with dot terminals and a break at y 0.40-0.44, plus stepped side brackets ending in a dot.",
+   "Added diagonal halftone streaks (R090) at the sides as the transition, a cyan glow from the hem, an all-over faint dot screen.",
+   "Cut navy dot dashes into the cyan hood at the shoulders and added a cyan dot spark beside the number."
+  ]
+ }
+}

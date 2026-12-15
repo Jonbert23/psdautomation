@@ -1,0 +1,170 @@
+{
+ "id": "R121",
+ "name": "Gold and Blue Tribal Yoke",
+ "analyzed": "2026-12-14",
+ "source": {
+  "upload": "itpl_mxnce55p_vexgxk",
+  "uploaded_as": "Black and Orange Ink Splash (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "ornamental",
+  "moods": [
+   "heritage",
+   "bold",
+   "premium",
+   "dark"
+  ],
+  "summary": "A Polynesian-style tribal yoke in gold and blue on black that curves down to a point at mid-chest, over a plain black body with a faint charcoal ink-splash wash and blue hex-chain side panels."
+ },
+ "composition": {
+  "layout": [
+   "v-yoke",
+   "collar-drop",
+   "side-frames"
+  ],
+  "symmetry": "mirror",
+  "focal_point": "The gold four-petal diamond on a blue spearhead at the centre of the yoke (about x 0.4 to 0.6, y 0.2 to 0.42), where all the yoke's arcs converge.",
+  "hierarchy": [
+   "primary: the gold yoke ornament and its central diamond",
+   "secondary: blue arcs and the blue hex-chain side panels",
+   "tertiary: the charcoal ink-splash wash on the body"
+  ],
+  "balance": "Top-heavy by design: all the ornament sits in the yoke (y 0 to 0.55), the body below is dark and quiet, and the thin side panels keep it from feeling unfinished.",
+  "flow": "Down the converging yoke arcs to the point at mid-chest, then out along the side chains.",
+  "negative_space": "The black body under the yoke (y 0.55 to 1, x 0.1 to 0.9) holds the name and number; the splash there is only one value step above black.",
+  "zones": {
+   "collar": "Dense rows of triangles, diamonds and leaf fronds.",
+   "chest": "Yoke point and diamond, then black.",
+   "sides": "Blue hex-chain panels in black strips (x 0 to 0.1 and 0.9 to 1).",
+   "hem": "Charcoal splash wash only."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#000000",
+    "role": "base",
+    "share": 0.55
+   },
+   {
+    "hex": "#cc9933",
+    "role": "accent",
+    "share": 0.18
+   },
+   {
+    "hex": "#336699",
+    "role": "secondary",
+    "share": 0.12
+   },
+   {
+    "hex": "#333333",
+    "role": "texture",
+    "share": 0.15
+   }
+  ],
+  "scheme": "complementary",
+  "value_structure": "dark-base",
+  "contrast": "Gold on black is the strongest pair; blue is a step darker than gold, so it reads as the structure the gold sits on. Black keylines separate every gold and blue shape.",
+  "gradients": [
+   "None: the yoke is flat colour; depth comes only from the black keylines and the charcoal splash below."
+  ],
+  "distribution": "Gold and blue confined to the yoke and side strips; the body is black and charcoal."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "ornament",
+   "placement": "Yoke, from the collar to a point at mid-chest.",
+   "scale": "bold; rows of triangles, diamonds with dots, leaf fronds, zigzag bands and V-row borders",
+   "treatment": "Gold fills with black keylines, framed by blue arcs.",
+   "purpose": "Carries the heritage identity and frames the chest."
+  },
+  {
+   "asset": null,
+   "kind": "cube",
+   "placement": "Side strips, x 0 to 0.1 and 0.9 to 1, from y 0.35 down.",
+   "scale": "medium chain of hexagonal links",
+   "treatment": "Blue outlines on black.",
+   "purpose": "Frames the plain body and echoes the yoke's blue."
+  },
+  {
+   "asset": null,
+   "kind": "grunge",
+   "placement": "Body below the yoke.",
+   "scale": "large brushy splash masses",
+   "treatment": "Charcoal #333333 on black: one value step, tone-on-tone.",
+   "purpose": "Keeps the body from being dead flat without competing with the number."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Gold tribal yoke with central diamond (not in our library)",
+   "role": "hero",
+   "geometry": "Converging arcs from both shoulders meeting in a point at mid-chest; a four-petal diamond on a blue spearhead at the centre.",
+   "placement": "Top 55% of the panel.",
+   "transform": "Mirrored left and right."
+  },
+  {
+   "asset": null,
+   "label": "Blue hex-chain side panels (not in our library)",
+   "role": "frame",
+   "geometry": "A vertical chain of outlined hexagonal links in a narrow black strip.",
+   "placement": "Both side edges below the yoke.",
+   "transform": "Mirrored."
+  }
+ ],
+ "construction": "Black base; charcoal splash wash; black side strips with the blue hex chain; the gold yoke shape; black ornament cut-outs and keylines over it; blue arcs and spearhead; black outline strokes on top.",
+ "techniques": [
+  {
+   "category": "styles",
+   "name": "Heritage textile ornament",
+   "description": "Rows of triangles, dotted diamonds and leaf fronds in gold with black keylines give a crafted, heritage look."
+  },
+  {
+   "category": "composition",
+   "name": "Converging yoke point",
+   "description": "All the yoke's arcs meet in one point at mid-chest, which makes the ornament a frame that points at the number."
+  },
+  {
+   "category": "patterns",
+   "name": "Textile ornament rows fading before the number",
+   "description": "The ornament stops at the yoke's lower border; below it only a one-step tone-on-tone splash remains."
+  },
+  {
+   "category": "colors",
+   "name": "Two warm-cool accents on black",
+   "description": "Gold for the ornament and a darker blue for its structure: complementary hues kept apart by black keylines so neither muddies the other."
+  },
+  {
+   "category": "combinations",
+   "name": "Ornament ground + aggressive foreground, separated by value",
+   "description": "Here the reverse: the ornament is the hero and the soft splash sits a value step below it, so they never compete."
+  }
+ ],
+ "principles": [
+  "A dense ornament needs a quiet partner: confine it to one zone (the yoke) and keep the rest one value step from the base.",
+  "Black keylines between two strong accents keep complementary colours clean and readable at a distance.",
+  "Narrow side frames echoing the hero's secondary colour finish a top-heavy design without adding a second focal point."
+ ],
+ "distinctive": "The library's first Polynesian-style tribal yoke: gold ornament with black keylines on blue arcs converging to a point, over a plain black body with hex-chain side frames.",
+ "rebuild": {
+  "quality": "excellent",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. The automatic name said 'Ink Splash' because the namer cannot recognise ornament; corrected at study."
+ },
+ "tags": [
+  "upload",
+  "tribal",
+  "polynesian",
+  "gold",
+  "blue",
+  "black",
+  "yoke",
+  "ornament",
+  "hex chain",
+  "heritage"
+ ]
+}
