@@ -4,11 +4,15 @@ import { MadeForEmpty } from "./MadeFor";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft } from "lucide-react";
 import type { DesignLayer, ShapeLayer, TextLayer, VectorLayer } from "@shared/design";
-import { findPatterns, PATTERN_GROUPS, PATTERNS, type PatternCategory, type PatternDef } from "@shared/elements";
+import { findPatterns, isDeletedAsset, PATTERN_GROUPS, PATTERNS, type PatternCategory, type PatternDef } from "@shared/elements";
 import { useLibraryVersion } from "../importedLibrary";
 import { ElementThumb } from "./ElementThumb";
 import { CloudThumb, fetchAsset } from "./cloudUse";
 import { needsDownload } from "../cloudLibrary";
+import { LoadMore, usePaged } from "./LoadMore";
+
+/** Patterns added per step as a category or search result scrolls. */
+const PATTERN_PAGE = 36;
 
 /** How a pattern looks in its thumbnail: a few repeats, big enough to see what it is. */
 export function patternThumb(base: ShapeLayer | TextLayer | VectorLayer, def: PatternDef): DesignLayer {
@@ -69,8 +73,10 @@ export function PatternBrowser({ sample, background, selectedId, disabled, onPic
   const [group, setGroup] = useState<PatternCategory | null>(null);
   const version = useLibraryVersion();
   const results = useMemo(() => findPatterns(query, group).filter((p) => isMadeFor(p, madeFor)), [query, group, madeFor, version]); // eslint-disable-line react-hooks/exhaustive-deps
-  const shown = useMemo(() => PATTERNS.filter((p) => isMadeFor(p, madeFor)), [madeFor, version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const shown = useMemo(() => PATTERNS.filter((p) => !isDeletedAsset(p.id) && isMadeFor(p, madeFor)), [madeFor, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const top = useRef<HTMLDivElement>(null);
+  // A category or search result arrives a page at a time as the panel is scrolled.
+  const [count, setCount] = usePaged(PATTERN_PAGE, [query, group, madeFor]);
   // Opening the browser or a category starts at the top, not wherever the panel was scrolled.
   useEffect(() => {
     top.current?.closest(".cv-panel-body")?.scrollTo({ top: 0 });
@@ -153,8 +159,9 @@ export function PatternBrowser({ sample, background, selectedId, disabled, onPic
           </p>
           <div className="add-grid">
             {lead}
-            {results.map(tile)}
+            {results.slice(0, count).map(tile)}
           </div>
+          <LoadMore hasMore={count < results.length} onMore={() => setCount((n) => n + PATTERN_PAGE)} label="Show more patterns" />
         </>
       ) : (
         <>

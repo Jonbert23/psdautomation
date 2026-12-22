@@ -8,6 +8,7 @@ import { profileReuseReady } from "@shared/steps";
 import { FilterTabs } from "../components/FilterTabs";
 import { FolderCard, FolderGrid, HeroBanner } from "../components/hero";
 import { Banner, EmptyState, PageHeader, PageLoading, StatusBadge, useFeedback } from "../components/kit";
+import { usePagedList } from "../components/LoadMore";
 import { api } from "../lib/api";
 import { plural, relativeTime } from "../lib/format";
 
@@ -63,6 +64,8 @@ export function OrdersPage() {
       })
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }, [list, profiles, status, category, query]);
+  // Long lists arrive a page at a time as they scroll into view.
+  const paged = usePagedList(filtered, 24, [status, category, query]);
 
   async function remove(o: ProductionOrder) {
     const ok = await confirm({
@@ -218,36 +221,39 @@ export function OrdersPage() {
               Try another word, status or category.
             </EmptyState>
           ) : (
-            <FolderGrid label="Orders">
-              {filtered.map((o) => {
-                const p = layout(o.profileId);
-                const run = lastRun(o.id);
-                const qty = o.items.reduce((sum, r) => sum + (r.quantity || 0), 0);
-                const name = o.name || "Untitled order";
-                return (
-                  <FolderCard
-                    key={o.id}
-                    listItem
-                    onOpen={() => navigate(`/orders/${o.id}`)}
-                    label={p ? p.name || "Untitled layout" : <span className="field-error">Layout deleted</span>}
-                    badge={<StatusBadge status={o.status} />}
-                    title={name}
-                    detail={`${plural(o.items.length, "row")} · ${qty} pcs${o.customerName ? ` · ${o.customerName}` : ""}${run ? ` · last run ${relativeTime(run.completedAt || run.createdAt)}` : ""}`}
-                    meta={`Edited ${relativeTime(o.updatedAt)}`}
-                    foot={
-                      <>
-                        <button className="btn sm ghost icon-btn" type="button" aria-label={`Duplicate ${name}`} title="Duplicate order" onClick={() => void duplicate(o)}>
-                          <Copy aria-hidden="true" />
-                        </button>
-                        <button className="btn sm ghost icon-btn" type="button" aria-label={`Delete ${name}`} title="Delete order" onClick={() => void remove(o)}>
-                          <Trash2 aria-hidden="true" />
-                        </button>
-                      </>
-                    }
-                  />
-                );
-              })}
-            </FolderGrid>
+            <>
+              <FolderGrid label="Orders">
+                {paged.visible.map((o) => {
+                  const p = layout(o.profileId);
+                  const run = lastRun(o.id);
+                  const qty = o.items.reduce((sum, r) => sum + (r.quantity || 0), 0);
+                  const name = o.name || "Untitled order";
+                  return (
+                    <FolderCard
+                      key={o.id}
+                      listItem
+                      onOpen={() => navigate(`/orders/${o.id}`)}
+                      label={p ? p.name || "Untitled layout" : <span className="field-error">Layout deleted</span>}
+                      badge={<StatusBadge status={o.status} />}
+                      title={name}
+                      detail={`${plural(o.items.length, "row")} · ${qty} pcs${o.customerName ? ` · ${o.customerName}` : ""}${run ? ` · last run ${relativeTime(run.completedAt || run.createdAt)}` : ""}`}
+                      meta={`Edited ${relativeTime(o.updatedAt)}`}
+                      foot={
+                        <>
+                          <button className="btn sm ghost icon-btn" type="button" aria-label={`Duplicate ${name}`} title="Duplicate order" onClick={() => void duplicate(o)}>
+                            <Copy aria-hidden="true" />
+                          </button>
+                          <button className="btn sm ghost icon-btn" type="button" aria-label={`Delete ${name}`} title="Delete order" onClick={() => void remove(o)}>
+                            <Trash2 aria-hidden="true" />
+                          </button>
+                        </>
+                      }
+                    />
+                  );
+                })}
+              </FolderGrid>
+              {paged.more}
+            </>
           )}
           <p className="hint" style={{ marginTop: 12 }}>
             {plural(filtered.length, "order")} shown

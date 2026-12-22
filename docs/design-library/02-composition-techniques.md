@@ -4,7 +4,7 @@ Layouts, positioning, symmetry and visual balance.
 
 Generated from `techniques/composition.jsonl` and the reference records; edit those, not this file.
 
-23 techniques; 153 observations from references.
+23 techniques; 154 observations from references.
 
 ## COMP-001 · Framed calm chest
 
@@ -36,6 +36,8 @@ Generated from `techniques/composition.jsonl` and the reference records; edit th
 - 2026-12-15: O031: O031: stencil-broken verticals (0.075 segments, 0.012 bridges) at x 0.27/0.73 plus an angled yoke and stepped brackets give a street frame that runs behind the hero.
 - 2026-12-15: O032: O032: thin yellow chest verticals (x 0.27/0.73) from the shoulder rim and stepped side brackets (step in at the shared slope at y 0.34) end on the hip plates, tying yoke to hero.
 - 2026-12-15: O033: O033: a black V yoke with a red parallel line above it, chest rails at x 0.255/0.745 ending in dot terminals on the hero, and short stepped side brackets give a halftone design its skeleton.
+- 2026-12-16: O046: O046: angled yoke V meeting at y 0.093, chest lines at x 0.25 with diamond heads at y 0.25 running into the dot field, stepped brackets x 0.165 to 0.195 inside the visible body.
+- 2026-12-16: O049: O049: stepped double yoke ending at y 0.085, double pillars x 0.218/0.235 from y 0.25 with diamond finials, stepped brackets x 0.155-0.18 with four cap bars.
 
 ## COMP-002 · Shield-shaped calm body
 
@@ -94,6 +96,10 @@ Generated from `techniques/composition.jsonl` and the reference records; edit th
 - 2026-12-15: R125 (upload): original vector of R043 confirms the plain top: nothing above y 0.37 and solid strokes below about y 0.6.
 - 2026-12-15: O031: O031: a mirrored brush burst cropped by the hem gives the lower body all the mass; keep its centre tip below y 0.53 on the front and accept the back number's outline over it.
 - 2026-12-15: O033: O033: two rows of the same fork element (outer black to y 0.38 at the sides, inner red to y 0.63) rise out of a hem halftone; the outer row climbs the sides while the inner row stays below the back number.
+- 2026-12-16: O046: O046: a centre-peak shard mountain fills the lower 40 % of the body; the peak at y 0.60 is the boundary of the calm chest on both sides.
+- 2026-12-16: O048: O048: plain dark chest above, a flat orange slotted plate rising to y 0.5 at the sides and dipping to the hem centre below.
+- 2026-12-16: O049: O049: plain wine chest, the fountain from y 0.45 at the sides and the scanline band from y 0.72 carry the lower half.
+- 2026-12-16: O050: O050: plain sand chest above, mirrored teal breakers filling the hem below y 0.58.
 
 ## COMP-005 · Clean middle band
 
@@ -349,6 +355,7 @@ Generated from `techniques/composition.jsonl` and the reference records; edit th
 - 2026-12-15: O021: O021: a bracket frame made of four corners (two pieces and their 180-degree turns) frames the chest while leaving every edge middle open.
 - 2026-12-15: O021: O021 style pass: 45-degree connector lines from the corner brackets into broken rails at x 0.255 turn four separate corners into one HUD skeleton.
 - 2026-12-15: R124 (upload): two nested white crescent chevrons split at the centre line, each with a small square step, read as one light V yoke.
+- 2026-12-16: O048: O048: es-ref-083b stepped columns in the accent at x 0.13-0.29, y 0.27-0.69 act as bracket frames that land on the hem plate.
 
 ## COMP-020 · Parallel stack as one stroke
 
@@ -563,3 +570,4 @@ Every technique an analyst recorded for this category, by reference.
 - **R134** Plain bottom, busy top: The dark hero sits high and the lower body is lighter with grey patches, the reverse of a hem-heavy jersey.
 - **R136** Rising chevron from a centre peak: White flame arms rise to one peak on the centre line, and the contour lines fan out from that same point.
 - **R137** Arch-crowned field rising on the axis: The red field rises into a tall pointed arch on the centre line, so the hem mass also becomes a spine.
+- **R138** Chevron-ladder dissolve: A solid colour column breaks into stacked chevrons that thin out toward the chest, a hard-edged fade with no gradients.

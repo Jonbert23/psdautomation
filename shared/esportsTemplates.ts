@@ -1,3 +1,4 @@
+import type { MadeForId } from "./madeFor";
 import type { Tex } from "./esportsArt";
 import type { DesignTemplate, RecipeLayer, TemplateType } from "./designTemplates";
 import { REF_DESIGNS, REF_SHAPES } from "./esportsElements";
@@ -112,6 +113,8 @@ const place = (d: Def, fill: string, mirror?: boolean, opacity?: number): Recipe
 
 /** Templates made from a reference design keep that design's colours, when recorded. */
 const OWN_COLORS = new Map<string, [string, string, string, string]>();
+/** An original's own "Made for" kinds, by name (others are esports). */
+const OWN_MADE_FOR = new Map<string, MadeForId[]>();
 /**
  * …and its own background texture: [pattern, scale, opacity, ink colour (default white on dark, black on light),
  * band centre]. With a band centre (panel units, 0-125) the texture only shows in a band two tiles tall around it,
@@ -167,6 +170,7 @@ function originals(): Entry[] {
   return ORIGINAL_DESIGNS.map((o) => {
     OWN_COLORS.set(o.name, o.colors);
     OWN_TEXTURE.set(o.name, [["none", 0, 0]]);
+    if (o.madeFor?.length) OWN_MADE_FOR.set(o.name, o.madeFor);
     return [o.name, o.group || ORIGINALS, o.type, () => o.layers] as Entry;
   });
 }
@@ -255,7 +259,7 @@ function build(): DesignTemplate[] {
         : [];
     const front = [...surfaces, ...layers({ a, b, main, m: main, l: p.c[3], t: tone(main) })];
     return {
-      madeFor: ["esports"],
+      madeFor: OWN_MADE_FOR.get(name) ?? ["esports"],
       id: (() => {
         let id = `es-${slug(name)}`;
         while (ids.has(id)) id += "-b";

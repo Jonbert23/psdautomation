@@ -1,22 +1,27 @@
 import { Navigate, Route, Routes, useParams } from "react-router-dom";
+import { page } from "./lib/lazyPage";
 import { LicenseProvider } from "./lib/LicenseContext";
 import { UnsavedProvider } from "./lib/unsaved";
 import { FeedbackProvider } from "./components/kit";
 import { LicenseGate } from "./components/LicenseGate";
 import { AppShell } from "./layout/AppShell";
-import { DashboardPage } from "./pages/Dashboard";
-import { ProfilesPage } from "./pages/Profiles";
-import { ProfileEditorPage } from "./pages/ProfileEditor";
-import { OrdersPage } from "./pages/Orders";
-import { DesignsPage } from "./pages/Designs";
-import { ImportDesignsPage } from "./pages/ImportDesigns";
-import { PublishLibraryPage } from "./pages/PublishLibrary";
-import { StudioPage } from "./pages/Studio";
-import { OrderEditorPage } from "./pages/OrderEditor";
-import { JobsPage } from "./pages/Jobs";
-import { SupportPage } from "./pages/Support";
-import { SettingsPage } from "./pages/Settings";
-import { UserProfilePage } from "./pages/UserProfile";
+
+// Each page's code loads the first time it is opened (AppShell shows a skeleton meanwhile).
+const DashboardPage = page(() => import("./pages/Dashboard"), "DashboardPage");
+const ProfilesPage = page(() => import("./pages/Profiles"), "ProfilesPage");
+const ProfileEditorPage = page(() => import("./pages/ProfileEditor"), "ProfileEditorPage");
+const OrdersPage = page(() => import("./pages/Orders"), "OrdersPage");
+const DesignsPage = page(() => import("./pages/Designs"), "DesignsPage");
+const ImportDesignsPage = page(() => import("./pages/ImportDesigns"), "ImportDesignsPage");
+const PublishLibraryPage = page(() => import("./pages/PublishLibrary"), "PublishLibraryPage");
+const AssetReviewPage = page(() => import("./pages/AssetReview"), "AssetReviewPage");
+const ManageAssetsPage = page(() => import("./pages/ManageAssets"), "ManageAssetsPage");
+const StudioPage = page(() => import("./pages/Studio"), "StudioPage");
+const OrderEditorPage = page(() => import("./pages/OrderEditor"), "OrderEditorPage");
+const JobsPage = page(() => import("./pages/Jobs"), "JobsPage");
+const SupportPage = page(() => import("./pages/Support"), "SupportPage");
+const SettingsPage = page(() => import("./pages/Settings"), "SettingsPage");
+const UserProfilePage = page(() => import("./pages/UserProfile"), "UserProfilePage");
 
 /** Old route names (before the Layouts / Orders / Runs wording) keep working. */
 function LegacyLayout() {
@@ -46,6 +51,8 @@ export default function App() {
                 <Route path="/account" element={<UserProfilePage />} />
                 <Route path="/settings" element={<SettingsPage />} />
                 <Route path="/import" element={<ImportDesignsPage />} />
+                <Route path="/review" element={<AssetReviewPage />} />
+                <Route path="/assets" element={<ManageAssetsPage />} />
                 <Route path="/publish" element={<PublishLibraryPage />} />
                 <Route path="/profiles" element={<LegacyLayout />} />
                 <Route path="/profiles/:id" element={<LegacyLayout />} />

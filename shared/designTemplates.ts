@@ -60,6 +60,13 @@ export interface RecipeLayer {
   name?: string;
   /** A library shape id, "rect" or "ellipse". Default: a rectangle over the whole panel. */
   shape?: string;
+  /**
+   * Pen-drawn artwork: SVG path data in the box's 0–100 square (see shared/penArt's placeArt). Used instead of
+   * `shape`; the layer is an ordinary Pen shape, so Edit points works on it.
+   */
+  path?: string;
+  /** A smooth fade across the layer: from one colour (or a clear one, "#rrggbb00") to another, at an angle in degrees (0 = left to right, 90 = top to bottom). */
+  gradient?: [string, string, number] | [string, string, number, [number, number]];
   /** x, y, w, h as fractions of the panel. Default: the shape's own placement, else the whole panel. */
   box?: [number, number, number, number];
   /** Solid fill. Default: none when there is a pattern, else the template's accent. */
@@ -127,8 +134,8 @@ export function recipeLayer(r: RecipeLayer, accent: string): ShapeLayer | Vector
       },
     );
   }
-  const geometry: Partial<ShapeLayer> = lib ? { shape: "path", path: lib.path } : { shape: r.shape === "ellipse" ? "ellipse" : "rect" };
-  const name = r.name ?? ([lib?.label, def?.label].filter(Boolean).join(" · ") || "Panel");
+  const geometry: Partial<ShapeLayer> = r.path ? { shape: "path", path: r.path } : lib ? { shape: "path", path: lib.path } : { shape: r.shape === "ellipse" ? "ellipse" : "rect" };
+  const name = r.name ?? ([lib?.label, def?.label].filter(Boolean).join(" · ") || (r.path ? "Pen shape" : "Panel"));
   const common = {
     ...box,
     ...geometry,
@@ -138,6 +145,7 @@ export function recipeLayer(r: RecipeLayer, accent: string): ShapeLayer | Vector
     opacity: r.opacity ?? 1,
     ...(r.stroke ? { strokeColor: r.stroke[0], strokeWidth: r.stroke[1] } : { strokeWidth: 0 }),
   };
+  if (r.gradient) return shapeLayer({ ...common, fill: r.gradient[0], pattern: "gradient", fill2: r.gradient[1], patternAngle: r.gradient[2], ...(r.gradient[3] ? { gradientSpan: r.gradient[3] } : {}) });
   if (!def) return shapeLayer({ ...common, fill: r.fill ?? accent });
   const base = libraryPattern(def, r.ink ?? "#ffffff");
   return {

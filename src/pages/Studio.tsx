@@ -1,4 +1,4 @@
-import { tightenDesign } from "@shared/vectorImport/tighten";
+import { tightenDesign, tightenLayer } from "@shared/vectorImport/tighten";
 import { shapeAsVector, vectorCropPatch, vectorCropPicture, vectorCropStart } from "@shared/vectorImport/vectorCrop";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -10,10 +10,16 @@ import {
   CloudOff,
   Copy,
   Maximize,
+  MousePointer2,
   PanelRightOpen,
+  PenTool,
+  Signature,
+  Spline,
+  SplinePointer,
   Minus,
   Plus,
   ChevronDown,
+  ChevronUp,
   MoreHorizontal,
   Redo2,
   RotateCw,
@@ -21,17 +27,20 @@ import {
   Send,
   Trash2,
   Undo2,
+  Eraser,
 } from "lucide-react";
 import { rotationFromPointer, snapBox, snapTargets, type SnapGuide } from "@shared/snap";
-import { type Design, type DesignLayer, type FieldValues, type PartDesign, type TextLayer, type VectorLayer, fontFamily, fontWeight, imageLayer, sampleFieldValues, textLayer, validateDesign, vectorLayer } from "@shared/design";
-import { applyTemplate, mainParts } from "@shared/designTemplates";
+import { type Design, type DesignLayer, type EraseStroke, type FieldValues, type PartDesign, type TextLayer, type VectorLayer, fontFamily, fontWeight, imageLayer, layerIsShown, sampleFieldValues, textLayer, validateDesign, vectorLayer } from "@shared/design";
+import { applyTemplate, documentColors, mainParts } from "@shared/designTemplates";
+import { applyGenerated, applyToParts, generatedLayer, paletteOf, type GenTryOn } from "@shared/generator";
 import { prepareTemplate, startCloudLibrary } from "../studio/cloudLibrary";
 import { templateFromDraft } from "@shared/templateAdmin";
 import { templateActions, templateById } from "../studio/templates";
 import { backdropIndex, isPartBackground, isPartTexture, libraryPatternFor, PATTERNS } from "@shared/elements";
 import { createId } from "@shared/ids";
+import { mergeToVector } from "@shared/mergeLayers";
 import { clickSelection, groupLayers, groupMembers, isClipped, layerLockedInGroup, layerVisibleInGroup, normalizeGroups, patchGroup, setClip, ungroup } from "@shared/layerOps";
-import { documentPlacements, layoutBounds, layoutPlacements } from "@shared/layout";
+import { documentPlacements, enabledPartsSorted, layoutBounds, layoutPlacements } from "@shared/layout";
 import { boxToLayer, garmentDpi, hitLayer, imageEnlargement, imageSource, layerBox, layerFrame, LayerCache, renderArtwork } from "@shared/render";
 import { cropFromRect, dragCrop, imagePlacement, isFullCrop, visibleRect, type CropHandle } from "@shared/imageCrop";
 import type { Rect } from "@shared/imageMeta";
@@ -45,15 +54,42 @@ import { TemplatePartsDialog } from "../studio/editor/TemplatePartsDialog";
 import type { DesignTemplate } from "@shared/designTemplates";
 import type { MadeForId } from "@shared/madeFor";
 import { Popover } from "../studio/editor/Popover";
+import { EraserOverlay, type EraserBrush } from "../studio/editor/EraserOverlay";
+import { useHistory } from "../studio/editor/useHistory";
 import { Inspector } from "../studio/editor/Inspector";
 import { ContextBar } from "../studio/editor/ContextBar";
 import { LayersDock } from "../studio/editor/LayersDock";
 import { VectorizeDialog } from "../studio/editor/VectorizeDialog";
+import { PenOverlay, type PenTool as PenToolKind } from "../studio/editor/PenOverlay";
+import { isPathEditable, newPenLayer, pathPatch } from "@shared/penLayer";
+import type { PathOp, PenPath } from "@shared/penPath";
+import type { ShapeLayer } from "@shared/design";
 import { STUDIO_DRAG, takeDragged } from "../studio/editor/dnd";
 import type { Arrange, ColorTarget, Editor, PanelTab, Selection, Unit } from "../studio/editor/types";
 import "../studio/fonts";
 
 /** Copied layer, shared across designs while the app is open (Ctrl+C / Ctrl+V). */
+/** The smallest box holding every pixel that shows (alpha over 2 of 255), or null when nothing does. */
+function opaqueBox(ctx: CanvasRenderingContext2D, w: number, h: number): Rect | null {
+  const data = ctx.getImageData(0, 0, w, h).data;
+  let x0 = w;
+  let y0 = h;
+  let x1 = -1;
+  let y1 = -1;
+  for (let y = 0; y < h; y++) {
+    const row = y * w * 4;
+    for (let x = 0; x < w; x++) {
+      if (data[row + x * 4 + 3] > 2) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        y1 = y;
+      }
+    }
+  }
+  return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+
 let studioClipboard: { layer: DesignLayer; partId: string } | null = null;
 
 function designImages(design: Design): string[] {
@@ -64,6 +100,17 @@ function designImages(design: Design): string[] {
 const toCm = (px: number, dpi: number) => (px / dpi) * 2.54;
 /** Screen pixels around a drawn shape that still count as clicking it. */
 const HIT_SLACK = 5;
+/** Photoshop's path operations, in its order, with the keys held at the first click. */
+const PATH_OPS: ["new" | PathOp, string, string][] = [
+  ["new", "New layer", ""],
+  ["add", "Combine shapes", "Shift"],
+  ["subtract", "Subtract front shape", "Alt"],
+  ["intersect", "Intersect shape areas", "Shift+Alt"],
+  ["exclude", "Exclude overlapping shapes", ""],
+];
+const PEN_NAMES: Record<PenToolKind, string> = { pen: "Pen", curvature: "Curvature Pen", freeform: "Freeform Pen", direct: "Edit points" };
+/** The colour a new Pen path starts in (change it in the bar above the canvas). */
+const PEN_INK = "#1c1917";
 
 interface Placed {
   panel: StudioPanel;
@@ -71,43 +118,8 @@ interface Placed {
   y: number;
 }
 
-function useHistory(initial: Design | null) {
-  const [design, setDesign] = useState<Design | null>(initial);
-  const past = useRef<Design[]>([]);
-  const future = useRef<Design[]>([]);
-  const [, bump] = useState(0);
-  const commit = useCallback((next: Design, previous?: Design) => {
-    setDesign((current) => {
-      const before = previous ?? current;
-      if (before) {
-        past.current = [...past.current.slice(-99), before];
-        future.current = [];
-      }
-      return next;
-    });
-    bump((n) => n + 1);
-  }, []);
-  const live = useCallback((next: Design) => setDesign(next), []);
-  const undo = useCallback(() => {
-    setDesign((current) => {
-      const prev = past.current.pop();
-      if (!prev || !current) return current;
-      future.current.push(current);
-      return prev;
-    });
-    bump((n) => n + 1);
-  }, []);
-  const redo = useCallback(() => {
-    setDesign((current) => {
-      const next = future.current.pop();
-      if (!next || !current) return current;
-      past.current.push(current);
-      return next;
-    });
-    bump((n) => n + 1);
-  }, []);
-  return { design, setInitial: setDesign, commit, live, undo, redo, canUndo: past.current.length > 0, canRedo: future.current.length > 0 };
-}
+/** What a traced "From a photo" design is called in its dialog and toast. */
+const GEN_DESIGN_NAME = "Generated design";
 
 export function StudioPage() {
   const { id = "" } = useParams();
@@ -118,6 +130,9 @@ export function StudioPage() {
     void startCloudLibrary();
   }, []);
   const h = useHistory(null);
+  /** The design as last written (the Pen tool writes several times between renders). */
+  const designRef = useRef<Design | null>(null);
+  designRef.current = h.design;
   const design = h.design;
   const [profile, setProfile] = useState<GarmentProfile | null>(null);
   const [error, setError] = useState("");
@@ -167,6 +182,39 @@ export function StudioPage() {
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [showKeys, setShowKeys] = useState(false);
   const [dragMode, setDragMode] = useState<"move" | "resize" | "rotate" | null>(null);
+  /** The Pen tool or Direct Selection (edit points); null is the normal Select tool. */
+  const [penTool, setPenToolRaw] = useState<PenToolKind | null>(null);
+  /** The pen in the Pen group last used (P brings it back, Shift+P goes round them, as in Photoshop). */
+  const [penKind, setPenKind] = useState<"pen" | "curvature" | "freeform">(() => (localStorage.getItem("studio-pen-kind") as "pen" | "curvature" | "freeform") || "pen");
+  const [rubberBand, setRubberBand] = useState(() => localStorage.getItem("studio-pen-rubber") !== "0");
+  const [curveFit, setCurveFit] = useState(() => Number(localStorage.getItem("studio-pen-fit")) || 2);
+  const [pathOp, setPathOp] = useState<"new" | PathOp>("new");
+  const [magnetic, setMagnetic] = useState(false);
+  /** The Eraser (E): erases the selected layer, as Photoshop's does. */
+  const [erasing, setErasing] = useState(false);
+  const [brush, setBrushRaw] = useState<EraserBrush>(() => {
+    try {
+      const b = JSON.parse(localStorage.getItem("studio-eraser") || "null");
+      if (b && b.size > 0) return { size: b.size, hardness: b.hardness ?? 1, opacity: b.opacity ?? 1 };
+    } catch {
+      /* fall back to the default brush */
+    }
+    return { size: 40, hardness: 1, opacity: 1 };
+  });
+  const setBrush = (b: EraserBrush) => {
+    setBrushRaw(b);
+    localStorage.setItem("studio-eraser", JSON.stringify(b));
+  };
+  const setPenTool = (t: PenToolKind | null) => {
+    setErasing(false);
+    if (t && t !== "direct") {
+      setPenKind(t);
+      localStorage.setItem("studio-pen-kind", t);
+    }
+    setPenToolRaw(t);
+  };
+  const [penHint, setPenHint] = useState("");
+  const penStart = useRef<Design | null>(null);
   const [notice, setNotice] = useState<{ text: string; undo?: boolean } | null>(null);
   /** The template waiting for "which parts?", and the parts chosen last time (offered again). */
   const [askTemplate, setAskTemplate] = useState<DesignTemplate | null>(null);
@@ -190,8 +238,8 @@ export function StudioPage() {
       setValues(sampleFieldValues(p));
       const firstPart = Object.keys(d.parts)[0];
       if (firstPart) setSel({ partId: firstPart, layerId: null });
-      const empty = Object.values(d.parts).every((part) => part.layers.length === 0);
-      setPanelTab(empty ? "design" : "text");
+      // Studio always opens on Templates (owner, 2026-12-17), whether the design is empty or not.
+      setPanelTab("design");
     })().catch((e: Error) => alive && setLoadError(e.message));
     return () => {
       alive = false;
@@ -308,6 +356,40 @@ export function StudioPage() {
   const fit = Math.max(0.01, Math.min((stage.w - 150) / docSize.width, (stage.h - 150) / docSize.height));
   const scale = fit * zoom;
 
+  /* ---------- design generator try-on ---------- */
+  // A result pointed at (hover) shows over the one kept (pinned); neither changes the design until it is applied.
+  const [genHover, setGenHover] = useState<GenTryOn | null>(null);
+  const [genPinned, setGenPinned] = useState<GenTryOn | null>(null);
+  const genShown = genHover ?? genPinned;
+  const genSides = useMemo<{ front?: string; back?: string }>(() => (profile ? mainParts(profile) : {}), [profile]);
+  const genPalette = useMemo(() => (design ? paletteOf(documentColors(design)) : []), [design]);
+  /** Every part of the garment, in layout order: a traced design is tried on all of them, like a template. */
+  const genParts = useMemo(() => (profile ? enabledPartsSorted(profile.parts).map((p) => p.id) : []), [profile]);
+  const genPreview = useMemo(() => {
+    if (!genShown || !design) return null;
+    if (genShown.everyPart) return applyToParts(design, genParts, genShown.art, GEN_DESIGN_NAME);
+    const ids = [genSides.front, genSides.back].filter((x): x is string => !!x);
+    return applyGenerated(design, ids, () => generatedLayer(genShown.art, `Generated design (${genShown.label})`));
+  }, [genShown, design, genSides, genParts]);
+  /** A traced design waiting for "which parts?" (the template dialog). */
+  const [askGen, setAskGen] = useState<GenTryOn | null>(null);
+  const genCancel = useCallback(() => {
+    setGenHover(null);
+    setGenPinned(null);
+  }, []);
+  useEffect(() => {
+    // While "which parts?" is open, Escape closes the dialog and the try-on stays.
+    if (!genShown || askGen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      genCancel();
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [genShown, genCancel, askGen]);
+
   /* ---------- drawing ---------- */
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // Finished pixels of pattern and vector layers, so dragging one layer doesn't repaint every pattern.
@@ -339,7 +421,7 @@ export function StudioPage() {
         off.height = Math.max(1, Math.ceil(b.h * k));
         const octx = off.getContext("2d")!;
         octx.scale(k, k);
-        let partArt = design.parts[panel.partId];
+        let partArt = (genPreview ?? design).parts[panel.partId];
         // While typing on the canvas the text box shows the words, so leave them out of the drawing.
         // While cropping, the crop frame shows the picture (whole and cropped), so leave the layer out too.
         const hideId = editingText && sel?.layerId && sel.partId === panel.partId ? sel.layerId : cropping?.partId === panel.partId ? cropping.layerId : null;
@@ -361,7 +443,7 @@ export function StudioPage() {
       cancelAnimationFrame(frame);
       document.fonts.removeEventListener("loadingdone", onFonts);
     };
-  }, [design, placed, scale, docSize, values, imageTick, profile, imageFor, editingText, sel, cropping]);
+  }, [design, genPreview, placed, scale, docSize, values, imageTick, profile, imageFor, editingText, sel, cropping]);
 
   /** Each panel's width ÷ height, so a template's crest is drawn round on the real panel. */
   const panelAspects = useMemo(() => Object.fromEntries((panels ?? []).map((p) => [p.partId, p.width / p.height])), [panels]);
@@ -381,8 +463,10 @@ export function StudioPage() {
   /** The template on every part, for the previews in "which parts?". */
   const templatePreview = useMemo(() => (askTemplate && design && profile ? applyTemplate(design, profile, askTemplate, undefined, panelAspects) : null), [askTemplate, design, profile, panelAspects]);
   /** One part drawn small, the way the canvas draws it: preset shape, artwork, clipped to the shape. */
-  const drawPartPreview = useCallback(
-    (canvas: HTMLCanvasElement, partId: string, withTemplate: boolean) => {
+  /** The traced design on every part, for the previews in its "which parts?". */
+  const askGenPreview = useMemo(() => (askGen && design ? applyToParts(design, genParts, askGen.art, GEN_DESIGN_NAME) : null), [askGen, design, genParts]);
+  const drawPart = useCallback(
+    (canvas: HTMLCanvasElement, partId: string, from: Design | null) => {
       const pl = placed.find((p) => p.panel.partId === partId);
       if (!pl || !design) return;
       const { panel } = pl;
@@ -410,7 +494,7 @@ export function StudioPage() {
       off.height = Math.max(1, Math.ceil(b.h * k));
       const o = off.getContext("2d")!;
       o.scale(k, k);
-      const art = withTemplate && templatePreview ? templatePreview.parts[partId] : design.parts[partId];
+      const art = (from ?? design).parts[partId];
       renderArtwork(o, art, { w: b.w, h: b.h }, { w: panel.refBounds.w, h: panel.refBounds.h }, values, imageFor);
       if (profile?.parts.find((p) => p.id === partId)?.clippingMask && img instanceof HTMLImageElement) {
         o.globalCompositeOperation = "destination-in";
@@ -418,7 +502,15 @@ export function StudioPage() {
       }
       ctx.drawImage(off, ox, oy);
     },
-    [placed, design, templatePreview, values, imageFor, profile],
+    [placed, design, values, imageFor, profile],
+  );
+  const drawPartPreview = useCallback(
+    (canvas: HTMLCanvasElement, partId: string, withTemplate: boolean) => drawPart(canvas, partId, withTemplate ? templatePreview : null),
+    [drawPart, templatePreview],
+  );
+  const drawGenPreview = useCallback(
+    (canvas: HTMLCanvasElement, partId: string, withDesign: boolean) => drawPart(canvas, partId, withDesign ? askGenPreview : null),
+    [drawPart, askGenPreview],
   );
 
   // Selecting something else leaves crop mode without changing the picture.
@@ -777,6 +869,7 @@ export function StudioPage() {
   }
 
   function onPointerMove(e: RPointerEvent) {
+    if (penTool || erasing) return;
     const d = drag.current;
     if (!d) {
       if (e.buttons === 0 && canvasRef.current) {
@@ -903,6 +996,88 @@ export function StudioPage() {
     h.commit(withPart(design, sel.partId, () => next));
     if (!release) setNotice({ text: `Clipped ${changed} layer${changed === 1 ? "" : "s"} to the layer below. Ctrl+Alt+G again to release.` });
   }
+  /**
+   * Merge Layers (Ctrl+E), as in Photoshop: the selected layers become one, where the top one was; with one layer
+   * selected it merges down into the layer below. Plain shapes and vector art stay vector (sharp at any size);
+   * anything else (text, pictures, patterns, eraser strokes, clipping) is merged into one picture at print size.
+   * Hidden layers among them are dropped, as Photoshop does.
+   */
+  function mergeSelected() {
+    if (!design || !sel || !selectedIds.length) return;
+    const part = partDesign(design, sel.partId);
+    const pl = placed.find((x) => x.panel.partId === sel.partId);
+    if (!pl) return;
+    let ids = new Set(selectedIds);
+    if (ids.size === 1) {
+      const i = part.layers.findIndex((l) => l.id === sel.layerId);
+      if (i <= 0) {
+        setNotice({ text: "Nothing to merge down into: there's no layer below this one. Select several layers to merge them." });
+        return;
+      }
+      ids = new Set([part.layers[i].id, part.layers[i - 1].id]);
+    }
+    const picked = part.layers.filter((l) => ids.has(l.id));
+    if (picked.some((l) => lockedOn(sel.partId, l))) {
+      setNotice({ text: "A locked layer can't be merged. Unlock it first." });
+      return;
+    }
+    const top = picked[picked.length - 1];
+    const shown = picked.filter((l) => layerVisibleInGroup(part, l) && layerIsShown(l, values));
+    const ref = pl.panel.refBounds;
+    const groupId = top.groupId;
+    // Clipped layers merged without their base stay clipped to it, as one layer.
+    const clip = picked.every((l) => isClipped(part.layers, l.id));
+    const asVector = shown.length ? mergeToVector(shown, ref.w / ref.h, top.name) : null;
+    // The vector's box is cut to its artwork, so its handles sit on what you see.
+    let merged: DesignLayer | null = asVector ? tightenLayer(asVector, ref.w / ref.h) : null;
+    if (!merged && shown.length) {
+      // A picture of just these layers, at the reference size (sharper when the part is small), cut to what shows.
+      const k = Math.min(2, 4096 / Math.max(ref.w, ref.h));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(ref.w * k));
+      c.height = Math.max(1, Math.round(ref.h * k));
+      const ctx = c.getContext("2d")!;
+      ctx.imageSmoothingQuality = "high";
+      ctx.scale(k, k);
+      renderArtwork(ctx, { background: null, layers: shown.map((l) => ({ ...l, hidden: false })), groups: part.groups }, { w: ref.w, h: ref.h }, { w: ref.w, h: ref.h }, values, imageFor);
+      const box = opaqueBox(ctx, c.width, c.height);
+      if (box) {
+        const cut = document.createElement("canvas");
+        cut.width = box.w;
+        cut.height = box.h;
+        cut.getContext("2d")!.drawImage(c, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
+        merged = imageLayer(cut.toDataURL("image/png"), {
+          name: top.name,
+          x: box.x / c.width,
+          y: box.y / c.height,
+          w: box.w / c.width,
+          h: box.h / c.height,
+          fit: "stretch",
+          // Lettering and logos keep their proportions on every size; anything stretched keeps stretching.
+          sizing: picked.every((l) => l.sizing === "keep") ? "keep" : "stretch",
+        });
+      }
+    }
+    if (merged) {
+      if (groupId) merged.groupId = groupId;
+      if (clip) merged.clip = true;
+    }
+    const at = part.layers.findIndex((l) => l.id === top.id);
+    const layers = part.layers.flatMap((l, i) => (i === at ? (merged ? [merged] : []) : ids.has(l.id) ? [] : [l]));
+    h.commit(withPart(design, sel.partId, (p) => normalizeGroups({ ...p, layers })));
+    setSel({ partId: sel.partId, layerId: merged?.id ?? null });
+    setMenu(null);
+    const baked = shown.some((l) => l.visibleWhen || ("colorKey" in l && l.colorKey) || ("srcKey" in l && l.srcKey) || (l.kind === "text" && /\{[^}]+\}/.test(l.text)));
+    if (!merged) setNotice({ text: "The merged layers were all hidden, so nothing was left to keep.", undo: true });
+    else if (merged.kind === "vector") setNotice({ text: `Merged ${picked.length} layers into “${merged.name}”. It's still vector, so it prints sharp.`, undo: true });
+    else
+      setNotice({
+        text: baked
+          ? `Merged ${picked.length} layers into a picture. Names, numbers and order colours in it no longer change per order.`
+          : `Merged ${picked.length} layers into one picture.`,
+        undo: true,
+      });
+  }
   /** Select every layer of a group (the topmost gets the handles). */
   function selectGroup(groupId: string) {
     if (!design || !sel) return;
@@ -962,6 +1137,23 @@ export function StudioPage() {
         pasteLayer();
         return;
       }
+      // Tools, with Photoshop's letters: V select, P the pen last used (Shift+P the next pen), A edit points.
+      if (!mod && !e.altKey && key === "p") {
+        e.preventDefault();
+        const order = ["pen", "curvature", "freeform"] as const;
+        setPenTool(e.shiftKey ? order[(order.indexOf(penKind) + 1) % order.length] : penKind);
+        return;
+      }
+      if (!mod && !e.altKey && !e.shiftKey && key === "e") {
+        e.preventDefault();
+        startEraser();
+        return;
+      }
+      if (!mod && !e.altKey && !e.shiftKey && (key === "v" || key === "a")) {
+        e.preventDefault();
+        setPenTool(key === "a" ? "direct" : null);
+        return;
+      }
       if (mod && key === "a" && sel && design) {
         // Select every visible, unlocked layer on the part.
         e.preventDefault();
@@ -979,6 +1171,11 @@ export function StudioPage() {
         if (e.altKey) toggleClipSelected();
         else if (e.shiftKey) ungroupSelected();
         else groupSelected();
+        return;
+      }
+      if (mod && key === "e" && !e.altKey) {
+        e.preventDefault();
+        mergeSelected();
         return;
       }
       if (mod && (key === "c" || key === "x")) {
@@ -1070,6 +1267,108 @@ export function StudioPage() {
   const selBox = selectedLayer && selectedPlaced && panelSize ? layerBox(selectedLayer, panelSize, selectedPlaced.panel.refBounds) : null;
   const groupBox = multi && selectedPlaced && panelSize ? selectionBox(panelSize, selectedPlaced.panel) : null;
   const partName = (partId: string) => profile.parts.find((p) => p.id === partId)?.name ?? "Part";
+
+  /* ---------- Eraser ---------- */
+  function startEraser() {
+    setPenToolRaw(null);
+    setEditingText(false);
+    setCropping(null);
+    setMenu(null);
+    setErasing(true);
+  }
+  const eraseTarget = erasing && sel && selectedLayer && !multi ? { partId: sel.partId, layer: selectedLayer } : null;
+  const eraseBlocked = !erasing
+    ? null
+    : multi
+      ? "Select one layer to erase. The Eraser works on one layer at a time."
+      : !sel || !selectedLayer
+        ? "Select the layer to erase in Layers, then drag over it."
+        : lockedOn(sel.partId, selectedLayer)
+          ? "This layer is locked. Unlock it to erase."
+          : selectedLayer.hidden
+            ? "This layer is hidden. Show it to erase."
+            : null;
+  function eraseWrite(partId: string, layerId: string, erase: EraseStroke[]) {
+    const d = designRef.current;
+    if (!d) return;
+    penLive(withPart(d, partId, (p) => ({ ...p, layers: p.layers.map((l) => (l.id === layerId ? ({ ...l, erase } as DesignLayer) : l)) })));
+  }
+  /** Takes every eraser stroke off the selected layers (one undo step). */
+  function clearErase() {
+    if (!sel || !design) return;
+    const ids = new Set(selectedIds);
+    h.commit(
+      withPart(design, sel.partId, (p) => ({
+        ...p,
+        layers: p.layers.map((l) => {
+          if (!ids.has(l.id) || !l.erase) return l;
+          const { erase: _drop, ...rest } = l;
+          void _drop;
+          return rest as DesignLayer;
+        }),
+      })),
+    );
+    setMenu(null);
+  }
+
+  /* ---------- Pen tool ---------- */
+  const penTarget =
+    penTool && sel && selectedLayer && !multi && isPathEditable(selectedLayer) && !lockedOn(sel.partId, selectedLayer) ? { partId: sel.partId, layer: selectedLayer as ShapeLayer } : null;
+  function penBegin() {
+    penStart.current = designRef.current;
+  }
+  function penEnd() {
+    const start = penStart.current;
+    penStart.current = null;
+    if (start && designRef.current && designRef.current !== start) h.commit(designRef.current, start);
+  }
+  function penLive(next: Design) {
+    designRef.current = next;
+    h.live(next);
+  }
+  function penWrite(partId: string, layerId: string | null, path: PenPath): string | null {
+    const d = designRef.current;
+    const pl = placed.find((x) => x.panel.partId === partId);
+    if (!d || !pl) return null;
+    const size = { w: pl.panel.bounds.w, h: pl.panel.bounds.h };
+    const ref = pl.panel.refBounds;
+    if (!layerId) {
+      const layer = newPenLayer(path, size, ref, { fill: PEN_INK, line: PEN_INK });
+      penLive(withPart(d, partId, (p) => ({ ...p, layers: [...p.layers, layer] })));
+      setSel({ partId, layerId: layer.id });
+      return layer.id;
+    }
+    penLive(
+      withPart(d, partId, (p) => ({
+        ...p,
+        layers: p.layers.map((l) => {
+          if (l.id !== layerId || l.kind !== "shape") return l;
+          const patch = pathPatch(path, l, size, ref);
+          if (!patch) return l;
+          const next: ShapeLayer = { ...l, ...patch };
+          // A shape turned into a path keeps its border as wide as it was, now measured against the part.
+          if (l.strokeUnit !== "part") {
+            next.strokeWidth = (l.strokeWidth * Math.min(l.w * ref.w, l.h * ref.h)) / Math.min(ref.w, ref.h);
+            next.strokeUnit = "part";
+          }
+          // Closing a line makes it a shape in the line's colour, as a filled jersey panel.
+          if (path.some((x) => x.closed) && /^#[0-9a-f]{6}00$/i.test(l.fill) && l.strokeWidth > 0) {
+            next.fill = l.strokeColor;
+            next.strokeWidth = 0;
+            if (l.name === "Pen line") next.name = "Pen shape";
+          }
+          return next;
+        }),
+      })),
+    );
+    return layerId;
+  }
+  function penRemove(partId: string, layerId: string) {
+    const d = designRef.current;
+    if (!d) return;
+    penLive(withPart(d, partId, (p) => normalizeGroups({ ...p, layers: p.layers.filter((l) => l.id !== layerId) })));
+    setSel({ partId, layerId: null });
+  }
 
   let lowRes: string | null = null;
   if (selectedLayer?.kind === "image" && panelSize && selectedPlaced) {
@@ -1200,6 +1499,39 @@ export function StudioPage() {
     },
   };
 
+  /** A generated design on the front and back (or the front only), as one undo step, under the lettering. */
+  function applyGenerator(t: GenTryOn, where: "both" | "front") {
+    if (!design) return;
+    if (t.everyPart) return chooseGenParts(t);
+    const ids = [genSides.front, where === "both" ? genSides.back : undefined].filter((x): x is string => !!x);
+    if (!ids.length) return;
+    let firstId = "";
+    const next = applyGenerated(design, ids, (partId) => {
+      const layer = generatedLayer(t.art, "Generated design");
+      if (partId === ids[0]) firstId = layer.id;
+      return layer;
+    });
+    h.commit(next);
+    genCancel();
+    setSel({ partId: ids[0], layerId: firstId || null });
+    setNotice({ text: `Generated design (${t.label}) applied to ${ids.map(partName).join(" and ")}.`, undo: true });
+  }
+  /** A traced design: the template "which parts?" dialog first; it stays tried on behind the dialog. */
+  function chooseGenParts(t: GenTryOn) {
+    setGenHover(null);
+    setGenPinned(t);
+    setAskGen(t);
+  }
+  /** A traced design on the chosen parts as colour layers under the lettering, fitted like a template (one undo step). */
+  function applyGenParts(t: GenTryOn, ids: string[]) {
+    if (!design || !ids.length) return;
+    h.commit(tightenDesign(applyToParts(design, ids, t.art, GEN_DESIGN_NAME), refAspects));
+    genCancel();
+    setAskGen(null);
+    setSel({ partId: ids[0], layerId: null });
+    setNotice({ text: `“${GEN_DESIGN_NAME}” applied to ${ids.length} part${ids.length === 1 ? "" : "s"}.`, undo: true });
+  }
+
   const ed: Editor = {
     design,
     profile,
@@ -1281,6 +1613,8 @@ export function StudioPage() {
     group: groupSelected,
     ungroup: ungroupSelected,
     toggleClip: toggleClipSelected,
+    merge: mergeSelected,
+    clearErase,
     selectGroup,
     patchGroup: patchGroupOnPart,
     templateAdmin: {
@@ -1350,6 +1684,7 @@ export function StudioPage() {
     },
     startTextEdit: () => setEditingText(true),
     startCrop,
+    editPoints: () => setPenTool("direct"),
     fields: profile.attributes.map((a) => ({ key: a.key, label: a.displayName, type: a.type, options: a.options.map((o) => o.value) })),
     setValues,
     resetValues: () => setValues(sampleFieldValues(profile, size)),
@@ -1433,6 +1768,17 @@ export function StudioPage() {
     patchLayer: (layerId, patch) => {
       if (!sel) return;
       h.commit(withPart(design, sel.partId, (p) => ({ ...p, layers: p.layers.map((l) => (l.id === layerId ? ({ ...l, ...patch } as DesignLayer) : l)) })));
+    },
+    gen: {
+      garment: profile.name || "this garment",
+      sides: genSides,
+      palette: genPalette,
+      pinned: genPinned?.key ?? null,
+      hover: setGenHover,
+      pin: setGenPinned,
+      cancel: genCancel,
+      apply: applyGenerator,
+      choose: chooseGenParts,
     },
   };
 
@@ -1538,17 +1884,63 @@ export function StudioPage() {
                 className="studio-doc"
                 style={{ width: docSize.width * scale, height: docSize.height * scale }}
                 onPointerDown={(e) => {
+                  if (penTool || erasing) return;
                   // A click outside the crop frame applies the crop, as in other editors.
                   if (cropping) return finishCrop();
                   onStageDown(e);
                 }}
                 onDoubleClick={() => {
-                  if (cropping) return;
-                  if (selectedLayer?.kind === "text" && !selectedLayer.locked) setEditingText(true);
+                  if (cropping || penTool || erasing) return;
+                  // A drawn path opens for point editing, as double-clicking a path does in Illustrator.
+                  if (selectedLayer?.kind === "shape" && selectedLayer.pen && !selectedLayer.locked && !multi) setPenTool("direct");
+                  else if (selectedLayer?.kind === "text" && !selectedLayer.locked) setEditingText(true);
                   else if ((selectedLayer?.kind === "image" || selectedLayer?.kind === "vector" || selectedLayer?.kind === "shape") && !selectedLayer.locked && !multi) startCrop();
                 }}
               >
                 <canvas ref={canvasRef} style={{ width: docSize.width * scale, height: docSize.height * scale }} aria-label={`${profile.name} at size ${size?.label}`} role="img" />
+                {penTool ? (
+                  <PenOverlay
+                    tool={penTool}
+                    placed={placed}
+                    scale={scale}
+                    width={docSize.width * scale}
+                    height={docSize.height * scale}
+                    target={penTarget}
+                    layersOf={(partId) => {
+                      const part = partDesign(design, partId);
+                      return part.layers.filter((l) => layerVisibleInGroup(part, l) && !layerLockedInGroup(part, l));
+                    }}
+                    begin={penBegin}
+                    end={penEnd}
+                    write={penWrite}
+                    remove={penRemove}
+                    select={(partId, layerId) => setSel({ partId, layerId })}
+                    exit={() => setPenTool(null)}
+                    onHint={setPenHint}
+                    rubberBand={rubberBand}
+                    curveFit={curveFit}
+                    pathOp={pathOp}
+                    magnetic={magnetic}
+                    canvas={canvasRef.current}
+                  />
+                ) : null}
+                {erasing ? (
+                  <EraserOverlay
+                    placed={placed}
+                    scale={scale}
+                    width={docSize.width * scale}
+                    height={docSize.height * scale}
+                    target={eraseTarget}
+                    blocked={eraseBlocked}
+                    brush={brush}
+                    setBrush={setBrush}
+                    begin={penBegin}
+                    end={penEnd}
+                    write={eraseWrite}
+                    onHint={setPenHint}
+                    exit={() => setErasing(false)}
+                  />
+                ) : null}
                 {placed.map(({ panel, x, y }) => (
                   <div
                     key={panel.partId}
@@ -1558,7 +1950,7 @@ export function StudioPage() {
                     <span className="studio-part-label">{panel.name}</span>
                   </div>
                 ))}
-                {hoverBox && hoverPlaced && !dragMode ? (
+                {hoverBox && hoverPlaced && !dragMode && !penTool && !erasing ? (
                   <div
                     className="cv-hover"
                     style={{
@@ -1570,7 +1962,7 @@ export function StudioPage() {
                     }}
                   />
                 ) : null}
-                {multi && selectedPlaced && panelSize
+                {multi && selectedPlaced && panelSize && !penTool && !erasing
                   ? selectedIds.slice(1).map((id) => {
                       const l = selectedPart!.layers.find((x) => x.id === id)!;
                       const b = layerBox(l, panelSize, selectedPlaced.panel.refBounds);
@@ -1583,7 +1975,7 @@ export function StudioPage() {
                       );
                     })
                   : null}
-                {groupBox && selectedPlaced && !cropping ? (
+                {groupBox && selectedPlaced && !cropping && !penTool && !erasing ? (
                   <div
                     className="studio-sel studio-sel-group"
                     style={{ left: (selectedPlaced.x + groupBox.x) * scale, top: (selectedPlaced.y + groupBox.y) * scale, width: groupBox.w * scale, height: groupBox.h * scale }}
@@ -1616,7 +2008,7 @@ export function StudioPage() {
                     onMove={cropMove}
                     onUp={cropUp}
                   />
-                ) : selectedLayer && selBox && selectedPlaced ? (
+                ) : selectedLayer && selBox && selectedPlaced && !penTool && !erasing ? (
                   <div
                     className={selectedLayer.locked ? "studio-sel locked" : editingText ? "studio-sel editing" : "studio-sel"}
                     style={{
@@ -1701,7 +2093,7 @@ export function StudioPage() {
                     </button>
                   </div>
                 ) : null}
-                {selectedLayer && selBox && selectedPlaced && !dragMode && !editingText && !cropping ? (
+                {selectedLayer && selBox && selectedPlaced && !dragMode && !editingText && !cropping && !penTool && !erasing ? (
                   <div
                     className="cv-float"
                     style={{ left: (selectedPlaced.x + selBox.x + selBox.w / 2) * scale, top: (selectedPlaced.y + selBox.y) * scale - Math.abs(Math.sin((selectedLayer.rotation * Math.PI) / 180)) * (selBox.w * scale) / 2 }}
@@ -1743,8 +2135,15 @@ export function StudioPage() {
               </div>
             )}
             <FirstTips />
+            {(penTool || erasing) && penHint && !notice ? (
+              <div className="pen-hint" role="status">
+                <strong>{penTool ? PEN_NAMES[penTool] : "Eraser"}</strong>
+                <span>{penHint}</span>
+              </div>
+            ) : null}
             {notice ? (
-              <div className="cv-notice" role="status">
+              // A press on the notice must not reach the canvas behind it (that would change the selection first).
+              <div className="cv-notice" role="status" onPointerDown={(e) => e.stopPropagation()}>
                 <span>{notice.text}</span>
                 {notice.undo ? (
                   <button
@@ -1761,8 +2160,150 @@ export function StudioPage() {
             ) : null}
           </div>
 
+          {genShown ? (
+            // Trying a generated design on: nothing changes until Apply (Escape or Cancel takes it off).
+            <div className="gen-tryon" role="toolbar" aria-label={`Trying on ${genShown.label}`}>
+              <span>Trying on {genShown.label}</span>
+              {genPinned && !genHover && genPinned.everyPart ? (
+                <>
+                  <button type="button" className="ghost" onClick={genCancel}>
+                    Cancel
+                  </button>
+                  <button type="button" className="apply" aria-haspopup="dialog" onClick={() => chooseGenParts(genPinned)}>
+                    Apply…
+                  </button>
+                </>
+              ) : genPinned && !genHover ? (
+                <>
+                  <button type="button" className="ghost" onClick={genCancel}>
+                    Cancel
+                  </button>
+                  {genSides.back ? (
+                    <button type="button" className="ghost" onClick={() => applyGenerator(genPinned, "front")}>
+                      Front only
+                    </button>
+                  ) : null}
+                  <button type="button" className="apply" onClick={() => applyGenerator(genPinned, "both")}>
+                    {genSides.back ? "Apply to front and back" : "Apply"}
+                  </button>
+                </>
+              ) : (
+                <em>Click it to keep it on</em>
+              )}
+            </div>
+          ) : null}
+
           {/* Floating toolbar: history, zoom and help, as in Figma and Canva. */}
           <div className="cv-dock-bar" role="toolbar" aria-label="Canvas">
+            <button type="button" className={penTool || erasing ? "cv-tool" : "cv-tool on"} aria-label="Select tool" aria-pressed={!penTool && !erasing} title="Select (V)" onClick={() => setPenTool(null)}>
+              <MousePointer2 aria-hidden="true" />
+            </button>
+            <span className="cv-tool-group">
+              <button
+                type="button"
+                className={penTool && penTool !== "direct" ? "cv-tool on" : "cv-tool"}
+                aria-label={PEN_NAMES[penKind]}
+                aria-pressed={penTool === penKind}
+                title={`${PEN_NAMES[penKind]} (P · Shift+P for the next pen)`}
+                onClick={() => setPenTool(penKind)}
+              >
+                {penKind === "curvature" ? <SplinePointer aria-hidden="true" /> : penKind === "freeform" ? <Signature aria-hidden="true" /> : <PenTool aria-hidden="true" />}
+              </button>
+              <Popover title="Pen tools and options" className="cv-tool cv-tool-more" align="left" up label={<ChevronUp aria-hidden="true" />}>
+                <div className="size-menu pen-menu" role="menu" aria-label="Pen tools">
+                  {(["pen", "curvature", "freeform"] as const).map((k) => (
+                    <button key={k} type="button" role="menuitemradio" aria-checked={penKind === k} className={penKind === k ? "on" : undefined} onClick={() => setPenTool(k)}>
+                      {k === "curvature" ? <SplinePointer aria-hidden="true" /> : k === "freeform" ? <Signature aria-hidden="true" /> : <PenTool aria-hidden="true" />}
+                      <span>{PEN_NAMES[k]}</span>
+                      <kbd>P</kbd>
+                    </button>
+                  ))}
+                  <hr />
+                  <label className="pen-opt">
+                    <input
+                      type="checkbox"
+                      checked={rubberBand}
+                      onChange={(e) => {
+                        setRubberBand(e.target.checked);
+                        localStorage.setItem("studio-pen-rubber", e.target.checked ? "1" : "0");
+                      }}
+                    />
+                    <span>Rubber band: preview the next segment</span>
+                  </label>
+                  <hr />
+                  <div className="pen-menu-head">Path operation</div>
+                  {PATH_OPS.map(([op, label, keys]) => (
+                    <button key={op} type="button" role="menuitemradio" aria-checked={pathOp === op} className={pathOp === op ? "on" : undefined} onClick={() => setPathOp(op)}>
+                      <span className={`pathop-ico ${op}`} aria-hidden="true" />
+                      <span>{label}</span>
+                      {keys ? <kbd>{keys}</kbd> : null}
+                    </button>
+                  ))}
+                  <hr />
+                  <label className="pen-opt">
+                    <input type="checkbox" checked={magnetic} onChange={(e) => setMagnetic(e.target.checked)} />
+                    <span>Magnetic: Freeform Pen snaps to edges</span>
+                  </label>
+                  <label className="pen-opt">
+                    <span>Freeform curve fit</span>
+                    <input
+                      type="number"
+                      min={0.5}
+                      max={10}
+                      step={0.5}
+                      value={curveFit}
+                      onChange={(e) => {
+                        const v = Math.min(10, Math.max(0.5, Number(e.target.value) || 2));
+                        setCurveFit(v);
+                        localStorage.setItem("studio-pen-fit", String(v));
+                      }}
+                    />
+                    <span className="pen-opt-unit">px</span>
+                  </label>
+                </div>
+              </Popover>
+            </span>
+            <button type="button" className={penTool === "direct" ? "cv-tool on" : "cv-tool"} aria-label="Edit points" aria-pressed={penTool === "direct"} title="Edit points: move a path's points and curves (A)" onClick={() => setPenTool("direct")}>
+              <Spline aria-hidden="true" />
+            </button>
+            <span className="cv-tool-group">
+              <button type="button" className={erasing ? "cv-tool on" : "cv-tool"} aria-label="Eraser" aria-pressed={erasing} title="Eraser: drag to erase the selected layer (E)" onClick={() => (erasing ? setErasing(false) : startEraser())}>
+                <Eraser aria-hidden="true" />
+              </button>
+              <Popover title="Eraser options" className="cv-tool cv-tool-more" align="left" up label={<ChevronUp aria-hidden="true" />}>
+                <div className="size-menu pen-menu eraser-menu" aria-label="Eraser options">
+                  <div className="pen-menu-head">Eraser brush</div>
+                  {(
+                    [
+                      ["size", "Size", 1, 500, 1, `${brush.size} px`, "[ ]"],
+                      ["hardness", "Hardness", 0, 100, 1, `${Math.round(brush.hardness * 100)}%`, "Shift+[ ]"],
+                      ["opacity", "Opacity", 1, 100, 1, `${Math.round(brush.opacity * 100)}%`, "1–0"],
+                    ] as const
+                  ).map(([k, label, min, max, step, shown, keys]) => (
+                    <label key={k} className="eraser-opt">
+                      <span className="eraser-opt-head">
+                        <span>{label}</span>
+                        <output>{shown}</output>
+                        <kbd>{keys}</kbd>
+                      </span>
+                      <input
+                        type="range"
+                        min={min}
+                        max={max}
+                        step={step}
+                        value={k === "size" ? brush.size : Math.round(brush[k] * 100)}
+                        onChange={(e) => {
+                          const v = Number(e.target.value);
+                          setBrush(k === "size" ? { ...brush, size: v } : { ...brush, [k]: v / 100 });
+                          if (!erasing) startEraser();
+                        }}
+                      />
+                    </label>
+                  ))}
+                </div>
+              </Popover>
+            </span>
+            <span className="cv-dock-sep" />
             <button type="button" className="cv-tool" aria-label="Undo" title="Undo (Ctrl+Z)" disabled={!h.canUndo} onClick={h.undo}>
               <Undo2 aria-hidden="true" />
             </button>
@@ -1891,7 +2432,7 @@ export function StudioPage() {
       {menu ? <ContextMenu ed={ed} at={menu} onClose={() => setMenu(null)} /> : null}
       {askTemplate && design ? (
         <TemplatePartsDialog
-          template={askTemplate}
+          name={askTemplate.name}
           parts={placed.map(({ panel }) => ({ id: panel.partId, name: partName(panel.partId) }))}
           initial={lastTemplateParts.current.filter((id) => placed.some((p) => p.panel.partId === id))}
           drawPreview={drawPartPreview}
@@ -1901,6 +2442,17 @@ export function StudioPage() {
             setAskTemplate(null);
           }}
           onClose={() => setAskTemplate(null)}
+        />
+      ) : null}
+      {askGen && design ? (
+        <TemplatePartsDialog
+          name={GEN_DESIGN_NAME}
+          pickedLabel="Gets the design"
+          parts={placed.map(({ panel }) => ({ id: panel.partId, name: partName(panel.partId) }))}
+          initial={[]}
+          drawPreview={drawGenPreview}
+          onApply={(ids) => applyGenParts(askGen, ids)}
+          onClose={() => setAskGen(null)}
         />
       ) : null}
       {vectorizing ? (

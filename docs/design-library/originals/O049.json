@@ -1,0 +1,75 @@
+{
+ "id": "O049",
+ "name": "Rosegold Fountain Soiree",
+ "template": "es-rosegold-fountain-soiree",
+ "created": "2026-12-16",
+ "brief": "A wine-red art deco kit for office teams and events, line-only in rose gold: a fountain of nested hairline chevrons that step into solid chevrons at the centre rises from the hem over the owner's scanline band under a double rule; double pillars with diamond finials, a stepped double yoke, stepped side brackets with cap-bar ladders frame the ivory lettering over a faint triangle lattice.",
+ "styles": [
+  "STY-017"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-001",
+  "PAT-011",
+  "PAT-001",
+  "COL-012",
+  "UNQ-009"
+ ],
+ "learned_from": [
+  "R065",
+  "R082",
+  "R107",
+  "R005",
+  "R125"
+ ],
+ "assets": [
+  "es-ref-065d",
+  "es-up-e-mxoifxak-03in9x",
+  "es-tx-d5-tri-outline"
+ ],
+ "novelty": "R065's white hairlines stepping into chevrons, a small hem detail of an aggressive talon design, are enlarged to cover the lower half and recoloured rose gold as the hero: a deco fountain. The owner's scanline band (from Silver and Black Scanline Zigzags, R125) becomes a dusky rose hem tone under a double rule, a deco speed band. R082's deco language (double lines, cap bars, straight pillars, no fills) supplies the frame drawn from rects; R107's line-only needle idea sets the one-metal palette. Wine and rose gold suits galas and office events and is a new deco palette after O022 (emerald on ivory) and O030 (platinum on plum).",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "es-ref-065d enlarged to the lower half reads as a deco fountain; its solid centre chevrons give the line-only design a focal point.",
+   "A double rose rule on the scanline band's top edge makes the band an intentional deco stripe.",
+   "Double pillars at x 0.218/0.235 frame the lettering and clear the back number."
+  ],
+  "did_not_work": [
+   "es-ref-082d cap bars cropped at the hem centre read as a heavy solid block; removed.",
+   "A rose dot rise over the scanline band muddied it; removed.",
+   "The scanline band's top edge first showed as a hard unexplained line; capped with a double rule."
+  ]
+ },
+ "learnings": [
+  "A small hem detail from a reference can become the hero of a different style when enlarged and given the style's palette.",
+  "A tone band with a hard edge needs a rule on that edge in line-only styles.",
+  "Do not layer a halftone over a line band: two fine textures in one zone turn to mush."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-004",
+   "text": "O049: plain wine chest, the fountain from y 0.45 at the sides and the scanline band from y 0.72 carry the lower half."
+  },
+  {
+   "id": "COMP-001",
+   "text": "O049: stepped double yoke ending at y 0.085, double pillars x 0.218/0.235 from y 0.25 with diamond finials, stepped brackets x 0.155-0.18 with four cap bars."
+  },
+  {
+   "id": "PAT-011",
+   "text": "O049: the owner's scanline band (es-up-e-mxoifxak-03in9x) at 0.6 in dusky rose gives a line-density fade at the hem."
+  },
+  {
+   "id": "PAT-001",
+   "text": "O049: es-tx-d5-tri-outline at 0.035 in rose gold on wine is just visible as a deco lattice."
+  },
+  {
+   "id": "COL-012",
+   "text": "O049: rose gold hairlines on deep wine, dusky rose for the band, ivory lettering: one metal colour does all the drawing."
+  },
+  {
+   "id": "UNQ-009",
+   "text": "O049: es-ref-065d's hairlines stepping into solid chevrons at the centre, enlarged to 1.04 x 0.55, are a full hero on their own."
+  }
+ ]
+}

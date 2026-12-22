@@ -4,7 +4,7 @@ Colour combinations, contrast, gradients and colour distribution.
 
 Generated from `techniques/colors.jsonl` and the reference records; edit those, not this file.
 
-25 techniques; 141 observations from references.
+25 techniques; 142 observations from references.
 
 ## COL-001 · Neutral structure plus one saturated accent
 
@@ -43,6 +43,7 @@ Generated from `techniques/colors.jsonl` and the reference records; edit those, 
 
 - 2026-12-15: O016: Base #eef1ea, marble #d6e0d2 and #a9bda4, rule #6f8f6c: two field steps plus one darker line step is enough on a light base.
 - 2026-12-15: O026: O026: rust #8a2a0c under blaze orange #ff5a1f gives a two-step ladder that reads as one sweep on off-white.
+- 2026-12-16: O046: O046: near-white, pale green tint, emerald and pine: one green ladder, the darkest step for lettering and shard rims.
 
 ## COL-003 · Opacity-step fade
 
@@ -204,6 +205,7 @@ Generated from `techniques/colors.jsonl` and the reference records; edit those, 
 
 - 2026-12-15: O030: O030: deep plum #251033 with platinum #d3dae4 lines and an amethyst #7c4fa3 inner line; white lettering reads cleanly with the app's plum outline.
 - 2026-12-15: R136 (upload): gold at about 3% of the panel, used only as outlines, contour hairlines and a dot fill on black, beside solid white flames that carry the hero.
+- 2026-12-16: O049: O049: rose gold hairlines on deep wine, dusky rose for the band, ivory lettering: one metal colour does all the drawing.
 
 ## COL-013 · Close-value fields with one bright line colour
 
@@ -297,6 +299,7 @@ Generated from `techniques/colors.jsonl` and the reference records; edit those, 
 **Assets.** `es-ref-033`, `es-ref-048b`, `es-ref-118f8`, `es-ref-026`
 
 - 2026-12-14: R119 (upload): five greys within 25% lightness plus lemon yellow #fddb3b at about 4% of the panel; the yellow stays out of the centre.
+- 2026-12-16: O048: O048: near-black, steel and one hot orange; white only for lettering and rivets.
 
 ## COL-019 · Single-colour alpha glow
 
@@ -555,3 +558,4 @@ Every technique an analyst recorded for this category, by reference.
 - **R135** Low-contrast cool second colour: Navy on black is kept dark so it works as a cool shadow colour that supports the crimson without competing.
 - **R136** Metallic hairline on a dark palette: Gold at about 3% of the panel, in lines and dots only, gives the accent without heaviness.
 - **R137** Red, black and white racing triad: Black for structure, pure red for the mass and white only as one pinline give the motorsport punch.
+- **R138** Two blacks plus one red: Black and charcoal carry the whole field; a single pure red does all the work of emphasis.

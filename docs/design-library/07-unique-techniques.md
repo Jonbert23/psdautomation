@@ -106,6 +106,8 @@ Generated from `techniques/unique.jsonl` and the reference records; edit those, 
 - 2026-12-15: O028: O028: a silver offset fill copy 0.007 above a stepped silhouette gives a crisp rim on every terrace; echo strokes at -0.04 (0.45) and -0.075 (0.2) under it add the fade upward.
 - 2026-12-15: O031: O031: on a brush hero the accent copy shifted 0.012 x / 0.02 y reads as a spray edge on every slash; draw it under the black.
 - 2026-12-15: O033: O033: the offset copy in the accent colour (not a darker shade) under a black shape reads as a misregistered print plate rather than a shadow.
+- 2026-12-16: O048: O048: a steel copy of the plate offset 0.014 down and 0.005 out gives a machined edge; a larger offset reads as a separate stripe.
+- 2026-12-16: O050: O050: a coral copy of each wave offset slightly up gives the rim.
 
 ## UNQ-007 · Clean margin round lines
 
@@ -150,6 +152,7 @@ Generated from `techniques/unique.jsonl` and the reference records; edit those, 
 **Assets.** `es-ref-065d`, `es-ref-065b`, `es-ref-065`
 
 - 2026-12-15: O024: O024: es-ref-065d in the accent at y 0.64-0.96 between side claws, with a darker copy 0.02 lower, turns the empty lower centre into a focal arrow.
+- 2026-12-16: O049: O049: es-ref-065d's hairlines stepping into solid chevrons at the centre, enlarged to 1.04 x 0.55, are a full hero on their own.
 
 ## UNQ-010 · Phase-shifted repeat
 
@@ -164,6 +167,8 @@ Generated from `techniques/unique.jsonl` and the reference records; edit those, 
 **Seen in.** R011, R106
 
 **Assets.** `es-ref-011p`, `es-ref-106`
+
+- 2026-12-16: O051: O051: chevron ladders on the side pillars with bars thinning upward, a hard-edged fade with no gradient.
 
 ## UNQ-011 · Shapes built from one mark type
 

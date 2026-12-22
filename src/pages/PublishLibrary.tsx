@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CloudUpload, Eye, EyeOff, LayoutTemplate, RefreshCw, Search, Shapes, Grid3x3, Wallpaper } from "lucide-react";
 import { Banner, EmptyState, PageHeader, useFeedback } from "../components/kit";
+import { usePagedList } from "../components/LoadMore";
 import { api } from "../lib/api";
 import { plural } from "../lib/format";
 import { importedLibrary, useLibraryVersion } from "../studio/importedLibrary";
@@ -31,7 +32,7 @@ const KINDS: { id: KindFilter; label: string; icon?: typeof Shapes }[] = [
   { id: "pattern", label: "Patterns", icon: Grid3x3 },
   { id: "template", label: "Templates", icon: LayoutTemplate },
 ];
-const SOURCE_LABEL: Record<PublishRow["source"], string> = { imported: "Import designs", "built-in": "Built into the app", original: "Original design" };
+const SOURCE_LABEL: Record<PublishRow["source"], string> = { imported: "Imports", "built-in": "Built into the app", original: "Original design" };
 
 function previewLayer(r: PublishRow): DesignLayer | null {
   if (!r.asset) return null;
@@ -85,11 +86,13 @@ export function PublishLibraryPage() {
   );
   const allShown = shown.length > 0 && shown.every((r) => selected.has(r.key));
   const pickedRows = rows.filter((r) => selected.has(r.key));
+  // Rows (each with a drawn preview) arrive a page at a time; select-all still covers every row shown.
+  const paged = usePagedList(shown, 40, [filter, kind, query]);
 
   if (!canManage) {
     return (
       <>
-        <PageHeader title="Online library" />
+        <PageHeader title="Library" />
         <EmptyState icon={CloudUpload} title="Only the template admin publishes">
           Sign in with the template admin account to put designs and assets online.
         </EmptyState>
@@ -181,7 +184,7 @@ export function PublishLibraryPage() {
   return (
     <>
       <PageHeader
-        title="Online library"
+        title="Library"
         description="Publish what you make so subscribers can download it. They get new items at their next sync, without an app update."
         actions={
           <button type="button" className="btn" onClick={() => void refresh(true)} disabled={cloud.syncing || busy}>
@@ -293,7 +296,7 @@ export function PublishLibraryPage() {
               </tr>
             </thead>
             <tbody>
-              {shown.map((r) => {
+              {paged.visible.map((r) => {
                 const layer = previewLayer(r);
                 return (
                   <tr key={r.key} className={selected.has(r.key) ? "on" : undefined}>
@@ -341,6 +344,7 @@ export function PublishLibraryPage() {
               })}
             </tbody>
           </table>
+          {paged.more}
         </div>
       )}
 

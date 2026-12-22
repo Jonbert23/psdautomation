@@ -10,6 +10,8 @@ import type { DesignTemplate } from "@shared/designTemplates";
 import type { TemplateEdits } from "@shared/templateAdmin";
 import type { ImportedAdditions, ImportedLibrary, ImportedRemovals } from "@shared/importedLibrary";
 import type { StudioPanel } from "@shared/studio";
+import type { ReviewBatch, ReviewBatchState, ReviewStatus } from "@shared/review";
+import type { GenAccountResponse, GenBuyResponse, GenRequest, GenResponse, GenStyleResponse, GenHistoryEntry } from "@shared/generator";
 import type { CloudAsset, CloudAssetKind, CloudItem, CloudItemType, LibrarySnapshot, PublishAssetInput, PublishTemplateInput } from "@shared/libraryCloud";
 
 export interface DashboardPayload extends DashboardStats {
@@ -80,6 +82,21 @@ export interface DesktopApi {
     add: (additions: ImportedAdditions) => Promise<ImportedLibrary>;
     remove: (removals: ImportedRemovals) => Promise<ImportedLibrary>;
   };
+  /** Library assets the template admin deleted on this computer (still used by templates, left out of the panels). */
+  assets: {
+    deleted: () => Promise<string[]>;
+    /** Delete (true) or bring back (false); returns every deleted id. Template admin only. */
+    setDeleted: (ids: string[], deleted: boolean) => Promise<string[]>;
+  };
+  /** Asset review batches from scripts/library/review.py (template admin only). */
+  review: {
+    list: () => Promise<{ batches: ReviewBatchState[]; skipped: { folder: string; reason: string }[] }>;
+    /** Set the verdict on items (status null clears it). */
+    decide: (batchId: string, changes: { itemId: string; status: ReviewStatus | null; note?: string; label?: string; group?: string }[]) => Promise<ReviewBatchState>;
+    markAdded: (batchId: string, ids: Record<string, string>) => Promise<ReviewBatchState>;
+    /** Add a new batch (from a batch import); its id must be new. */
+    create: (batch: ReviewBatch) => Promise<ReviewBatchState>;
+  };
   library: {
     /** The catalogue as last synced, what is downloaded, and the artwork of downloaded elements and patterns. */
     catalog: () => Promise<LibrarySnapshot>;
@@ -129,6 +146,23 @@ export interface DesktopApi {
     subscribe: (planId: string) => Promise<AuthStatus>;
     changePlan: (planId: string) => Promise<BillingSnapshot>;
     cancel: () => Promise<BillingSnapshot>;
+  };
+  /** The design generator (OpenAI through the website; credits are bought with PayMongo). */
+  generator: {
+    /** Credits, today's use and limit, costs per mode and the packs on sale. */
+    account: () => Promise<GenAccountResponse>;
+    /** Makes designs, downloads them to this computer and returns them (SVG text or a picture data URL). */
+    generate: (req: GenRequest) => Promise<GenResponse>;
+    /** Opens the PayMongo payment page for a credit pack in the browser. */
+    buy: (req: { packId: string }) => Promise<GenBuyResponse>;
+    /** Learns a shop style from up to 10 template previews (PNG data URLs). */
+    style: (req: { images: string[]; name: string }) => Promise<GenStyleResponse>;
+    /** Every generation kept with a design, newest first, with its SVG or picture. */
+    history: (designId: string) => Promise<GenHistoryEntry[]>;
+    /** Keeps new generations with a design (a traced design's SVG is saved here); returns what was kept. */
+    remember: (designId: string, entries: GenHistoryEntry[]) => Promise<GenHistoryEntry[]>;
+    /** Takes one off a design's list (the file stays on the computer). */
+    forget: (designId: string, id: string) => Promise<boolean>;
   };
   activity: { list: () => Promise<ActivityEvent[]> };
   settings: {

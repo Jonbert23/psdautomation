@@ -44,7 +44,7 @@ export function CloudThumb({ id, cloud, size = 64, background, children }: { id:
   if (cloud.ready) return <>{children}</>;
   return (
     <span className="cloud-thumb" style={{ width: size, height: size, background: background ?? undefined }} aria-busy={busy || undefined}>
-      {cloud.thumbUrl ? <img src={cloud.thumbUrl} alt="" loading="lazy" decoding="async" draggable={false} /> : null}
+      {cloud.thumbUrl ? <img src={cloud.thumbUrl} alt="" loading="lazy" decoding="async" draggable={false} ref={(el) => { if (el?.complete) el.classList.add("is-drawn"); }} onLoad={(e) => e.currentTarget.classList.add("is-drawn")} /> : null}
       {busy ? <span className="cloud-spin" aria-hidden="true" /> : null}
     </span>
   );

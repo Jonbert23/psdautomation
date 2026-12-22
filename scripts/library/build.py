@@ -412,7 +412,12 @@ def main() -> int:
         except json.JSONDecodeError as e:
             err(f.name, f"not valid JSON ({e})")
             continue
-        need(x, "id name template created brief techniques learned_from assets novelty", f.name)
+        # A Pen recreation of a reference the owner gave in chat (owner rule 31) names that source instead of
+        # library references, and may use no library asset at all.
+        rec = x.get("recreates")
+        if rec is not None:
+            need(rec, "reference given measured_with", f.name + " recreates")
+        need(x, "id name template created brief techniques novelty" + ("" if rec else " learned_from assets"), f.name)
         for t in x.get("techniques", []) + x.get("styles", []):
             if t not in tech_ids:
                 err(f.name, f"technique {t} does not exist")

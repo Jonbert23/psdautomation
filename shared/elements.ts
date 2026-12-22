@@ -2,6 +2,7 @@ import type { MadeForId } from "./madeFor";
 import { type DesignLayer, type PatternFade, type PatternKind, type PatternTile, type ShapeLayer, shapeLayer, type VectorGroup, type VectorLayer, vectorLayer } from "./design";
 import { ESPORTS_PATTERN_GROUPS, ESPORTS_PATTERNS, ESPORTS_SHAPE_GROUPS, ESPORTS_SHAPES } from "./esportsLibrary";
 import { UPLOADED_BACKGROUNDS, UPLOADED_PATTERNS, UPLOADED_SHAPES } from "./uploadedAssets";
+import { BASIC_SHAPE_GROUPS, BASIC_SHAPES } from "./basicShapes";
 import { cloudBackgroundDef, cloudPatternDef, cloudShapeDef, promotedId, type BackgroundPayload, type CloudAsset, type CloudState, type ElementPayload, type PatternPayload } from "./libraryCloud";
 
 /**
@@ -11,7 +12,8 @@ import { cloudBackgroundDef, cloudPatternDef, cloudShapeDef, promotedId, type Ba
  */
 
 /** How Elements → Shapes is organised; a group shows once it has shapes. */
-export const SHAPE_GROUPS: string[] = [...new Set([...ESPORTS_SHAPE_GROUPS, ...UPLOADED_SHAPES.map((s) => s.group)])];
+// The basic shapes come first, as plain shapes do in other design apps; the artwork pieces follow.
+export const SHAPE_GROUPS: string[] = [...new Set([...BASIC_SHAPE_GROUPS, ...ESPORTS_SHAPE_GROUPS, ...UPLOADED_SHAPES.map((s) => s.group)])];
 export type ShapeGroup = string;
 
 /** Pattern families, in panel order; a family shows once it has patterns. */
@@ -26,6 +28,8 @@ export interface ShapeDef {
   path: string;
   /** Keep a square box when added (stars, badges) rather than a wide band. */
   square: boolean;
+  /** Height ÷ width of the shape as drawn (kept when it is added, so a banner stays a banner). */
+  ratio?: number;
   /** Box as fractions of the panel when added. */
   box?: { x: number; y: number; w: number; h: number };
   /** Where it is listed in Elements → Shapes. */
@@ -40,7 +44,7 @@ export interface ShapeDef {
   cloud?: CloudState;
 }
 
-export const SHAPES: ShapeDef[] = [...ESPORTS_SHAPES, ...UPLOADED_SHAPES];
+export const SHAPES: ShapeDef[] = [...ESPORTS_SHAPES, ...UPLOADED_SHAPES, ...BASIC_SHAPES];
 
 /**
  * A background: one big piece of artwork drawn for a whole panel (a grunge, marble or brush texture). Like a pattern
@@ -84,10 +88,33 @@ export interface PatternDef {
 /** Every pattern in the library. */
 export const PATTERNS: PatternDef[] = [...ESPORTS_PATTERNS, ...UPLOADED_PATTERNS];
 
+/**
+ * Assets the template admin deleted. They stay in SHAPES, PATTERNS and BACKGROUNDS, so templates and saved designs
+ * that use them still find them by id; they are only left out of the panels people pick from.
+ *   here:   deleted on this computer (any asset, built in or not)
+ *   online: hidden in the online library, so every subscriber's panels leave them out
+ */
+const deletedHere = new Set<string>();
+const hiddenOnline = new Set<string>();
+
+export const isDeletedAsset = (id: string): boolean => deletedHere.has(id) || hiddenOnline.has(id);
+
+/** The items people can pick: everything not deleted. */
+export const listed = <T extends { id: string }>(list: readonly T[]): T[] => list.filter((x) => !isDeletedAsset(x.id));
+
+/** Called when this computer's list of deleted assets loads or changes. */
+export function setDeletedAssets(ids: Iterable<string>): void {
+  deletedHere.clear();
+  for (const id of ids) deletedHere.add(id);
+  libraryVersion++;
+  for (const l of libraryListeners) l();
+}
+
 /** Patterns whose name, category or tags contain every word of `query`, optionally in one category. */
 export function findPatterns(query: string, group?: PatternCategory | null): PatternDef[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return PATTERNS.filter((p) => {
+    if (isDeletedAsset(p.id)) return false;
     if (group && p.category !== group) return false;
     const text = `${p.label} ${p.category} ${p.tags}`.toLowerCase();
     return words.every((w) => text.includes(w));
@@ -96,8 +123,19 @@ export function findPatterns(query: string, group?: PatternCategory | null): Pat
 
 /** A shape from the library, ready to add. `aspect` = panel width ÷ height, so square shapes stay square. */
 export function libraryShape(def: ShapeDef, aspect: number, fill = "#c2410c"): ShapeLayer {
-  const box = def.box ?? { x: 0.35, y: 0.3, w: 0.3, h: 0.3 * aspect };
+  const box = def.box ?? naturalBox(def.ratio, aspect);
   return shapeLayer({ name: def.label, shape: "path", path: def.path, fill, ...box, sizing: def.square ? "keep" : "stretch" });
+}
+
+/**
+ * Where a shape goes when added: centred, its longer side 30% of the panel's width, at its own proportions
+ * (`ratio` = height ÷ width; none = square). `aspect` = panel width ÷ height.
+ */
+function naturalBox(ratio: number | undefined, aspect: number): { x: number; y: number; w: number; h: number } {
+  if (!ratio) return { x: 0.35, y: 0.3, w: 0.3, h: 0.3 * aspect };
+  const w = ratio > 1 ? 0.3 / ratio : 0.3;
+  const h = w * ratio * aspect;
+  return { x: 0.5 - w / 2, y: Math.max(0, 0.45 - h / 2), w, h };
 }
 
 /** An element ready to add: a recolourable shape, or a vector layer for multi-colour imported artwork. */
@@ -185,17 +223,21 @@ let lastImported: { shapes: ShapeDef[]; patterns: PatternDef[]; backgrounds: Bac
 /**
  * Puts the online library's assets into the panels, after the built-in ones (an id already built in keeps the built-in
  * copy). `payloads` holds the artwork already on this computer; the rest show their preview image until used. Hidden
- * items stay only where they are already on this computer, so designs that use them keep working.
+ * items are kept but left out of the panels (isDeletedAsset), so designs and templates that use them keep working.
  */
 export function installCloud(assets: readonly CloudAsset[], payloads: ReadonlyMap<string, unknown>): void {
   for (const list of [SHAPES, BACKGROUNDS, PATTERNS] as { cloud?: CloudState }[][]) {
     for (let i = list.length - 1; i >= 0; i--) if (list[i].cloud) list.splice(i, 1);
   }
   const taken = new Set([...SHAPES, ...BACKGROUNDS, ...PATTERNS].map((x) => x.id));
+  // Hidden online (built-in ids too: the admin deleted them everywhere).
+  hiddenOnline.clear();
+  for (const a of assets) if (a.status === "hidden") hiddenOnline.add(a.id);
   for (const a of assets) {
     if (taken.has(a.id)) continue;
+    // Hidden ones stay listed (isDeletedAsset leaves them out of the panels), so a template that uses one can still
+    // download it on a computer that never had it.
     const p = payloads.get(a.id) ?? null;
-    if (a.status === "hidden" && !p) continue;
     if (a.kind === "element") SHAPES.push(cloudShapeDef(a, p as ElementPayload | null));
     else if (a.kind === "background") BACKGROUNDS.push(cloudBackgroundDef(a, p as BackgroundPayload | null));
     else PATTERNS.push(cloudPatternDef(a, p as PatternPayload | null));
@@ -263,15 +305,4 @@ export function libraryPatternFor(def: PatternDef, partBackground: string | null
   return { ...layer, opacity: dark ? 0.22 : 0.16 };
 }
 
-/** Small, fast, repeatable random numbers so camo looks the same in the editor and in every export. */
-export function seededRandom(seed: string): () => number {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
-  return () => {
-    h += 0x6d2b79f5;
-    let t = h;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+export { seededRandom } from "./seededRandom";

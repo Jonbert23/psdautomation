@@ -74,3 +74,18 @@ export function tileToSvg(tile: { d: string; w: number; h: number; shift?: numbe
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${background}"/><defs><path id="m" d="${tile.d}" fill="${color}"/></defs><g transform="translate(${w / 2} ${h / 2}) rotate(${angle}) scale(${scale})">${uses.join("")}</g></svg>`;
 }
+
+/**
+ * A template's front as one SVG: every vector layer that covers the whole panel (as imported templates' layers do),
+ * stacked bottom first, on its background colour. Layers drawn at another size are left out; `fallback` fills an
+ * empty front.
+ */
+export function templateFrontSvg(front: { background: string | null; layers: readonly { kind: string }[] } | undefined, fallback: string): string {
+  type Vec = { kind: "vector"; vw: number; vh: number; groups: Parameters<typeof artToSvg>[0]["groups"]; x?: number; y?: number; w?: number; h?: number; visible?: boolean };
+  const vectors = (front?.layers ?? []).filter((l): l is Vec => l.kind === "vector" && (l as Vec).visible !== false);
+  const base = vectors[0];
+  if (!base) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 10"><rect width="8" height="10" fill="${front?.background ?? fallback}"/></svg>`;
+  const whole = (l: Vec) => l.vw === base.vw && l.vh === base.vh && (l.x ?? 0) === 0 && (l.y ?? 0) === 0 && (l.w ?? 1) === 1 && (l.h ?? 1) === 1;
+  const groups = vectors.filter(whole).flatMap((l) => l.groups);
+  return artToSvg({ vw: base.vw, vh: base.vh, groups }, front?.background ?? undefined);
+}

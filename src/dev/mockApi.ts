@@ -2,7 +2,8 @@
  * DEV ONLY. A fake desktop bridge so the renderer can be opened in a normal browser
  * (http://localhost:5173) for UI review. Loaded by main.tsx only when import.meta.env.DEV
  * is true AND window.api is missing, so it never runs inside Electron or in a build.
- * URL switches: ?auth=login | ?auth=blocked | ?auth=checking, ?empty=1 (no data), ?admin=0 (can't manage templates).
+ * URL switches: ?auth=login | ?auth=blocked | ?auth=checking, ?empty=1 (no data), ?admin=0 (can't manage templates),
+ * ?gen=nocredits|limit|disabled|error|ratelimit|signedout|slow (design generator, see mockGenerator.ts).
  */
 import type { DesktopApi } from "../vite-env";
 import type { AppSettings, AutomationJob, Category, GarmentProfile, ProductionOrder } from "@shared/types";
@@ -12,6 +13,9 @@ import { emptyDesign, type Design } from "@shared/design";
 import { emptyTemplateEdits, type TemplateEdits } from "@shared/templateAdmin";
 import { applyImported, checkAdditions, emptyImportedLibrary, normalizeImported, type ImportedLibrary } from "@shared/importedLibrary";
 import { mockOutputs, mockPanels, mockRunDesign } from "./mockStudio";
+import { mockGenerator } from "./mockGenerator";
+import reviewSample from "./reviewSample.json";
+import { checkBatch, cleanDecisions, sortBatches, type ReviewBatch, type ReviewBatchState, type ReviewDecisions } from "@shared/review";
 import { assetColors, assetMeta, emptyCatalog, itemKey, mergeCatalog, type CloudAsset, type CloudCatalog, type CloudItem, type CloudItemType, type LibrarySnapshot } from "@shared/libraryCloud";
 
 const params = new URLSearchParams(window.location.search);
@@ -21,6 +25,56 @@ const authMode = params.get("auth");
 const templateAdmin = params.get("admin") !== "0";
 const EDITS_KEY = "shuzee-mock-template-edits";
 const IMPORTS_KEY = "shuzee-mock-imported-library";
+const REVIEW_KEY = "shuzee-mock-review";
+const DELETED_KEY = "shuzee-mock-deleted-assets";
+const readDeleted = (): string[] => {
+  try {
+    const v = JSON.parse(localStorage.getItem(DELETED_KEY) ?? "[]");
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+};
+/** The sample batch (from the Magnific trial; ?review=none hides it), plus batches made by batch imports. */
+const reviewBatch = checkBatch(reviewSample);
+const BATCHES_KEY = "shuzee-mock-review-batches";
+const madeBatches: ReviewBatch[] = (() => {
+  try {
+    const v = JSON.parse(localStorage.getItem(BATCHES_KEY) ?? "[]");
+    return Array.isArray(v) ? v.map(checkBatch) : [];
+  } catch {
+    return [];
+  }
+})();
+const keepMade = () => {
+  try {
+    localStorage.setItem(BATCHES_KEY, JSON.stringify(madeBatches));
+  } catch {
+    /* too big for localStorage: kept in memory for this session */
+  }
+};
+function allDecisions(): Record<string, ReviewDecisions> {
+  try {
+    const v = JSON.parse(localStorage.getItem(REVIEW_KEY) ?? "{}");
+    // Older mock data held the sample batch's decisions directly.
+    return v && typeof v === "object" && !Object.values(v).some((d) => d && typeof d === "object" && "status" in (d as object)) ? v : { [reviewBatch.id]: v };
+  } catch {
+    return {};
+  }
+}
+function findBatch(id: string): ReviewBatch {
+  const b = id === reviewBatch.id ? reviewBatch : madeBatches.find((x) => x.id === id);
+  if (!b) throw new Error("Unknown batch.");
+  return b;
+}
+function reviewState(id: string): ReviewBatchState {
+  const batch = findBatch(id);
+  return { batch, decisions: cleanDecisions(batch, allDecisions()[id]) };
+}
+function keepReview(id: string, d: ReviewDecisions): ReviewBatchState {
+  localStorage.setItem(REVIEW_KEY, JSON.stringify({ ...allDecisions(), [id]: d }));
+  return reviewState(id);
+}
 /** Imported artwork can be megabytes, more than localStorage holds: kept in memory, saved when it fits. */
 let importedLib: ImportedLibrary = (() => {
   try {
@@ -410,6 +464,58 @@ export const mockApi: DesktopApi = {
       designs.splice(designs.findIndex((d) => d.id === id), 1);
     },
   },
+  assets: {
+    deleted: () => wait(readDeleted(), 30),
+    setDeleted: async (ids, deleted) => {
+      needAdmin();
+      const set = new Set(readDeleted());
+      for (const id of ids) {
+        if (deleted) set.add(id);
+        else set.delete(id);
+      }
+      localStorage.setItem(DELETED_KEY, JSON.stringify([...set]));
+      return wait([...set], 40);
+    },
+  },
+  review: {
+    list: () => {
+      const ids = [...(new URLSearchParams(location.search).get("review") === "none" ? [] : [reviewBatch.id]), ...madeBatches.map((b) => b.id)];
+      return wait({ batches: sortBatches(ids.map(reviewState)), skipped: [] }, 60);
+    },
+    decide: async (batchId, changes) => {
+      needAdmin();
+      const d = { ...reviewState(batchId).decisions };
+      for (const c of changes) {
+        if (c.status === null) {
+          delete d[c.itemId];
+          continue;
+        }
+        const next = { ...d[c.itemId], status: c.status, at: new Date().toISOString() };
+        for (const k of ["note", "label", "group"] as const) {
+          const v = c[k];
+          if (v === undefined) continue;
+          if (v.trim()) next[k] = v.trim();
+          else delete next[k];
+        }
+        d[c.itemId] = next;
+      }
+      return wait(keepReview(batchId, d), 30);
+    },
+    markAdded: async (batchId, ids) => {
+      needAdmin();
+      const d = { ...reviewState(batchId).decisions };
+      for (const [k, v] of Object.entries(ids)) if (d[k]) d[k] = { ...d[k], added: v };
+      return wait(keepReview(batchId, d), 30);
+    },
+    create: async (raw) => {
+      needAdmin();
+      const batch = checkBatch(raw);
+      if (batch.id === reviewBatch.id || madeBatches.some((b) => b.id === batch.id)) throw new Error(`There is already a batch ${batch.id}.`);
+      madeBatches.push(batch);
+      keepMade();
+      return wait({ batch, decisions: {} }, 40);
+    },
+  },
   imports: {
     library: () => wait(importedLib, 40),
     add: async (additions) => {
@@ -515,6 +621,7 @@ export const mockApi: DesktopApi = {
     changePlan: () => wait({ subscription: null } as never),
     cancel: () => wait({ subscription: null } as never),
   },
+  generator: mockGenerator,
   activity: { list: () => wait([]) },
   settings: {
     get: () => wait(settings),

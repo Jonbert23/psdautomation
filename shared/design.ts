@@ -1,6 +1,7 @@
 import type { AttributeDefinition, GarmentProfile, OrderItem, SizeDefinition } from "./types";
 import { createId, nowIso } from "./ids";
 import { enabledPartsSorted } from "./layout";
+import { FONT_CATALOG, type FontCategory } from "./fontCatalog";
 
 /**
  * A Studio design: artwork drawn on a garment layout's real panels.
@@ -10,22 +11,11 @@ import { enabledPartsSorted } from "./layout";
  * part's artwork into, so a design renders at every size the way a PSD does today.
  */
 export type LayerSizing = "stretch" | "keep";
-export type DesignFontId =
-  | "inter"
-  | "oswald"
-  | "anton"
-  | "bebas-neue"
-  | "montserrat"
-  | "russo-one"
-  | "orbitron"
-  | "audiowide"
-  | "black-ops-one"
-  | "teko"
-  | "saira-stencil"
-  | "graduate"
-  | "pirata-one"
-  | "permanent-marker"
-  | "chakra-petch";
+/**
+ * A font's id in `DESIGN_FONTS`. Saved designs store it, so ids never change. Any string is allowed so
+ * the 400+ catalogue fonts fit; an id the app doesn't know draws in Inter.
+ */
+export type DesignFontId = string;
 
 interface LayerBase {
   id: string;
@@ -53,6 +43,23 @@ interface LayerBase {
   clip?: boolean;
   /** The group it belongs to (an id in its part's `groups`). Grouped layers sit next to each other. */
   groupId?: string;
+  /** Eraser strokes, oldest first (see EraseStroke). They move, scale and turn with the layer. */
+  erase?: EraseStroke[];
+}
+
+/**
+ * One drag of the Eraser, kept as a stroke instead of cut pixels, so the artwork stays sharp at print size.
+ * Points are fractions of the layer's box (0..1 across, 0..1 down) in its own unturned, unmirrored frame.
+ */
+export interface EraseStroke {
+  /** Flat list of points: u0, v0, u1, v1, … */
+  pts: number[];
+  /** Brush radius, as a fraction of the longer side of the layer's box. */
+  r: number;
+  /** 0..1: 1 is a hard edge, 0 fades all the way from the centre (Photoshop's Hardness). */
+  hardness: number;
+  /** 0..1: how much one stroke erases (Photoshop's Opacity; a stroke never builds up past it). */
+  opacity: number;
 }
 
 /** A named set of layers on one part, moved and selected together. */
@@ -140,6 +147,8 @@ export interface PatternFill {
   patternScale?: number;
   /** Pattern direction in degrees. */
   patternAngle?: number;
+  /** For a gradient: where its two colours sit along the gradient's line across the box, as fractions (default 0 and 1). */
+  gradientSpan?: [number, number];
   /** The repeat, for pattern "tile". Stored on the layer, so a saved design never changes. */
   patternTile?: PatternTile;
   /** Which library pattern this came from (for showing it as chosen). */
@@ -163,6 +172,13 @@ export interface ShapeLayer extends LayerBase, PatternFill {
   radius: number;
   strokeWidth: number;
   strokeColor: string;
+  /**
+   * What `strokeWidth` is a fraction of. Default: the shorter side of the layer's box. "part": the shorter side of
+   * the part at its reference size, so a drawn line keeps its weight however long or thin the path is (Pen tool).
+   */
+  strokeUnit?: "part";
+  /** Anchors and handles of a path drawn or edited with the Pen tool, in the 0–100 box (`path` is drawn from them). */
+  pen?: import("./penPath").PenPath;
 }
 
 /** One colour of a vector layer. The optional parts come from imported EPS/SVG artwork. */
@@ -229,33 +245,58 @@ export interface Design {
   templateDraft?: { templateId: string; returnTo?: string };
 }
 
-export const DESIGN_FONTS: { id: DesignFontId; family: string; weights: number[]; label: string }[] = [
-  { id: "inter", family: "Inter", weights: [400, 600, 700, 800], label: "Inter" },
-  { id: "oswald", family: "Oswald", weights: [400, 500, 600, 700], label: "Oswald" },
-  { id: "anton", family: "Anton", weights: [400], label: "Anton" },
-  { id: "bebas-neue", family: "Bebas Neue", weights: [400], label: "Bebas Neue" },
-  { id: "montserrat", family: "Montserrat", weights: [400, 600, 700, 800, 900], label: "Montserrat" },
+export interface DesignFont {
+  id: DesignFontId;
+  family: string;
+  weights: number[];
+  label: string;
+  category: FontCategory;
+  /** True for the first 15 fonts, bundled through @fontsource imports in src/studio/fonts.ts. */
+  core?: boolean;
+}
+
+/** The original fonts (ids are stored in saved designs: never rename them). */
+export const CORE_FONTS: DesignFont[] = [
+  { id: "inter", family: "Inter", weights: [400, 600, 700, 800], label: "Inter", category: "sans", core: true },
+  { id: "oswald", family: "Oswald", weights: [400, 500, 600, 700], label: "Oswald", category: "condensed", core: true },
+  { id: "anton", family: "Anton", weights: [400], label: "Anton", category: "condensed", core: true },
+  { id: "bebas-neue", family: "Bebas Neue", weights: [400], label: "Bebas Neue", category: "condensed", core: true },
+  { id: "montserrat", family: "Montserrat", weights: [400, 600, 700, 800, 900], label: "Montserrat", category: "sans", core: true },
   // Esports and sports display faces (SIL OFL / Apache 2.0, bundled through Fontsource).
-  { id: "russo-one", family: "Russo One", weights: [400], label: "Russo One" },
-  { id: "orbitron", family: "Orbitron", weights: [700, 900], label: "Orbitron" },
-  { id: "audiowide", family: "Audiowide", weights: [400], label: "Audiowide" },
-  { id: "black-ops-one", family: "Black Ops One", weights: [400], label: "Black Ops One" },
-  { id: "teko", family: "Teko", weights: [500, 600, 700], label: "Teko" },
-  { id: "saira-stencil", family: "Saira Stencil One", weights: [400], label: "Saira Stencil" },
-  { id: "graduate", family: "Graduate", weights: [400], label: "Graduate" },
-  { id: "pirata-one", family: "Pirata One", weights: [400], label: "Pirata One" },
-  { id: "permanent-marker", family: "Permanent Marker", weights: [400], label: "Permanent Marker" },
-  { id: "chakra-petch", family: "Chakra Petch", weights: [600, 700], label: "Chakra Petch" },
+  { id: "russo-one", family: "Russo One", weights: [400], label: "Russo One", category: "sport", core: true },
+  { id: "orbitron", family: "Orbitron", weights: [700, 900], label: "Orbitron", category: "tech", core: true },
+  { id: "audiowide", family: "Audiowide", weights: [400], label: "Audiowide", category: "tech", core: true },
+  { id: "black-ops-one", family: "Black Ops One", weights: [400], label: "Black Ops One", category: "stencil", core: true },
+  { id: "teko", family: "Teko", weights: [500, 600, 700], label: "Teko", category: "condensed", core: true },
+  { id: "saira-stencil", family: "Saira Stencil One", weights: [400], label: "Saira Stencil", category: "stencil", core: true },
+  { id: "graduate", family: "Graduate", weights: [400], label: "Graduate", category: "sport", core: true },
+  { id: "pirata-one", family: "Pirata One", weights: [400], label: "Pirata One", category: "gothic", core: true },
+  { id: "permanent-marker", family: "Permanent Marker", weights: [400], label: "Permanent Marker", category: "script", core: true },
+  { id: "chakra-petch", family: "Chakra Petch", weights: [600, 700], label: "Chakra Petch", category: "tech", core: true },
 ];
 
+/** Every font a design can use: the core fonts first, then the catalogue (shared/fontCatalog.ts) by name. */
+export const DESIGN_FONTS: DesignFont[] = [...CORE_FONTS, ...FONT_CATALOG];
+
+let fontIndex: Map<string, DesignFont> | null = null;
+export function findDesignFont(id: DesignFontId): DesignFont | undefined {
+  fontIndex ??= new Map(DESIGN_FONTS.map((f) => [f.id, f]));
+  return fontIndex.get(id);
+}
+
 export function fontFamily(id: DesignFontId): string {
-  return DESIGN_FONTS.find((f) => f.id === id)?.family ?? "Inter";
+  return findDesignFont(id)?.family ?? "Inter";
 }
 
 /** Nearest weight the bundled font actually has, so the browser never fakes bold. */
 export function fontWeight(id: DesignFontId, weight: number): number {
-  const weights = DESIGN_FONTS.find((f) => f.id === id)?.weights ?? [400];
+  const weights = findDesignFont(id)?.weights ?? [400];
   return weights.reduce((best, w) => (Math.abs(w - weight) < Math.abs(best - weight) ? w : best), weights[0]);
+}
+
+/** The weights a font offers; Inter's for an unknown id (it draws in Inter). */
+export function fontWeights(id: DesignFontId): number[] {
+  return (findDesignFont(id) ?? CORE_FONTS[0]).weights;
 }
 
 export function defaultReferenceSizeId(profile: GarmentProfile): string {

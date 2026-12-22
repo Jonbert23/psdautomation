@@ -1,0 +1,146 @@
+{
+ "id": "R138",
+ "name": "Black and Red Chevron Pillars",
+ "analyzed": "2026-12-16",
+ "source": {
+  "upload": "itpl_mxozyzwu_t5ibpy",
+  "uploaded_as": "Grey and Red Abstract (auto name, corrected at study)",
+  "kind": "EPS upload (Import designs)",
+  "studied_with": "scripts/library/uploads.py study"
+ },
+ "style": {
+  "family": "tech-hud",
+  "moods": [
+   "aggressive",
+   "bold",
+   "technical",
+   "dark",
+   "futuristic"
+  ],
+  "summary": "Even vertical black and charcoal pinstripes cover the panel; three central red pillars rise from the hem and break into stacked chevron ladders that thin out upward, while red bars with clipped tips drop from the collar and run up the side seams."
+ },
+ "composition": {
+  "layout": [
+   "stacked-bands",
+   "hem-rise",
+   "center-spine",
+   "side-frames"
+  ],
+  "symmetry": "mirror",
+  "focal_point": "The chevron ladders on the three central pillars at y 0.55 to 0.8, where solid red dissolves upward into striped chevrons.",
+  "hierarchy": [
+   "primary: three red hem pillars breaking into chevron ladders",
+   "secondary: red collar bars and red side-seam bars with angled clipped ends",
+   "tertiary: black and charcoal pinstripe field"
+  ],
+  "balance": "Bottom-heavy in the centre, with thin red verticals at the collar and sides balancing it.",
+  "flow": "Up the red pillars, through the chevrons pointing down, to the collar bars that point back down at them.",
+  "negative_space": "The striped chest between y 0.26 and 0.55 stays free of red for the name and number.",
+  "zones": {
+   "collar": "Two red bars from the neck down to y 0.26 ending in clipped points.",
+   "chest": "Black and charcoal stripes only.",
+   "sides": "Red bars on the outer edges from y 0.25 to 0.75 with chamfered ends.",
+   "hem": "Three solid red pillars rising to y 0.8, then chevron ladders to y 0.55."
+  }
+ },
+ "color": {
+  "palette": [
+   {
+    "hex": "#000000",
+    "role": "base",
+    "share": 0.4
+   },
+   {
+    "hex": "#1a1a1a",
+    "role": "texture",
+    "share": 0.38
+   },
+   {
+    "hex": "#ff0000",
+    "role": "accent",
+    "share": 0.17
+   },
+   {
+    "hex": "#4d4d4d",
+    "role": "line",
+    "share": 0.05
+   }
+  ],
+  "scheme": "neutral-plus-accent",
+  "value_structure": "dark-base",
+  "gradients": [
+   "None: the fade is made by stacked chevron notches in flat red, not a gradient."
+  ],
+  "distribution": "Red in three central hem pillars plus thin collar and side bars; black and charcoal share the rest as stripes."
+ },
+ "patterns": [
+  {
+   "asset": null,
+   "kind": "pinstripe",
+   "placement": "All over",
+   "scale": "Bands about 1/16 of the panel width, alternating black and charcoal",
+   "treatment": "Two near-black values, barely contrasting",
+   "purpose": "A quiet texture that gives the field direction without competing with the red."
+  }
+ ],
+ "elements": [
+  {
+   "asset": null,
+   "label": "Red pillar with chevron ladder",
+   "role": "hero",
+   "geometry": "A vertical bar, solid at the hem, cut by V-shaped notches stacked upward so it dissolves into chevrons.",
+   "placement": "Three pillars in the centre third, y 0.55 to 1.0"
+  },
+  {
+   "asset": null,
+   "label": "Red bar with clipped point",
+   "role": "accent",
+   "geometry": "Narrow vertical bars whose ends are cut at 45 degrees.",
+   "placement": "Two collar bars to y 0.26; two side-seam bars y 0.25 to 0.75"
+  }
+ ],
+ "construction": "Black base; charcoal vertical stripes; red side and collar bars; red hem pillars with chevron notches cut out; grey frame.",
+ "techniques": [
+  {
+   "category": "composition",
+   "name": "Chevron-ladder dissolve",
+   "description": "A solid colour column breaks into stacked chevrons that thin out toward the chest, a hard-edged fade with no gradients."
+  },
+  {
+   "category": "patterns",
+   "name": "Tone-on-tone pinstripe field",
+   "description": "Alternating black and charcoal vertical bands make a field texture using only two near-identical darks."
+  },
+  {
+   "category": "colors",
+   "name": "Two blacks plus one red",
+   "description": "Black and charcoal carry the whole field; a single pure red does all the work of emphasis."
+  },
+  {
+   "category": "elements",
+   "name": "Chamfered accent bars",
+   "description": "Narrow bars with 45-degree clipped ends at the collar and side seams point at the hero and frame the chest."
+  }
+ ],
+ "principles": [
+  "A solid mass can fade into the chest with stacked notches instead of a gradient, keeping everything one flat ink.",
+  "Accent bars that point toward the hero tie distant parts of the panel together.",
+  "Two near-black values give texture without adding a colour."
+ ],
+ "distinctive": "Red hem pillars dissolving upward into chevron ladders over a black and charcoal pinstripe field.",
+ "rebuild": {
+  "quality": "good",
+  "own_texture": false,
+  "known_differences": "Not a rebuild: studied straight from the uploaded vector file. It has no elements, patterns or backgrounds saved from it."
+ },
+ "tags": [
+  "upload",
+  "black",
+  "red",
+  "charcoal",
+  "pinstripe",
+  "chevron",
+  "stripes",
+  "tech"
+ ]
+}

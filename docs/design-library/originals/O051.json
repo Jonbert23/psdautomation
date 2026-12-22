@@ -1,0 +1,48 @@
+{
+ "id": "O051",
+ "name": "Lime Ladder Gauntlet",
+ "template": "es-lime-ladder-gauntlet",
+ "created": "2026-12-16",
+ "brief": "An onyx esports kit: lime hem blades (es-ref-113) on a moss offset shadow with a moss hex mesh inside, side pillars dissolving upward as chevron ladders (R138's notch fade moved to the sides), the owner's scratch background in lime at 0.07 all over, a lime V yoke and HUD rails with white needle lines.",
+ "styles": [
+  "STY-001"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-001",
+  "PAT-002",
+  "COL-001",
+  "UNQ-010"
+ ],
+ "learned_from": [
+  "R113",
+  "R138",
+  "R106"
+ ],
+ "assets": [
+  "es-ref-113",
+  "es-tx-d113-hex",
+  "es-tx-d106-dots",
+  "es-up-b-mxoim248-yfdi9c"
+ ],
+ "novelty": "R138's chevron-ladder dissolve, there a centre feature, is moved to the side seams as two lime ladders that thin out upward; R113's blades rise from the hem between them on a moss shadow, so the hem has a solid blade mass and the sides a stepped fade. Onyx with lime and moss is a new palette for the blade-frame style.",
+ "review": {
+  "verdict": "kept",
+  "worked": [
+   "Blades plus side ladders give a strong frame with a calm chest for the number.",
+   "Lime on onyx is loud but uses only one accent hue with a moss shadow."
+  ],
+  "did_not_work": [
+   "The agent was stopped before writing its own review; noted by the lead from the final render."
+  ]
+ },
+ "learnings": [
+  "A chevron-ladder fade works as a side frame as well as a centre spine."
+ ],
+ "technique_notes": [
+  {
+   "id": "UNQ-010",
+   "text": "O051: chevron ladders on the side pillars with bars thinning upward, a hard-edged fade with no gradient."
+  }
+ ]
+}

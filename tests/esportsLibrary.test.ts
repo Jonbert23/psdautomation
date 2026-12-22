@@ -6,6 +6,8 @@ import { BACKGROUNDS, PATTERNS, SHAPES } from "../shared/elements";
 import { ESPORTS_PATTERNS, ESPORTS_SHAPES } from "../shared/esportsLibrary";
 import { ESPORTS_TEMPLATE_GROUPS, ESPORTS_TEMPLATES } from "../shared/esportsTemplates";
 import { emptyProfile } from "../shared/defaults";
+import { MADE_FOR } from "../shared/madeFor";
+import { ORIGINAL_DESIGNS } from "../shared/esportsOriginals";
 
 /*
  * The library was cleared on 2026-12-13 to start over with new, measured designs. These rules hold at any size,
@@ -31,8 +33,9 @@ describe("esports library", () => {
   });
 
   it("no two templates share their pieces in the same places", () => {
-    const placed = (t: (typeof ESPORTS_TEMPLATES)[number]) => t.layers.filter((l) => l.shape && l.shape !== "rect");
-    const sets = ESPORTS_TEMPLATES.map((t) => [...new Set(placed(t).map((l) => l.shape))].sort().join("+") + "|" + JSON.stringify(placed(t).map((l) => l.box)));
+    // Pen-drawn pieces (`path`) count as pieces too, by their own outline.
+    const placed = (t: (typeof ESPORTS_TEMPLATES)[number]) => t.layers.filter((l) => (l.shape && l.shape !== "rect") || l.path);
+    const sets = ESPORTS_TEMPLATES.map((t) => [...new Set(placed(t).map((l) => l.shape ?? l.path))].sort().join("+") + "|" + JSON.stringify(placed(t).map((l) => l.box)));
     expect(sets.filter((x, i) => sets.indexOf(x) !== i)).toEqual([]);
   });
 
@@ -53,9 +56,13 @@ describe("esports library", () => {
     expect([...REF_SET_MEMBERS].filter((id) => !used.has(id))).toEqual([]);
   });
 
-  it("every template is made for esports and is in the catalogue", () => {
+  it("every template says what it is made for (esports unless its original names other kinds) and is in the catalogue", () => {
+    const kinds = new Set(MADE_FOR.map((m) => m.id));
     for (const t of ESPORTS_TEMPLATES) {
-      expect(t.madeFor).toEqual(["esports"]);
+      expect(t.madeFor?.length).toBeGreaterThan(0);
+      for (const k of t.madeFor ?? []) expect(kinds.has(k)).toBe(true);
+      const own = ORIGINAL_DESIGNS.find((o) => t.name.endsWith(o.name))?.madeFor;
+      expect(t.madeFor).toEqual(own ?? ["esports"]);
       expect(DESIGN_TEMPLATES).toContain(t);
     }
   });

@@ -1,0 +1,78 @@
+{
+ "id": "O048",
+ "name": "Ember Plate Forge",
+ "template": "es-ember-plate-forge",
+ "created": "2026-12-16",
+ "brief": "A near-black fitness kit in flat armour blocking: the owner's slotted hem wings become a big orange plate rising to y 0.5 at the sides over a steel offset copy, a steel collar plate with an orange edge caps the top, orange stepped columns bracket the chest with white rivet rows, steel chest lines with orange diamond heads, an orange halftone rises from the hem, carbon twill and the owner's scratch texture cover the body.",
+ "styles": [
+  "STY-003"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-019",
+  "PAT-013",
+  "PAT-008",
+  "COL-018",
+  "UNQ-006"
+ ],
+ "learned_from": [
+  "R083",
+  "R070",
+  "R029",
+  "R064",
+  "R127"
+ ],
+ "assets": [
+  "es-up-e-mxoar4bq-iuokvx",
+  "es-ref-083b",
+  "es-ref-029d",
+  "es-ref-070d",
+  "es-up-b-mxoim248-yfdi9c",
+  "es-tx-d064-twill"
+ ],
+ "novelty": "The owner's black slotted hem shape (an upload with no design recorded) is enlarged to rise from y 0.5 at the sides and filled flat orange over a steel copy offset slightly down and out, so it reads as a cut armour plate with a steel edge. R083's stepped circuit columns are used without R083's yoke, squashed to y 0.27-0.69 as orange brackets that land on the plate; R070's rivet dot lines sit inside them; R029's halftone rises in orange between the plates; the collar is a plain steel band with an orange rule, kept above y 0.10. Flat orange-and-steel blocking on near-black differs from O032 (steel plates with yellow trim) and O008 (light window in a charcoal shell).",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "One upload shape, enlarged and filled flat orange over a steel copy, gives a strong armour hero with built-in window slots.",
+   "Stepped orange columns meeting the plate read as one armour frame.",
+   "Steel collar band with an orange rule caps the top without touching the back name."
+  ],
+  "did_not_work": [
+   "Hatch blocks beside the columns read as brown smudges over the orange; removed.",
+   "The halftone started at y 0.45 with a hard top edge; lowered to 0.50 at 0.35.",
+   "The steel offset copy first sat 0.025 below the plate and showed as a separate strip at the hem; reduced and widened."
+  ]
+ },
+ "learnings": [
+  "A single-colour upload shape can be the hero plate of an armour design; its own cut-outs become the plate's detail.",
+  "Hatch blocks over or beside a saturated accent turn muddy; keep them on plain base.",
+  "A wide collar band is safe if it ends by y 0.095 with its edge rule."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-004",
+   "text": "O048: plain dark chest above, a flat orange slotted plate rising to y 0.5 at the sides and dipping to the hem centre below."
+  },
+  {
+   "id": "COMP-019",
+   "text": "O048: es-ref-083b stepped columns in the accent at x 0.13-0.29, y 0.27-0.69 act as bracket frames that land on the hem plate."
+  },
+  {
+   "id": "PAT-013",
+   "text": "O048: es-tx-d064-twill boxless at 0.035 white plus the owner's scratch background at 0.05 keeps the near-black body alive."
+  },
+  {
+   "id": "PAT-008",
+   "text": "O048: es-ref-029d in orange at 0.35 from y 0.50 fills the dark gap between the plates; at higher opacity its top edge reads as a hard line."
+  },
+  {
+   "id": "COL-018",
+   "text": "O048: near-black, steel and one hot orange; white only for lettering and rivets."
+  },
+  {
+   "id": "UNQ-006",
+   "text": "O048: a steel copy of the plate offset 0.014 down and 0.005 out gives a machined edge; a larger offset reads as a separate stripe."
+  }
+ ]
+}

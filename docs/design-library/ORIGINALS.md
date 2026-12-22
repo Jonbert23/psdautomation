@@ -614,3 +614,214 @@ Template `es-scarlet-fork-press`, created 2026-12-15. A newsprint-cream halftone
 - Learning: Drawn dot pieces beat the pattern's size fade for a big hem dissolve: dots stay round and crisp in the app.
 - Learning: Keep a drawn dot field at its native aspect; stretching turns dots into ovals.
 - Learning: With college lettering the back number spans about x 0.24-0.75; chest rails at 0.255/0.745 pass behind its outer edges, readable only thanks to the lettering's outline.
+
+## O046 · Emerald Shard Breakaway
+
+Template `es-emerald-shard-breakaway`, created 2026-12-16. A light football kit: an emerald shard mountain with a pine rim rises from the hem to a centre peak just under the number, pale green shatter blades climb the sides behind it, an emerald dot field rises from the hem, the owner's hatched facet background lies faintly over the whole body; an angled emerald yoke line, chest lines with diamond heads and stepped side brackets frame the lettering, with emerald diamonds at the shoulders.
+
+**Techniques.** COMP-004, COMP-001, PAT-008, PAT-001, COL-002  
+**Learned from.** R067, R040, R023, R073, R138  
+**Novelty.** R067's one-sided slanted burst is halved, flipped so its high end meets the centre seam, and mirrored: a centre-peak shard mountain (O013 used the same piece the other way round, as a valley with peaks at the sides). Its own white halo mass (es-ref-067e) becomes a pine rim behind the emerald shards. R023's shattered side blades are reduced to a pale green tone behind the frame as STY-011's secondary shards. R040's lesson (a shard top edge doubles as the calm-area boundary) sets the peak at y 0.6. R073's falling dot fade is flipped into a hem-rising emerald dot field. The owner's hatched facet background (Black and Gold Grunge Shards) becomes the all-over texture in emerald at 0.07, a shard texture for a shard design. Single-hue green ladder on a near-white base, team-shirt friendly for football.  
+**Verdict.** revised
+
+- Worked: A halved, flipped and mirrored slanted burst gives a tall centre peak that reads as a breakaway surge and stops just under the number.
+- Worked: es-ref-067e under es-ref-067 in a darker green gives a crisp two-tone shard edge without stacked translucent copies.
+- Worked: The hatched facet upload at 0.07 in emerald gives the white body a faceted, shard-like surface that stays tone-on-tone.
+- Did not work: Pine side shatter blades at full colour were hidden behind the shard mass; moved up and made a pale tint behind the frame.
+- Did not work: Drawn hatch blocks (es-ref-017k) read as grey boxes on the near-white base; removed.
+- Did not work: A diamond trio under the front number landed inside the back number; replaced by shoulder diamonds.
+- Did not work: The peak tip first touched the back number; lowered 0.015.
+- Learning: Halving a one-sided burst and flipping it so the high end meets the seam turns it into a centre peak; check the tip against the back number (y 0.62).
+- Learning: On a near-white base, drawn hatch blocks read as grey boxes; tonal shards or dots carry the transition better.
+- Learning: A whole-panel upload background works as a style-matched all-over texture when recoloured in the accent at about 0.07.
+
+## O048 · Ember Plate Forge
+
+Template `es-ember-plate-forge`, created 2026-12-16. A near-black fitness kit in flat armour blocking: the owner's slotted hem wings become a big orange plate rising to y 0.5 at the sides over a steel offset copy, a steel collar plate with an orange edge caps the top, orange stepped columns bracket the chest with white rivet rows, steel chest lines with orange diamond heads, an orange halftone rises from the hem, carbon twill and the owner's scratch texture cover the body.
+
+**Techniques.** COMP-004, COMP-019, PAT-013, PAT-008, COL-018, UNQ-006  
+**Learned from.** R083, R070, R029, R064, R127  
+**Novelty.** The owner's black slotted hem shape (an upload with no design recorded) is enlarged to rise from y 0.5 at the sides and filled flat orange over a steel copy offset slightly down and out, so it reads as a cut armour plate with a steel edge. R083's stepped circuit columns are used without R083's yoke, squashed to y 0.27-0.69 as orange brackets that land on the plate; R070's rivet dot lines sit inside them; R029's halftone rises in orange between the plates; the collar is a plain steel band with an orange rule, kept above y 0.10. Flat orange-and-steel blocking on near-black differs from O032 (steel plates with yellow trim) and O008 (light window in a charcoal shell).  
+**Verdict.** revised
+
+- Worked: One upload shape, enlarged and filled flat orange over a steel copy, gives a strong armour hero with built-in window slots.
+- Worked: Stepped orange columns meeting the plate read as one armour frame.
+- Worked: Steel collar band with an orange rule caps the top without touching the back name.
+- Did not work: Hatch blocks beside the columns read as brown smudges over the orange; removed.
+- Did not work: The halftone started at y 0.45 with a hard top edge; lowered to 0.50 at 0.35.
+- Did not work: The steel offset copy first sat 0.025 below the plate and showed as a separate strip at the hem; reduced and widened.
+- Learning: A single-colour upload shape can be the hero plate of an armour design; its own cut-outs become the plate's detail.
+- Learning: Hatch blocks over or beside a saturated accent turn muddy; keep them on plain base.
+- Learning: A wide collar band is safe if it ends by y 0.095 with its edge rule.
+
+## O049 · Rosegold Fountain Soiree
+
+Template `es-rosegold-fountain-soiree`, created 2026-12-16. A wine-red art deco kit for office teams and events, line-only in rose gold: a fountain of nested hairline chevrons that step into solid chevrons at the centre rises from the hem over the owner's scanline band under a double rule; double pillars with diamond finials, a stepped double yoke, stepped side brackets with cap-bar ladders frame the ivory lettering over a faint triangle lattice.
+
+**Techniques.** COMP-004, COMP-001, PAT-011, PAT-001, COL-012, UNQ-009  
+**Learned from.** R065, R082, R107, R005, R125  
+**Novelty.** R065's white hairlines stepping into chevrons, a small hem detail of an aggressive talon design, are enlarged to cover the lower half and recoloured rose gold as the hero: a deco fountain. The owner's scanline band (from Silver and Black Scanline Zigzags, R125) becomes a dusky rose hem tone under a double rule, a deco speed band. R082's deco language (double lines, cap bars, straight pillars, no fills) supplies the frame drawn from rects; R107's line-only needle idea sets the one-metal palette. Wine and rose gold suits galas and office events and is a new deco palette after O022 (emerald on ivory) and O030 (platinum on plum).  
+**Verdict.** revised
+
+- Worked: es-ref-065d enlarged to the lower half reads as a deco fountain; its solid centre chevrons give the line-only design a focal point.
+- Worked: A double rose rule on the scanline band's top edge makes the band an intentional deco stripe.
+- Worked: Double pillars at x 0.218/0.235 frame the lettering and clear the back number.
+- Did not work: es-ref-082d cap bars cropped at the hem centre read as a heavy solid block; removed.
+- Did not work: A rose dot rise over the scanline band muddied it; removed.
+- Did not work: The scanline band's top edge first showed as a hard unexplained line; capped with a double rule.
+- Learning: A small hem detail from a reference can become the hero of a different style when enlarged and given the style's palette.
+- Learning: A tone band with a hard edge needs a rule on that edge in line-only styles.
+- Learning: Do not layer a halftone over a line band: two fine textures in one zone turn to mush.
+
+## O050 · Teal Breaker Shoreline
+
+Template `es-teal-breaker-shoreline`, created 2026-12-16. A sand fishing and outdoor kit: R049's great wave turned into a mirrored pair of flat teal breakers that curl up at the sides on a coral offset rim, with the owner's koru swirl repeat as the water's grain; a faint topo map all over, teal halftone spray and ripple lines above the waves, a teal and coral arc yoke, rails and stepped brackets.
+
+**Techniques.** COMP-004, COMP-001, PAT-008, PAT-010, COL-001, UNQ-006  
+**Learned from.** R049, R021, R106  
+**Novelty.** R049's single wave is flipped into a mirrored pair whose curls break at the side seams and dip to the hem centre, so a seascape becomes a hem frame; the owner's koru swirl pattern clipped to the waves gives them texture tone-on-tone. Light sand base with teal, coral and navy differs from every earlier original.  
+**Verdict.** kept
+
+- Worked: Mirrored breakers read clearly as water at jersey scale.
+- Worked: The coral offset rim separates the waves from the sand base.
+- Worked: Topo map and spray keep the light chest from looking empty.
+- Did not work: The agent was stopped before writing its own review; noted by the lead from the final render.
+- Learning: A scenic motif becomes a jersey piece when it is mirrored into a hem frame instead of placed as a picture.
+- Learning: A pale base needs an all-over texture plus a framing arc to avoid looking plain.
+
+## O051 · Lime Ladder Gauntlet
+
+Template `es-lime-ladder-gauntlet`, created 2026-12-16. An onyx esports kit: lime hem blades (es-ref-113) on a moss offset shadow with a moss hex mesh inside, side pillars dissolving upward as chevron ladders (R138's notch fade moved to the sides), the owner's scratch background in lime at 0.07 all over, a lime V yoke and HUD rails with white needle lines.
+
+**Techniques.** COMP-004, COMP-001, PAT-002, COL-001, UNQ-010  
+**Learned from.** R113, R138, R106  
+**Novelty.** R138's chevron-ladder dissolve, there a centre feature, is moved to the side seams as two lime ladders that thin out upward; R113's blades rise from the hem between them on a moss shadow, so the hem has a solid blade mass and the sides a stepped fade. Onyx with lime and moss is a new palette for the blade-frame style.  
+**Verdict.** kept
+
+- Worked: Blades plus side ladders give a strong frame with a calm chest for the number.
+- Worked: Lime on onyx is loud but uses only one accent hue with a moss shadow.
+- Did not work: The agent was stopped before writing its own review; noted by the lead from the final render.
+- Learning: A chevron-ladder fade works as a side frame as well as a centre spine.
+
+## O052 · Cyan Crescent Surge
+
+Template `es-cyan-crescent-surge`, created 2026-12-16. A navy kit drawn with the Pen: three cyan blades fan up out of a royal arched hem and sweep to the sides, each with a crisp royal shadow and a white rim; three brush speed slashes lead from the blades toward the number; white and cyan chevrons rise at the centre hem; a cyan rail and white hairline frame the chest from the shoulder seams; cyan halftone rises from the hem over a faint white hex mesh. All artwork is Pen geometry (shared/penArt); only the two textures are library assets.
+
+**Techniques.** COMP-004, COMP-001, PAT-002, COL-001, UNQ-010  
+**Learned from.** R113, R138, R106  
+**Novelty.** The first original whose artwork is all Pen geometry (brush-tapered ribbons and even-width lines) instead of library shapes, at the owner's request; only the textures come from the library.  
+**Verdict.** kept
+
+- Worked: Separate fanned blades with one crisp shadow and a white rim each read as a layered hero.
+- Worked: Slashes and hem chevrons tie the hero to the chest; the number zone stays calm.
+- Did not work: v1 blades merged into flat vertical slabs and the white inner blades read as fangs; v2 blades hugged the sides and left a dark gap. Fixed by fanning and broadening them.
+- Learning: Pen ribbons need gaps between blades and one offset shadow each; overlapping blades of one colour merge into slabs.
+- Learning: Keep blade tips inside x 0.14–0.86: the side seams hide the rest.
+
+## O053 · Crimson Dome Slash Rush
+
+Template `es-crimson-dome-slash-rush`, created 2026-12-16. Recreation of the owner's reference 82 (owner rule 17, rule 31): a white kit under a red dome yoke, straight red slashes on both sides, a navy stripe and a navy lower corner whose edge carries a red band fading to white, and a short navy slash fading out. Every edge was measured at sub-pixel accuracy and fitted as Pen curves (scripts/library/recreate/fit.py); the two fades are single shapes with measured gradients.
+
+**Techniques.** COMP-004, COMP-001, COL-001  
+**Learned from.**   
+**Novelty.** The first measured recreation built only from Pen geometry and gradients.  
+**Verdict.** kept
+
+- Worked: Straight edges with sharp corners after the fitter learned to keep straight runs straight (judged on the edge's core, corners left sharp).
+- Worked: Gradient bands placed on the measured triangle edge, fading where the reference fades.
+- Did not work: The first fit made the fades into solid strips cut off mid-way; fades need one gradient shape each, not fitted fragments.
+- Learning: Fit flat colours by measurement, but build every fade as one gradient shape placed on measured points.
+- Learning: Blurred corners need the straight-run test on the core of the edge, or corners come out rounded.
+
+## O054 · Navy Star Ribbon Sweep
+
+Template `es-navy-star-ribbon-sweep`, created 2026-12-16. Recreation of the owner's reference 81: a white kit with a fine grey star lattice, a navy and red ribbon sweeping from the top right to the bottom left with white stars on the red, navy ribbons fanning to the left and a navy lower right. Ribbons fitted as Pen curves; stars are exact five-point stars at their measured centre, size and turn; the lattice is measured (repeat 88.46 x 74.8 px, six-spoke nodes, honeycomb rhombi, half-diagonal 18.5 px) and drawn with the Pen, kept inside the field by a white cover.
+
+**Techniques.** COMP-004, COMP-001, COL-001  
+**Learned from.**   
+**Novelty.** The first background lattice measured from a reference and drawn with the Pen when no library pattern matched.  
+**Verdict.** kept
+
+- Worked: The measured lattice (spokes plus honeycomb rhombi) matches the reference line for line.
+- Worked: Stars built as exact stars instead of fitted blobs.
+- Did not work: Library star patterns were the wrong motif (eight-point stars, heavy lines); a fitted field without its texture looked bare.
+- Learning: When no pattern matches, find the repeat by autocorrelation, average every repeat into one cell and fit a small geometric model to it.
+- Learning: Absorb shapes drawn on a band (stars) into the band before fitting, and draw them as exact shapes on top.
+
+## O055 · Azure Wave Volt
+
+Template `es-azure-wave-volt`, created 2026-12-16. Recreation of the owner's reference 83: a blue kit with fine wavy lines, white swooshes with notched blades, two swooshes fading from white to blue on the left, light blue accents and a yellow band that grows from a translucent glow over the blue into solid yellow. The wave lines are measured (69 traced lines, sine field: wavelength 166 px, amplitude 7.9 px, spacing 10.84 px, mirrored at the centre) and drawn as even Pen bands; fades are plane-fitted and placed with the new gradient span.
+
+**Techniques.** COMP-004, COMP-001, COL-001  
+**Learned from.**   
+**Novelty.** Measured fades and a measured line texture; adds gradientSpan so a gradient can start and end at measured points inside a shape.  
+**Verdict.** kept
+
+- Worked: The wave lines match the reference's rhythm; fades sit over the waves as in the reference.
+- Did not work: A polynomial wave field ran wild outside the traced range; a sine field extrapolates safely. Solid-yellow regions from a colour threshold made a seam; one gradient band fixed it.
+- Learning: Fit line textures with a periodic model, not a polynomial, when they must continue past the traced area.
+- Learning: A colour threshold inside a fade is not an edge: build the whole fade as one shape.
+
+## O056 · Emerald Arc Strike
+
+Template `es-emerald-arc-strike`, created 2026-12-16. A deep green kit drawn with the Pen after the three measured recreations: one long curve sweeps from beyond the right shoulder down across the hem, with an emerald field below it lit by a mint glow, and a gold ribbon, two white pinstripes and a gold hairline running beside it. Four gold slashes grow out of the left side edge at 50 degrees with level-cut tips, and a white slash above them fades out from the edge; a dark yoke dome is edged by a gold arch line; faint topo lines cover the kit and a mint halftone rises at the lower left. 52 Pen points in all: every ribbon is four points with fitted handles, every slash four corners.
+
+**Techniques.** COMP-004, COMP-001, COL-001  
+**Learned from.** O053, O054, O055  
+**Novelty.** The first original built under owner rule 32 (fewest Pen points): all ribbons are offsets of one cubic spine, so the whole sweep stays parallel and each piece is four editable points.  
+**Verdict.** kept
+
+- Worked: One spine for the whole ribbon group keeps gold, pinstripes and hairline evenly spaced.
+- Worked: Level-cut slashes (from 82) balance the sweep on the other side.
+- Did not work: A translucent gold echo ribbon read as a smear behind the number; replaced by a crisp hairline. Slashes starting at the panel edge were hidden by the side seam; moved inside x 0.12.
+- Did not work: Owner: slashes that started and ended mid-chest floated (rule 34); they now grow out of the side edge. Owner: pinstripes stopped just above the hem (rule 33); every ribbon now runs past the panel edges.
+- Learning: Offset one cubic spine for parallel ribbons: four points each, always evenly spaced.
+- Learning: Every accent grows out of an edge, seam or shape; lines that run toward an edge cross it.
+
+## O057 · Violet Ember Arc
+
+Template `es-violet-ember-arc`, created 2026-12-16. An ice-white kit drawn with the Pen kit: a royal purple dome rises from the hem under the number, lit along its arch by a violet glow; an ember band, two charcoal pinstripes and an ember hairline follow the arch and cross both side seams; three purple flame spikes per side grow out of the dome through the ribbons into the space beside the number; a thin ember slash comes out of the left seam at the shoulder and fades toward its tip; a charcoal yoke with an ember arch line frames the top over a faint charcoal hex mesh. 54 Pen points in all.
+
+**Techniques.** COMP-004, COMP-001, COL-001  
+**Learned from.** O056, O054, O052  
+**Novelty.** A light-base Pen-kit original; adds the 3-point spike to the kit (flames that grow out of a field).  
+**Verdict.** kept
+
+- Worked: One arch spine keeps the band, pinstripes and hairline even and carries them through both seams.
+- Worked: Separate flame spikes of the dome's colour read as growing out of it.
+- Did not work: Slashes from the right seam into the upper chest were thin and swallowed by the seam: that strip beside the number is too narrow for them.
+- Did not work: An ember glow over purple turned muddy brown; a lighter violet glow reads clean.
+- Did not work: A halftone box over the dome spilled onto the ice gap above the arch; dropped.
+- Did not work: Upright spikes looked like a fence, and overlapping same-colour spikes merged into one jagged mass; separated them with gaps, the outer one running through the seam.
+- Learning: Glows over a dark field: use a lighter tint of the field colour, not a contrasting hue.
+- Learning: A pattern box can't be clipped to a curved shape: only put a pattern where its whole box is the same ground.
+- Learning: Same-colour accents need gaps between them, or they merge into a slab.
+
+## O058 · Crimson Shard Rise
+
+Template `es-crimson-shard-rise`, created 2026-12-16. A white volleyball/basketball kit planned from the Pinterest study: crimson flame panels rise from the hem on both sides with three tongues leaning inward, each with a charcoal offset shadow and a light-red rim, darker crimson flames nested inside; shards break off every tip and shrink as they rise; a crimson halftone dissolves up from the hem between the flames; a charcoal yoke with a crimson arch line frames the top over a faint hex ground. 188 Pen points: each flame is 9 corner points with bowed edges, each shard 3.
+
+**Techniques.** COMP-004, PAT-008, COMP-014  
+**Learned from.** pinterest-study-2026-12-16 (design-patterns.md: side flames archetype), O056, O057  
+**Novelty.** The first original planned from the Pinterest study: a side-flames archetype with three tones per flame (offset shadow, rim, body), flames nested inside flames, shards breaking off every tip, and a halftone dissolve rising from the hem.  
+**Verdict.** kept
+
+- Worked: Flame within flame (a darker copy moved down and out) gives depth without new colours.
+- Worked: Repeated small marks (dots, grids) belong in a pattern layer, never in Pen geometry.
+- Did not work: First shards drifted into the back number; mid and low tips now shoot straight up.
+- Did not work: Kit halftone() drew 198 dots (~790 points); replaced with the library dots pattern at size 0.55 with a fade (0 points).
+
+## O059 · Royal Crest Chevron
+
+Template `es-royal-crest-chevron`, created 2026-12-16. A clean white PE / school kit planned from the Pinterest study: a navy shoulder chevron runs from the collar down to the underarms with a gold band, a royal band and a navy pinline below it, and a royal halftone dissolves from it toward the chest. A matching chevron rises from the hem (navy block, gold, royal, pinline) under a royal glow that fades up by mid-body; two very faint royal ghost chevrons echo it behind the chest; a fine navy weave covers the kit. 64 Pen points: every band is one 6-point chevron outline, parallel copies of one line.
+
+**Techniques.** COMP-006, PAT-008, PAT-014  
+**Learned from.** pinterest-study-2026-12-16 (design-patterns.md: shoulder chevron, PE uniforms), O058  
+**Novelty.** The first PE / school design from the study: clean (no grunge or shards), opposed shoulder and hem chevrons built from one parallel band helper, and a ghost echo of the hero behind the chest.  
+**Verdict.** kept
+
+- Worked: Parallel copies of one chevron line keep the gold, royal and pinline evenly spaced at 6 points each.
+- Worked: A glow drawn as a plain block lets the gradient make the soft edge (no hard line).
+- Did not work: A downward V at the shoulders put the bands behind the name; flipped to a chevron from collar to underarms.
+- Did not work: Weave and halftone at default size read as bricks and blobs; scaled down (size 0.3).
+- Did not work: A hem glow shaped like the chevron showed a hard top edge at the sides; replaced by a block.

@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type MouseEvent } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { ClipboardList, CloudUpload, FileUp, History, Home, LayoutTemplate, LifeBuoy, Palette, Settings, type LucideIcon } from "lucide-react";
+import { ClipboardCheck, ClipboardList, CloudUpload, Shapes, FileUp, History, Home, LayoutTemplate, LifeBuoy, Palette, Settings, type LucideIcon } from "lucide-react";
 import { AccountMenu } from "../components/AccountMenu";
 import { UpdateBanner } from "../components/UpdateBanner";
 import { Brand } from "../components/BrandMark";
 import { useGuardedNavigate } from "../lib/unsaved";
-import { useTemplates } from "../studio/templates";
+import { useCanManage } from "../lib/adminAccess";
+import { PageLoading } from "../components/kit";
+import { preloadPages } from "../lib/lazyPage";
 
 interface NavItem {
   to: string;
@@ -23,8 +25,10 @@ const WORK: NavItem[] = [
 
 /** Only for the template admin account (the main process checks again on every change). */
 const ADMIN: NavItem[] = [
-  { to: "/import", label: "Import designs", icon: FileUp },
-  { to: "/publish", label: "Online library", icon: CloudUpload },
+  { to: "/import", label: "Imports", icon: FileUp },
+  { to: "/review", label: "Review", icon: ClipboardCheck },
+  { to: "/assets", label: "Assets", icon: Shapes },
+  { to: "/publish", label: "Library", icon: CloudUpload },
 ];
 
 const HELP: NavItem[] = [
@@ -48,13 +52,14 @@ export function AppShell() {
   const { pathname } = useLocation();
   const guarded = useGuardedNavigate();
   const rail = useRailTip();
-  const { canManage } = useTemplates();
+  const canManage = useCanManage();
   const editing = /^\/(layouts|orders)\/[^/]+/.test(pathname);
   const fill = /^\/(layouts|designs)\/[^/]+/.test(pathname);
   // Studio is a full-window editor (like Canva): the app's sidebar steps aside.
   const immersive = /^\/designs\/[^/]+/.test(pathname);
 
   useEffect(() => rail.hide(), [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => preloadPages(), []);
 
   function onNav(event: MouseEvent<HTMLAnchorElement>, to: string) {
     if (!editing) return;
@@ -108,7 +113,10 @@ export function AppShell() {
       <main className="main" id="main">
         <div className={fill ? "content fill" : "content"}>
           {fill ? null : <UpdateBanner />}
-          <Outlet />
+          {/* key: a page that is still loading never holds the previous page on screen. */}
+          <Suspense key={pathname.split("/")[1]} fallback={<PageLoading label="Loading page" />}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
       {rail.tip ? (

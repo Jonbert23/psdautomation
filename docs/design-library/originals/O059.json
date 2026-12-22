@@ -1,0 +1,25 @@
+{
+  "id": "O059",
+  "name": "Royal Crest Chevron",
+  "template": "es-royal-crest-chevron",
+  "created": "2026-12-16",
+  "brief": "A clean white PE / school kit planned from the Pinterest study: a navy shoulder chevron runs from the collar down to the underarms with a gold band, a royal band and a navy pinline below it, and a royal halftone dissolves from it toward the chest. A matching chevron rises from the hem (navy block, gold, royal, pinline) under a royal glow that fades up by mid-body; two very faint royal ghost chevrons echo it behind the chest; a fine navy weave covers the kit. 64 Pen points: every band is one 6-point chevron outline, parallel copies of one line.",
+  "styles": ["STY-002"],
+  "techniques": ["COMP-006", "PAT-008", "PAT-014"],
+  "learned_from": ["pinterest-study-2026-12-16 (design-patterns.md: shoulder chevron, PE uniforms)", "O058"],
+  "assets": ["es-tx-d064-weave-a", "es-tx-d106-dots"],
+  "novelty": "The first PE / school design from the study: clean (no grunge or shards), opposed shoulder and hem chevrons built from one parallel band helper, and a ghost echo of the hero behind the chest.",
+  "review": {
+    "verdict": "kept",
+    "worked": [
+      "Parallel copies of one chevron line keep the gold, royal and pinline evenly spaced at 6 points each.",
+      "A glow drawn as a plain block lets the gradient make the soft edge (no hard line)."
+    ],
+    "did_not_work": [
+      "A downward V at the shoulders put the bands behind the name; flipped to a chevron from collar to underarms.",
+      "Weave and halftone at default size read as bricks and blobs; scaled down (size 0.3).",
+      "A hem glow shaped like the chevron showed a hard top edge at the sides; replaced by a block."
+    ]
+  },
+  "technique_notes": []
+}

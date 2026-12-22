@@ -1,37 +1,35 @@
 import { BrowseBar, matches } from "./BrowseBar";
-import { isMadeFor } from "@shared/madeFor";
-import { LibraryEmpty, MadeForEmpty, MadeForPicker } from "./MadeFor";
+import { LoadMore, usePaged } from "./LoadMore";
+import { LibraryEmpty } from "./MadeFor";
 import { useState } from "react";
-import { AlertTriangle, AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignStartHorizontal, AlignStartVertical, BringToFront, ChevronDown, ChevronUp, FlipHorizontal2, FlipVertical2, ImagePlus, Search, SendToBack, Type, Wand2, X } from "lucide-react";
+import { AlertTriangle, AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignStartHorizontal, AlignStartVertical, BringToFront, ChevronDown, ChevronUp, FlipHorizontal2, FlipVertical2, ImagePlus, SendToBack, Type, Wand2, X } from "lucide-react";
 import {
-  DESIGN_FONTS,
   type DesignLayer,
   type PatternFill,
   type ShapeLayer,
   type VectorLayer,
   type TextLayer,
-  fontFamily,
-  fontWeight,
   imageLayer,
   textLayer,
 } from "@shared/design";
-import { DEFAULT_COLORS, DESIGN_TEMPLATES, documentColors } from "@shared/designTemplates";
+import { DEFAULT_COLORS, documentColors } from "@shared/designTemplates";
 import { TemplateBrowser } from "./TemplateBrowser";
+import { FontPicker } from "./FontPicker";
 import { DUPLICATE_SHAPE_IDS } from "@shared/duplicateShapes";
 import { colourSwatches, patternColourFor, recolourLike, tintAll } from "@shared/recolor";
 import { REF_SET_MEMBERS } from "@shared/esportsElements";
-import { libraryElement, libraryPatternFor, PATTERNS, SHAPE_GROUPS, SHAPES, type PatternDef, BACKGROUND_GROUPS, BACKGROUNDS, libraryBackground } from "@shared/elements";
+import { isDeletedAsset, libraryElement, libraryPatternFor, PATTERNS, SHAPE_GROUPS, SHAPES, type PatternDef, BACKGROUND_GROUPS, BACKGROUNDS, libraryBackground } from "@shared/elements";
 import { useLibraryVersion } from "../importedLibrary";
 import { PatternBrowser } from "./PatternBrowser";
 import { dragProps } from "./dnd";
 import { addWhenReady, cloudDragProps, CloudThumb } from "./cloudUse";
-import { CloudLibraryStatus } from "./CloudLibraryStatus";
 import { ElementThumb } from "./ElementThumb";
 import { SliderField } from "./Popover";
 import type { ColorTarget, Editor, PanelTab } from "./types";
 
 const TITLES: Record<PanelTab, string> = {
   design: "Templates",
+  generate: "Generate",
   elements: "Elements",
   backgrounds: "Backgrounds",
   patterns: "Patterns",
@@ -83,24 +81,27 @@ function colorTitle(t: ColorTarget) {
   return t === "background" ? "Background colour" : t === "stroke" ? "Border colour" : t === "shadow" ? "Shadow colour" : t === "text" ? "Text colour" : t === "fill2" || t === "background2" ? "Pattern colour" : "Colour";
 }
 
+/** Shown only when no part is selected, because the tiles are disabled then (owner, 2026-12-17: no extra info). */
 function Hint({ ed }: { ed: Editor }) {
-  return <p className="cv-hint">{ed.sel ? <>Click to add to <strong>{ed.partName(ed.sel.partId)}</strong>, or drag onto any part.</> : "Click a part on the canvas first, or drag onto one."}</p>;
+  return ed.sel ? null : <p className="cv-hint">Click a part on the canvas first, or drag onto one.</p>;
 }
 
 /* ---------------- Templates ---------------- */
 
 function DesignTab({ ed }: { ed: Editor }) {
   return (
-    <>
-      <MadeForPicker value={ed.madeFor} onChange={ed.setMadeFor} />
-      {DESIGN_TEMPLATES.length ? <p className="cv-hint">Start from a finished look. Pick one, then choose the parts it goes on; press Ctrl+Z to undo.</p> : null}
-      <CloudLibraryStatus />
-      <TemplateBrowser onPick={ed.pickTemplate} madeFor={ed.madeFor} onClearMadeFor={() => ed.setMadeFor(null)} admin={ed.templateAdmin} />
-    </>
+    // No "Made for" picker, hint or library status here (owner, 2026-12-17). The panel shows every template, so a
+    // "Made for" choice made in Elements or Patterns never filters it out of sight. The library still syncs on
+    // its own (cloudLibrary.ts: on start and every 30 minutes).
+    <TemplateBrowser onPick={ed.pickTemplate} madeFor={null} admin={ed.templateAdmin} />
   );
 }
 
 /* ---------------- Elements ---------------- */
+
+/** Library tiles added per step as a panel scrolls. */
+const ELEMENT_PAGE = 36;
+const BACKGROUND_PAGE = 18;
 
 function ElementsTab({ ed }: { ed: Editor }) {
   // Imported elements join the list when they load or change.
@@ -108,50 +109,39 @@ function ElementsTab({ ed }: { ed: Editor }) {
   const disabled = !ed.sel;
   // With a category chosen, only what is made for it shows. Near-copies of a shown element are left out.
   // Pieces of a family show as the one combined element instead (REF_SET_MEMBERS).
-  const shapes = SHAPES.filter((def) => !DUPLICATE_SHAPE_IDS.has(def.id) && !REF_SET_MEMBERS.has(def.id) && isMadeFor(def, ed.madeFor));
+  const shapes = SHAPES.filter((def) => !DUPLICATE_SHAPE_IDS.has(def.id) && !REF_SET_MEMBERS.has(def.id) && !isDeletedAsset(def.id));
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<string | null>(null);
   const groups = SHAPE_GROUPS.filter((g) => shapes.some((def) => def.group === g));
   const visible = shapes.filter((def) => (!group || def.group === group) && matches(query, def.label, def.group));
   const searching = query.trim() !== "" || group !== null;
+  // Tiles arrive a page at a time as the panel is scrolled, in category order.
+  const [count, setCount] = usePaged(ELEMENT_PAGE, [query, group]);
+  const ordered = groups.flatMap((g) => visible.filter((def) => def.group === g));
+  const page = ordered.slice(0, count);
   if (!SHAPES.length) {
-    return (
-      <>
-        <MadeForPicker value={ed.madeFor} onChange={ed.setMadeFor} />
-        <LibraryEmpty title="No elements yet">Shapes added to the library show here. To use your own artwork now, open Uploads.</LibraryEmpty>
-      </>
-    );
-  }
-  if (ed.madeFor && !shapes.length) {
-    return (
-      <>
-        <MadeForPicker value={ed.madeFor} onChange={ed.setMadeFor} />
-        <MadeForEmpty id={ed.madeFor} what="elements" onClear={() => ed.setMadeFor(null)} />
-      </>
-    );
+    return <LibraryEmpty title="No elements yet">Shapes added to the library show here. To use your own artwork now, open Uploads.</LibraryEmpty>;
   }
   return (
     <>
-      <MadeForPicker value={ed.madeFor} onChange={ed.setMadeFor} />
       <Hint ed={ed} />
-      <CloudLibraryStatus />
       <BrowseBar query={query} onQuery={setQuery} placeholder={`Search ${shapes.length} elements`} searchLabel="Search elements" groups={groups} group={group} onGroup={setGroup} groupLabel="Element category" />
       {searching ? (
         <p className="cv-hint" role="status">
           {visible.length ? `${visible.length} element${visible.length === 1 ? "" : "s"}` : `No elements match “${query.trim()}”${group ? ` in ${group}` : ""}.`}
         </p>
       ) : null}
-      {groups.filter((g) => visible.some((def) => def.group === g)).map((g) => (
+      {groups.filter((g) => page.some((def) => def.group === g)).map((g) => (
         <section key={g} aria-label={g}>
           <h3 className="cv-sub">{g}</h3>
           <div className="add-grid">
-            {visible.filter((def) => def.group === g).map((def) => {
+            {page.filter((def) => def.group === g).map((def) => {
               // Read afresh: an online element's artwork replaces its entry when it downloads.
               const make = () => libraryElement(SHAPES.find((s) => s.id === def.id) ?? def, ed.refAspect);
               return (
                 <button key={def.id} type="button" disabled={disabled} className="add-shape el" onClick={() => void addWhenReady(def.id, make, ed.add, ed.notify)} {...cloudDragProps(def.id, make, ed.notify)} title={`${def.label} — click or drag`}>
                   <CloudThumb id={def.id} cloud={def.cloud}>
-                    <ElementThumb layer={make()} aspect={ed.refAspect} />
+                    <ElementThumb layer={make()} aspect={ed.refAspect} lazy />
                   </CloudThumb>
                   {def.label}
                 </button>
@@ -160,6 +150,7 @@ function ElementsTab({ ed }: { ed: Editor }) {
           </div>
         </section>
       ))}
+      <LoadMore hasMore={count < ordered.length} onMore={() => setCount((n) => n + ELEMENT_PAGE)} label="Show more elements" />
     </>
   );
 }
@@ -174,27 +165,28 @@ function BackgroundsTab({ ed }: { ed: Editor }) {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<string | null>(null);
   const groups = BACKGROUND_GROUPS.filter((g) => BACKGROUNDS.some((def) => def.group === g));
-  const visible = BACKGROUNDS.filter((def) => (!group || def.group === group) && matches(query, def.label, def.group));
+  const visible = BACKGROUNDS.filter((def) => !isDeletedAsset(def.id) && (!group || def.group === group) && matches(query, def.label, def.group));
   const searching = query.trim() !== "" || group !== null;
+  const [count, setCount] = usePaged(BACKGROUND_PAGE, [query, group]);
+  const ordered = groups.flatMap((g) => visible.filter((def) => def.group === g));
+  const page = ordered.slice(0, count);
   if (!BACKGROUNDS.length) {
-    return <LibraryEmpty title="No backgrounds yet">Backgrounds saved from Import designs show here: artwork that covers a whole part, behind your text and logos.</LibraryEmpty>;
+    return <LibraryEmpty title="No backgrounds yet">Backgrounds saved from Imports show here: artwork that covers a whole part, behind your text and logos.</LibraryEmpty>;
   }
   return (
     <>
       <Hint ed={ed} />
-      <p className="cv-hint">Artwork for a whole part, added behind your text and logos. Change its colours after adding.</p>
-      <CloudLibraryStatus />
       <BrowseBar query={query} onQuery={setQuery} placeholder={`Search ${BACKGROUNDS.length} backgrounds`} searchLabel="Search backgrounds" groups={groups} group={group} onGroup={setGroup} groupLabel="Background category" />
       {searching ? (
         <p className="cv-hint" role="status">
           {visible.length ? `${visible.length} background${visible.length === 1 ? "" : "s"}` : `No backgrounds match “${query.trim()}”${group ? ` in ${group}` : ""}.`}
         </p>
       ) : null}
-      {groups.filter((g) => visible.some((def) => def.group === g)).map((g) => (
+      {groups.filter((g) => page.some((def) => def.group === g)).map((g) => (
         <section key={g} aria-label={`Backgrounds: ${g}`}>
           <h3 className="cv-sub">{g}</h3>
           <div className="add-grid bg-grid">
-            {visible.filter((def) => def.group === g).map((def) => {
+            {page.filter((def) => def.group === g).map((def) => {
               const make = () => libraryBackground(BACKGROUNDS.find((b) => b.id === def.id) ?? def);
               return (
                 <button key={def.id} type="button" disabled={disabled} className="add-shape el" onClick={() => void addWhenReady(def.id, make, ed.add, ed.notify)} {...cloudDragProps(def.id, make, ed.notify)} title={`${def.label} — click or drag`}>
@@ -208,6 +200,7 @@ function BackgroundsTab({ ed }: { ed: Editor }) {
           </div>
         </section>
       ))}
+      <LoadMore hasMore={count < ordered.length} onMore={() => setCount((n) => n + BACKGROUND_PAGE)} label="Show more backgrounds" />
     </>
   );
 }
@@ -223,15 +216,12 @@ function PatternsTab({ ed }: { ed: Editor }) {
   // Thumbnails show the texture stronger than it is added, so it reads at this size.
   const sample = (def: PatternDef) => ({ ...make(def), opacity: Math.min(1, make(def).opacity * 2.5) });
   if (!PATTERNS.length) {
-    return <LibraryEmpty title="No patterns yet">Patterns saved from Import designs show here: see-through textures for a whole part.</LibraryEmpty>;
+    return <LibraryEmpty title="No patterns yet">Patterns saved from Imports show here: see-through textures for a whole part.</LibraryEmpty>;
   }
   return (
     <>
       <Hint ed={ed} />
-      <p className="cv-hint">
-        See-through textures for a whole part, placed behind your text and logos. {partBg ? "" : "Tip: give the part a colour first (click the swatch above the canvas) so the texture has something to sit on. "}
-        Change colour, size and angle after adding.
-      </p>
+      {partBg ? null : <p className="cv-hint">Give the part a colour first (the swatch above the canvas) so the texture has something to sit on.</p>}
       <PatternBrowser
         sample={sample}
         background={partBg ?? "#f5f5f4"}
@@ -239,8 +229,6 @@ function PatternsTab({ ed }: { ed: Editor }) {
         onPick={(def) => ed.add(make(def))}
         notify={ed.notify}
         tileProps={(def) => cloudDragProps(def.id, () => make(PATTERNS.find((p) => p.id === def.id) ?? def), ed.notify)}
-        madeFor={ed.madeFor}
-        onClearMadeFor={() => ed.setMadeFor(null)}
       />
     </>
   );
@@ -719,47 +707,15 @@ function ColorTab({ ed }: { ed: Editor }) {
 /* ---------------- Font ---------------- */
 
 function FontTab({ ed }: { ed: Editor }) {
-  const [q, setQ] = useState("");
   const t = ed.layer?.kind === "text" ? (ed.layer as TextLayer) : null;
   if (!t) return <p className="cv-hint">Select some text to change its font.</p>;
-  const fonts = DESIGN_FONTS.filter((f) => f.label.toLowerCase().includes(q.trim().toLowerCase()));
-  const weights = DESIGN_FONTS.find((f) => f.id === t.font)!.weights;
-  const weightName = (w: number) => ({ 300: "Light", 400: "Regular", 500: "Medium", 600: "Semi bold", 700: "Bold", 800: "Extra bold", 900: "Black" })[w] ?? String(w);
   return (
-    <>
-      <label className="cv-search">
-        <Search aria-hidden="true" />
-        <input className="input" placeholder="Search fonts" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search fonts" />
-      </label>
-      <ul className="font-list" role="listbox" aria-label="Fonts">
-        {fonts.map((f) => (
-          <li key={f.id}>
-            <button
-              type="button"
-              role="option"
-              aria-selected={t.font === f.id}
-              className={t.font === f.id ? "on" : ""}
-              style={{ fontFamily: `"${fontFamily(f.id)}"`, fontWeight: f.weights.includes(700) ? 700 : f.weights[0] }}
-              onClick={() => ed.update({ font: f.id, weight: fontWeight(f.id, t.weight) } as Partial<TextLayer>)}
-            >
-              {f.label}
-            </button>
-          </li>
-        ))}
-      </ul>
-      {weights.length > 1 ? (
-        <>
-          <h3 className="cv-sub">Weight</h3>
-          <div className="chip-row">
-            {weights.map((w) => (
-              <button key={w} type="button" className={fontWeight(t.font, t.weight) === w ? "chip on" : "chip"} style={{ fontWeight: w }} onClick={() => ed.update({ weight: w } as Partial<TextLayer>)}>
-                {weightName(w)}
-              </button>
-            ))}
-          </div>
-        </>
-      ) : null}
-    </>
+    <FontPicker
+      font={t.font}
+      weight={t.weight}
+      onFont={(font, weight) => ed.update({ font, weight } as Partial<TextLayer>)}
+      onWeight={(weight) => ed.update({ weight } as Partial<TextLayer>)}
+    />
   );
 }
 

@@ -1,0 +1,48 @@
+{
+  "id": "O058",
+  "name": "Crimson Shard Rise",
+  "built_with": "pen-jersey-designs Mode B (Pen kit only) + library patterns",
+  "learned_from": [
+    "pinterest-study-2026-12-16 (design-patterns.md: side flames archetype)",
+    "O056",
+    "O057"
+  ],
+  "assets": [
+    "es-tx-d024-hex",
+    "es-tx-d106-dots"
+  ],
+  "plan": {
+    "uniform_type": "sports (volleyball, basketball)",
+    "archetype": "side flames",
+    "motion": "up and inward",
+    "ground": "charcoal hex all over at 7%",
+    "transition": "shards breaking off every flame tip; halftone dissolving up from the hem",
+    "tones": "charcoal offset shadow, light-red rim, crimson body, dark-crimson inner flames"
+  },
+  "pen_points": 188,
+  "novelty": "The first original planned from the Pinterest study: a side-flames archetype with three tones per flame (offset shadow, rim, body), flames nested inside flames, shards breaking off every tip, and a halftone dissolve rising from the hem.",
+  "template": "es-crimson-shard-rise",
+  "created": "2026-12-16",
+  "brief": "A white volleyball/basketball kit planned from the Pinterest study: crimson flame panels rise from the hem on both sides with three tongues leaning inward, each with a charcoal offset shadow and a light-red rim, darker crimson flames nested inside; shards break off every tip and shrink as they rise; a crimson halftone dissolves up from the hem between the flames; a charcoal yoke with a crimson arch line frames the top over a faint hex ground. 188 Pen points: each flame is 9 corner points with bowed edges, each shard 3.",
+  "styles": [
+    "STY-002",
+    "STY-011"
+  ],
+  "techniques": [
+    "COMP-004",
+    "PAT-008",
+    "COMP-014"
+  ],
+  "review": {
+    "verdict": "kept",
+    "worked": [
+      "Flame within flame (a darker copy moved down and out) gives depth without new colours.",
+      "Repeated small marks (dots, grids) belong in a pattern layer, never in Pen geometry."
+    ],
+    "did_not_work": [
+      "First shards drifted into the back number; mid and low tips now shoot straight up.",
+      "Kit halftone() drew 198 dots (~790 points); replaced with the library dots pattern at size 0.55 with a fade (0 points)."
+    ]
+  },
+  "technique_notes": []
+}

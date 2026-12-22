@@ -2,6 +2,8 @@ import { fontFamily, type DesignLayer, type TextLayer } from "@shared/design";
 import { libraryBackground, libraryElement, libraryPattern, type BackgroundDef, type PatternDef, type ShapeDef } from "@shared/elements";
 import { templatePart, type DesignTemplate } from "@shared/designTemplates";
 import { renderArtwork } from "@shared/render";
+// Registers the bundled fonts in this page, so template lettering can use any of them.
+import "./fonts";
 import { fitBox } from "./editor/ElementThumb";
 import type { CloudAssetKind } from "@shared/libraryCloud";
 
@@ -74,7 +76,7 @@ export async function templateThumb(t: DesignTemplate): Promise<string> {
   // Load the template's jersey fonts first: a font is only fetched once something asks for it, so without this the
   // preview would be drawn in a fallback face.
   const texts = (["front", "back"] as const).flatMap((role) => templatePart(t, role, SAMPLE, 0.75).layers.filter((l): l is TextLayer => l.kind === "text"));
-  await Promise.all(texts.map((l) => document.fonts?.load(`${l.weight ?? 400} 40px ${fontFamily(l.font)}`).catch(() => undefined)));
+  await Promise.all(texts.map((l) => document.fonts?.load(`${l.weight ?? 400} 40px "${fontFamily(l.font)}"`).catch(() => undefined)));
   await document.fonts?.ready;
   const W = 240;
   const H = 320;

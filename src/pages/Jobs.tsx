@@ -5,6 +5,7 @@ import type { AutomationJob, GarmentProfile, ProductionOrder } from "@shared/typ
 import { FilterTabs } from "../components/FilterTabs";
 import { HeroBanner } from "../components/hero";
 import { Banner, EmptyState, PageHeader, PageLoading, StatusBadge } from "../components/kit";
+import { usePagedList } from "../components/LoadMore";
 import { api } from "../lib/api";
 import { dateTime, duration, fileName, folderOf, plural, relativeTime } from "../lib/format";
 
@@ -48,6 +49,8 @@ export function JobsPage() {
 
   const sorted = useMemo(() => [...(jobs ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt)), [jobs]);
   const visible = filter === "failed" ? sorted.filter((j) => j.status === "failed") : sorted;
+  // Long lists arrive a page at a time as they scroll into view.
+  const paged = usePagedList(visible, 20, [filter]);
   const order = (id: string) => orders.find((o) => o.id === id);
   const layout = (id: string) => profiles.find((p) => p.id === id);
 
@@ -122,94 +125,97 @@ export function JobsPage() {
               Every run finished without errors.
             </EmptyState>
           ) : (
-            <ul className="run-list">
-              {visible.map((j) => {
-                const o = order(j.orderId);
-                const expanded = open === j.id;
-                const done = j.items.filter((i) => i.status === "completed").length;
-                const failed = j.items.filter((i) => i.status === "failed");
-                const running = j.status === "running" || j.status === "queued";
-                const outputs = j.items.flatMap((i) => i.outputPaths);
-                const folder = o?.outputFolder || (outputs[0] ? folderOf(outputs[0]) : "");
-                return (
-                  <li key={j.id} id={`run-${j.id}`} className="run-row">
-                    <button
-                      type="button"
-                      className="run-row-head"
-                      aria-expanded={expanded}
-                      onClick={() => setOpen(expanded ? null : j.id)}
-                    >
-                      {running ? (
-                        <Loader2 className="spin run-icon" aria-hidden="true" />
-                      ) : j.status === "completed" ? (
-                        <CheckCircle2 className="ok-icon" aria-hidden="true" />
-                      ) : j.status === "cancelled" ? (
-                        <XCircle className="warn-icon" aria-hidden="true" />
-                      ) : (
-                        <XCircle className="bad-icon" aria-hidden="true" />
-                      )}
-                      <span style={{ minWidth: 0 }}>
-                        <span className="list-row-title">{o?.name || "Deleted order"}</span>
-                        <span className="list-row-sub">
-                          {dateTime(j.startedAt || j.createdAt)}
-                          {j.completedAt ? ` · took ${duration(j.startedAt, j.completedAt)}` : ""} · {done} of {plural(j.items.length, "garment")} ·{" "}
-                          {j.engine === "builtin" ? "Built-in renderer" : "Photoshop"}
+            <>
+              <ul className="run-list">
+                {paged.visible.map((j) => {
+                  const o = order(j.orderId);
+                  const expanded = open === j.id;
+                  const done = j.items.filter((i) => i.status === "completed").length;
+                  const failed = j.items.filter((i) => i.status === "failed");
+                  const running = j.status === "running" || j.status === "queued";
+                  const outputs = j.items.flatMap((i) => i.outputPaths);
+                  const folder = o?.outputFolder || (outputs[0] ? folderOf(outputs[0]) : "");
+                  return (
+                    <li key={j.id} id={`run-${j.id}`} className="run-row">
+                      <button
+                        type="button"
+                        className="run-row-head"
+                        aria-expanded={expanded}
+                        onClick={() => setOpen(expanded ? null : j.id)}
+                      >
+                        {running ? (
+                          <Loader2 className="spin run-icon" aria-hidden="true" />
+                        ) : j.status === "completed" ? (
+                          <CheckCircle2 className="ok-icon" aria-hidden="true" />
+                        ) : j.status === "cancelled" ? (
+                          <XCircle className="warn-icon" aria-hidden="true" />
+                        ) : (
+                          <XCircle className="bad-icon" aria-hidden="true" />
+                        )}
+                        <span style={{ minWidth: 0 }}>
+                          <span className="list-row-title">{o?.name || "Deleted order"}</span>
+                          <span className="list-row-sub">
+                            {dateTime(j.startedAt || j.createdAt)}
+                            {j.completedAt ? ` · took ${duration(j.startedAt, j.completedAt)}` : ""} · {done} of {plural(j.items.length, "garment")} ·{" "}
+                            {j.engine === "builtin" ? "Built-in renderer" : "Photoshop"}
+                          </span>
                         </span>
-                      </span>
-                      <StatusBadge status={j.status} />
-                      {expanded ? <ChevronDown aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
-                    </button>
-                    {expanded ? (
-                      <div className="run-detail">
-                        {failed.length ? (
-                          <Banner tone="error" title={`${plural(failed.length, "garment")} failed`}>
-                            {[...new Set(failed.map((f) => f.error?.message ?? "Unknown error"))].slice(0, 3).join(" ")}
-                          </Banner>
-                        ) : null}
-                        <div className="btn-row">
-                          {o ? (
-                            <button className="btn sm" type="button" onClick={() => navigate(`/orders/${o.id}`)}>
-                              {j.status === "failed" ? "Open order to fix and run again" : "Open order"}
-                            </button>
+                        <StatusBadge status={j.status} />
+                        {expanded ? <ChevronDown aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
+                      </button>
+                      {expanded ? (
+                        <div className="run-detail">
+                          {failed.length ? (
+                            <Banner tone="error" title={`${plural(failed.length, "garment")} failed`}>
+                              {[...new Set(failed.map((f) => f.error?.message ?? "Unknown error"))].slice(0, 3).join(" ")}
+                            </Banner>
                           ) : null}
-                          {folder ? (
-                            <button className="btn sm" type="button" onClick={() => void api().system.openPath(folder)}>
-                              <FolderOpen aria-hidden="true" /> Open output folder
-                            </button>
-                          ) : null}
-                          {j.logPath ? (
-                            <button className="btn sm ghost" type="button" onClick={() => void api().system.openPath(j.logPath!)}>
-                              <FileText aria-hidden="true" /> Open log
-                            </button>
-                          ) : null}
-                          <span className="hint">Started {relativeTime(j.startedAt || j.createdAt)}</span>
+                          <div className="btn-row">
+                            {o ? (
+                              <button className="btn sm" type="button" onClick={() => navigate(`/orders/${o.id}`)}>
+                                {j.status === "failed" ? "Open order to fix and run again" : "Open order"}
+                              </button>
+                            ) : null}
+                            {folder ? (
+                              <button className="btn sm" type="button" onClick={() => void api().system.openPath(folder)}>
+                                <FolderOpen aria-hidden="true" /> Open output folder
+                              </button>
+                            ) : null}
+                            {j.logPath ? (
+                              <button className="btn sm ghost" type="button" onClick={() => void api().system.openPath(j.logPath!)}>
+                                <FileText aria-hidden="true" /> Open log
+                              </button>
+                            ) : null}
+                            <span className="hint">Started {relativeTime(j.startedAt || j.createdAt)}</span>
+                          </div>
+                          <div className="run-items">
+                            {j.items.map((item) => (
+                              <div key={item.id} className="run-item">
+                                <span>
+                                  <StatusBadge status={item.status} />
+                                </span>
+                                <span>
+                                  <strong>{rowLabel(j, item.orderItemId)}</strong>
+                                  {item.error ? <div className="err">{item.error.message}</div> : null}
+                                  {item.outputPaths.map((path) => (
+                                    <div key={path} className="path">
+                                      <button className="link-btn" type="button" title={path} onClick={() => void api().system.showItem(path)}>
+                                        {fileName(path)}
+                                      </button>
+                                    </div>
+                                  ))}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                        <div className="run-items">
-                          {j.items.map((item) => (
-                            <div key={item.id} className="run-item">
-                              <span>
-                                <StatusBadge status={item.status} />
-                              </span>
-                              <span>
-                                <strong>{rowLabel(j, item.orderItemId)}</strong>
-                                {item.error ? <div className="err">{item.error.message}</div> : null}
-                                {item.outputPaths.map((path) => (
-                                  <div key={path} className="path">
-                                    <button className="link-btn" type="button" title={path} onClick={() => void api().system.showItem(path)}>
-                                      {fileName(path)}
-                                    </button>
-                                  </div>
-                                ))}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ul>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+              {paged.more}
+            </>
           )}
         </>
       )}

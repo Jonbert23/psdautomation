@@ -38,10 +38,20 @@ contextBridge.exposeInMainWorld("api", {
     restore: (ids?: string[]) => ipcRenderer.invoke("templates:restore", ids),
     reset: (id: string) => ipcRenderer.invoke("templates:reset", id),
   },
+  assets: {
+    deleted: () => ipcRenderer.invoke("assets:deleted"),
+    setDeleted: (ids: string[], deleted: boolean) => ipcRenderer.invoke("assets:setDeleted", ids, deleted),
+  },
   imports: {
     library: () => ipcRenderer.invoke("imports:library"),
     add: (additions: unknown) => ipcRenderer.invoke("imports:add", additions),
     remove: (removals: unknown) => ipcRenderer.invoke("imports:remove", removals),
+  },
+  review: {
+    list: () => ipcRenderer.invoke("review:list"),
+    decide: (batchId: string, changes: unknown) => ipcRenderer.invoke("review:decide", batchId, changes),
+    markAdded: (batchId: string, ids: unknown) => ipcRenderer.invoke("review:markAdded", batchId, ids),
+    create: (batch: unknown) => ipcRenderer.invoke("review:create", batch),
   },
   library: {
     catalog: () => ipcRenderer.invoke("library:catalog"),
@@ -92,6 +102,15 @@ contextBridge.exposeInMainWorld("api", {
     subscribe: (planId: string) => ipcRenderer.invoke("billing:subscribe", planId),
     changePlan: (planId: string) => ipcRenderer.invoke("billing:changePlan", planId),
     cancel: () => ipcRenderer.invoke("billing:cancel"),
+  },
+  generator: {
+    account: () => ipcRenderer.invoke("generator:account"),
+    generate: (req: unknown) => ipcRenderer.invoke("generator:generate", req),
+    buy: (req: unknown) => ipcRenderer.invoke("generator:buy", req),
+    style: (req: unknown) => ipcRenderer.invoke("generator:style", req),
+    history: (designId: string) => ipcRenderer.invoke("generator:history", designId),
+    remember: (designId: string, entries: unknown) => ipcRenderer.invoke("generator:remember", designId, entries),
+    forget: (designId: string, id: string) => ipcRenderer.invoke("generator:forget", designId, id),
   },
   activity: {
     list: () => ipcRenderer.invoke("activity:list"),

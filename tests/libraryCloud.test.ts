@@ -7,7 +7,7 @@ import { gzipSync } from "node:zlib";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { LibraryCloud, withRetry, type CloudDeps } from "../electron/libraryCloud";
 import { elementPayload, backgroundPayload, patternPayload, promotedId, templateRefs } from "../shared/libraryCloud";
-import { installCloud, SHAPES, BACKGROUNDS, fillCloud, installImported } from "../shared/elements";
+import { installCloud, SHAPES, BACKGROUNDS, fillCloud, installImported, isDeletedAsset, listed } from "../shared/elements";
 import type { CloudAsset } from "../shared/libraryCloud";
 
 type Handlers = typeof import("../../web/base44/shared/library");
@@ -264,15 +264,20 @@ describe("panels", () => {
     expect(SHAPES.some((s) => s.cloud)).toBe(false);
   });
 
-  it("an id that is built in keeps the built-in copy; hidden ones show only when downloaded", () => {
+  it("an id that is built in keeps the built-in copy; hidden ones stay usable by templates but leave the panels", () => {
     const builtIn = SHAPES.find((s) => !s.cloud && !s.imported)!;
     installCloud([asset({ id: builtIn.id }), asset({ id: "es-up-e-gone", status: "hidden" })], new Map());
     expect(SHAPES.filter((s) => s.id === builtIn.id).length).toBe(1);
     expect(SHAPES.find((s) => s.id === builtIn.id)!.cloud).toBeUndefined();
-    expect(SHAPES.some((s) => s.id === "es-up-e-gone")).toBe(false);
-    installCloud([asset({ id: "es-up-e-gone", status: "hidden" })], new Map([["es-up-e-gone", elementPayload(shape)]]));
+    // Still listed (a template can download it), but deleted for the panels.
     expect(SHAPES.some((s) => s.id === "es-up-e-gone")).toBe(true);
+    expect(isDeletedAsset("es-up-e-gone")).toBe(true);
+    expect(listed(SHAPES).some((s) => s.id === "es-up-e-gone")).toBe(false);
+    // Hiding a built-in id online deletes it from the panels everywhere too.
+    installCloud([asset({ id: builtIn.id, status: "hidden" })], new Map());
+    expect(isDeletedAsset(builtIn.id)).toBe(true);
     installCloud([], new Map());
+    expect(isDeletedAsset(builtIn.id)).toBe(false);
   });
 
   it("an imported item that is published online is listed once", () => {

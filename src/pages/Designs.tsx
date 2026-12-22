@@ -6,6 +6,7 @@ import { createId, nowIso } from "@shared/ids";
 import type { GarmentProfile, ProductionOrder } from "@shared/types";
 import { FolderCard, FolderGrid, HeroBanner } from "../components/hero";
 import { Banner, Dialog, EmptyState, PageHeader, PageLoading, useFeedback } from "../components/kit";
+import { usePagedList } from "../components/LoadMore";
 import { api } from "../lib/api";
 import { plural, relativeTime } from "../lib/format";
 import { designBlocker, startDesign } from "../studio/startDesign";
@@ -84,6 +85,8 @@ export function DesignsPage() {
       .filter((d) => `${d.name} ${profileName(d.profileId)}`.toLowerCase().includes(needle))
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }, [list, query, profiles]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Long lists arrive a page at a time as they scroll into view.
+  const paged = usePagedList(filtered, 24, [query]);
 
   async function onStart(profile: GarmentProfile) {
     setBusyId(profile.id);
@@ -180,35 +183,38 @@ export function DesignsPage() {
               Try another word.
             </EmptyState>
           ) : (
-            <FolderGrid label="Designs">
-              {filtered.map((d) => {
-                const garment = profileName(d.profileId);
-                const usedBy = orders.filter((o) => o.designId === d.id).length;
-                const layers = Object.values(d.parts).reduce((n, p) => n + p.layers.length, 0);
-                return (
-                  <FolderCard
-                    key={d.id}
-                    listItem
-                    onOpen={() => navigate(`/designs/${d.id}`)}
-                    label={garment || "Layout deleted"}
-                    badge={garment ? usedBy ? <span className="badge ok">{plural(usedBy, "order")}</span> : null : <span className="badge warn">No layout</span>}
-                    title={d.name}
-                    detail={plural(layers, "layer")}
-                    meta={`Edited ${relativeTime(d.updatedAt)}`}
-                    foot={
-                      <>
-                        <button className="btn sm ghost" type="button" onClick={() => void onDuplicate(d)}>
-                          <Copy aria-hidden="true" /> Duplicate
-                        </button>
-                        <button className="btn sm ghost icon-btn" type="button" aria-label={`Delete ${d.name}`} title="Delete design" onClick={() => void onDelete(d)}>
-                          <Trash2 aria-hidden="true" />
-                        </button>
-                      </>
-                    }
-                  />
-                );
-              })}
-            </FolderGrid>
+            <>
+              <FolderGrid label="Designs">
+                {paged.visible.map((d) => {
+                  const garment = profileName(d.profileId);
+                  const usedBy = orders.filter((o) => o.designId === d.id).length;
+                  const layers = Object.values(d.parts).reduce((n, p) => n + p.layers.length, 0);
+                  return (
+                    <FolderCard
+                      key={d.id}
+                      listItem
+                      onOpen={() => navigate(`/designs/${d.id}`)}
+                      label={garment || "Layout deleted"}
+                      badge={garment ? usedBy ? <span className="badge ok">{plural(usedBy, "order")}</span> : null : <span className="badge warn">No layout</span>}
+                      title={d.name}
+                      detail={plural(layers, "layer")}
+                      meta={`Edited ${relativeTime(d.updatedAt)}`}
+                      foot={
+                        <>
+                          <button className="btn sm ghost" type="button" onClick={() => void onDuplicate(d)}>
+                            <Copy aria-hidden="true" /> Duplicate
+                          </button>
+                          <button className="btn sm ghost icon-btn" type="button" aria-label={`Delete ${d.name}`} title="Delete design" onClick={() => void onDelete(d)}>
+                            <Trash2 aria-hidden="true" />
+                          </button>
+                        </>
+                      }
+                    />
+                  );
+                })}
+              </FolderGrid>
+              {paged.more}
+            </>
           )}
         </>
       )}

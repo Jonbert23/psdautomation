@@ -1,12 +1,14 @@
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { BrandMark } from "../../components/BrandMark";
-import { ArrowLeft, Grid3x3, Keyboard, LayoutTemplate, Move, Plus, Shapes, Type, Upload, UserRound, Wallpaper, X } from "lucide-react";
+import { ArrowLeft, Grid3x3, Keyboard, LayoutTemplate, Move, Plus, Shapes, Type, Upload, UserRound, Wallpaper, WandSparkles, X } from "lucide-react";
+import { GeneratePanel } from "./GeneratePanel";
 import { SidePanel } from "./SidePanel";
 import type { Editor, PanelTab } from "./types";
 
 /** The left menu, top to bottom, as the Studio has always had it. */
 export const RAIL: { tab: PanelTab; label: string; Icon: typeof Plus }[] = [
   { tab: "design", label: "Design", Icon: LayoutTemplate },
+  { tab: "generate", label: "Generate", Icon: WandSparkles },
   { tab: "elements", label: "Elements", Icon: Shapes },
   { tab: "backgrounds", label: "Backgrounds", Icon: Wallpaper },
   { tab: "patterns", label: "Patterns", Icon: Grid3x3 },
@@ -20,6 +22,7 @@ export const PROPERTY_TABS: PanelTab[] = ["properties", "color", "font", "effect
 
 const TITLES: Partial<Record<PanelTab, string>> = {
   design: "Templates",
+  generate: "Generate",
   elements: "Elements",
   backgrounds: "Backgrounds",
   patterns: "Patterns",
@@ -133,7 +136,7 @@ export function Inspector({
                   <X aria-hidden="true" />
                 </button>
               </header>
-              <SidePanel ed={ed} tab={current} embedded />
+              {current === "generate" ? <GeneratePanel ed={ed} /> : <SidePanel ed={ed} tab={current} embedded />}
             </>
           )}
         </div>

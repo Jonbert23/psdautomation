@@ -1,0 +1,47 @@
+{
+ "id": "O052",
+ "name": "Cyan Crescent Surge",
+ "template": "es-cyan-crescent-surge",
+ "created": "2026-12-16",
+ "brief": "A navy kit drawn with the Pen: three cyan blades fan up out of a royal arched hem and sweep to the sides, each with a crisp royal shadow and a white rim; three brush speed slashes lead from the blades toward the number; white and cyan chevrons rise at the centre hem; a cyan rail and white hairline frame the chest from the shoulder seams; cyan halftone rises from the hem over a faint white hex mesh. All artwork is Pen geometry (shared/penArt); only the two textures are library assets.",
+ "styles": [
+  "STY-001"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-001",
+  "PAT-002",
+  "COL-001",
+  "UNQ-010"
+ ],
+ "learned_from": [
+  "R113",
+  "R138",
+  "R106"
+ ],
+ "assets": [
+  "es-tx-d009-hex",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "The first original whose artwork is all Pen geometry (brush-tapered ribbons and even-width lines) instead of library shapes, at the owner's request; only the textures come from the library.",
+ "review": {
+  "verdict": "kept",
+  "worked": [
+   "Separate fanned blades with one crisp shadow and a white rim each read as a layered hero.",
+   "Slashes and hem chevrons tie the hero to the chest; the number zone stays calm."
+  ],
+  "did_not_work": [
+   "v1 blades merged into flat vertical slabs and the white inner blades read as fangs; v2 blades hugged the sides and left a dark gap. Fixed by fanning and broadening them."
+  ]
+ },
+ "learnings": [
+  "Pen ribbons need gaps between blades and one offset shadow each; overlapping blades of one colour merge into slabs.",
+  "Keep blade tips inside x 0.14–0.86: the side seams hide the rest."
+ ],
+ "technique_notes": [
+  {
+   "id": "UNQ-010",
+   "text": "O051: chevron ladders on the side pillars with bars thinning upward, a hard-edged fade with no gradient."
+  }
+ ]
+}

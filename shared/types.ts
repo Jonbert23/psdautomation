@@ -275,6 +275,8 @@ export interface AppDatabase {
   designs: Design[];
   /** Admin edits and deletions of the built-in design templates, on this computer. */
   templateEdits?: TemplateEdits;
+  /** Library assets (elements, patterns, backgrounds) the template admin deleted on this computer. */
+  deletedAssets?: string[];
   jobs: AutomationJob[];
   activity: ActivityEvent[];
   settings: AppSettings;

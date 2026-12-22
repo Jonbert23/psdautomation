@@ -1,4 +1,5 @@
 import type { RecipeLayer } from "./designTemplates";
+import type { MadeForId } from "./madeFor";
 
 /**
  * Original esports designs, composed from the Design Knowledge Library (docs/design-library). Each is built only from
@@ -21,6 +22,8 @@ export interface OriginalDesign {
   /** A lettering family from esportsTemplates' TYPE. */
   type: string;
   layers: RecipeLayer[];
+  /** The kinds of jersey it suits (the template picker's "Made for" filter). Default: esports. */
+  madeFor?: MadeForId[];
 }
 
 export { mirrored } from "./originalLayers";
@@ -72,5 +75,16 @@ import { ORIGINALS_BATCH_8 } from "./esportsOriginalsBatch8";
 import { ORIGINALS_BATCH_9 } from "./esportsOriginalsBatch9";
 import { ORIGINALS_BATCH_10 } from "./esportsOriginalsBatch10";
 import { ORIGINALS_BATCH_11 } from "./esportsOriginalsBatch11";
+import { ORIGINALS_BATCH_12 } from "./esportsOriginalsBatch12";
+import { ORIGINALS_BATCH_13 } from "./esportsOriginalsBatch13";
+import { ORIGINALS_BATCH_14 } from "./esportsOriginalsBatch14";
+import { ORIGINALS_BATCH_15 } from "./esportsOriginalsBatch15";
+import { ORIGINALS_BATCH_16 } from "./esportsOriginalsBatch16";
+import { ORIGINALS_BATCH_17 } from "./esportsOriginalsBatch17";
+import { ORIGINALS_BATCH_18 } from "./esportsOriginalsBatch18";
+import { ORIGINALS_BATCH_19 } from "./esportsOriginalsBatch19";
+import { ORIGINALS_BATCH_20 } from "./esportsOriginalsBatch20";
+import { ORIGINALS_BATCH_21 } from "./esportsOriginalsBatch21";
+import { ORIGINALS_BATCH_22 } from "./esportsOriginalsBatch22";
 
-export const ORIGINAL_DESIGNS: OriginalDesign[] = [...ORIGINAL_DESIGNS_FIRST, ...ORIGINALS_BATCH_1, ...ORIGINALS_BATCH_2, ...ORIGINALS_BATCH_3, ...ORIGINALS_BATCH_4, ...ORIGINALS_BATCH_5, ...ORIGINALS_BATCH_6, ...ORIGINALS_BATCH_7, ...ORIGINALS_BATCH_8, ...ORIGINALS_BATCH_9, ...ORIGINALS_BATCH_10, ...ORIGINALS_BATCH_11];
+export const ORIGINAL_DESIGNS: OriginalDesign[] = [...ORIGINAL_DESIGNS_FIRST, ...ORIGINALS_BATCH_1, ...ORIGINALS_BATCH_2, ...ORIGINALS_BATCH_3, ...ORIGINALS_BATCH_4, ...ORIGINALS_BATCH_5, ...ORIGINALS_BATCH_6, ...ORIGINALS_BATCH_7, ...ORIGINALS_BATCH_8, ...ORIGINALS_BATCH_9, ...ORIGINALS_BATCH_10, ...ORIGINALS_BATCH_11, ...ORIGINALS_BATCH_12, ...ORIGINALS_BATCH_13, ...ORIGINALS_BATCH_14, ...ORIGINALS_BATCH_15, ...ORIGINALS_BATCH_16, ...ORIGINALS_BATCH_17, ...ORIGINALS_BATCH_18, ...ORIGINALS_BATCH_19, ...ORIGINALS_BATCH_20, ...ORIGINALS_BATCH_21, ...ORIGINALS_BATCH_22];

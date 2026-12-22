@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { DESIGN_TEMPLATES, TEMPLATE_GROUPS, type DesignTemplate } from "@shared/designTemplates";
 import { mergeTemplates, type TemplateEdits } from "@shared/templateAdmin";
 import { api } from "../lib/api";
+import { loadCanManage } from "../lib/adminAccess";
 import type { CloudTemplate } from "@shared/libraryCloud";
 
 /**
@@ -63,7 +64,7 @@ function subscribe(l: () => void) {
 /** Load (once) this computer's edits and whether the signed-in account may manage templates. */
 export function loadTemplates(force = false): Promise<void> {
   if (loading && !force) return loading;
-  loading = Promise.all([api().templates.edits(), api().templates.canManage().catch(() => false)])
+  loading = Promise.all([api().templates.edits(), loadCanManage()])
     .then(([edits, canManage]) => set({ edits, canManage }))
     .catch(() => undefined);
   return loading;

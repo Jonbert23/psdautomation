@@ -1,0 +1,38 @@
+{
+ "id": "O054",
+ "name": "Navy Star Ribbon Sweep",
+ "template": "es-navy-star-ribbon-sweep",
+ "created": "2026-12-16",
+ "brief": "Recreation of the owner's reference 81: a white kit with a fine grey star lattice, a navy and red ribbon sweeping from the top right to the bottom left with white stars on the red, navy ribbons fanning to the left and a navy lower right. Ribbons fitted as Pen curves; stars are exact five-point stars at their measured centre, size and turn; the lattice is measured (repeat 88.46 x 74.8 px, six-spoke nodes, honeycomb rhombi, half-diagonal 18.5 px) and drawn with the Pen, kept inside the field by a white cover.",
+ "styles": [
+  "STY-001"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-001",
+  "COL-001"
+ ],
+ "learned_from": [],
+ "assets": [],
+ "novelty": "The first background lattice measured from a reference and drawn with the Pen when no library pattern matched.",
+ "review": {
+  "verdict": "kept",
+  "worked": [
+   "The measured lattice (spokes plus honeycomb rhombi) matches the reference line for line.",
+   "Stars built as exact stars instead of fitted blobs."
+  ],
+  "did_not_work": [
+   "Library star patterns were the wrong motif (eight-point stars, heavy lines); a fitted field without its texture looked bare."
+  ]
+ },
+ "learnings": [
+  "When no pattern matches, find the repeat by autocorrelation, average every repeat into one cell and fit a small geometric model to it.",
+  "Absorb shapes drawn on a band (stars) into the band before fitting, and draw them as exact shapes on top."
+ ],
+ "technique_notes": [],
+ "recreates": {
+  "reference": "owner's chat image #81 (2026-12-16)",
+  "given": "Recreate with only the Pen, shapes, backgrounds and patterns",
+  "measured_with": "scripts/library/recreate/ (fit.py, lattice.py, waves.py)"
+ }
+}

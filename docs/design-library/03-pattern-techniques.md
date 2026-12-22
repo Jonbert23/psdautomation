@@ -4,7 +4,7 @@ How patterns are arranged, layered, scaled and distributed.
 
 Generated from `techniques/patterns.jsonl` and the reference records; edit those, not this file.
 
-25 techniques; 190 observations from references.
+25 techniques; 191 observations from references.
 
 ## PAT-001 · Tone-on-tone base texture
 
@@ -27,6 +27,8 @@ Generated from `techniques/patterns.jsonl` and the reference records; edit those
 - 2026-12-15: O024: O024: es-tx-d045-tri in white at 0.05 on #0c1113 reads as fabric and is a fresh alternative to hex mesh under blades.
 - 2026-12-15: O030: O030: es-tx-d053-maze platinum at 0.05 drawn above the masks keeps the texture continuous over the base-colour cover rects.
 - 2026-12-15: R129 (upload): warm light grey #ebe9e7 dry-brush on white at about 24 % coverage stays one value step off the base, so it fills the whole panel under a two-ink hero without competing.
+- 2026-12-16: O046: O046: the owner's hatched facet background (es-up-b-mxoipfua-ssuwro) at 0.07 in emerald, over a boxless pine streak texture at 0.035 for the sleeves.
+- 2026-12-16: O049: O049: es-tx-d5-tri-outline at 0.035 in rose gold on wine is just visible as a deco lattice.
 
 ## PAT-002 · Collar-down texture fade
 
@@ -154,6 +156,8 @@ Generated from `techniques/patterns.jsonl` and the reference records; edit those
 - 2026-12-15: O031: O031: the uploaded grunge-halftone repeat es-up-p-mxob2vjq-54ks5x in the accent at 0.6, faded upward over y 0.5-1.0, works better between ragged hero shapes than fine dots, which turn to haze.
 - 2026-12-15: O032: O032: a faint yellow halftone fading upward from the hem to y 0.42 plus four yellow speed lines parallel to the plate edge bridge the armour and the dark chest.
 - 2026-12-15: O033: O033: es-ref-073d rotated 180 degrees in the accent at its native aspect makes a hem dissolve of round dots growing into a solid band; the tiniest dots may sit behind the number bottom.
+- 2026-12-16: O046: O046: es-ref-073d flipped vertically (flip + rotation 180) at 0.55 in the accent makes a hem-rising dot field that the shard peak cuts into.
+- 2026-12-16: O048: O048: es-ref-029d in orange at 0.35 from y 0.50 fills the dark gap between the plates; at higher opacity its top edge reads as a hard line.
 
 ## PAT-009 · Seamless joins: tile-aligned boxes and patterns on the axis
 
@@ -202,6 +206,7 @@ Generated from `techniques/patterns.jsonl` and the reference records; edit those
 
 - 2026-12-15: O019: Hoop heights 0.115, 0.05, 0.026, 0.013, 0.006, 0.003 with gaps 0.03 down to 0.013: halving each step reads as a clean width fade.
 - 2026-12-15: O019: A second width fade in the side lanes (0.03 down to 0.002 from y 0.60 to 0.38) carries the hoop rhythm up beside the number.
+- 2026-12-16: O049: O049: the owner's scanline band (es-up-e-mxoifxak-03in9x) at 0.6 in dusky rose gives a line-density fade at the hem.
 
 ## PAT-012 · Vertical speed grain
 
@@ -239,6 +244,7 @@ Generated from `techniques/patterns.jsonl` and the reference records; edit those
 - 2026-12-15: O020: O020: es-tx-d064-twill white 0.05 over the whole panel gives a premium carbon surface on black without competing with gold.
 - 2026-12-15: O028: O028: boxless es-tx-d024-stripes at 0.035 white over everything grains the grey steps too and reaches the sleeves.
 - 2026-12-15: R127 (upload): a carbon-like twill built from only two layers, broad charcoal 45-degree grunge bands cut by fine vertical base-black bars (pitch about 0.004 of the width), with the diagonal flipped between front and back.
+- 2026-12-16: O048: O048: es-tx-d064-twill boxless at 0.035 white plus the owner's scratch background at 0.05 keeps the near-black body alive.
 
 ## PAT-014 · Ghost echo of the hero in the texture
 
@@ -629,3 +635,4 @@ Every technique an analyst recorded for this category, by reference.
 - **R135** Tech detail fields: Near-black chamfered panels and a hatch block on black add a machined depth that shows only up close.
 - **R136** Texture clipped into a shape: The gold dot grid sits only inside the outlined flame shapes, so the shapes read as tinted rather than solid.
 - **R137** Halftone inside the accent: A dark red dot screen inside the red arch gives depth tone-on-tone without a new colour.
+- **R138** Tone-on-tone pinstripe field: Alternating black and charcoal vertical bands make a field texture using only two near-identical darks.

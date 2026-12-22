@@ -13,7 +13,9 @@ import {
   ClipboardPaste,
   Copy,
   CopyPlus,
+  Combine,
   CornerLeftDown,
+  Eraser,
   Crop,
   Eye,
   EyeOff,
@@ -64,6 +66,8 @@ export function ContextMenu({ ed, at, onClose }: { ed: Editor; at: { x: number; 
   const grouped = picked.some((x) => x.groupId);
   const allClipped = picked.length > 0 && picked.every((x) => x.clip);
   const allHidden = picked.length > 0 && picked.every((x) => x.hidden);
+  const below = l && ed.part ? ed.part.layers.findIndex((x) => x.id === l.id) > 0 : false;
+  const erased = picked.some((x) => x.erase?.length);
   const locked = !!l?.locked;
 
   const item = (label: string, keys: string, Ico: Icon, run: () => void, disabled = false, danger = false) => (
@@ -146,6 +150,8 @@ export function ContextMenu({ ed, at, onClose }: { ed: Editor; at: { x: number; 
       {item("Group", "Ctrl+G", Group, ed.group, !many)}
       {item("Ungroup", "Ctrl+Shift+G", Ungroup, ed.ungroup, !grouped)}
       {item(allClipped ? "Release clipping mask" : "Create clipping mask", "Ctrl+Alt+G", CornerLeftDown, ed.toggleClip, !l)}
+      {item(many ? "Merge layers" : "Merge down", "Ctrl+E", Combine, ed.merge, !l || (!many && !below))}
+      {erased ? item("Clear eraser marks", "", Eraser, ed.clearErase) : null}
       <hr />
       {submenu(
         "arrange",
@@ -200,10 +206,26 @@ const SHORTCUTS: [string, string][] = [
   ["Group / ungroup", "Ctrl+G / Ctrl+Shift+G"],
   ["Pick one layer inside a group", "Click it again"],
   ["Clipping mask (show inside the layer below)", "Ctrl+Alt+G"],
+  ["Merge layers (one selected: merge down)", "Ctrl+E"],
+  ["Eraser: erase the selected layer", "E"],
+  ["Eraser: brush size / hardness / opacity", "[ ] / Shift+[ ] / 1–0"],
+  ["Eraser: erase in a straight line", "Shift+click"],
   ["Keep proportions while resizing", "Hold Shift"],
   ["Rotate in 15° steps", "Hold Shift"],
   ["Move without snapping", "Hold Alt"],
   ["Zoom in / out / fit", "Ctrl+= / Ctrl+- / Ctrl+0"],
+  ["Select tool / Pen / Edit points", "V / P / A"],
+  ["Next pen: Pen, Curvature Pen, Freeform Pen", "Shift+P"],
+  ["Curvature Pen: corner point / smooth again", "Double-click a point"],
+  ["Move a whole path (Path Selection)", "Ctrl+Alt+drag"],
+  ["Precise crosshair cursor", "Caps Lock"],
+  ["Pen: corner point / curve", "Click / drag"],
+  ["Pen: close the path / finish an open one", "Click the first point / Enter"],
+  ["Pen: take back the last point", "Backspace"],
+  ["Pen: sharp turn while curving · move the point", "Hold Alt · hold Space"],
+  ["Pen: add / delete a point on a selected path", "Click a segment / a point"],
+  ["Convert a point (corner ↔ curve)", "Alt+click / Alt+drag a point"],
+  ["Edit points for a moment (with the Pen)", "Hold Ctrl"],
   ["Deselect", "Esc"],
   ["Show this list", "?"],
 ];

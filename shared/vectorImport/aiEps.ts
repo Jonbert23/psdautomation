@@ -1,4 +1,5 @@
 import { decompress as zstd } from "fzstd";
+import { inflate } from "./inflate";
 import { cmyk, PathBuilder, type Rgb, type VectorDoc, type VGroup, type VNode, type VPath } from "./types";
 
 /**
@@ -63,6 +64,21 @@ export function illustratorData(bytes: Uint8Array): string | null {
       .join("");
     const raw = ascii85(body);
     if (raw[0] === 0x28 && raw[1] === 0xb5 && raw[2] === 0x2f && raw[3] === 0xfd) return latin1(zstd(raw));
+    throw new Error("This Illustrator file stores its artwork in a compressed form the app does not read yet.");
+  }
+  // Illustrator 9–23 "compressed" EPS: `%AI9_DataStream`, ASCII85 over zlib.
+  const old = text.indexOf("%AI9_DataStream", begin);
+  if (old >= 0) {
+    const end = text.indexOf("%AI9_PrivateDataEnd", old);
+    const body = text
+      .slice(old, end < 0 ? undefined : end)
+      .split(/\r?\n|\r/)
+      .slice(1)
+      .filter((l) => l.startsWith("%"))
+      .map((l) => l.slice(1))
+      .join("");
+    const raw = ascii85(body);
+    if ((raw[0] & 0x0f) === 8 && ((raw[0] << 8) | raw[1]) % 31 === 0) return latin1(inflate(raw));
     throw new Error("This Illustrator file stores its artwork in a compressed form the app does not read yet.");
   }
   if (text.indexOf("%AI5_BeginLayer", begin) >= 0) return text.slice(begin);

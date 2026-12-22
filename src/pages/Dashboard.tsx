@@ -6,6 +6,7 @@ import { profileReuseReady } from "@shared/steps";
 import { FilterTabs } from "../components/FilterTabs";
 import { FolderCard, FolderGrid, FolderSkeleton, HeroBanner } from "../components/hero";
 import { Banner, EmptyState, PageHeader, useFeedback } from "../components/kit";
+import { usePagedList } from "../components/LoadMore";
 import { api } from "../lib/api";
 import { plural } from "../lib/format";
 
@@ -140,6 +141,8 @@ function LayoutLibrary({ profiles, onAdded }: { profiles: GarmentProfile[]; onAd
     ];
   }, [catalog]);
   const visible = category === "all" ? catalog : catalog.filter((p) => catalogNames(p).includes(category));
+  // Long lists arrive a page at a time as they scroll into view.
+  const paged = usePagedList(visible, 24, [category]);
   const isAdded = (p: PublicCatalogProfile) => profiles.some((mine) => mine.catalogImport && mine.name === p.name);
 
   return (
@@ -186,37 +189,40 @@ function LayoutLibrary({ profiles, onAdded }: { profiles: GarmentProfile[]; onAd
           {visible.length === 0 ? (
             <p className="muted">No shared layouts in this category.</p>
           ) : (
-            <FolderGrid label="Shared layouts">
-              {visible.map((p) => {
-                const added = isAdded(p);
-                const busy = busyId === p.id;
-                return (
-                  <FolderCard
-                    key={p.id}
-                    listItem
-                    label={catalogNames(p).join(", ")}
-                    title={p.name || "Untitled"}
-                    detail={`${plural(p.parts?.length ?? 0, "part")} · ${plural(p.sizes?.length ?? 0, "size")} · ${plural(p.attributes?.length ?? 0, "field")}`}
-                    foot={
-                      added ? (
-                        <span className="badge ok">Added</span>
-                      ) : (
-                        <button
-                          className="btn sm"
-                          type="button"
-                          disabled={Boolean(busyId)}
-                          aria-label={`Add ${p.name || "layout"} to my layouts`}
-                          onClick={() => void add(p)}
-                        >
-                          {busy ? <Loader2 className="spin" aria-hidden="true" /> : <Download aria-hidden="true" />}
-                          {busy ? "Adding…" : "Add"}
-                        </button>
-                      )
-                    }
-                  />
-                );
-              })}
-            </FolderGrid>
+            <>
+              <FolderGrid label="Shared layouts">
+                {paged.visible.map((p) => {
+                  const added = isAdded(p);
+                  const busy = busyId === p.id;
+                  return (
+                    <FolderCard
+                      key={p.id}
+                      listItem
+                      label={catalogNames(p).join(", ")}
+                      title={p.name || "Untitled"}
+                      detail={`${plural(p.parts?.length ?? 0, "part")} · ${plural(p.sizes?.length ?? 0, "size")} · ${plural(p.attributes?.length ?? 0, "field")}`}
+                      foot={
+                        added ? (
+                          <span className="badge ok">Added</span>
+                        ) : (
+                          <button
+                            className="btn sm"
+                            type="button"
+                            disabled={Boolean(busyId)}
+                            aria-label={`Add ${p.name || "layout"} to my layouts`}
+                            onClick={() => void add(p)}
+                          >
+                            {busy ? <Loader2 className="spin" aria-hidden="true" /> : <Download aria-hidden="true" />}
+                            {busy ? "Adding…" : "Add"}
+                          </button>
+                        )
+                      }
+                    />
+                  );
+                })}
+              </FolderGrid>
+              {paged.more}
+            </>
           )}
         </>
       )}

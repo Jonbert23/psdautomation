@@ -1,56 +1,38 @@
 import { BrowseBar } from "./BrowseBar";
 import { isMadeFor, type MadeForId } from "@shared/madeFor";
 import { LibraryEmpty, MadeForEmpty } from "./MadeFor";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { MoreHorizontal, Pencil, RotateCcw, Trash2 } from "lucide-react";
 import { type DesignTemplate, findTemplates, TEMPLATE_GROUPS, templatePart } from "@shared/designTemplates";
 import { useLibraryVersion } from "../importedLibrary";
-import { renderArtwork } from "@shared/render";
 import { isEdited, useTemplates } from "../templates";
 import { Popover } from "./Popover";
 import { useCloudLibrary } from "../cloudLibrary";
+import { useQueuedThumb } from "./useQueuedThumb";
+import { LoadMore, usePaged } from "./LoadMore";
+import { drawPart } from "./thumbRender";
 
+/** Cards added to the list per step as it scrolls. */
+const PAGE = 16;
 const W = 120;
 const H = 160;
 const SAMPLE = { name: { key: "name", label: "Name" }, number: { key: "number", label: "Number" } };
 const VALUES = { name: "SANTOS", number: "23" };
 
-/** One side of the template, on an upright panel, drawn by the same renderer as the editor and export. */
+/**
+ * One side of the template, on an upright panel, drawn by the same renderer as the editor and export. Drawing waits
+ * until the card is near the screen and then takes its turn in a shared queue (a few per frame, nearest first), so a
+ * long list scrolls smoothly; the drawing fades in over a soft placeholder and is kept, so it shows at once next time.
+ */
 export function TemplateThumb({ t, role }: { t: DesignTemplate; role: "front" | "back" }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const [visible, setVisible] = useState(typeof IntersectionObserver === "undefined");
-  useEffect(() => {
-    if (visible || !ref.current) return;
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        setVisible(true);
-        io.disconnect();
-      }
-    }, { rootMargin: "300px" });
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, [visible]);
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas || !visible) return;
-    let live = true;
-    const draw = () => {
-      if (!live) return;
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
-      const ctx = canvas.getContext("2d")!;
-      ctx.scale(dpr, dpr);
-      renderArtwork(ctx, templatePart(t, role, SAMPLE, W / H), { w: W, h: H }, { w: W, h: H }, VALUES, () => undefined);
-    };
-    draw();
-    // Draw again once the jersey fonts have loaded, so the number isn't left in a fallback font.
-    document.fonts?.ready.then(draw);
-    return () => {
-      live = false;
-    };
-  }, [t, role, visible]);
-  return <canvas ref={ref} className={`tpl-thumb ${role}`} width={W} height={H} style={{ aspectRatio: `${W} / ${H}`, background: visible ? undefined : t.colors[0] }} aria-hidden="true" />;
+  const dpr = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1;
+  const { drawn, instant } = useQueuedThumb(ref, t, `${role}@${dpr}`, () => drawPart(templatePart(t, role, SAMPLE, W / H), W, H, dpr, VALUES));
+  return (
+    <span className={`tpl-thumb-slot${drawn ? " is-drawn" : ""}`} style={{ "--tpl-base": t.colors[0] } as CSSProperties}>
+      <canvas ref={ref} className={`tpl-thumb ${role}${drawn ? (instant ? " is-drawn instant" : " is-drawn") : ""}`} width={W} height={H} style={{ aspectRatio: `${W} / ${H}` }} aria-hidden="true" />
+    </span>
+  );
 }
 
 /** What the template admin can do to a template; the panel shows the menu only when these are given. */
@@ -113,6 +95,8 @@ export function TemplateBrowser({
   useEffect(() => {
     top.current?.closest(".cv-panel-body")?.scrollTo({ top: 0 });
   }, [group]);
+  // Cards arrive a page at a time as the list is scrolled, instead of all at once.
+  const [shown, setShown] = usePaged(PAGE, [query, group, madeFor]);
   if (!templates.length) {
     return (
       <>
@@ -147,13 +131,13 @@ export function TemplateBrowser({
         {results.length ? `${results.length} template${results.length === 1 ? "" : "s"}` : `No templates match “${query.trim()}”${group ? ` in ${group}` : ""}.`}
       </p>
       <div className="tpl-grid">
-        {results.map((t) => (
+        {results.slice(0, shown).map((t) => (
           <div key={t.id} className="tpl-item">
             <button type="button" className="tpl-card" title={t.name} aria-label={`${t.name}, front and back`} aria-busy={cloud.pending.has(t.id) || undefined} onClick={() => onPick(t)}>
               {t.cloud && !t.cloud.ready ? (
                 // An online template shows its published preview until it is downloaded (on first use).
                 <span className="tpl-pair cloud" style={{ background: t.colors[0] }}>
-                  {t.cloud.thumbUrl ? <img src={t.cloud.thumbUrl} alt="" loading="lazy" decoding="async" draggable={false} /> : null}
+                  {t.cloud.thumbUrl ? <img src={t.cloud.thumbUrl} alt="" loading="lazy" decoding="async" draggable={false} ref={(el) => { if (el?.complete) el.classList.add("is-drawn"); }} onLoad={(e) => e.currentTarget.classList.add("is-drawn")} /> : null}
                   {cloud.pending.has(t.id) ? <span className="cloud-spin" aria-hidden="true" /> : null}
                 </span>
               ) : (
@@ -171,6 +155,7 @@ export function TemplateBrowser({
           </div>
         ))}
       </div>
+      <LoadMore hasMore={shown < results.length} onMore={() => setShown((n) => n + PAGE)} label="Show more templates" />
       {manage && deleted ? (
         <p className="tpl-deleted">
           <span>

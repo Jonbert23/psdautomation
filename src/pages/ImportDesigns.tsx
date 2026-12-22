@@ -1,23 +1,26 @@
-import { Fragment, useId, useMemo, useRef, useState, type DragEvent, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type DragEvent, type KeyboardEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { CheckCheck, Combine, Grid3x3, Copy, EyeOff, Frame, Maximize2, MousePointerClick, Split, Type, FileUp, Image as ImageIcon, Layers, LayoutTemplate, Lock, RotateCcw, Shapes, Trash2, Undo2, Unlink, Wallpaper, X } from "lucide-react";
+import { CheckCheck, Combine, Grid3x3, Copy, EyeOff, Files, Frame, Maximize2, MousePointerClick, Split, Type, FileUp, Image as ImageIcon, Layers, LayoutTemplate, Lock, RotateCcw, Shapes, Trash2, Undo2, Unlink, Wallpaper, X } from "lucide-react";
 import { BACKGROUNDS, BACKGROUND_GROUPS, PATTERNS, PATTERN_GROUPS, SHAPES, SHAPE_GROUPS, type BackgroundDef, type PatternDef, type ShapeDef } from "@shared/elements";
 import { TEMPLATE_GROUPS, type DesignTemplate } from "@shared/designTemplates";
 import { createId } from "@shared/ids";
 import { IMPORTED_BACKGROUND_GROUP, IMPORTED_PATTERN_GROUP, IMPORTED_SHAPE_GROUP, IMPORTED_TEMPLATE_GROUP } from "@shared/importedLibrary";
 import { colourKey, combineElements, type ElementCard, elementCards, placed } from "@shared/vectorImport/combine";
 import { type ElementCandidate, type Extraction, MERGE_ABOVE, type PatternCandidate } from "@shared/vectorImport/extract";
-import { artToSvg, tileToSvg } from "@shared/vectorImport/svgOut";
+import { artToSvg, templateFrontSvg, tileToSvg } from "@shared/vectorImport/svgOut";
 import { findElementInLibrary, findPatternInLibrary, type LibraryMatch } from "@shared/vectorImport/duplicates";
 import { ELEMENT_FAMILIES, PATTERN_FAMILIES, TEMPLATE_FAMILIES, artOf, elementFamily, patternFamily, templateFamily } from "@shared/vectorImport/categorize";
 import { colourName, pieceNames, styleName, uniqueName } from "@shared/vectorImport/styleName";
 import { designToTemplate, elementToBackground, elementToShape, patternToDef, planTemplateLayers, type TemplateLayerPlan } from "@shared/vectorImport/toLibrary";
 import { HeroBanner } from "../components/hero";
 import { Banner, Dialog, EmptyState, PageHeader, useFeedback } from "../components/kit";
+import { usePagedList } from "../components/LoadMore";
 import { plural } from "../lib/format";
-import { importActions, importedLibrary, useLibraryVersion } from "../studio/importedLibrary";
+import { importActions, importedLibrary, loadImportedLibrary, useLibraryVersion } from "../studio/importedLibrary";
 import { useTemplates } from "../studio/templates";
 import { readDesignInBackground } from "../studio/vectorImportClient";
+import { api } from "../lib/api";
+import { importBatchId, toAdditions, type ReviewBatch, type ReviewBatchState, type ReviewItem, type ReviewKind } from "@shared/review";
 
 /**
  * Template admin only: read an EPS or SVG design, show every element and pattern found in it, and save the ones
@@ -54,9 +57,32 @@ function shapeSvg(s: ShapeDef): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" width="${w}" height="${h}"><path d="${s.path}" fill="${s.color ?? "#57534e"}"/></svg>`;
 }
 
-function Thumb({ svg, stage, label }: { svg: string; stage: "light" | "dark"; label?: string }) {
-  const url = useSvgUrl(svg);
-  return <span className={`imp-thumb ${stage}`}>{url ? <img src={url} alt={label ?? ""} draggable={false} /> : null}</span>;
+/**
+ * A preview drawn only once it scrolls near the screen: until then it is a light placeholder, and the SVG markup
+ * (which can be large for a whole design) is not even built. Pass `svg` as a function to defer building it too.
+ */
+function Thumb({ svg, stage, label }: { svg: string | (() => string); stage: "light" | "dark"; label?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [seen, setSeen] = useState(typeof IntersectionObserver === "undefined");
+  useEffect(() => {
+    const el = ref.current;
+    if (seen || !el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        setSeen(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "400px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [seen]);
+  const markup = useMemo(() => (seen ? (typeof svg === "function" ? svg() : svg) : null), [seen, svg]);
+  const url = useSvgUrl(markup);
+  return (
+    <span ref={ref} className={`imp-thumb ${stage}${url ? "" : " waiting"}`}>
+      {url ? <img src={url} alt={label ?? ""} decoding="async" draggable={false} /> : null}
+    </span>
+  );
 }
 
 interface Pick {
@@ -296,6 +322,8 @@ export function ImportDesignsPage() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<{ file: string; elements: number; patterns: number; backgrounds: number; template: boolean } | null>(null);
   const [dragging, setDragging] = useState(false);
+  /** Batch import open, with the files it starts with. */
+  const [batch, setBatch] = useState<File[] | null>(null);
 
   async function open(file: File) {
     if (!/\.(eps|ai|svg)$/i.test(file.name)) {
@@ -320,8 +348,9 @@ export function ImportDesignsPage() {
   function onDrop(e: DragEvent) {
     e.preventDefault();
     setDragging(false);
-    const file = e.dataTransfer.files[0];
-    if (file) void open(file);
+    const list = [...e.dataTransfer.files];
+    if (list.length > 1) setBatch(list);
+    else if (list[0]) void open(list[0]);
   }
 
   async function save() {
@@ -370,7 +399,7 @@ export function ImportDesignsPage() {
   if (!canManage) {
     return (
       <>
-        <PageHeader title="Import designs" />
+        <PageHeader title="Imports" />
         <EmptyState icon={Lock} title="Only the template admin can import designs">
           Sign in with the template admin account to turn EPS and SVG files into templates, elements, backgrounds and patterns.
         </EmptyState>
@@ -394,16 +423,21 @@ export function ImportDesignsPage() {
 
   return (
     <>
-      <PageHeader title="Import designs" />
+      <PageHeader title="Imports" />
       <HeroBanner
         compact
         art="designs"
         eyebrow="Template admin"
         title="Turn your own EPS and SVG designs into templates"
         actions={
-          <button className="btn lg accent" type="button" onClick={() => input.current?.click()} disabled={!!reading || saving}>
-            <FileUp aria-hidden="true" /> Choose a file
-          </button>
+          <>
+            <button className="btn lg accent" type="button" onClick={() => input.current?.click()} disabled={!!reading || saving || !!batch}>
+              <FileUp aria-hidden="true" /> Choose a file
+            </button>
+            <button className="btn lg on-dark" type="button" onClick={() => setBatch([])} disabled={!!reading || saving || !!batch || !!review}>
+              <Files aria-hidden="true" /> Batch import
+            </button>
+          </>
         }
       >
         Each file is read layer by layer. Pick the elements, backgrounds and patterns worth keeping; they join the Studio library on this computer.
@@ -434,7 +468,9 @@ export function ImportDesignsPage() {
         </Banner>
       ) : null}
 
-      {reading ? (
+      {batch ? (
+        <BatchImport initial={batch} onClose={() => setBatch(null)} />
+      ) : reading ? (
         <div className="imp-reading" role="status" aria-live="polite">
           <span className="imp-spinner" aria-hidden="true" />
           <div>
@@ -456,14 +492,19 @@ export function ImportDesignsPage() {
         >
           <FileUp aria-hidden="true" strokeWidth={1.5} />
           <strong>Drop an EPS or SVG file here</strong>
-          <p className="hint">Illustrator and CorelDRAW EPS, or SVG from any app. One flat panel design per file works best.</p>
-          <button type="button" className="btn" onClick={() => input.current?.click()}>
-            Choose a file
-          </button>
+          <p className="hint">Illustrator and CorelDRAW EPS, or SVG from any app. One flat panel design per file works best. Drop several files to batch import them.</p>
+          <div className="btn-row">
+            <button type="button" className="btn" onClick={() => input.current?.click()}>
+              Choose a file
+            </button>
+            <button type="button" className="btn ghost" onClick={() => setBatch([])}>
+              <Files aria-hidden="true" /> Batch import
+            </button>
+          </div>
         </div>
       )}
 
-      {!review && !reading ? <Library /> : null}
+      {!review && !reading && !batch ? <Library /> : null}
     </>
   );
 }
@@ -578,6 +619,10 @@ function ReviewView({
   const elCount = picks.filter((p) => p.as === "element").length;
   const dupCards = cards.filter((c, i) => picks[i].as === tab && inLibrary(review, c)).length;
   const tabCards = picks.filter((p) => p.as === tab).length;
+  // A file can split into hundreds of pieces: draw this tab's cards a page at a time as they scroll into view.
+  const pagedMarks = usePagedList(marked, 48, []);
+  const pagedPatterns = usePagedList(ex.patterns, 48, []);
+  const paged = usePagedList(cards.map((_, i) => i).filter((i) => picks[i].as === tab), 48, [tab]);
   const dupPatterns = Object.keys(review.patternsInLibrary).length;
   const bgCount = picks.length - elCount;
   const all = (kind: "elements" | "patterns", on: boolean) =>
@@ -783,49 +828,52 @@ function ReviewView({
             </div>
           ) : null}
           {art.length ? (
-            <ul className="imp-grid">
-              {cards.map((card, i) => {
-                if (picks[i].as !== tab) return null;
-                const el = cardElement(card, ex, cardName(review, card), review.left);
-                const pick = picks[i];
-                const kept = keptMembers(card, review.left).length;
-                const many = card.members.length > 1;
-                const lone = review.combine && apart.has(card.id) && (shared.get(card.key) ?? 0) > 1;
-                return (
-                  <Fragment key={card.id}>
-                    <PickCard
-                      pick={pick}
-                      svg={elementSvg(el)}
-                      stage={stageFor(el.colors)}
-                      onToggle={(on) => setEl(card.id, { on })}
-                      onRename={(name) => setEl(card.id, { name })}
-                      colors={el.colors}
-                      tags={[el.copies > 1 ? `${el.copies} copies` : "", el.colors.length > 1 ? `${el.colors.length} colours` : ""].filter(Boolean)}
-                      hidden={el.hidden}
-                      source={oneSource ? undefined : el.source}
-                      kind={pick.as}
-                      onKind={(as) => setEl(card.id, { as })}
-                      categories={pick.as === "background" ? "imp-cat-background" : "imp-cat-element"}
-                      onGroup={(group) => setEl(card.id, { group })}
-                      suggested={el.suggest === "background" ? "background" : "element"}
-                      onMark={() => mark(card.members.map((m) => m.id))}
-                      inLibrary={inLibrary(review, card)}
-                      action={
-                        many ? (
-                          <button type="button" className="imp-link" aria-haspopup="dialog" onClick={() => setOpen(card.id)}>
-                            <Layers aria-hidden="true" /> {kept < card.members.length ? `${kept} of ${card.members.length} pieces` : `${card.members.length} pieces`}
-                          </button>
-                        ) : lone ? (
-                          <button type="button" className="imp-link" onClick={() => putBack(card.id)} title="Put it back with the other pieces of its colour">
-                            <Undo2 aria-hidden="true" /> Put back
-                          </button>
-                        ) : null
-                      }
-                    />
-                  </Fragment>
-                );
-              })}
-            </ul>
+            <>
+              <ul className="imp-grid">
+                {paged.visible.map((i) => {
+                  const card = cards[i];
+                  const el = cardElement(card, ex, cardName(review, card), review.left);
+                  const pick = picks[i];
+                  const kept = keptMembers(card, review.left).length;
+                  const many = card.members.length > 1;
+                  const lone = review.combine && apart.has(card.id) && (shared.get(card.key) ?? 0) > 1;
+                  return (
+                    <Fragment key={card.id}>
+                      <PickCard
+                        pick={pick}
+                        svg={() => elementSvg(el)}
+                        stage={stageFor(el.colors)}
+                        onToggle={(on) => setEl(card.id, { on })}
+                        onRename={(name) => setEl(card.id, { name })}
+                        colors={el.colors}
+                        tags={[el.copies > 1 ? `${el.copies} copies` : "", el.colors.length > 1 ? `${el.colors.length} colours` : ""].filter(Boolean)}
+                        hidden={el.hidden}
+                        source={oneSource ? undefined : el.source}
+                        kind={pick.as}
+                        onKind={(as) => setEl(card.id, { as })}
+                        categories={pick.as === "background" ? "imp-cat-background" : "imp-cat-element"}
+                        onGroup={(group) => setEl(card.id, { group })}
+                        suggested={el.suggest === "background" ? "background" : "element"}
+                        onMark={() => mark(card.members.map((m) => m.id))}
+                        inLibrary={inLibrary(review, card)}
+                        action={
+                          many ? (
+                            <button type="button" className="imp-link" aria-haspopup="dialog" onClick={() => setOpen(card.id)}>
+                              <Layers aria-hidden="true" /> {kept < card.members.length ? `${kept} of ${card.members.length} pieces` : `${card.members.length} pieces`}
+                            </button>
+                          ) : lone ? (
+                            <button type="button" className="imp-link" onClick={() => putBack(card.id)} title="Put it back with the other pieces of its colour">
+                              <Undo2 aria-hidden="true" /> Put back
+                            </button>
+                          ) : null
+                        }
+                      />
+                    </Fragment>
+                  );
+                })}
+              </ul>
+              {paged.more}
+            </>
           ) : (
             <p className="imp-empty">{ex.elements.length ? "Every piece is left out as a logo or text." : "No separate elements were found in this file."}</p>
           )}
@@ -878,10 +926,11 @@ function ReviewView({
             </div>
           </header>
           {marked.length ? (
+            <>
             <ul className="imp-marks-grid">
-              {marked.map((m) => (
+              {pagedMarks.visible.map((m) => (
                 <li key={m.id}>
-                  <Thumb svg={elementSvg(m)} stage={stageFor(m.colors)} label={review.names[m.id]} />
+                  <Thumb svg={() => elementSvg(m)} stage={stageFor(m.colors)} label={review.names[m.id]} />
                   <span className="imp-piece-name" title={review.names[m.id]}>
                     {review.names[m.id]}
                   </span>
@@ -892,6 +941,8 @@ function ReviewView({
                 </li>
               ))}
             </ul>
+            {pagedMarks.more}
+            </>
           ) : (
             <p className="imp-empty">No logos or text were found. If a card is one, choose “Logo or text? Leave it out” on it.</p>
           )}
@@ -932,11 +983,11 @@ function ReviewView({
                 ))}
               </datalist>
               <ul className="imp-grid">
-                {ex.patterns.map((p) => (
+                {pagedPatterns.visible.map((p) => (
                   <PickCard
                     key={p.id}
                     pick={review.patterns[p.id]}
-                    svg={patternSvg(p)}
+                    svg={() => patternSvg(p)}
                     stage={luminance(p.color) > 0.72 ? "dark" : "light"}
                     onToggle={(on) => setPat(p.id, { on })}
                     onRename={(name) => setPat(p.id, { name })}
@@ -949,6 +1000,7 @@ function ReviewView({
                   />
                 ))}
               </ul>
+              {pagedPatterns.more}
             </>
           ) : (
             <p className="imp-empty">No pattern swatches or regular repeats were found. Repeating textures can still be saved as elements.</p>
@@ -1009,7 +1061,7 @@ function PickCard({
   inLibrary,
 }: {
   pick: Pick;
-  svg: string;
+  svg: string | (() => string);
   stage: "light" | "dark";
   onToggle: (on: boolean) => void;
   onRename: (name: string) => void;
@@ -1462,7 +1514,7 @@ function PiecesCanvas({
                 >
                   <input type="checkbox" checked={on} onChange={(e) => onInclude([m.id], e.target.checked)} aria-label={`Save ${names[m.id]}`} title={on ? "Will be saved" : "Left out"} />
                   <button type="button" className="imp-layer-pick" aria-pressed={isSel} onClick={(e) => pick(m.id, e.shiftKey || e.metaKey || e.ctrlKey)}>
-                    <Thumb svg={elementSvg(m)} stage={stageFor(m.colors)} label="" />
+                    <Thumb svg={() => elementSvg(m)} stage={stageFor(m.colors)} label="" />
                     <span title={names[m.id]}>{names[m.id]}</span>
                   </button>
                 </li>
@@ -1505,18 +1557,16 @@ function Library() {
     <section className="imp-library" aria-labelledby="imp-lib-title">
       <h2 id="imp-lib-title">Already imported</h2>
       <p className="hint">Everything here is in the Studio library on this computer. Deleting it doesn't change designs that already use it.</p>
-      {lib.templates.length ? <LibraryRow icon={LayoutTemplate} title="Templates" items={lib.templates.map((t) => ({ id: t.id, name: t.name, group: t.group, svg: templateSvg(t), stage: "light" as const }))} onDelete={(id, name) => remove("templates", id, name, "template")} busy={busy} /> : null}
-      {lib.shapes.length ? <LibraryRow icon={Shapes} title="Elements" items={lib.shapes.map((s) => ({ id: s.id, name: s.label, group: s.group, svg: shapeSvg(s), stage: stageFor(s.art ? s.art.groups.map((g) => g.color) : [s.color ?? "#57534e"]) }))} onDelete={(id, name) => remove("shapes", id, name, "element")} busy={busy} /> : null}
-      {lib.backgrounds.length ? <LibraryRow icon={ImageIcon} title="Backgrounds" items={lib.backgrounds.map((b) => ({ id: b.id, name: b.label, group: b.group, svg: backgroundSvg(b), stage: stageFor(b.art.groups.map((g) => g.color)) }))} onDelete={(id, name) => remove("backgrounds", id, name, "background")} busy={busy} /> : null}
-      {lib.patterns.length ? <LibraryRow icon={Shapes} title="Patterns" items={lib.patterns.map((p) => ({ id: p.id, name: p.label, group: p.category, svg: libraryPatternSvg(p), stage: "light" as const }))} onDelete={(id, name) => remove("patterns", id, name, "pattern")} busy={busy} /> : null}
+      {lib.templates.length ? <LibraryRow icon={LayoutTemplate} title="Templates" items={lib.templates.map((t) => ({ id: t.id, name: t.name, group: t.group, svg: () => templateSvg(t), stage: "light" as const }))} onDelete={(id, name) => remove("templates", id, name, "template")} busy={busy} /> : null}
+      {lib.shapes.length ? <LibraryRow icon={Shapes} title="Elements" items={lib.shapes.map((s) => ({ id: s.id, name: s.label, group: s.group, svg: () => shapeSvg(s), stage: stageFor(s.art ? s.art.groups.map((g) => g.color) : [s.color ?? "#57534e"]) }))} onDelete={(id, name) => remove("shapes", id, name, "element")} busy={busy} /> : null}
+      {lib.backgrounds.length ? <LibraryRow icon={ImageIcon} title="Backgrounds" items={lib.backgrounds.map((b) => ({ id: b.id, name: b.label, group: b.group, svg: () => backgroundSvg(b), stage: stageFor(b.art.groups.map((g) => g.color)) }))} onDelete={(id, name) => remove("backgrounds", id, name, "background")} busy={busy} /> : null}
+      {lib.patterns.length ? <LibraryRow icon={Shapes} title="Patterns" items={lib.patterns.map((p) => ({ id: p.id, name: p.label, group: p.category, svg: () => libraryPatternSvg(p), stage: "light" as const }))} onDelete={(id, name) => remove("patterns", id, name, "pattern")} busy={busy} /> : null}
     </section>
   );
 }
 
 function templateSvg(t: DesignTemplate): string {
-  const layer = t.snapshot?.front.layers.find((l) => l.kind === "vector");
-  if (!layer || layer.kind !== "vector") return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 14"><rect width="10" height="14" fill="${t.colors[0]}"/></svg>`;
-  return artToSvg(layer, t.snapshot?.front.background ?? undefined);
+  return templateFrontSvg(t.snapshot?.front, t.colors[0]);
 }
 
 const backgroundSvg = (b: BackgroundDef): string => artToSvg(b.art);
@@ -1534,17 +1584,19 @@ function LibraryRow({
 }: {
   icon: typeof Shapes;
   title: string;
-  items: { id: string; name: string; group: string; svg: string; stage: "light" | "dark" }[];
+  items: { id: string; name: string; group: string; svg: () => string; stage: "light" | "dark" }[];
   onDelete: (id: string, name: string) => void;
   busy: boolean;
 }) {
+  // A library row can hold hundreds of items: draw them a page at a time, building each preview only when shown.
+  const paged = usePagedList(items, 30, []);
   return (
     <div className="imp-lib-row">
       <h3>
         <Icon aria-hidden="true" /> {title} <span className="imp-count">{items.length}</span>
       </h3>
       <ul className="imp-lib-list">
-        {items.map((it) => (
+        {paged.visible.map((it) => (
           <li key={it.id}>
             <Thumb svg={it.svg} stage={it.stage} />
             <span className="imp-lib-text">
@@ -1557,6 +1609,416 @@ function LibraryRow({
           </li>
         ))}
       </ul>
+      {paged.more}
     </div>
+  );
+}
+
+/* ---------------- batch import: many files, everything they hold sent to Review ---------------- */
+
+type BatchStatus = "waiting" | "reading" | "sent" | "empty" | "failed";
+interface BatchFile {
+  key: string;
+  file: File;
+  status: BatchStatus;
+  /** Sent: how many of each kind went to Review. */
+  counts?: Record<ReviewKind, number>;
+  /** Sent: what happened to them (waiting in Review, approved there, or already in the library). */
+  outcome?: AfterImport;
+  error?: string;
+}
+
+/** What a batch import does with what it pulls out. */
+type AfterImport = "review" | "approve" | "library";
+const AFTER_OPTIONS: { id: AfterImport; label: string; hint: string }[] = [
+  { id: "review", label: "Wait for my approval", hint: "Each asset waits in Review until you approve it." },
+  { id: "approve", label: "Approve automatically", hint: "Approved in Review; add them to the library with one click, after a look." },
+  { id: "library", label: "Approve and add to the library", hint: "Straight into the library. Review keeps a record of each file." },
+];
+const AFTER_KEY = "shuzee-batch-import-after";
+const savedAfter = (): AfterImport => {
+  try {
+    const v = localStorage.getItem(AFTER_KEY);
+    return v === "approve" || v === "library" ? v : "review";
+  } catch {
+    return "review";
+  }
+};
+
+const KIND_OPTIONS: { kind: ReviewKind; label: string; hint: string; Icon: typeof Shapes }[] = [
+  { kind: "template", label: "Design template", hint: "The whole design, layered, with team name and number", Icon: LayoutTemplate },
+  { kind: "element", label: "Elements", hint: "Shapes, swooshes and accents", Icon: Shapes },
+  { kind: "background", label: "Backgrounds", hint: "Big textures across the panel", Icon: Wallpaper },
+  { kind: "pattern", label: "Patterns", hint: "Swatches and repeated motifs", Icon: Grid3x3 },
+];
+
+/** What is already known (library, imports, and items waiting in Review), so a run never sends the same thing twice. */
+interface Known {
+  shapes: ShapeDef[];
+  backgrounds: BackgroundDef[];
+  patterns: PatternDef[];
+  /** Fingerprints of templates' artwork (see `templatePrint`). */
+  templates: Set<string>;
+}
+
+/** A template's artwork as a short fingerprint: the same design imported twice gives the same one. */
+function templatePrint(t: DesignTemplate): string {
+  const text = JSON.stringify(t.snapshot?.front.layers.map((l) => (l.kind === "vector" ? l.groups.map((g) => g.d + g.color) : l.kind)) ?? t.layers);
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return `${text.length}:${(h >>> 0).toString(36)}`;
+}
+
+const KIND_WORDS: Record<ReviewKind, string> = { template: "template", element: "element", background: "background", pattern: "pattern" };
+const countKinds = (items: readonly ReviewItem[]): Record<ReviewKind, number> => {
+  const c = { template: 0, element: 0, background: 0, pattern: 0 };
+  for (const it of items) c[it.kind]++;
+  return c;
+};
+const kindsText = (c: Partial<Record<ReviewKind, number>>, sep: string) =>
+  (Object.keys(KIND_WORDS) as ReviewKind[]).filter((k) => c[k]).map((k) => plural(c[k]!, KIND_WORDS[k])).join(sep);
+
+function knownAssets(batches: ReviewBatchState[]): Known {
+  const lib = importedLibrary();
+  const known: Known = { shapes: [...SHAPES, ...lib.shapes], backgrounds: [...BACKGROUNDS, ...lib.backgrounds], patterns: [...PATTERNS, ...lib.patterns], templates: new Set(lib.templates.map(templatePrint)) };
+  for (const { batch, decisions } of batches)
+    for (const it of batch.items) {
+      const d = decisions[it.id];
+      if (d?.status === "rejected" || d?.added) continue;
+      const id = `${batch.id}:${it.id}`;
+      if (it.kind === "template" && it.template) known.templates.add(templatePrint(it.template));
+      else if (it.kind === "pattern" && it.tile) known.patterns.push({ id, label: it.label, category: it.group, kind: "tile", tile: it.tile, tags: "", scale: 1, angle: 0 });
+      else if (it.kind === "background" && it.art) known.backgrounds.push({ id, label: it.label, group: it.group, art: it.art });
+      else if (it.art) known.shapes.push({ id, label: it.label, group: it.group, path: "", square: true, art: it.art });
+    }
+  return known;
+}
+
+const clip = (s: string, max: number) => (s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s);
+
+/**
+ * One file's assets as a Review batch: the same cards and defaults a single import starts with (logos, lettering
+ * and hidden pieces left out), only the kinds asked for, and nothing already known when `skipKnown`.
+ */
+function batchFromDesign(file: string, ex: Extraction, opts: { kinds: ReadonlySet<ReviewKind>; skipKnown: boolean; known: Known; id: string; taken: string[] }): ReviewBatch | null {
+  const review = startReview(file, 0, ex, opts.taken);
+  const items: ReviewItem[] = [];
+  const n = { template: 0, element: 0, background: 0, pattern: 0 };
+  const add = (kind: ReviewKind, it: Omit<ReviewItem, "id" | "kind">) => items.push({ id: `${kind[0]}${++n[kind]}`, kind, ...it, label: clip(it.label, 80), group: clip(it.group, 60), source: clip(file, 200) });
+  const { known } = opts;
+  if (opts.kinds.has("template")) {
+    // The whole design, as a single import makes it with its defaults: one layer per piece, lettering added.
+    const t = review.template;
+    const template = designToTemplate(templateDesign(review), { id: "pending", name: t.name, group: t.group || IMPORTED_TEMPLATE_GROUP, lettering: t.lettering, ...(t.layered ? { layers: templateLayers(review) } : {}) });
+    const print = templatePrint(template);
+    if (!(opts.skipKnown && known.templates.has(print))) {
+      known.templates.add(print);
+      add("template", { label: t.name, group: template.group, template, note: `The whole design of “${file}”, ${review.template.layered ? "one layer per piece" : "as one layer"}, with its own team name, player name and number.` });
+    }
+  }
+  for (const card of cardsOf(review)) {
+    const name = cardName(review, card);
+    const el = cardElement(card, ex, name, review.left);
+    if (el.hidden) continue;
+    const pick = cardPick(review, card);
+    if (!opts.kinds.has(pick.as)) continue;
+    if (opts.skipKnown && findElementInLibrary(el, known.shapes, known.backgrounds)) continue;
+    const label = pick.name.trim() || el.name || "Imported piece";
+    if (pick.as === "background") {
+      const bg = elementToBackground(el, { id: "pending", label, group: pick.group || IMPORTED_BACKGROUND_GROUP }, ex);
+      known.backgrounds.push(bg);
+      add("background", { label, group: bg.group, art: bg.art, note: `From “${file}”${el.source ? `, ${el.source}` : ""}.` });
+    } else {
+      const art = artOf(el);
+      known.shapes.push(elementToShape(el, { id: "pending", label, group: pick.group || IMPORTED_SHAPE_GROUP }));
+      add("element", { label, group: pick.group || IMPORTED_SHAPE_GROUP, art: { vw: art.vw, vh: art.vh, groups: art.groups.map((g) => ({ ...g, original: g.color, share: 0 })) }, note: `From “${file}”${el.source ? `, ${el.source}` : ""}.` });
+    }
+  }
+  if (opts.kinds.has("pattern"))
+    for (const p of ex.patterns) {
+      if (opts.skipKnown && findPatternInLibrary(p, known.patterns)) continue;
+      const pick = review.patterns[p.id];
+      const def = patternToDef(p, { id: "pending", label: pick.name.trim() || p.name, category: pick.group || patternFamily(p) || IMPORTED_PATTERN_GROUP }, ex);
+      known.patterns.push(def);
+      add("pattern", { label: def.label, group: def.category, tile: def.tile, scale: def.scale, angle: def.angle, note: p.source === "swatch" ? `A swatch saved in “${file}”.` : `Repeats ${p.repeats.toLocaleString()} times in “${file}”.` });
+    }
+  if (!items.length) return null;
+  opts.taken.push(review.template.name);
+  const said = kindsText(n, ", ");
+  return {
+    id: opts.id,
+    title: clip(review.template.name, 120),
+    createdAt: new Date().toISOString(),
+    summary: `Batch import of “${file}” (${formatLabel(ex)}): ${said}.`,
+    items,
+  };
+}
+
+function BatchImport({ initial, onClose }: { initial: File[]; onClose: () => void }) {
+  const navigate = useNavigate();
+  const picker = useRef<HTMLInputElement>(null);
+  const stop = useRef(false);
+  const [files, setFiles] = useState<BatchFile[]>(() => toBatchFiles(initial));
+  const [kinds, setKinds] = useState<Set<ReviewKind>>(() => new Set<ReviewKind>(["template", "element", "background", "pattern"]));
+  const [skipKnown, setSkipKnown] = useState(true);
+  const [after, setAfterState] = useState<AfterImport>(savedAfter);
+  const setAfter = (v: AfterImport) => {
+    setAfterState(v);
+    try {
+      localStorage.setItem(AFTER_KEY, v);
+    } catch {
+      /* not remembered: fine */
+    }
+  };
+  const [running, setRunning] = useState(false);
+  const [over, setOver] = useState(false);
+  const [notice, setNotice] = useState("");
+
+  function toBatchFiles(list: File[]): BatchFile[] {
+    return list.filter((f) => /\.(eps|ai|svg)$/i.test(f.name)).map((file) => ({ key: `${file.name}|${file.size}|${file.lastModified}`, file, status: "waiting" as const }));
+  }
+  function addFiles(list: File[]) {
+    const fresh = toBatchFiles(list);
+    const skipped = list.length - fresh.length;
+    setNotice(skipped ? `${plural(skipped, "file")} skipped: only EPS and SVG files can be imported.` : "");
+    setFiles((old) => [...old, ...fresh.filter((f) => !old.some((o) => o.key === f.key))]);
+  }
+  const patch = (key: string, p: Partial<BatchFile>) => setFiles((old) => old.map((f) => (f.key === key ? { ...f, ...p } : f)));
+
+  async function run() {
+    stop.current = false;
+    setRunning(true);
+    setNotice("");
+    try {
+      const known = knownAssets((await api().review.list().catch(() => ({ batches: [] }))).batches);
+      const taken = importedLibrary().templates.map((t) => t.name);
+      const at = new Date();
+      const todo = files.filter((f) => f.status === "waiting" || f.status === "failed");
+      let addedAny = false;
+      for (const [i, f] of todo.entries()) {
+        if (stop.current) break;
+        patch(f.key, { status: "reading", error: undefined });
+        try {
+          const ex = await readDesignInBackground(f.file);
+          const batch = batchFromDesign(f.file.name, ex, { kinds, skipKnown, known, taken, id: importBatchId(at, i + 1) });
+          if (!batch) {
+            patch(f.key, { status: "empty" });
+            continue;
+          }
+          let state = await api().review.create(batch);
+          if (after !== "review") {
+            // Auto-approve: the same verdict the admin would give in Review, so the record there is complete.
+            state = await api().review.decide(batch.id, batch.items.map((it) => ({ itemId: it.id, status: "approved" as const })));
+            if (after === "library") {
+              const { additions, ids } = toAdditions(state);
+              await api().imports.add(additions);
+              await api().review.markAdded(batch.id, ids);
+              addedAny = true;
+            }
+          }
+          patch(f.key, { status: "sent", counts: countKinds(batch.items), outcome: after });
+        } catch (e) {
+          patch(f.key, { status: "failed", error: (e as Error).message });
+        }
+      }
+      if (addedAny) await loadImportedLibrary(true);
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  const waiting = files.filter((f) => f.status === "waiting" || f.status === "failed").length;
+  const sent = files.filter((f) => f.status === "sent");
+  const sentItems = sent.reduce((n, f) => n + (f.counts ? f.counts.template + f.counts.element + f.counts.background + f.counts.pattern : 0), 0);
+  const templatesIn = sent.some((f) => f.outcome === "library" && f.counts?.template);
+  const current = files.findIndex((f) => f.status === "reading");
+
+  return (
+    <section className="imp-batch" aria-labelledby="imp-batch-title">
+      <header className="imp-batch-head">
+        <div>
+          <h2 id="imp-batch-title">Batch import</h2>
+          <p className="hint">
+            Each file is read in turn, and what you choose below is pulled out of every file.{" "}
+            {after === "review" ? "It waits in Review, one batch per file, until you approve it." : after === "approve" ? "It is approved for you in Review, one batch per file, ready to add to the library." : "It goes straight into the library; Review keeps a record, one batch per file."}
+          </p>
+        </div>
+        <button type="button" className="btn ghost" onClick={onClose} disabled={running}>
+          <X aria-hidden="true" /> Close
+        </button>
+      </header>
+
+      <div className="imp-batch-body">
+        <div className="imp-batch-files">
+          <div
+            className={over ? "imp-batch-drop over" : "imp-batch-drop"}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setOver(true);
+            }}
+            onDragLeave={() => setOver(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setOver(false);
+              if (!running) addFiles([...e.dataTransfer.files]);
+            }}
+          >
+            <FileUp aria-hidden="true" strokeWidth={1.5} />
+            <span>
+              <strong>Drop EPS or SVG files</strong> or{" "}
+              <button type="button" className="link-btn" onClick={() => picker.current?.click()} disabled={running}>
+                choose files
+              </button>
+            </span>
+            <input
+              ref={picker}
+              type="file"
+              accept={ACCEPT}
+              multiple
+              hidden
+              onChange={(e) => {
+                const list = [...(e.target.files ?? [])];
+                e.target.value = "";
+                addFiles(list);
+              }}
+            />
+          </div>
+          {notice ? <p className="imp-batch-notice" role="status">{notice}</p> : null}
+          {files.length ? (
+            <ol className="imp-batch-list" aria-label="Files">
+              {files.map((f) => (
+                <li key={f.key} className={`is-${f.status}`}>
+                  <span className="imp-batch-dot" aria-hidden="true" />
+                  <span className="imp-batch-name" title={f.file.name}>
+                    {f.file.name}
+                    <small>{f.file.size < 1024 * 1024 ? `${Math.max(1, Math.round(f.file.size / 1024))} KB` : `${(f.file.size / 1024 / 1024).toFixed(f.file.size > 10 * 1024 * 1024 ? 0 : 1)} MB`}</small>
+                  </span>
+                  <span className="imp-batch-status">
+                    {f.status === "waiting"
+                      ? "Waiting"
+                      : f.status === "reading"
+                        ? "Reading…"
+                        : f.status === "empty"
+                          ? "Nothing new"
+                          : f.status === "failed"
+                            ? <span title={f.error}>Could not be read</span>
+                            : `${kindsText(f.counts ?? {}, " · ")}${f.outcome === "library" ? " added" : f.outcome === "approve" ? " approved" : ""}`}
+                  </span>
+                  {f.status === "waiting" || f.status === "failed" ? (
+                    <button type="button" className="btn icon-btn sm ghost" aria-label={`Remove ${f.file.name}`} title="Remove" onClick={() => setFiles((old) => old.filter((o) => o.key !== f.key))} disabled={running}>
+                      <X aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <span className="imp-batch-gap" aria-hidden="true" />
+                  )}
+                </li>
+              ))}
+            </ol>
+          ) : null}
+        </div>
+
+        <aside className="imp-batch-options">
+          <fieldset>
+            <legend>Pull out of every file</legend>
+            {KIND_OPTIONS.map(({ kind, label, hint, Icon }) => (
+              <label key={kind} className={kinds.has(kind) ? "imp-kind on" : "imp-kind"}>
+                <input
+                  type="checkbox"
+                  checked={kinds.has(kind)}
+                  disabled={running || (kinds.size === 1 && kinds.has(kind))}
+                  onChange={(e) =>
+                    setKinds((old) => {
+                      const next = new Set(old);
+                      if (e.target.checked) next.add(kind);
+                      else next.delete(kind);
+                      return next;
+                    })
+                  }
+                />
+                <Icon aria-hidden="true" />
+                <span>
+                  <strong>{label}</strong>
+                  <small>{hint}</small>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <label className="imp-batch-skip">
+            <input type="checkbox" checked={skipKnown} onChange={(e) => setSkipKnown(e.target.checked)} disabled={running} />
+            <span>
+              Skip what's already in the library or waiting in Review
+              <small>Repeats between the files in this batch are skipped too.</small>
+            </span>
+          </label>
+          <fieldset className="imp-after">
+            <legend>After import</legend>
+            {AFTER_OPTIONS.map((o) => (
+              <label key={o.id} className={after === o.id ? "imp-after-opt on" : "imp-after-opt"}>
+                <input type="radio" name="imp-after" value={o.id} checked={after === o.id} onChange={() => setAfter(o.id)} disabled={running} />
+                <span>
+                  <strong>{o.label}</strong>
+                  <small>{o.hint}</small>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <p className="hint">Logos, lettering and hidden pieces are always left out.</p>
+        </aside>
+      </div>
+
+      <footer className="imp-batch-bar">
+        <p aria-live="polite">
+          {running ? (
+            <>
+              <span className="imp-spinner sm" aria-hidden="true" /> Reading file {Math.max(1, current + 1)} of {files.length}
+            </>
+          ) : sent.length ? (
+            <>
+              <strong>{plural(sentItems, "asset")}</strong> from {plural(sent.length, "file")}{" "}
+              {sent.every((f) => f.outcome === "library")
+                ? `${sentItems === 1 ? "is" : "are"} in the library.`
+                : sent.every((f) => f.outcome === "approve")
+                  ? `${sentItems === 1 ? "is" : "are"} approved and ready to add in Review.`
+                  : sent.every((f) => f.outcome === "review")
+                    ? `${sentItems === 1 ? "is" : "are"} waiting in Review.`
+                    : "imported. Open Review to see where each one is."}
+            </>
+          ) : files.length ? (
+            `${plural(files.length, "file")} ready.`
+          ) : (
+            "Add the files to import."
+          )}
+        </p>
+        <div className="btn-row">
+          {running ? (
+            <button type="button" className="btn ghost" onClick={() => (stop.current = true)}>
+              Stop after this file
+            </button>
+          ) : sent.length ? (
+            sent.every((f) => f.outcome === "library") ? (
+              <>
+                {templatesIn ? (
+                  <button type="button" className="btn" onClick={() => navigate("/designs")}>
+                    Open Designs
+                  </button>
+                ) : null}
+                <button type="button" className="btn" onClick={() => navigate("/assets")}>
+                  Open Assets
+                </button>
+              </>
+            ) : (
+              <button type="button" className="btn" onClick={() => navigate("/review")}>
+                Open Review
+              </button>
+            )
+          ) : null}
+          {!running && !waiting && sent.length ? null : (
+          <button type="button" className="btn primary" onClick={() => void run()} disabled={running || !waiting}>
+            {running ? "Importing…" : !waiting ? "Add files to import" : after === "review" ? `Send ${plural(waiting, "file")} to Review` : after === "approve" ? `Import and approve ${plural(waiting, "file")}` : `Import ${plural(waiting, "file")} to the library`}
+          </button>
+          )}
+        </div>
+      </footer>
+    </section>
   );
 }

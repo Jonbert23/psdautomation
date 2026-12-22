@@ -7,6 +7,7 @@ import { profileReuseReady, templateGuideReady } from "@shared/steps";
 import { FilterTabs } from "../components/FilterTabs";
 import { FolderCard, FolderGrid, HeroBanner } from "../components/hero";
 import { Banner, EmptyState, PageHeader, PageLoading, useFeedback } from "../components/kit";
+import { usePagedList } from "../components/LoadMore";
 import { api } from "../lib/api";
 import { fileName, plural, relativeTime } from "../lib/format";
 import { designBlocker, startDesign } from "../studio/startDesign";
@@ -44,6 +45,8 @@ export function ProfilesPage() {
       })
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }, [list, query, category]);
+  // Long lists arrive a page at a time as they scroll into view.
+  const paged = usePagedList(filtered, 24, [query, category]);
 
   async function onDelete(p: GarmentProfile) {
     const used = orders.filter((o) => o.profileId === p.id).length;
@@ -205,57 +208,60 @@ export function ProfilesPage() {
               Try another word or category.
             </EmptyState>
           ) : (
-            <FolderGrid label="Layouts">
-              {filtered.map((p) => {
-                const ready = profileReuseReady(p);
-                const guideOk = templateGuideReady(p);
-                const name = p.name || "Untitled layout";
-                return (
-                  <FolderCard
-                    key={p.id}
-                    listItem
-                    onOpen={() => navigate(`/layouts/${p.id}`)}
-                    label={profileCategoryIds(p).map(catName).join(" · ") || "No category"}
-                    badge={ready ? <span className="badge ok">Ready</span> : <span className="badge warn">Needs setup</span>}
-                    title={name}
-                    detail={`${plural(p.parts.length, "part")} · ${plural(p.sizes.filter((s) => s.enabled).length, "size")} · ${plural(p.attributes.length, "field")}${p.catalogImport ? " · From library" : ""}`}
-                    meta={`Edited ${relativeTime(p.updatedAt)}`}
-                    foot={
-                      <>
-                        <button
-                          className="btn sm"
-                          type="button"
-                          disabled={Boolean(designBlocker(p))}
-                          title={designBlocker(p) || "Design on this garment's panels in Studio, without Photoshop"}
-                          onClick={() => void onStartDesign(p)}
-                        >
-                          <Palette aria-hidden="true" /> Start design
-                        </button>
-                        <button
-                          className="btn sm ghost"
-                          type="button"
-                          disabled={guideBusyId !== null || !guideOk}
-                          title={guideOk ? "Create a PSD with a group per part and a text layer per field" : "Finish parts, sizes, presets and layout first"}
-                          onClick={() => void onTemplateGuide(p)}
-                        >
-                          {guideBusyId === p.id ? <Loader2 className="spin" aria-hidden="true" /> : <FileDown aria-hidden="true" />}
-                          Template Guide
-                        </button>
-                        <button
-                          className="btn sm ghost icon-btn"
-                          type="button"
-                          aria-label={`Delete ${name}`}
-                          title="Delete layout"
-                          onClick={() => void onDelete(p)}
-                        >
-                          <Trash2 aria-hidden="true" />
-                        </button>
-                      </>
-                    }
-                  />
-                );
-              })}
-            </FolderGrid>
+            <>
+              <FolderGrid label="Layouts">
+                {paged.visible.map((p) => {
+                  const ready = profileReuseReady(p);
+                  const guideOk = templateGuideReady(p);
+                  const name = p.name || "Untitled layout";
+                  return (
+                    <FolderCard
+                      key={p.id}
+                      listItem
+                      onOpen={() => navigate(`/layouts/${p.id}`)}
+                      label={profileCategoryIds(p).map(catName).join(" · ") || "No category"}
+                      badge={ready ? <span className="badge ok">Ready</span> : <span className="badge warn">Needs setup</span>}
+                      title={name}
+                      detail={`${plural(p.parts.length, "part")} · ${plural(p.sizes.filter((s) => s.enabled).length, "size")} · ${plural(p.attributes.length, "field")}${p.catalogImport ? " · From library" : ""}`}
+                      meta={`Edited ${relativeTime(p.updatedAt)}`}
+                      foot={
+                        <>
+                          <button
+                            className="btn sm"
+                            type="button"
+                            disabled={Boolean(designBlocker(p))}
+                            title={designBlocker(p) || "Design on this garment's panels in Studio, without Photoshop"}
+                            onClick={() => void onStartDesign(p)}
+                          >
+                            <Palette aria-hidden="true" /> Start design
+                          </button>
+                          <button
+                            className="btn sm ghost"
+                            type="button"
+                            disabled={guideBusyId !== null || !guideOk}
+                            title={guideOk ? "Create a PSD with a group per part and a text layer per field" : "Finish parts, sizes, presets and layout first"}
+                            onClick={() => void onTemplateGuide(p)}
+                          >
+                            {guideBusyId === p.id ? <Loader2 className="spin" aria-hidden="true" /> : <FileDown aria-hidden="true" />}
+                            Template Guide
+                          </button>
+                          <button
+                            className="btn sm ghost icon-btn"
+                            type="button"
+                            aria-label={`Delete ${name}`}
+                            title="Delete layout"
+                            onClick={() => void onDelete(p)}
+                          >
+                            <Trash2 aria-hidden="true" />
+                          </button>
+                        </>
+                      }
+                    />
+                  );
+                })}
+              </FolderGrid>
+              {paged.more}
+            </>
           )}
         </>
       )}

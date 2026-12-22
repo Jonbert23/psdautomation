@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
-import type { DesignTemplate } from "@shared/designTemplates";
 
 export interface TemplatePartOption {
   id: string;
@@ -8,21 +7,26 @@ export interface TemplatePartOption {
 }
 
 /**
- * Asked after picking a template: which parts it goes on. Each tile shows the part's real shape: picked
- * parts preview the template, the others show the design they keep, so the result is visible before applying.
+ * Asked after picking a template (or applying a design traced from a photo): which parts it goes on. Each tile
+ * shows the part's real shape: picked parts preview the artwork, the others show the design they keep, so the result
+ * is visible before applying.
  */
 export function TemplatePartsDialog({
-  template,
+  name,
+  pickedLabel = "Gets the template",
   parts,
   initial,
   drawPreview,
   onApply,
   onClose,
 }: {
-  template: DesignTemplate;
+  /** The template's (or design's) name, for the title. */
+  name: string;
+  /** What a picked tile says. */
+  pickedLabel?: string;
   parts: TemplatePartOption[];
   initial: string[];
-  /** Draws one part into a canvas: with the template, or as it is now. */
+  /** Draws one part into a canvas: with the artwork, or as it is now. */
   drawPreview: (canvas: HTMLCanvasElement, partId: string, withTemplate: boolean) => void;
   onApply: (partIds: string[]) => void;
   onClose: () => void;
@@ -51,7 +55,7 @@ export function TemplatePartsDialog({
     <div className="cv-scrim" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={ref} className="cv-dialog tpp" role="dialog" aria-modal="true" aria-labelledby="tpp-title">
         <header>
-          <h2 id="tpp-title">Apply “{template.name}”</h2>
+          <h2 id="tpp-title">Apply “{name}”</h2>
           <button type="button" className="cv-tool" aria-label="Close" onClick={onClose}>
             <X aria-hidden="true" />
           </button>
@@ -69,7 +73,7 @@ export function TemplatePartsDialog({
                   </span>
                   {p.name}
                 </span>
-                <span className="tpp-state">{on ? "Gets the template" : "Stays as it is"}</span>
+                <span className="tpp-state">{on ? pickedLabel : "Stays as it is"}</span>
               </button>
             );
           })}

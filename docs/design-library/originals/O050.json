@@ -1,0 +1,55 @@
+{
+ "id": "O050",
+ "name": "Teal Breaker Shoreline",
+ "template": "es-teal-breaker-shoreline",
+ "created": "2026-12-16",
+ "brief": "A sand fishing and outdoor kit: R049's great wave turned into a mirrored pair of flat teal breakers that curl up at the sides on a coral offset rim, with the owner's koru swirl repeat as the water's grain; a faint topo map all over, teal halftone spray and ripple lines above the waves, a teal and coral arc yoke, rails and stepped brackets.",
+ "styles": [
+  "STY-021"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-001",
+  "PAT-008",
+  "PAT-010",
+  "COL-001",
+  "UNQ-006"
+ ],
+ "learned_from": [
+  "R049",
+  "R021",
+  "R106"
+ ],
+ "assets": [
+  "es-ref-049",
+  "es-tx-d021-topo",
+  "es-tx-d106-dots",
+  "es-up-p-mxoiixxu-i6rv11"
+ ],
+ "novelty": "R049's single wave is flipped into a mirrored pair whose curls break at the side seams and dip to the hem centre, so a seascape becomes a hem frame; the owner's koru swirl pattern clipped to the waves gives them texture tone-on-tone. Light sand base with teal, coral and navy differs from every earlier original.",
+ "review": {
+  "verdict": "kept",
+  "worked": [
+   "Mirrored breakers read clearly as water at jersey scale.",
+   "The coral offset rim separates the waves from the sand base.",
+   "Topo map and spray keep the light chest from looking empty."
+  ],
+  "did_not_work": [
+   "The agent was stopped before writing its own review; noted by the lead from the final render."
+  ]
+ },
+ "learnings": [
+  "A scenic motif becomes a jersey piece when it is mirrored into a hem frame instead of placed as a picture.",
+  "A pale base needs an all-over texture plus a framing arc to avoid looking plain."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-004",
+   "text": "O050: plain sand chest above, mirrored teal breakers filling the hem below y 0.58."
+  },
+  {
+   "id": "UNQ-006",
+   "text": "O050: a coral copy of each wave offset slightly up gives the rim."
+  }
+ ]
+}

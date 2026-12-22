@@ -1,3 +1,4 @@
+import { loadDeletedAssets } from "./deletedAssets";
 import { useEffect, useSyncExternalStore } from "react";
 import { getLibraryVersion, installImported, subscribeLibrary } from "@shared/elements";
 import { emptyImportedLibrary, normalizeImported, type ImportedAdditions, type ImportedLibrary, type ImportedRemovals } from "@shared/importedLibrary";
@@ -33,6 +34,8 @@ export const importedLibrary = (): ImportedLibrary => current;
 export function useLibraryVersion(): number {
   useEffect(() => {
     void loadImportedLibrary();
+    // Assets the admin deleted leave the panels (templates keep using them).
+    void loadDeletedAssets();
   }, []);
   return useSyncExternalStore(subscribeLibrary, getLibraryVersion);
 }

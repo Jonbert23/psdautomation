@@ -1,6 +1,7 @@
 import { app, BrowserWindow, dialog, ipcMain, net, Notification, protocol, shell } from "electron";
 import fs from "node:fs";
 import path from "node:path";
+import { runImageLab } from "./imageLab";
 import { pathToFileURL } from "node:url";
 import { WorkspaceStore } from "./store";
 import { detectPhotoshop } from "./photoshop";
@@ -25,9 +26,11 @@ import type { GarmentProfile, ProductionOrder, PublicCatalogProfile } from "../s
 import { ProfileSync } from "./profileSync";
 import { SupportVideos } from "./supportVideos";
 import { LibraryCloud } from "./libraryCloud";
+import { ReviewStore } from "./review";
 import type { CloudCatalog, CloudItemType, PublishAssetInput, PublishTemplateInput } from "../shared/libraryCloud";
 import { installUpdate, startAutoUpdate } from "./updates";
 import type { AuthStatus } from "../shared/licenseGrant";
+import { Generator } from "./generator";
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -43,9 +46,11 @@ protocol.registerSchemesAsPrivileged([
 let store: WorkspaceStore;
 let imported: ImportedLibraryStore;
 let library: LibraryCloud;
+let review: ReviewStore;
 let license: LicenseService;
 let profileSync: ProfileSync;
 let supportVideos: SupportVideos;
+let generator: Generator;
 let mainWindow: BrowserWindow | null = null;
 
 function notifyAuthChanged(status: AuthStatus) {
@@ -207,6 +212,8 @@ function registerIpc() {
   });
   ipcMain.handle("templates:save", (_e, t: DesignTemplate) => (templateAdmin(), store.saveTemplate(t)));
   ipcMain.handle("templates:delete", (_e, id: string, name: string) => (templateAdmin(), store.deleteTemplate(id, name)));
+  ipcMain.handle("assets:deleted", () => store.getDeletedAssets());
+  ipcMain.handle("assets:setDeleted", (_e, ids: string[], deleted: boolean) => (templateAdmin(), store.setAssetsDeleted(Array.isArray(ids) ? ids : [], deleted !== false)));
   ipcMain.handle("templates:restore", (_e, ids?: string[]) => (templateAdmin(), store.restoreTemplates(ids)));
   ipcMain.handle("templates:reset", (_e, id: string) => (templateAdmin(), store.resetTemplate(id)));
   // Imported EPS/SVG designs (elements, patterns, templates): everyone reads them; only the template admin adds or removes.
@@ -226,6 +233,15 @@ function registerIpc() {
   ipcMain.handle("library:hide", (_e, type: CloudItemType, id: string, hidden: boolean) => (templateAdmin(), library.setHidden(type, id, hidden)));
   ipcMain.handle("library:outbox", () => library.outbox());
   ipcMain.handle("library:clearOutbox", (_e, done: { type: CloudItemType; id: string }[]) => (templateAdmin(), library.clearOutbox(done)));
+  ipcMain.handle("review:list", () => (templateAdmin(), review.list()));
+  ipcMain.handle("review:decide", (_e, batchId: string, changes: Parameters<ReviewStore["decide"]>[1]) => (templateAdmin(), review.decide(String(batchId), Array.isArray(changes) ? changes.slice(0, 500) : [])));
+  ipcMain.handle("review:create", (_e, batch: unknown) => {
+    templateAdmin();
+    const items = (batch as { items?: unknown })?.items;
+    if (Array.isArray(items) && items.length > 500) throw new Error("A batch holds at most 500 items.");
+    return review.create(batch);
+  });
+  ipcMain.handle("review:markAdded", (_e, batchId: string, ids: Record<string, string>) => (templateAdmin(), review.markAdded(String(batchId), ids && typeof ids === "object" ? ids : {})));
   ipcMain.handle("imports:add", (_e, additions: ImportedAdditions) => (templateAdmin(), imported.add(additions)));
   ipcMain.handle("imports:remove", (_e, removals: ImportedRemovals) => (templateAdmin(), imported.remove(removals)));
   ipcMain.handle("studio:panels", (_e, profile: GarmentProfile, sizeId: string, referenceSizeId: string) =>
@@ -279,6 +295,15 @@ function registerIpc() {
   });
   ipcMain.handle("billing:changePlan", (_e, planId: string) => license.changePlan(planId));
   ipcMain.handle("billing:cancel", () => license.cancelBilling());
+
+  // Design generator (OpenAI through the website's functions; the key never comes to this computer).
+  ipcMain.handle("generator:account", () => generator.account());
+  ipcMain.handle("generator:generate", (_e, req: unknown) => generator.generate(req));
+  ipcMain.handle("generator:buy", (_e, req: unknown) => generator.buy(req));
+  ipcMain.handle("generator:style", (_e, req: unknown) => generator.style(req));
+  ipcMain.handle("generator:history", (_e, designId: unknown) => generator.history(designId));
+  ipcMain.handle("generator:remember", (_e, designId: unknown, entries: unknown) => generator.remember(designId, entries));
+  ipcMain.handle("generator:forget", (_e, designId: unknown, id: unknown) => generator.forget(designId, id));
 
   ipcMain.handle("settings:get", () => store.getSettings());
   ipcMain.handle("settings:update", (_e, patch) => store.updateSettings(patch));
@@ -363,6 +388,7 @@ app.whenReady().then(() => {
   initBase44Config(userData);
   store = new WorkspaceStore(userData);
   imported = new ImportedLibraryStore(userData);
+  review = new ReviewStore(userData);
   license = new LicenseService(new LicenseStore(userData));
   profileSync = new ProfileSync(store, license, userData);
   supportVideos = new SupportVideos(userData, license);
@@ -392,6 +418,18 @@ app.whenReady().then(() => {
     } catch {
       return new Response("Not found", { status: 404 });
     }
+  });
+  if (process.env.SHUZEE_LAB) {
+    // Developer-only OpenAI image lab run: no window, results saved in the folder, then quit.
+    void runImageLab(process.env.SHUZEE_LAB, (name, data, timeoutMs) => license.callFunction(name, data, timeoutMs), (url) => net.fetch(url)).finally(() => app.exit(0));
+    return;
+  }
+  generator = new Generator({
+    call: (name, data, timeoutMs) => license.callFunction(name, data, timeoutMs),
+    fetch: (url) => net.fetch(url),
+    openExternal: (url) => shell.openExternal(url),
+    userData,
+    isAdmin: async () => (await license.profile()).role === "admin",
   });
   registerIpc();
   void profileSync.syncPending();

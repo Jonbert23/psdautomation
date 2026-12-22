@@ -128,7 +128,7 @@ def main() -> int:
         tmp.write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
         tmp.replace(outbox / name)  # the app never reads a half-written list
         print(f"Queued {len(rows)} item(s): {outbox / name}")
-    print("Publish them from the app: Online library > Queued from the terminal.")
+    print("Publish them from the app: Library > Queued from the terminal.")
     return 0 if not problems else 2
 
 

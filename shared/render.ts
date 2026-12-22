@@ -11,13 +11,15 @@
  */
 import { cropOf } from "./imageCrop";
 import { clipBases, layerVisibleInGroup } from "./layerOps";
-import { seededRandom } from "./elements";
+import { seededRandom } from "./seededRandom";
+import { bezierAt, cubic, hasPathOps, penToD, segments, type PenPath } from "./penPath";
 import type { GarmentProfile } from "./types";
 import type { Rect } from "./imageMeta";
 import { documentPlacements, layoutBounds, layoutPlacements, enabledPartsSorted } from "./layout";
 import {
   type Design,
   type DesignLayer,
+  type EraseStroke,
   type FieldValues,
   type PartDesign,
   type PatternFill,
@@ -290,7 +292,9 @@ function drawPattern(ctx: Ctx, layer: PatternFill & { id: string }, w: number, h
     const len = Math.abs(w * Math.cos(angle)) + Math.abs(h * Math.sin(angle));
     const dx = (Math.cos(angle) * len) / 2;
     const dy = (Math.sin(angle) * len) / 2;
-    const g = ctx.createLinearGradient(w / 2 - dx, h / 2 - dy, w / 2 + dx, h / 2 + dy);
+    const [t0, t1] = layer.gradientSpan ?? [0, 1];
+    const at = (t: number): [number, number] => [w / 2 - dx + 2 * dx * t, h / 2 - dy + 2 * dy * t];
+    const g = ctx.createLinearGradient(...at(t0), ...at(t1));
     g.addColorStop(0, isClear(base) ? clearOf(color) : base);
     g.addColorStop(1, color);
     ctx.fillStyle = g;
@@ -523,6 +527,8 @@ function withAlpha(color: string, alpha: number): string {
 }
 
 function drawShape(ctx: Ctx, layer: Extract<DesignLayer, { kind: "shape" }>, w: number, h: number, values: FieldValues) {
+  const ops = opsPen(layer);
+  if (ops && drawShapeOps(ctx, layer, ops, w, h, values)) return;
   const outline = shapeOutline(layer, w, h);
   const base = resolveColor(layer.fill, layer.colorKey, values);
   if (!(layer.pattern === "gradient")) {
@@ -538,10 +544,152 @@ function drawShape(ctx: Ctx, layer: Extract<DesignLayer, { kind: "shape" }>, w: 
     ctx.restore();
   }
   if (layer.strokeWidth > 0) {
-    ctx.lineWidth = layer.strokeWidth * Math.min(w, h);
+    ctx.lineWidth = layer.strokeWidth * strokeBasis(layer, w, h);
     ctx.strokeStyle = layer.strokeColor;
+    if (layer.strokeUnit === "part") {
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+    }
     ctx.stroke(outline);
   }
+}
+
+/* ---------- Path operations (Photoshop's Combine / Subtract / Intersect / Exclude) ---------- */
+
+const penPathData = new WeakMap<object, string>();
+/** The layer's Pen path when it uses path operations (and still matches the outline it draws). */
+function opsPen(layer: Extract<DesignLayer, { kind: "shape" }>): PenPath | null {
+  const pen = layer.pen;
+  if (!pen || !hasPathOps(pen)) return null;
+  let d = penPathData.get(pen);
+  if (d === undefined) {
+    d = penToD(pen);
+    penPathData.set(pen, d);
+  }
+  return !layer.path || layer.path === d ? pen : null;
+}
+
+/** Inside the combined shape, given which sub-paths a place is inside. */
+function opsInside(pen: PenPath, inside: boolean[]): boolean {
+  let r = inside[0];
+  for (let i = 1; i < pen.length; i++) {
+    const op = pen[i].op ?? "add";
+    r = op === "subtract" ? r && !inside[i] : op === "intersect" ? r && inside[i] : op === "exclude" ? r !== inside[i] : r || inside[i];
+  }
+  return r;
+}
+
+const subPaths = new WeakMap<object, Path2D[]>();
+/** Each sub-path on its own, in the 0–100 box. */
+function opsSubs(pen: PenPath): Path2D[] {
+  let list = subPaths.get(pen);
+  if (!list) {
+    list = pen.map((sub) => new Path2D(penToD([{ ...sub, closed: true }])));
+    subPaths.set(pen, list);
+  }
+  return list;
+}
+
+const edgePaths = new WeakMap<object, Path2D>();
+/**
+ * The edge of the combined shape, in the 0–100 box: each sub-path's outline, kept only where it really is an edge
+ * of the result (where being inside that sub-path or not changes the answer). This is what Photoshop strokes.
+ */
+function opsEdge(pen: PenPath): Path2D | null {
+  const cached = edgePaths.get(pen);
+  if (cached) return cached;
+  const probe = hitContext();
+  if (!probe) return null;
+  const subs = opsSubs(pen);
+  const edge = new Path2D();
+  const N = 48;
+  pen.forEach((sub, k) => {
+    const pts: { x: number; y: number }[] = [];
+    for (const [i, j] of segments({ ...sub, closed: true })) {
+      const c = cubic(sub.points[i], sub.points[j]);
+      for (let n = 0; n < N; n++) pts.push(bezierAt(c, n / N));
+    }
+    if (pts.length) pts.push(pts[0]);
+    let open = false;
+    for (const q of pts) {
+      const inside = subs.map((p, i) => (i === k ? false : probe.isPointInPath(p, q.x, q.y, "nonzero")));
+      const out = opsInside(pen, inside);
+      inside[k] = true;
+      const isEdge = out !== opsInside(pen, inside);
+      if (isEdge) {
+        if (open) edge.lineTo(q.x, q.y);
+        else edge.moveTo(q.x, q.y);
+        open = true;
+      } else open = false;
+    }
+  });
+  edgePaths.set(pen, edge);
+  return edge;
+}
+
+/**
+ * Draws a shape whose sub-paths combine by path operations: the result is built as a mask off-screen (so holes
+ * and overlaps are exact), filled with the shape's colour or pattern, and its edge stroked. Returns false where
+ * there is no off-screen canvas (the shape then draws plainly).
+ */
+function drawShapeOps(ctx: Ctx, layer: Extract<DesignLayer, { kind: "shape" }>, pen: PenPath, w: number, h: number, values: FieldValues): boolean {
+  const t = (ctx as CanvasRenderingContext2D).getTransform?.();
+  const sx = t ? Math.hypot(t.a, t.b) : 1;
+  const sy = t ? Math.hypot(t.c, t.d) : 1;
+  let W = Math.ceil(Math.abs(w * sx));
+  let H = Math.ceil(Math.abs(h * sy));
+  const cap = Math.min(1, 4096 / Math.max(W, H, 1));
+  W = Math.max(1, Math.round(W * cap));
+  H = Math.max(1, Math.round(H * cap));
+  const mask = makeCanvas(W, H);
+  const art = makeCanvas(W, H);
+  const m = mask?.getContext("2d") as Ctx | null;
+  const a = art?.getContext("2d") as Ctx | null;
+  if (!mask || !art || !m || !a) return false;
+  const toBox = new DOMMatrix().scale(w / 100, h / 100);
+  m.setTransform(W / w, 0, 0, H / h, 0, 0);
+  m.fillStyle = "#000";
+  opsSubs(pen).forEach((sub, i) => {
+    const op = i === 0 ? "add" : (pen[i].op ?? "add");
+    m.globalCompositeOperation = op === "subtract" ? "destination-out" : op === "intersect" ? "destination-in" : op === "exclude" ? "xor" : "source-over";
+    const p = new Path2D();
+    p.addPath(sub, toBox);
+    m.fill(p);
+  });
+  // The fill (colour, pattern or fade) across the whole box, then kept only inside the mask.
+  a.setTransform(W / w, 0, 0, H / h, 0, 0);
+  const base = resolveColor(layer.fill, layer.colorKey, values);
+  if (layer.pattern !== "gradient") {
+    a.fillStyle = base;
+    a.fillRect(0, 0, w, h);
+  }
+  if (layer.pattern) drawPattern(a, layer, w, h, base);
+  m.setTransform(1, 0, 0, 1, 0, 0);
+  m.globalCompositeOperation = "source-in";
+  m.drawImage(art as CanvasImageSource, 0, 0);
+  ctx.drawImage(mask as CanvasImageSource, 0, 0, w, h);
+  if (layer.strokeWidth > 0) {
+    const edge = opsEdge(pen);
+    if (edge) {
+      const p = new Path2D();
+      p.addPath(edge, toBox);
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0)";
+      ctx.lineWidth = layer.strokeWidth * strokeBasis(layer, w, h);
+      ctx.strokeStyle = layer.strokeColor;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.stroke(p);
+      ctx.restore();
+    }
+  }
+  return true;
+}
+
+/** The length a shape's `strokeWidth` is a fraction of, for a box of w × h (see ShapeLayer.strokeUnit). */
+export function strokeBasis(layer: Extract<DesignLayer, { kind: "shape" }>, w: number, h: number): number {
+  if (layer.strokeUnit === "part" && layer.w > 0 && layer.h > 0) return Math.min(w / layer.w, h / layer.h);
+  return Math.min(w, h);
 }
 
 function imageSize(img: CanvasImageSource): { w: number; h: number } {
@@ -854,6 +1002,7 @@ export function backgroundPatternLayer(pattern: PatternFill, bg: string | null):
 function drawLayer(ctx: Ctx, layer: DesignLayer, panel: { w: number; h: number }, ref: { w: number; h: number }, values: FieldValues, images: ImageLookup, cache?: LayerCache) {
   const f = layerFrame(layer, panel, ref);
   if (!f.baseW || !f.baseH) return;
+  if (layer.erase?.length && drawErased(ctx, layer, f, panel, ref, values, images)) return;
   ctx.save();
   ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity));
   ctx.translate(f.cx, f.cy);
@@ -881,35 +1030,183 @@ function drawLayer(ctx: Ctx, layer: DesignLayer, panel: { w: number; h: number }
   ctx.restore();
 }
 
-/** A spare canvas per target canvas for clipping masks, reused from one render to the next. */
-const clipCanvases = new WeakMap<object, HTMLCanvasElement | OffscreenCanvas>();
+/* ---------- Eraser ---------- */
+
+/** The matrix from a layer's own box units (0..baseW, 0..baseH) to the canvas, as drawLayer sets it up. */
+export function layerMatrix(base: DOMMatrix, layer: Pick<DesignLayer, "rotation" | "flipX" | "flipY">, f: LayerFrame): DOMMatrix {
+  return base
+    .translate(f.cx, f.cy)
+    .rotate(layer.rotation || 0)
+    .scale(layer.flipX ? -f.sx : f.sx, layer.flipY ? -f.sy : f.sy)
+    .translate(-f.baseW / 2, -f.baseH / 2);
+}
+
+/** Paints one eraser stroke (in the layer's box units) at full strength; the caller applies its opacity. */
+export function paintEraseStroke(c: Ctx, s: EraseStroke, w: number, h: number) {
+  const r = Math.max(0.01, s.r * Math.max(w, h));
+  const n = s.pts.length >> 1;
+  if (!n) return;
+  const at = (i: number): [number, number] => [s.pts[2 * i] * w, s.pts[2 * i + 1] * h];
+  c.fillStyle = "#000";
+  c.strokeStyle = "#000";
+  if (s.hardness >= 0.99) {
+    c.beginPath();
+    const [x0, y0] = at(0);
+    if (n === 1) {
+      c.arc(x0, y0, r, 0, Math.PI * 2);
+      c.fill();
+      return;
+    }
+    c.moveTo(x0, y0);
+    for (let i = 1; i < n; i++) c.lineTo(...at(i));
+    c.lineWidth = r * 2;
+    c.lineCap = "round";
+    c.lineJoin = "round";
+    c.stroke();
+    return;
+  }
+  // A soft brush is a row of soft dabs, a sixth of the brush apart, as Photoshop spaces them.
+  const inner = Math.max(0, Math.min(0.99, s.hardness)) * r;
+  const dab = (x: number, y: number) => {
+    const g = c.createRadialGradient(x, y, inner, x, y, r);
+    g.addColorStop(0, "rgba(0,0,0,1)");
+    g.addColorStop(0.5, "rgba(0,0,0,0.5)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = g;
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fill();
+  };
+  const step = Math.max(0.5, r / 6);
+  let [px, py] = at(0);
+  dab(px, py);
+  let carry = 0;
+  for (let i = 1; i < n; i++) {
+    const [x, y] = at(i);
+    const len = Math.hypot(x - px, y - py);
+    let t = step - carry;
+    while (t <= len) {
+      dab(px + ((x - px) * t) / len, py + ((y - py) * t) / len);
+      t += step;
+    }
+    carry = len - (t - step);
+    [px, py] = [x, y];
+  }
+}
+
+/** Spare canvases for erased layers (the layer and one stroke's mask), per target canvas. */
+const eraseCanvases = new WeakMap<object, [HTMLCanvasElement | OffscreenCanvas, HTMLCanvasElement | OffscreenCanvas]>();
+
+/**
+ * A layer with eraser strokes: drawn alone on a spare canvas, each stroke cut out of it (a stroke's own overlaps
+ * don't erase twice, so its opacity caps it, as in Photoshop), then laid on with the layer's opacity and shadow.
+ * The shadow falls from what is left, as a layer style does. False when no spare canvas can be made.
+ */
+function drawErased(ctx: Ctx, layer: DesignLayer, f: LayerFrame, panel: { w: number; h: number }, ref: { w: number; h: number }, values: FieldValues, images: ImageLookup): boolean {
+  const base = ctx.getTransform();
+  const m = layerMatrix(base, layer, f);
+  // Only the layer's own area (plus room for outlines and lettering that run past the box) is worked on.
+  const pad = 0.25 * Math.max(f.baseW, f.baseH);
+  const corners = [
+    [-pad, -pad],
+    [f.baseW + pad, -pad],
+    [-pad, f.baseH + pad],
+    [f.baseW + pad, f.baseH + pad],
+  ].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+  const x0 = Math.max(0, Math.floor(Math.min(...corners.map((p) => p[0]))));
+  const y0 = Math.max(0, Math.floor(Math.min(...corners.map((p) => p[1]))));
+  const x1 = Math.min(ctx.canvas.width, Math.ceil(Math.max(...corners.map((p) => p[0]))));
+  const y1 = Math.min(ctx.canvas.height, Math.ceil(Math.max(...corners.map((p) => p[1]))));
+  if (x1 <= x0 || y1 <= y0) return true;
+  const w = x1 - x0;
+  const h = y1 - y0;
+  let spares = eraseCanvases.get(ctx.canvas);
+  if (!spares || spares[0].width < w || spares[0].height < h) {
+    const a = makeCanvas(Math.max(w, spares?.[0].width ?? 0), Math.max(h, spares?.[0].height ?? 0));
+    const b = a && makeCanvas(a.width, a.height);
+    if (!a || !b) return false;
+    spares = [a, b];
+    eraseCanvases.set(ctx.canvas, spares);
+  }
+  const [art, mask] = spares;
+  const shift = new DOMMatrix([1, 0, 0, 1, -x0, -y0]);
+  const o = freshSpare(art, shift.multiply(base));
+  drawLayer(o, { ...layer, erase: undefined, shadow: undefined, opacity: 1 } as DesignLayer, panel, ref, values, images);
+  const k = freshSpare(mask, shift.multiply(m));
+  for (const s of layer.erase!) {
+    k.setTransform(1, 0, 0, 1, 0, 0);
+    k.clearRect(0, 0, w, h);
+    k.setTransform(shift.multiply(m));
+    paintEraseStroke(k, s, f.baseW, f.baseH);
+    o.setTransform(1, 0, 0, 1, 0, 0);
+    o.globalCompositeOperation = "destination-out";
+    o.globalAlpha = Math.max(0, Math.min(1, s.opacity));
+    o.drawImage(mask as CanvasImageSource, 0, 0, w, h, 0, 0, w, h);
+  }
+  o.globalCompositeOperation = "source-over";
+  o.globalAlpha = 1;
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = Math.max(0, Math.min(1, layer.opacity));
+  if (layer.shadow) {
+    const kx = Math.hypot(m.a, m.b);
+    const ky = Math.hypot(m.c, m.d);
+    ctx.shadowColor = layer.shadow.color;
+    ctx.shadowOffsetX = layer.shadow.x * f.baseH * kx;
+    ctx.shadowOffsetY = layer.shadow.y * f.baseH * ky;
+    ctx.shadowBlur = layer.shadow.blur * f.baseH * Math.min(kx, ky);
+  }
+  ctx.drawImage(art as CanvasImageSource, 0, 0, w, h, x0, y0, w, h);
+  ctx.restore();
+  return true;
+}
+
+/** Two spare canvases per target canvas for clipping masks (the clipped art and the mask), reused between renders. */
+const clipCanvases = new WeakMap<object, [HTMLCanvasElement | OffscreenCanvas, HTMLCanvasElement | OffscreenCanvas]>();
+
+/** A cleared spare canvas carrying the target's transform. */
+function freshSpare(c: HTMLCanvasElement | OffscreenCanvas, m: DOMMatrix): Ctx {
+  const o = c.getContext("2d") as Ctx;
+  o.setTransform(1, 0, 0, 1, 0, 0);
+  o.globalCompositeOperation = "source-over";
+  o.globalAlpha = 1;
+  o.clearRect(0, 0, c.width, c.height);
+  o.setTransform(m);
+  return o;
+}
 
 /**
  * Clipping mask: the clipped layers are painted on a spare canvas, cut to the shape of their base (its pixels,
  * transparency included, but not its shadow) and copied over. The base itself was already drawn as usual.
+ *
+ * The base is drawn whole on a second spare canvas first and used as the mask in one step. Drawing it straight
+ * in "destination-in" would apply every piece of it (each colour of a traced design, a fill and its outline) as a
+ * mask of its own, leaving only where the pieces overlap.
  */
 function drawClipped(ctx: Ctx, base: DesignLayer, clipped: DesignLayer[], panel: { w: number; h: number }, ref: { w: number; h: number }, values: FieldValues, images: ImageLookup, cache?: LayerCache) {
   const { width, height } = ctx.canvas;
-  let off = clipCanvases.get(ctx.canvas);
-  if (!off || off.width !== width || off.height !== height) {
-    off = makeCanvas(width, height) ?? undefined;
-    if (!off) {
+  let spares = clipCanvases.get(ctx.canvas);
+  if (!spares || spares[0].width !== width || spares[0].height !== height) {
+    const a = makeCanvas(width, height);
+    const b = makeCanvas(width, height);
+    if (!a || !b) {
       // No spare canvas (very old engines): draw the clipped layers unclipped rather than lose them.
       for (const l of clipped) drawLayer(ctx, l, panel, ref, values, images, cache);
       return;
     }
-    clipCanvases.set(ctx.canvas, off);
+    spares = [a, b];
+    clipCanvases.set(ctx.canvas, spares);
   }
-  const o = off.getContext("2d") as Ctx;
-  o.setTransform(1, 0, 0, 1, 0, 0);
-  o.globalCompositeOperation = "source-over";
-  o.globalAlpha = 1;
-  o.clearRect(0, 0, width, height);
-  o.setTransform(ctx.getTransform());
+  const [off, maskCanvas] = spares;
+  const m = ctx.getTransform();
+  const o = freshSpare(off, m);
   for (const l of clipped) drawLayer(o, l, panel, ref, values, images, cache);
+  const mask = freshSpare(maskCanvas, m);
+  drawLayer(mask, { ...base, shadow: undefined } as DesignLayer, panel, ref, values, images);
   // Keep only what lies inside the base.
+  o.setTransform(1, 0, 0, 1, 0, 0);
   o.globalCompositeOperation = "destination-in";
-  drawLayer(o, { ...base, shadow: undefined } as DesignLayer, panel, ref, values, images);
+  o.drawImage(maskCanvas as CanvasImageSource, 0, 0);
   o.globalCompositeOperation = "source-over";
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1108,9 +1405,10 @@ export function hitLayer(
   const px = (layer.flipX ? -lx : lx) / kx + f.baseW / 2;
   const py = (layer.flipY ? -ly : ly) / ky + f.baseH / 2;
   const outline = shapeOutline(layer, f.baseW, f.baseH);
-  if (probe.isPointInPath(outline, px, py, "nonzero")) return true;
+  // A shape with no fill (an open Pen path) counts only along its line.
+  if (!isClear(layer.fill) && layer.fill !== "transparent" && probe.isPointInPath(outline, px, py, "nonzero")) return true;
   if (layer.strokeWidth > 0 || slack > 0) {
-    probe.lineWidth = Math.max(layer.strokeWidth * Math.min(f.baseW, f.baseH), (slack * 2) / Math.min(kx, ky));
+    probe.lineWidth = Math.max(layer.strokeWidth * strokeBasis(layer, f.baseW, f.baseH), (slack * 2) / Math.min(kx, ky));
     return probe.isPointInStroke(outline, px, py);
   }
   return false;

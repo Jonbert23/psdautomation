@@ -16,13 +16,14 @@ import {
   Wand2,
   Crop,
   Sparkles,
+  Spline,
   Trash2,
   Unlock,
   Group,
   Ungroup,
 } from "lucide-react";
 import { colourSwatches } from "@shared/recolor";
-import { DESIGN_FONTS, fontFamily, fontWeight, type ImageLayer, type ShapeLayer, type TextLayer, type VectorLayer } from "@shared/design";
+import { findDesignFont, fontFamily, fontWeight, fontWeights, type ImageLayer, type ShapeLayer, type TextLayer, type VectorLayer } from "@shared/design";
 import { Popover, SliderField } from "./Popover";
 import type { Editor } from "./types";
 
@@ -160,7 +161,7 @@ export function ContextBar({ ed }: { ed: Editor }) {
       const h = fromPt(Math.max(1, next), ed.dpi);
       ed.setBox({ y: box.y + (box.h - h) / 2, h });
     };
-    const weights = DESIGN_FONTS.find((f) => f.id === t.font)!.weights;
+    const weights = fontWeights(t.font);
     const bold = fontWeight(t.font, t.weight) >= 700;
     const canBold = weights.some((w) => w >= 700) && weights.some((w) => w < 700);
     const nextAlign = t.align === "left" ? "center" : t.align === "center" ? "right" : "left";
@@ -168,7 +169,7 @@ export function ContextBar({ ed }: { ed: Editor }) {
     return (
       <div className="cv-bar">
         <button type="button" className="cv-tool font-pick" onClick={() => ed.openPanel("font")} style={{ fontFamily: `"${fontFamily(t.font)}"` }} title="Font">
-          {DESIGN_FONTS.find((f) => f.id === t.font)?.label}
+          {findDesignFont(t.font)?.label ?? "Inter"}
           <ChevronDown aria-hidden="true" />
         </button>
         <div className="cv-size" role="group" aria-label="Font size">
@@ -233,15 +234,35 @@ export function ContextBar({ ed }: { ed: Editor }) {
 
   if (layer.kind === "shape") {
     const s = layer as ShapeLayer;
+    const clear = s.fill.length === 9 && s.fill.endsWith("00");
+    /** An open Pen path: its colour is its line. */
+    const line = clear && s.strokeUnit === "part";
+    const ref = ed.panel?.refBounds;
     return (
       <div className="cv-bar">
-        <Swatch color={s.fill.length === 9 && s.fill.endsWith("00") ? null : s.fill} label="Colour" onClick={() => ed.openPanel("color", "fill")} />
+        {line ? null : <Swatch color={clear ? null : s.fill} label="Colour" onClick={() => ed.openPanel("color", "fill")} />}
         {s.pattern ? <Swatch color={s.fill2 ?? "#ffffff"} label={s.pattern === "gradient" ? "Fade colour" : "Pattern colour"} onClick={() => ed.openPanel("color", "fill2")} /> : null}
         <button type="button" className="cv-tool text" onClick={() => ed.openPanel("pattern")} title="Pattern or fade">
           <Grid3x3 aria-hidden="true" /> Pattern
         </button>
-        <Popover title="Border" label={<span className="border-icon" aria-hidden="true" />}>
-          <SliderField label="Border weight" value={Math.round(s.strokeWidth * 100)} min={0} max={50} suffix="%" onChange={(v) => ed.update({ strokeWidth: v / 100 } as Partial<ShapeLayer>, "live")} onCommit={ed.settle} />
+        {line ? (
+          <Swatch color={s.strokeColor} label="Line colour" onClick={() => ed.openPanel("color", "stroke")} />
+        ) : null}
+        <Popover title={line ? "Line" : "Border"} label={<span className="border-icon" aria-hidden="true" />}>
+          {s.strokeUnit === "part" && ref ? (
+            <SliderField
+              label={line ? "Line weight" : "Border weight"}
+              value={Math.round(toPt(s.strokeWidth * Math.min(ref.w, ref.h), ed.dpi) * 2) / 2}
+              min={0}
+              max={60}
+              step={0.5}
+              suffix=" pt"
+              onChange={(v) => ed.update({ strokeWidth: fromPt(v, ed.dpi) / Math.min(ref.w, ref.h) } as Partial<ShapeLayer>, "live")}
+              onCommit={ed.settle}
+            />
+          ) : (
+            <SliderField label="Border weight" value={Math.round(s.strokeWidth * 100)} min={0} max={50} suffix="%" onChange={(v) => ed.update({ strokeWidth: v / 100 } as Partial<ShapeLayer>, "live")} onCommit={ed.settle} />
+          )}
           <button type="button" className="cv-pop-row" onClick={() => ed.openPanel("color", "stroke")}>
             <span className="swatch-chip" style={{ background: s.strokeColor }} /> Border colour
           </button>
@@ -249,9 +270,14 @@ export function ContextBar({ ed }: { ed: Editor }) {
             <SliderField label="Corner rounding" value={Math.round(s.radius * 100)} min={0} max={50} suffix="%" onChange={(v) => ed.update({ radius: v / 100 } as Partial<ShapeLayer>, "live")} onCommit={ed.settle} />
           ) : null}
         </Popover>
-        <button type="button" className="cv-tool text" title="Crop the shape (or double-click it)" disabled={layer.locked} onClick={ed.startCrop}>
-          <Crop aria-hidden="true" /> Crop
+        <button type="button" className="cv-tool text" title="Move its points and curves (A, or double-click a drawn path)" disabled={layer.locked} onClick={ed.editPoints}>
+          <Spline aria-hidden="true" /> Edit points
         </button>
+        {s.pen ? null : (
+          <button type="button" className="cv-tool text" title="Crop the shape (or double-click it)" disabled={layer.locked} onClick={ed.startCrop}>
+            <Crop aria-hidden="true" /> Crop
+          </button>
+        )}
         <span className="cv-bar-sep" />
         {effectsBtn}
         {positionBtn}

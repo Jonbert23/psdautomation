@@ -288,6 +288,26 @@ export class WorkspaceStore {
     this.persist();
   }
 
+  /* ---------- library assets the admin deleted (left out of the panels; templates still use them) ---------- */
+
+  getDeletedAssets(): string[] {
+    return [...(this.data.deletedAssets ?? [])];
+  }
+
+  /** Delete (or with deleted false, bring back) assets by id. Returns the full list of deleted ids. */
+  setAssetsDeleted(ids: string[], deleted: boolean): string[] {
+    const clean = ids.filter((id) => typeof id === "string" && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,159}$/.test(id)).slice(0, 5000);
+    const set = new Set(this.getDeletedAssets());
+    for (const id of clean) {
+      if (deleted) set.add(id);
+      else set.delete(id);
+    }
+    this.data.deletedAssets = [...set];
+    this.log("design", `${deleted ? "Deleted" : "Restored"} ${clean.length} library asset${clean.length === 1 ? "" : "s"}`);
+    this.persist();
+    return this.getDeletedAssets();
+  }
+
   /* ---------- admin edits to the design templates ---------- */
 
   getTemplateEdits(): TemplateEdits {

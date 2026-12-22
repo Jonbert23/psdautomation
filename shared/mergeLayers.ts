@@ -54,11 +54,14 @@ interface Piece {
 
 /** Whether a layer is plain enough to merge: no pattern, shadow, clip, condition, hidden state or colour field. */
 function plain(l: DesignLayer): boolean {
-  return !l.hidden && !l.locked && !l.shadow && !l.clip && !l.visibleWhen && !("pattern" in l && l.pattern) && !("colorKey" in l && l.colorKey);
+  return !l.hidden && !l.locked && !l.shadow && !l.clip && !l.erase?.length && !l.visibleWhen && !("pattern" in l && l.pattern) && !("colorKey" in l && l.colorKey);
 }
 
-/** A solid one-colour layer as panel-space groups, or null when it must stay a layer of its own. */
-function piece(l: DesignLayer, aspect: number): Piece | null {
+/**
+ * A solid one-colour layer as panel-space groups, or null when it must stay a layer of its own. With `anyArt`
+ * (the editor's Merge Layers), vector art of any colours and any fit counts too.
+ */
+function piece(l: DesignLayer, aspect: number, anyArt = false): Piece | null {
   if (!plain(l)) return null;
   const alpha = Math.max(0, Math.min(1, l.opacity));
   const op = (g?: number) => {
@@ -76,27 +79,32 @@ function piece(l: DesignLayer, aspect: number): Piece | null {
     return { colour, groups: [{ color: colour, original: colour, share: 0, d, ...op() }], box: boxOf(d) };
   }
   if (l.kind === "vector") {
-    if (l.fit !== "stretch" || !l.vw || !l.vh || !l.groups.length) return null;
+    if ((l.fit !== "stretch" && !anyArt) || !l.vw || !l.vh || !l.groups.length) return null;
     const colours = new Set(l.groups.map((g) => g.color.toLowerCase()));
-    if (colours.size !== 1 || l.groups.some((g) => g.at?.length || !/^#[0-9a-f]{6}$/i.test(g.color))) return null;
-    const sx = bw / l.vw;
-    const sy = bh / l.vh;
-    const k = mul(m, [sx, 0, 0, sy, 0, 0]);
-    // Stretched art stops at its box: keep that edge as a clip.
-    const edge = normalisePath(rectD(l.vw, l.vh), k);
+    if ((colours.size !== 1 && !anyArt) || l.groups.some((g) => g.at?.length || !/^#[0-9a-f]{6}$/i.test(g.color))) return null;
+    // As drawVectorArt fits it: stretched to the box, or scaled evenly (contain / cover) and centred.
+    const stretch = l.fit === "stretch";
+    const even = l.fit === "cover" ? Math.max(bw / l.vw, bh / l.vh) : Math.min(bw / l.vw, bh / l.vh);
+    const sx = stretch ? bw / l.vw : even;
+    const sy = stretch ? bh / l.vh : even;
+    const k = mul(m, [sx, 0, 0, sy, stretch ? 0 : (bw - l.vw * even) / 2, stretch ? 0 : (bh - l.vh * even) / 2]);
+    // Art stops at its box when stretched, covering or cropped: keep that edge as a clip. Contained art has none.
+    const boxed = stretch || l.fit === "cover" || !!l.cropped;
+    const edge = boxed ? normalisePath(rectD(bw, bh), m) : normalisePath(rectD(l.vw, l.vh), k);
     const edgeBox = boxOf(edge);
     const colour = [...colours][0];
     const box = emptyBox();
     const groups = l.groups.map((g): VectorGroup => {
       const d = normalisePath(g.d, k);
       const own = boxOf(g.d);
-      const inside = own.x0 >= 0 && own.y0 >= 0 && own.x1 <= l.vw && own.y1 <= l.vh;
+      const inside = !boxed || (stretch && own.x0 >= 0 && own.y0 >= 0 && own.x1 <= l.vw && own.y1 <= l.vh);
       const clips = [...(g.clips ?? []).map((c) => normalisePath(c, k)), ...(inside ? [] : [edge])];
       const b = clipTo(grow(boxOf(d), g.stroke ? g.stroke * Math.sqrt(sx * sy) : 0), edgeBox);
       [box.x0, box.y0, box.x1, box.y1] = [Math.min(box.x0, b.x0), Math.min(box.y0, b.y0), Math.max(box.x1, b.x1), Math.max(box.y1, b.y1)];
+      const ownColour = anyArt ? g.color.toLowerCase() : colour;
       return {
-        color: colour,
-        original: g.original ?? colour,
+        color: ownColour,
+        original: g.original ?? ownColour,
         share: g.share ?? 0,
         d,
         ...op(g.opacity),
@@ -163,4 +171,17 @@ export function mergeByColour(layers: DesignLayer[], aspect = 0.8): DesignLayer[
     out.push(layer);
   }
   return out;
+}
+
+/**
+ * The editor's Merge Layers: the layers (bottom first) as one vector layer covering the part, when every one is
+ * plain vector-able art (solid shapes and vector art without patterns, outlines, shadows, clipping, eraser strokes or
+ * order fields). Null when any isn't; the editor then merges them into a picture instead.
+ */
+export function mergeToVector(layers: DesignLayer[], aspect: number, name: string): VectorLayer | null {
+  const pieces = layers.map((l) => piece(l, aspect, true));
+  if (!pieces.length || pieces.some((p) => !p)) return null;
+  const groups = pieces.flatMap((p) => p!.groups);
+  const share = 1 / groups.length;
+  return vectorLayer({ vw: U * aspect, vh: U, groups: groups.map((g) => ({ ...g, share })) }, { name, x: 0, y: 0, w: 1, h: 1, fit: "stretch", sizing: "stretch", opacity: 1 });
 }

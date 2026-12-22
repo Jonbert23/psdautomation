@@ -1,0 +1,37 @@
+{
+ "id": "O055",
+ "name": "Azure Wave Volt",
+ "template": "es-azure-wave-volt",
+ "created": "2026-12-16",
+ "brief": "Recreation of the owner's reference 83: a blue kit with fine wavy lines, white swooshes with notched blades, two swooshes fading from white to blue on the left, light blue accents and a yellow band that grows from a translucent glow over the blue into solid yellow. The wave lines are measured (69 traced lines, sine field: wavelength 166 px, amplitude 7.9 px, spacing 10.84 px, mirrored at the centre) and drawn as even Pen bands; fades are plane-fitted and placed with the new gradient span.",
+ "styles": [
+  "STY-001"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-001",
+  "COL-001"
+ ],
+ "learned_from": [],
+ "assets": [],
+ "novelty": "Measured fades and a measured line texture; adds gradientSpan so a gradient can start and end at measured points inside a shape.",
+ "review": {
+  "verdict": "kept",
+  "worked": [
+   "The wave lines match the reference's rhythm; fades sit over the waves as in the reference."
+  ],
+  "did_not_work": [
+   "A polynomial wave field ran wild outside the traced range; a sine field extrapolates safely. Solid-yellow regions from a colour threshold made a seam; one gradient band fixed it."
+  ]
+ },
+ "learnings": [
+  "Fit line textures with a periodic model, not a polynomial, when they must continue past the traced area.",
+  "A colour threshold inside a fade is not an edge: build the whole fade as one shape."
+ ],
+ "technique_notes": [],
+ "recreates": {
+  "reference": "owner's chat image #83 (2026-12-16)",
+  "given": "Recreate with only the Pen, shapes, backgrounds and patterns",
+  "measured_with": "scripts/library/recreate/ (fit.py, lattice.py, waves.py)"
+ }
+}

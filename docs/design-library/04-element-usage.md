@@ -4,7 +4,7 @@ How individual graphics, shapes, textures and decorative elements are used.
 
 Generated from `techniques/elements.jsonl` and the reference records; edit those, not this file.
 
-23 techniques; 165 observations from references.
+23 techniques; 166 observations from references.
 
 ## ELEM-001 · Edge-tracing accent line on a value boundary
 
@@ -513,3 +513,4 @@ Every technique an analyst recorded for this category, by reference.
 - **R135** Outline instead of fill: The same chamfered shapes repeat as crimson hairline outlines beside the filled bands, giving a secondary layer with almost no area.
 - **R136** Outline instead of fill: Gold flame shapes are outlines with a dot fill and the contour lines are single hairlines, so the large gold area stays light.
 - **R137** Edge-tracing accent line: A single white pinline follows the boundary between red and black, sharpening the edge.
+- **R138** Chamfered accent bars: Narrow bars with 45-degree clipped ends at the collar and side seams point at the hero and frame the chest.

@@ -1,0 +1,398 @@
+{
+ "id": "b20261215-trial",
+ "title": "Magnific trial: 10 elements",
+ "createdAt": "2026-12-15T15:47:05Z",
+ "summary": "First Magnific test, aimed at the thinnest element categories. Each AI sketch was rebuilt as exact one-colour geometry.",
+ "items": [
+  {
+   "id": "01",
+   "kind": "element",
+   "label": "Blade strips",
+   "group": "Side panels & frames",
+   "art": {
+    "vw": 116.2,
+    "vh": 520.0,
+    "groups": [
+     {
+      "color": "#1c1917",
+      "d": "M42.2 40 L48 110 L42.24 206 L33.4 220 L40.56 234 L30 410 L15.8 480 L10 410 L28 110 Z M74 10 L79.8 80 L69.84 246 L61 260 L68.16 274 L58.2 440 L44 510 L38.2 440 L59.8 80 Z M100.4 70 L106.2 140 L97.74 281 L88.9 295 L96.06 309 L92.4 370 L78.2 440 L72.4 370 L86.2 140 Z",
+      "original": "#1c1917",
+      "share": 0,
+      "evenOdd": true
+     }
+    ]
+   },
+   "note": "Three tapered blades with notches; leans slightly. One side only.",
+   "checks": [
+    {
+     "label": "Even line widths",
+     "ok": true
+    },
+    {
+     "label": "One colour, recolourable",
+     "ok": true
+    },
+    {
+     "label": "Tight box",
+     "ok": true
+    },
+    {
+     "label": "No text, logos or creatures",
+     "ok": true
+    }
+   ],
+   "sketch": "data:image/webp;base64,UklGRpAFAABXRUJQVlA4IIQFAADQKwCdASq0AGgBPm02mEikIyKhJvEYAIANiWlu8p9C/w68iKV0L+O/Svq6GFvsB+x9nG2N+fM+g/kDX+Yn5D/OvMq8ovHC+M/sd7E39k/YL3nv8TPqh8KA9N/2HL1qIPbwBbxXQNXSwQrdygqFajxaFPx8B+XDT4+4FEZiqGv5UIj+hjIwy9fBLJgBIhmlpGgMgxwr1qIPbtXSB2AtkMUYpMPnLf/h2/Y9RQgRcurSKTW+FyZ5wdFQOT29YnHjz8OiyoyIJJU5bhnUgmIgjfC5NAZ51GBvWoWx4zco8ULTh9QPggRPw5uxGH+ccltvR6LFKba1EHwQGl/6AmbrdBC3OjPHx1yYjTloIdnfIT/vC3mpMavxvNlB1WeZ95cvnZfgdhHUjMb3xouLQPwLbDmM+QJjdgqpyxnbSeK1A+DT4qadcP/AVF/ibmE5b/X12HMqjy3rXp4s8hXfUYZn8pQRIAMugj5fAAD++qLv/lYQf5KBb56VZYYUz5We6SrAq225vAQ2aGfDetG2aZjnIKS+ZSc6MjJVWGi1lSiudr6TMArUx891O4aE5TY+0ScB7brlEJL+n772qf6osbO2mefud4JGPsMSgQoLVUMPuXlpvf9OMUINvJKJFrHrfmL/DUfdCFp7bZkjzpAmr+5yQL2DW2IXIpLKvinX3MrvZun66o7Fzh0A2Dprk9CyhV1XAFgxDYYf/k4rbeCsehKde2ALsI9V4hawPiYK47YwywLqHmRIRd6WYZniYGzbxRMdXXRScoAwI+l2EGwqHXl5/mhC1MfZaHT0cnuORjXZOMBD0l9z+H9ncYSbDva86kITmyJaQKh6oTTI8DYQgPphTeRV5Ii/tc08kya2bo+eY+Uy+Pi/boA3QiuKs+lPmxNq7FX0OXhbW55NIMGWr4gBU7YO/82uVFRQMswRsxvh8xNghBGk72HXGsp7V6TXh50LDXAMjLBvy6/fdu51TjGdfDbdGtNA+mOd243LPP+la6aFYJGlE43Pb3Wn/6i+ez4Hg9yoWkED07m9MEnFrFyagyXJVlZM6megpHWSR+RfFLAc4kt3aQOBHtWXUkzdfUPyGgv9/qcVYq4XVEpRgWE/RR3R54E4/+5uMz7nqNAebA99XfSsjl1Uil1GjOG02YSx6R0b1/MOO72pRbDkwG1/iZ1rfE2DIUSHwWRM8k4WYCRxaU76oUXogrIFednzrHAjoQuPgue/fQ3pbHc+BUNyKQJLN1vaWSIivmXftYKaAnvztqWl6D6wsK+XVX3Y1ape0yvPX/LZbro9Ipw53Nss2HOCrF4XZn0kd7/SOKOZTAtgfzTyzYMUds/53RfijRSGF4MP/53l4XRApWN/hcnz7IxD7Rnm0zmErXHw2g8pxUIzwxswdBJGN3ATfNByh+WQ2j01ESfw0vfhvOSV7spXuWN5YinpPGtw6bPPPJDvmRWTpPPLOO1z0hjl8g2Q0lbqCLAfpsJJ+boRneL+bQ5UjMtr/zPMOEpMv+WUTrdfGKpTJT7YFThg1hCMR/fy2bYKZDRzrPS/zJEleYQyVn8sF2qD0eGD9DwzoagC2P5cPrKz+z3PPdliA339mWGVGsUVcKwwj3Ezl4Q7hXOanF2wCE9+OqaGoEqubj726OzL9NcEfWlOYsMR3fslZX6v6omxT5Lw3m9VbUUrJ2pabE358Q7b63LLZu3WpXD9vcglgdAqSablNQMXXWx+MIm/Dg+l+OAIcWC0RFd4OvPxUb+5NQwLn15FwR3DEBq+rTbcxWNLXiQE/95LAhOHMV95fYtW8bK1m5xUakigE6VFcQ6LmhCEr9Ak/92QyDI/RxRUTRzdae+GToP0kTSjjPjtgjBhYGCbTsQO4zatUe8kKOLlhVwDsgAAAA=="
+  },
+  {
+   "id": "02",
+   "kind": "element",
+   "label": "Circuit pinstripes",
+   "group": "Side panels & frames",
+   "art": {
+    "vw": 106.98,
+    "vh": 553.28,
+    "groups": [
+     {
+      "color": "#1c1917",
+      "d": "M34.64 26.64 L34.64 195.94 L10.64 219.94 L10.64 327.34 L34.64 351.34 L34.64 526.64 L38.04 526.64 L38.04 349.94 L14.04 325.94 L14.04 221.34 L38.04 197.34 L38.04 26.64 Z M43.64 26.64 L43.64 195.94 L19.64 219.94 L19.64 327.34 L43.64 351.34 L43.64 526.64 L47.04 526.64 L47.04 349.94 L23.04 325.94 L23.04 221.34 L47.04 197.34 L47.04 26.64 Z M52.64 26.64 L52.64 195.94 L28.64 219.94 L28.64 327.34 L52.64 351.34 L52.64 526.64 L56.04 526.64 L56.04 349.94 L32.04 325.94 L32.04 221.34 L56.04 197.34 L56.04 26.64 Z M61.64 26.64 L61.64 195.94 L37.64 219.94 L37.64 327.34 L61.64 351.34 L61.64 526.64 L65.04 526.64 L65.04 349.94 L41.04 325.94 L41.04 221.34 L65.04 197.34 L65.04 26.64 Z M70.64 26.64 L70.64 195.94 L46.64 219.94 L46.64 327.34 L70.64 351.34 L70.64 526.64 L74.04 526.64 L74.04 349.94 L50.04 325.94 L50.04 221.34 L74.04 197.34 L74.04 26.64 Z M79.64 26.64 L79.64 195.94 L55.64 219.94 L55.64 327.34 L79.64 351.34 L79.64 526.64 L83.04 526.64 L83.04 349.94 L59.04 325.94 L59.04 221.34 L83.04 197.34 L83.04 26.64 Z M88.64 26.64 L88.64 195.94 L64.64 219.94 L64.64 327.34 L88.64 351.34 L88.64 526.64 L92.04 526.64 L92.04 349.94 L68.04 325.94 L68.04 221.34 L92.04 197.34 L92.04 26.64 Z M84.34 10.64 L96.34 10.64 L96.34 22.64 L84.34 22.64 Z M84.34 530.64 L96.34 530.64 L96.34 542.64 L84.34 542.64 Z",
+      "original": "#1c1917",
+      "share": 0,
+      "evenOdd": true
+     }
+    ]
+   },
+   "note": "Seven equal pinstripes with a 45\u00b0 jog and square end pads.",
+   "checks": [
+    {
+     "label": "Even line widths",
+     "ok": true
+    },
+    {
+     "label": "One colour, recolourable",
+     "ok": true
+    },
+    {
+     "label": "Tight box",
+     "ok": true
+    },
+    {
+     "label": "No text, logos or creatures",
+     "ok": true
+    }
+   ],
+   "sketch": "data:image/webp;base64,UklGRngFAABXRUJQVlA4IGwFAACQKQCdASq0AGgBPm02mUkkIyKhIPn5UIANiWkvv2/70GuBL+Ik1L3WDthSzmMf2iuv/tXsztwdjz+gfhzzlv5F/k/PniHf7B/gPtg+E/+o8xnzF/r/7D+Mf2EfzP+ff6z85O6L+0XsUfswFRTe00+UpQuD3qXetenpZp7mFayO5MYpQOJWlBeqZwM/DL7DOqtDIWtLl1J7/QWJD57SrFfZLTXDEPCeC6n8XaRKp4gf6qt1vtV7a166kLSFPapDXBzMi+v+rO2zEDpZP1axuICriCu/0r6JDEP0XTTBhp56EbE97mTEP0ceb2cJrVUnsRxMZvlMR/+8otYXLE4iA5561xiYAbSyPEmrfwDSWBcpFtZKKhKPBZ+3FBdlln8MvwRdLJNE5uuH3zNw8AiE4tuMG4VYvhZOTwL96hVizuLOzJiST5Z4nVhZ2LwL2q+oinfRo1I0QAD++5nCvekB9Mr74Pj85kh1o41awU0ZvgfUPe7HTJILsSAogRpcY2bdS/+sUS/pPz6twqCfIDDOKkN9Ip7ubAPdn4M3N6QzRsbGItVXNKxWnYKRbJ/kbOcRq2uG74NwUpKnk0R1OhRZFYMNbU1g+Uj3C8yJvXLxIC/Q+ZPMh+pvTlpPA6L5bmaJDnoOGfMfNC6bHuwEgnVyq6Y3VR4C0BLcHmaT3ughol8E8rwUOAnyT7uXHky8JdGD3Xy2QF2aYBlsN8F7BbvCkqywyHHiNli0psNm6ME9r9ouKIfv66mD1UaLWxVeb2aInis9naSfGQBUsn7b+uQqWWPAUSXpq1Y8n5jAD1UpPBFR2OCVp+TKUMUz5HtnvTy3bT0LdEr+98U0O+eIOoNmCFBahFlqyp437F7PpD671u/2KttYykEb6Hi4qRB9cJvbRlTs/S6duGNDoA4rTUascfzDuobq0FmLEOQCcKTDtcKnjza9uSN5CtPz9W/LBGgavPxw7X5ZhoP/8HSRK2BV0223e4o4jgbqwqfChnBqAw81djXMf1fdq1OQAf5w/eJy/iQY74j97qGMW0sfOmDtMGKEtqqd/2mr20VZu/fVBnL2Zru9nedDVODPYz07PMRO3DTGP1b/X2ufEBWe4np9qi/iDBYGYKRwg4zbuX1WZtwcni2TJAwXiyXWz6zBRZoKmEV0RHrvAA/Qt9678/3+9Lq3gmqEZC+gPUyL4quC45qtxpjDF1FR4kbrdqqiDTAMIrxOsAKnBzY/aJOCbkNA8izf84dLuL52Dt7+YcWNCFTurf3PfwG/87yEbtR/7sZ/yV0oEeoNGqK8+Hu8vHHbFJcBA6h+A2K1DUhGKhBjFr6toLVjvDHdngZu5Ehsa+id/yDRsluMFMKupmE9QEFqh/fOsCX79qzfbgjmbT69z/3jfxSXZyVG11yfj45BqpZ6Mr8ttf11SCAZ8ZXDjkfirXnUPhS4lGdstc9rdMSo283a5hNAcoXT4Bmmpbz85AMXdXPsCn62rixmXseQjOq5zJgIhKGCuvLVlbWy8DoCZZJpP+5/030bpF/D55gb6wxTkkH8GUWEbIdRwLdtOf0abAmjV3jwv2QN8Vc42Ao4ek4RmAh+bO9Kli78fV5gmOI+NVY+CMuLc0o0o22vrnQixgYg1ohS7AQQuuUn+iX/0yrWEf4Kk1ivbtes735YLqLd4dra26OFxH6Irrw9ZiZEWysHifP2jDr66FILHL66KIKu8pt/u7ctxAK2/NqcvCcMuTjbSq5w6OzmD/IXu04tvSl+fDZOxBPCAH/lDJTS23JrSrMui1hiPE5tsYsvT7I0Yeuc5PkPn14PoxwOvX0bVLdod/T2Da2xCGfeLYI3/3B0na7SQCzxabG8AuowAA=="
+  },
+  {
+   "id": "03",
+   "kind": "element",
+   "label": "Flame row",
+   "group": "Spikes & flames",
+   "art": {
+    "vw": 451.36,
+    "vh": 213.36,
+    "groups": [
+     {
+      "color": "#1c1917",
+      "d": "M8.68 204.68 Q22.76 173.18 46.68 134.68 Q48.36 180.18 72.68 186.68 Q82.76 150.68 106.68 84.68 Q108.36 162.68 132.68 186.68 Q142.76 164.18 166.68 114.68 Q168.36 173.18 192.68 186.68 Q207.76 119.18 231.68 14.68 Q233.36 138.18 257.68 186.68 Q272.76 155.18 296.68 94.68 Q298.36 166.18 322.68 186.68 Q332.76 137.18 356.68 54.68 Q358.36 152.18 382.68 186.68 Q392.76 168.68 416.68 124.68 Q418.36 176.68 442.68 186.68 L442.68 204.68 Z",
+      "original": "#1c1917",
+      "share": 0,
+      "evenOdd": true
+     }
+    ]
+   },
+   "note": "Seven curved flame tongues on a straight base. Weakest of the batch: tongues read a bit like bumps.",
+   "checks": [
+    {
+     "label": "Even line widths",
+     "ok": true
+    },
+    {
+     "label": "One colour, recolourable",
+     "ok": true
+    },
+    {
+     "label": "Tight box",
+     "ok": true
+    },
+    {
+     "label": "No text, logos or creatures",
+     "ok": true
+    }
+   ],
+   "sketch": "data:image/webp;base64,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"
+  },
+  {
+   "id": "04",
+   "kind": "element",
+   "label": "Spike band",
+   "group": "Spikes & flames",
+   "art": {
+    "vw": 499.2,
+    "vh": 149.2,
+    "groups": [
+     {
+      "color": "#1c1917",
+      "d": "M9.6 129.6 L25.6 89.6 L41.6 129.6 L57.6 59.6 L73.6 129.6 L89.6 99.6 L105.6 129.6 L121.6 34.6 L137.6 129.6 L153.6 74.6 L169.6 129.6 L185.6 9.6 L201.6 129.6 L217.6 84.6 L233.6 129.6 L249.6 49.6 L265.6 129.6 L281.6 94.6 L297.6 129.6 L313.6 24.6 L329.6 129.6 L345.6 69.6 L361.6 129.6 L377.6 89.6 L393.6 129.6 L409.6 44.6 L425.6 129.6 L441.6 99.6 L457.6 129.6 L473.6 64.6 L489.6 129.6 L489.6 139.6 L9.6 139.6 Z",
+      "original": "#1c1917",
+      "share": 0,
+      "evenOdd": true
+     }
+    ]
+   },
+   "note": "Crisp triangles of uneven height on a thin band.",
+   "checks": [
+    {
+     "label": "Even line widths",
+     "ok": true
+    },
+    {
+     "label": "One colour, recolourable",
+     "ok": true
+    },
+    {
+     "label": "Tight box",
+     "ok": true
+    },
+    {
+     "label": "No text, logos or creatures",
+     "ok": true
+    }
+   ],
+   "sketch": "data:image/webp;base64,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"
+  },
+  {
+   "id": "05",
+   "kind": "element",
+   "label": "Chevron crest",
+   "group": "Marks & ornaments",
+   "art": {
+    "vw": 145.7,
+    "vh": 148.3,
+    "groups": [
+     {
+      "color": "#1c1917",
+      "d": "M72.85 16.85 L87.85 35.85 L72.85 54.85 L57.85 35.85 Z M2.85 2.85 L72.85 65.85 L142.85 2.85 L142.85 22.85 L72.85 90.85 L2.85 22.85 Z M20.85 48.85 L72.85 95.65 L124.85 48.85 L124.85 66.85 L72.85 118.15 L20.85 66.85 Z M38.85 94.85 L72.85 125.45 L106.85 94.85 L106.85 110.85 L72.85 145.45 L38.85 110.85 Z",
+      "original": "#1c1917",
+      "share": 0,
+      "evenOdd": true
+     }
+    ]
+   },
+   "note": "Three nested chevrons with a diamond in the opening.",
+   "checks": [
+    {
+     "label": "Even line widths",
+     "ok": true
+    },
+    {
+     "label": "One colour, recolourable",
+     "ok": true
+    },
+    {
+     "label": "Tight box",
+     "ok": true
+    },
+    {
+     "label": "No text, logos or creatures",
+     "ok": true
+    }
+   ],
+   "sketch": "data:image/webp;base64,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"
+  },
+  {
+   "id": "06",
+   "kind": "element",
+   "label": "Diamond divider",
+   "group": "Marks & ornaments",
+   "art": {
+    "vw": 665.6,
+    "vh": 133.6,
+    "groups": [
+     {
+      "color": "#1c1917",
+      "d": "M36.8 65.3 L628.8 65.3 L628.8 68.3 L36.8 68.3 Z M332.8 12.8 L345.8 66.8 L332.8 120.8 L319.8 66.8 Z M182.8 52.8 L188.8 66.8 L182.8 80.8 L176.8 66.8 Z M482.8 52.8 L488.8 66.8 L482.8 80.8 L476.8 66.8 Z M12.8 66.8 L42.8 55.8 L36.8 66.8 L42.8 77.8 Z M652.8 66.8 L622.8 55.8 L628.8 66.8 L622.8 77.8 Z",
+      "original": "#1c1917",
+      "share": 0,
+      "evenOdd": true
+     }
+    ]
+   },
+   "note": "Hairline rule, long centre diamond, two small diamonds, arrow tips.",
+   "checks": [
+    {
+     "label": "Even line widths",
+     "ok": true
+    },
+    {
+     "label": "One colour, recolourable",
+     "ok": true
+    },
+    {
+     "label": "Tight box",
+     "ok": true
+    },
+    {
+     "label": "No text, logos or creatures",
+     "ok": true
+    }
+   ],
+   "sketch": "data:image/webp;base64,UklGRkoDAABXRUJQVlA4ID4DAABwIACdASpoAbQAPm02mUkkIyKhJBLIAIANiWlu3WBpKz1BfyXlKDyz7PnIN0H4B5gaQLMa/qvoH/O3oJ+nAj/A+xMb69uv+LmpDSRi6GkjF0I5GiJpIxakre/ldR/qNY7D+RD90kYuhlzkp8MKXSRi7TfgFE0jrijsesPgMxAh+lb4KGTNQ3t2yc645tXdALhNgXCbAtaeof+mFRJQNZaoQWZpN8dAj46BHow5te2+aHHBnuUY4timEXTC1FiO8gFwyL+E4qsJiI9NFWJekjFoIwI57Fm7aEjF0NJIZ38p3wfibw9NJGMjkj6tYxdDSRi6GlBp31Gkre/lehpzTITPOhYKg4QkrNhnmc0AAP76oeYBlEk4vB1KTLAGSgNufrOtN/6ub+fCbeetsXe8c/4/oS7799REFh9zhjEJxyRKnAb9kdn7k8tq7+sYpeqOuzcgXHFXkMtZfWtHbEcyZduaT4nhmrsJuRILcwoMAAaSjbFD3fO7mqiJgvGHCEKsXIXJTmPA/zyVJIE8jpuALxaoBRGTQcf9WOKf32n6n4FnuN9vA+P3v6vuGu3upPqVab3w6dvCVBHyeRb+9E+yT9br9DnvaId8NxCFVCy6swtiaG8n5i64ZuQB/o5vFmP70eUzWT1PJn3vyTWgwsF3SbKWDe38GeNeEpdGBGCdYKvl84swALNZKucyYDOuyK7Je63I6r5MqgedxuvUsWpNapT90Tp95Qp6ImjiMI3z80L/wU2tkyJuw70cn//Uff/UecUeBBrOOyb2qtGpD77rosmRQvIgoFzJ0UIuyko3uswLnHXFfgIEJ919bJucQl+KAgI/U1fkt9YPf8/0vQt/CdIUuTryamf5aVL+KE8nd8/QRzhgTbU8IWAPKdGHKspUJxNckYEUuC5rK/JbLvsCvdbl8tCpI8Sq6cpetN4tbDTOISKYpW5D5j1QrlSaYzEUSBodEwTKc/4ee3dPOROtCb4CfodCwQUJWPVAhKdUDCJrw+r9b7U7ZYxXXVOcksfTk8qvrm+zcTCmBYe3kATyUcd/aZvnvPc+UDVtVohqAL/IaXewPRFDVNG0v+GnocB9INNkCyhpALtHKIsVfCgAAA=="
+  },
+  {
+   "id": "07",
+   "kind": "element",
+   "label": "Triple sash",
+   "group": "Splits & sashes",
+   "art": {
+    "vw": 416.0,
+    "vh": 416.0,
+    "groups": [
+     {
+      "color": "#1c1917",
+      "d": "M8 8 L53.25 8 L408 362.75 L408 408 L362.75 408 L8 53.25 Z M90.02 8 L408 325.98 L408 342.95 L73.05 8 Z M8 73.05 L342.95 408 L325.98 408 L8 90.02 Z",
+      "original": "#1c1917",
+      "share": 0,
+      "evenOdd": true
+     }
+    ]
+   },
+   "note": "One wide and two thin diagonal stripes, cut flat at the box.",
+   "checks": [
+    {
+     "label": "Even line widths",
+     "ok": true
+    },
+    {
+     "label": "One colour, recolourable",
+     "ok": true
+    },
+    {
+     "label": "Tight box",
+     "ok": true
+    },
+    {
+     "label": "No text, logos or creatures",
+     "ok": true
+    }
+   ],
+   "sketch": "data:image/webp;base64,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"
+  },
+  {
+   "id": "08",
+   "kind": "element",
+   "label": "Zigzag split",
+   "group": "Splits & sashes",
+   "art": {
+    "vw": 416.0,
+    "vh": 416.0,
+    "groups": [
+     {
+      "color": "#1c1917",
+      "d": "M8 408 L14.16 376.38 L37.06 378.94 L27.16 353.48 L59.28 356.72 L66.66 319.65 L93.47 322.53 L82.65 293.76 L119.11 296.89 L114.36 267.7 L137.91 278.09 L135.14 252.58 L170.39 245.61 L166.86 210.96 L194.32 221.68 L188.83 194.64 L225.09 190.91 L224.99 164.14 L245.61 170.39 L236.79 142.44 L272.96 143.04 L274.07 110.82 L298.6 117.4 L293.65 96.9 L320.82 95.18 L325.37 55.28 L355.01 60.99 L348.54 37.77 L378.94 37.06 L378.03 -1.63 L408 8 L408 408 Z",
+      "original": "#1c1917",
+      "share": 0,
+      "evenOdd": true
+     }
+    ]
+   },
+   "note": "Lower half solid with sharp, uneven teeth on the diagonal. Teeth may look like steps.",
+   "checks": [
+    {
+     "label": "Even line widths",
+     "ok": true
+    },
+    {
+     "label": "One colour, recolourable",
+     "ok": true
+    },
+    {
+     "label": "Tight box",
+     "ok": true
+    },
+    {
+     "label": "No text, logos or creatures",
+     "ok": true
+    }
+   ],
+   "sketch": "data:image/webp;base64,UklGRj4HAABXRUJQVlA4IDIHAACwPgCdASpoAWgBPm02mEkkIyKhIt+YAIANiWlu3lEc345QezfkD+m/jn36/07zb6l3rznB/qn+L/q/62/MDsT4AX4V/M/8B+NfArgA+rHEP3KXEDUAPJU/j//B/ePNx9Mf+b3Bf5r/Y/+l6wvrO/af//+7IFcTT5H+FFuiPrHsZcG8to8/+WDh8j/Cjk0tm1YHgL5bUSqcbV0fWRMeVhrsOSajrUWXUzcOLpC8aN9j+EU5Ig//yJHcTdLEOKU0gJBcp88E4hFHzRopl28ZFvwkLstSrt44hFHKDEAoArn0aKCmpAQVdaodEiV9Am6Iu0QKYBPSkgrvw/ExxDe9s4fLYyGFI/JoPpxfbYlGn5T+FBmvxXElKZYMcQV7cf1hHATfKQXEct48pbT8vpaTE7T+THZFdEQraL3r+fL7mOH9U0j9Akroj2usS9ZE55/hQZqpysNOmOwUK6bRWXFBXRbmEH+xb/yFonWScT+KnajRTLtApt0zZw9a+abSZlZLjcnP4RU452BbAi7SNcAYxK12hxN0hgx22hXnHU1KSrTklfKYGPkga4cGFz7ew6//hRbP6dbtiPksQX/a7NEnWjiE8CnBJha0UcgnPX1wImgQXdYrImOH8+Iym188rq8+glPq9vV2zh8j/Cg5wKmpuktF3Lpe1Ca4rv7jCOoUNAAA/vqBxyiMlZvMZJEBJEF3z4QKwoKBwrHt33iw42pC7/oauwe6cXVmf76vbj9qsJPbcvyDAlFMrmWlWF8iRdsH4oEn0Gr7l6+X+JdDOZCVGbbO/+92+6MoO5k9ExmGf3oUpJFLe9DESo+8D5h58ZJSg4wavhSD4bY+zAb/YVrRX7+v3go1cFGEuN4+FB02Qs9jlBT0FrSDXWR/0VMNJbHHN0mW/7bxJU7EbSeM6vUpAVuM/XBkjELjR5aPChzSez/t1n4CPJyIGjLXbb2hTFh75LisNufkV5OVoKKaI7PWhsyJey8EhgXUj4JS4DL36vl0KvTU+k2eG0PKD3T73ATrqZwmPyZLuXLFrbzXRcXRjdXunNExk6zQXZtVn6KjwLN5xWq3fgzZ5RouHga4PSShR6YaxFT8v9Y4f+LgMSpVQEdTKlfPOV9tfotNem2+4CIP/iqlwVkUfCEPYeYCzORUl/4jzQIqUYZgEvWBcGahazm6nKdCat46285L1DjjVJAiwgrSPcnNJVr4vU33M/zH6pD2FEED/oIi1SY2CXh2NQ7M3kWu0Eb0OJc95P0XRQz/fecaa2qb4iseoBp/z+2adoSlzqZc3S5Y5DnOvtKhOswdbOWSlrHZuh1Dq+2WQKWLeDaePuEh9WQToOZ9evES0+7sQafRHXc0oUZbs7KTnh8xvzzwZNjNsNp3YrHCSb0sruQJdOPX3cu/FOzejSXoc96y+4MBPfPlVunY7Pumc/RTUG9ZvhtxHui+8ESWWLUX0GC+4bvO4WDXYYI9+JgsimdCgEY4AYJJmZRJy3VrDgreLQbrlcw6+jB70siBZp/jshtm2w8BFLsjj97Mzna1u4t0bZa/US+loyHsXKmJ68djsLDLoMsA3kJNzYXZ1TJz9Xn3f3DHxk1k+bTI1yyBSoycWihrQHak9FcGWYWqIBVKqXjSfBSYicKEqZ5jNxoZout27pwu6/4O5wE8fV9tGXNwWknvi0MHYd6UKqzKfe3n8Z69T8MXuMpMrHeIu+hvlLWAUrI2AA9FJzVPuXJ2lgfH5IV2GhGx0CC/950zoU52pJa3SUnb9NLUQ13vPW+eObSdcEc+gA6fLwOxdckX/1cpv10UuhPJcvTw2tP8mUl4oJ3jOabuBaaPFwplMm/KjpOiAHQkxsINj+UOtsdW8wQkAK1e5JLvLaG2AKpvoZHVx32rwVhYQh0cVerQHx8tNiqC0s2xgOIgAJblFsXgn0txvFAD3Dcoj9Bit7YaUYAEAVYnU7670B9YkQ7VFoWIFcrervqpvBr9tRfw9w1SWujJXKWQoUmxShMcZf2294CgAl+aQBa71nrEzYHXvngEAWHJVP0uwPuzv1m4e3/znRMk5X84zKjLQ+D2COiQPURokwr5QGIoGeuH+WfTYUsLCqdLvC0FAYCuBeuQ8qdU40uhJJYaroXD5DYB2xa26Jyc+OTs3Vb5mZMUXVeqr7X5/quA385urZT5WJ6q507zyb0em5NzTR771oMtjzyLiuTrSPxs5Vag3JI2ZzuiXmEB6A7Zj8dxSAc0TT2mArvM2AAAzy628LLLyX37qr253i7FZzguvMh4/Z8o5Y4NofJngF2Jj6OE0IJPDWWlhaXPLTw7mpUQEuureAN7vCYTYUbNt4RZLAqgFTi5btAu7L4ZvSH8YYqT5Vh3VjabiUuDnXw1/uY2myhbjRnw8oU5Ts6BAluhvR3DTXPsohtDYlM/vtxLMOJP9JIydcKdRrvw7vbX0aGwqxbGok38xd3zqW8AAAA="
+  },
+  {
+   "id": "09",
+   "kind": "element",
+   "label": "Target bracket",
+   "group": "HUD & tech",
+   "art": {
+    "vw": 312.0,
+    "vh": 312.0,
+    "groups": [
+     {
+      "color": "#1c1917",
+      "d": "M6 6 L58 6 L58 13 L13 13 L13 58 L6 58 Z M306 6 L254 6 L254 13 L299 13 L299 58 L306 58 Z M6 306 L58 306 L58 299 L13 299 L13 254 L6 254 Z M306 306 L254 306 L254 299 L299 299 L299 254 L306 254 Z M254.69 163.77 A99 99 0 0 1 245.36 198.62 L239.04 195.61 A92 92 0 0 0 247.72 163.22 Z M237.59 212.07 A99 99 0 0 1 212.07 237.59 L208.11 231.82 A92 92 0 0 0 231.82 208.11 Z M198.62 245.36 A99 99 0 0 1 163.77 254.69 L163.22 247.72 A92 92 0 0 0 195.61 239.04 Z M148.23 254.69 A99 99 0 0 1 113.38 245.36 L116.39 239.04 A92 92 0 0 0 148.78 247.72 Z M99.93 237.59 A99 99 0 0 1 74.41 212.07 L80.18 208.11 A92 92 0 0 0 103.89 231.82 Z M66.64 198.62 A99 99 0 0 1 57.31 163.77 L64.28 163.22 A92 92 0 0 0 72.96 195.61 Z M57.31 148.23 A99 99 0 0 1 66.64 113.38 L72.96 116.39 A92 92 0 0 0 64.28 148.78 Z M74.41 99.93 A99 99 0 0 1 99.93 74.41 L103.89 80.18 A92 92 0 0 0 80.18 103.89 Z M113.38 66.64 A99 99 0 0 1 148.23 57.31 L148.78 64.28 A92 92 0 0 0 116.39 72.96 Z M163.77 57.31 A99 99 0 0 1 198.62 66.64 L195.61 72.96 A92 92 0 0 0 163.22 64.28 Z M212.07 74.41 A99 99 0 0 1 237.59 99.93 L231.82 103.89 A92 92 0 0 0 208.11 80.18 Z M245.36 113.38 A99 99 0 0 1 254.69 148.23 L247.72 148.78 A92 92 0 0 0 239.04 116.39 Z M203.33 203.33 L213.33 203.33 L213.33 213.33 L203.33 213.33 Z M98.67 203.33 L108.67 203.33 L108.67 213.33 L98.67 213.33 Z M98.67 98.67 L108.67 98.67 L108.67 108.67 L98.67 108.67 Z M203.33 98.67 L213.33 98.67 L213.33 108.67 L203.33 108.67 Z M262 158.5 L280 158.5 L280 153.5 L262 153.5 Z M153.5 262 L153.5 280 L158.5 280 L158.5 262 Z M50 153.5 L32 153.5 L32 158.5 L50 158.5 Z M158.5 50 L158.5 32 L153.5 32 L153.5 50 Z",
+      "original": "#1c1917",
+      "share": 0,
+      "evenOdd": true
+     }
+    ]
+   },
+   "note": "Corner brackets, 12-segment ring, four dots and four ticks.",
+   "checks": [
+    {
+     "label": "Even line widths",
+     "ok": true
+    },
+    {
+     "label": "One colour, recolourable",
+     "ok": true
+    },
+    {
+     "label": "Tight box",
+     "ok": true
+    },
+    {
+     "label": "No text, logos or creatures",
+     "ok": true
+    }
+   ],
+   "sketch": "data:image/webp;base64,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"
+  },
+  {
+   "id": "10",
+   "kind": "element",
+   "label": "Data meter",
+   "group": "HUD & tech",
+   "art": {
+    "vw": 431.6,
+    "vh": 57.6,
+    "groups": [
+     {
+      "color": "#1c1917",
+      "d": "M20.3 8.3 L116.3 8.3 L104.3 38.3 L8.3 38.3 Z M124.3 8.3 L198.3 8.3 L186.3 38.3 L112.3 38.3 Z M206.3 8.3 L264.3 8.3 L252.3 38.3 L194.3 38.3 Z M272.3 8.3 L316.3 8.3 L304.3 38.3 L260.3 38.3 Z M324.3 8.3 L356.3 8.3 L344.3 38.3 L312.3 38.3 Z M364.3 8.3 L386.3 8.3 L374.3 38.3 L352.3 38.3 Z M394.3 8.3 L408.3 8.3 L396.3 38.3 L382.3 38.3 Z M8.3 46.3 L410.3 46.3 L410.3 49.3 L8.3 49.3 Z M418.3 8.3 L423.3 8.3 L423.3 13.3 L418.3 13.3 Z M418.3 17.3 L423.3 17.3 L423.3 22.3 L418.3 22.3 Z M418.3 26.3 L423.3 26.3 L423.3 31.3 L418.3 31.3 Z M418.3 35.3 L423.3 35.3 L423.3 40.3 L418.3 40.3 Z",
+      "original": "#1c1917",
+      "share": 0,
+      "evenOdd": true
+     }
+    ]
+   },
+   "note": "Slanted segments shrinking to the right, underline and a dot column.",
+   "checks": [
+    {
+     "label": "Even line widths",
+     "ok": true
+    },
+    {
+     "label": "One colour, recolourable",
+     "ok": true
+    },
+    {
+     "label": "Tight box",
+     "ok": true
+    },
+    {
+     "label": "No text, logos or creatures",
+     "ok": true
+    }
+   ],
+   "sketch": "data:image/webp;base64,UklGRqgFAABXRUJQVlA4IJwFAACQLwCdASpoAbQAPm02mkkkIyKhIzOYuIANiWlu8p7lfrcq/NH9p7Qv6p0VXe89c/ReWf9w8F94V/KP839jXF3AA+kf+p4yO4z4gagB4Vn+7/XvPd9E+wZ/LP7V9FHy1+un0VRJWloRW0DvPtHVquOs2rg9tIdhKGE6EOo8TchHhQynzTa8xIXvQGrG2rkUeEXpwarSCJcEB5C1g/mElfYNigzwgoJFCFFSEnCsVF4dih9QGMtKpN1Gy46gJdMJ9A7t1oFKRHX55OZi91RNyoeWKMHTpap5krn2RhdB2peGWI1AtVcBNCueH9kMEMX772s0EILYZ2Wo3VV4c5FC8EuP5akzduB8JUlzfXhM24BQv6s+nbjq3dOoq2ymT3GIsg9YowrNh+sn//eJczh0BET6+epB8LsF4TnWowl+nY0PicCGbwweZsPajiKO/kO8+0dYZoMYIdj202ExNWINSy5EyZ8cN484ewlkolxxGB3s79WEoeUE9SKuq0dWq46zauOs2rjpwAD++vn8sDKxP4I2sbbspS3CpaRAPtDZZoK0CbATOgbVbR4/gXLSEwCPSrU0xEIAgrxF8IpQk8Pao1JnjL4BT0bGzuexnMLDJozxR/u+lNkrcSjIsMU4u8FeWWz5UOsKiu3/P1d8qHpNCy1195vy34hPfrfET67mhL8IS7E8w0wdqF9U6BIbH54q4oPYApOfhMnTNSi1iol0xbBDO1RCbmkUcDdCaZMu3Jgr7Q4zGV5xSChYmOXOOT4alBl1R6GZI+l6I/X/D0d4N4tnv/FRP+vH/9XTSIvDXH7Q6y3l866oTtP9ROt3GajvEoG+DcpuRCqgLHuHa0a9JFCBUeMvYzE1mVyK7RhI7kv7sk362kV+BQr8hpT2OXdGA6Q/4eFB7MCr9T+DJHWv8JsoPwJSaAh337YdRKGo/3+z4R+/LzF0Gnl1kNlah0lw2IPDYlTLlpo8Q0NNSRHyREZckatrLqymELW6bZNjr7qbWVd3Neb2oSniaCWP8qjN5JnJiCHeX/Sxket3Bpg5Yi/6jLoujiVOBofcs+uL9qgD8ddYANK5JTVzrEAuMHESXf98aChVzQqO7P87+RupPsIGISYFxWwnZD8wGDCRHxNlGhtdsW+ehKBn07FclzjF3xwmV4SBKeC+252lRdMVA4nE5Bg/PkjVCtrfYWGlft84CmvksNhGDbdMnfGwtxU5Itb3O5lk2BCZsOIkDdYRMiM+fL9jXV/8qgk4NW/C3wMqAmDf7Yp4BkAGLCJSLpqiwIi2iZDLNG0rd395waHtsbRF/ZiB3n1BqvKYNqieOlnWIjSc/aeov59rjfL/VDMbbxm0VsUejZnDkVHrhmwDOFYqAZVRdNUROwRO4dRNJWdbyKJqNIy6L4CnruwfJCixN0Ts+H1XnPYbAHnK4jnW8sPUlOi1RoW9rw5nsh/vjQUKueQE6fqBwlbk5dLZxSP9G+J67t23Zb7kzGqtkr5vvG7iWnp1YbM7927zCkTWGFN5w06N+RUJ4VY67/i5pHTE9Ia+B2CspLxclAI8y6ft21bSNeMWjjw6kSJqvyCIBo2q+ZADw11mQsG0EjGCO5IDKpO4CNoH+Duy5kZBpfi7ZP6yDS72Pi8SvLOjeiwpQG6obZXIkojdvxmrVnFuI9sXOt6zQO6HsUn/cmDlINFkKQv43BzoUoorg9m0OLDaPrvwO4qmlsbeZ45AWLh/cCb0Lz6iArr0x1MSPE4drccbQGFokmpevvuauZEHMsiTM0xGlPepZYCY8Pg+VEXAlDpaDg6r1AX639WAV5hD3dxvCp/z/GPGUZTuul+vqxmiluKpx40Nd1An9N8xPeDbboj8CtLrmtwK7dpRSR+gBLKDsNDIgCHbYwozeFOPV7dnTD0ASbgYT8gCJVMwBTxAAA=="
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "O046",
+ "name": "Emerald Shard Breakaway",
+ "template": "es-emerald-shard-breakaway",
+ "created": "2026-12-16",
+ "brief": "A light football kit: an emerald shard mountain with a pine rim rises from the hem to a centre peak just under the number, pale green shatter blades climb the sides behind it, an emerald dot field rises from the hem, the owner's hatched facet background lies faintly over the whole body; an angled emerald yoke line, chest lines with diamond heads and stepped side brackets frame the lettering, with emerald diamonds at the shoulders.",
+ "styles": [
+  "STY-011"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-001",
+  "PAT-008",
+  "PAT-001",
+  "COL-002"
+ ],
+ "learned_from": [
+  "R067",
+  "R040",
+  "R023",
+  "R073",
+  "R138"
+ ],
+ "assets": [
+  "es-ref-067",
+  "es-ref-067e",
+  "es-ref-023",
+  "es-ref-073d",
+  "es-up-b-mxoipfua-ssuwro",
+  "es-tx-d023-streaks"
+ ],
+ "novelty": "R067's one-sided slanted burst is halved, flipped so its high end meets the centre seam, and mirrored: a centre-peak shard mountain (O013 used the same piece the other way round, as a valley with peaks at the sides). Its own white halo mass (es-ref-067e) becomes a pine rim behind the emerald shards. R023's shattered side blades are reduced to a pale green tone behind the frame as STY-011's secondary shards. R040's lesson (a shard top edge doubles as the calm-area boundary) sets the peak at y 0.6. R073's falling dot fade is flipped into a hem-rising emerald dot field. The owner's hatched facet background (Black and Gold Grunge Shards) becomes the all-over texture in emerald at 0.07, a shard texture for a shard design. Single-hue green ladder on a near-white base, team-shirt friendly for football.",
+ "review": {
+  "verdict": "revised",
+  "worked": [
+   "A halved, flipped and mirrored slanted burst gives a tall centre peak that reads as a breakaway surge and stops just under the number.",
+   "es-ref-067e under es-ref-067 in a darker green gives a crisp two-tone shard edge without stacked translucent copies.",
+   "The hatched facet upload at 0.07 in emerald gives the white body a faceted, shard-like surface that stays tone-on-tone."
+  ],
+  "did_not_work": [
+   "Pine side shatter blades at full colour were hidden behind the shard mass; moved up and made a pale tint behind the frame.",
+   "Drawn hatch blocks (es-ref-017k) read as grey boxes on the near-white base; removed.",
+   "A diamond trio under the front number landed inside the back number; replaced by shoulder diamonds.",
+   "The peak tip first touched the back number; lowered 0.015."
+  ]
+ },
+ "learnings": [
+  "Halving a one-sided burst and flipping it so the high end meets the seam turns it into a centre peak; check the tip against the back number (y 0.62).",
+  "On a near-white base, drawn hatch blocks read as grey boxes; tonal shards or dots carry the transition better.",
+  "A whole-panel upload background works as a style-matched all-over texture when recoloured in the accent at about 0.07."
+ ],
+ "technique_notes": [
+  {
+   "id": "COMP-004",
+   "text": "O046: a centre-peak shard mountain fills the lower 40 % of the body; the peak at y 0.60 is the boundary of the calm chest on both sides."
+  },
+  {
+   "id": "COMP-001",
+   "text": "O046: angled yoke V meeting at y 0.093, chest lines at x 0.25 with diamond heads at y 0.25 running into the dot field, stepped brackets x 0.165 to 0.195 inside the visible body."
+  },
+  {
+   "id": "PAT-008",
+   "text": "O046: es-ref-073d flipped vertically (flip + rotation 180) at 0.55 in the accent makes a hem-rising dot field that the shard peak cuts into."
+  },
+  {
+   "id": "PAT-001",
+   "text": "O046: the owner's hatched facet background (es-up-b-mxoipfua-ssuwro) at 0.07 in emerald, over a boxless pine streak texture at 0.035 for the sleeves."
+  },
+  {
+   "id": "COL-002",
+   "text": "O046: near-white, pale green tint, emerald and pine: one green ladder, the darkest step for lettering and shard rims."
+  }
+ ]
+}

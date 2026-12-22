@@ -1,0 +1,43 @@
+{
+ "id": "O057",
+ "name": "Violet Ember Arc",
+ "template": "es-violet-ember-arc",
+ "created": "2026-12-16",
+ "brief": "An ice-white kit drawn with the Pen kit: a royal purple dome rises from the hem under the number, lit along its arch by a violet glow; an ember band, two charcoal pinstripes and an ember hairline follow the arch and cross both side seams; three purple flame spikes per side grow out of the dome through the ribbons into the space beside the number; a thin ember slash comes out of the left seam at the shoulder and fades toward its tip; a charcoal yoke with an ember arch line frames the top over a faint charcoal hex mesh. 54 Pen points in all.",
+ "styles": [
+  "STY-001"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-001",
+  "COL-001"
+ ],
+ "learned_from": [
+  "O056",
+  "O054",
+  "O052"
+ ],
+ "assets": [
+  "es-tx-d009-hex"
+ ],
+ "novelty": "A light-base Pen-kit original; adds the 3-point spike to the kit (flames that grow out of a field).",
+ "review": {
+  "verdict": "kept",
+  "worked": [
+   "One arch spine keeps the band, pinstripes and hairline even and carries them through both seams.",
+   "Separate flame spikes of the dome's colour read as growing out of it."
+  ],
+  "did_not_work": [
+   "Slashes from the right seam into the upper chest were thin and swallowed by the seam: that strip beside the number is too narrow for them.",
+   "An ember glow over purple turned muddy brown; a lighter violet glow reads clean.",
+   "A halftone box over the dome spilled onto the ice gap above the arch; dropped.",
+   "Upright spikes looked like a fence, and overlapping same-colour spikes merged into one jagged mass; separated them with gaps, the outer one running through the seam."
+  ]
+ },
+ "learnings": [
+  "Glows over a dark field: use a lighter tint of the field colour, not a contrasting hue.",
+  "A pattern box can't be clipped to a curved shape: only put a pattern where its whole box is the same ground.",
+  "Same-colour accents need gaps between them, or they merge into a slab."
+ ],
+ "technique_notes": []
+}

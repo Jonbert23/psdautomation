@@ -1,0 +1,41 @@
+{
+ "id": "O056",
+ "name": "Emerald Arc Strike",
+ "template": "es-emerald-arc-strike",
+ "created": "2026-12-16",
+ "brief": "A deep green kit drawn with the Pen after the three measured recreations: one long curve sweeps from beyond the right shoulder down across the hem, with an emerald field below it lit by a mint glow, and a gold ribbon, two white pinstripes and a gold hairline running beside it. Four gold slashes grow out of the left side edge at 50 degrees with level-cut tips, and a white slash above them fades out from the edge; a dark yoke dome is edged by a gold arch line; faint topo lines cover the kit and a mint halftone rises at the lower left. 52 Pen points in all: every ribbon is four points with fitted handles, every slash four corners.",
+ "styles": [
+  "STY-001"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-001",
+  "COL-001"
+ ],
+ "learned_from": [
+  "O053",
+  "O054",
+  "O055"
+ ],
+ "assets": [
+  "es-tx-d021-topo",
+  "es-tx-d106-dots"
+ ],
+ "novelty": "The first original built under owner rule 32 (fewest Pen points): all ribbons are offsets of one cubic spine, so the whole sweep stays parallel and each piece is four editable points.",
+ "review": {
+  "verdict": "kept",
+  "worked": [
+   "One spine for the whole ribbon group keeps gold, pinstripes and hairline evenly spaced.",
+   "Level-cut slashes (from 82) balance the sweep on the other side."
+  ],
+  "did_not_work": [
+   "A translucent gold echo ribbon read as a smear behind the number; replaced by a crisp hairline. Slashes starting at the panel edge were hidden by the side seam; moved inside x 0.12.",
+   "Owner: slashes that started and ended mid-chest floated (rule 34); they now grow out of the side edge. Owner: pinstripes stopped just above the hem (rule 33); every ribbon now runs past the panel edges."
+  ]
+ },
+ "learnings": [
+  "Offset one cubic spine for parallel ribbons: four points each, always evenly spaced.",
+  "Every accent grows out of an edge, seam or shape; lines that run toward an edge cross it."
+ ],
+ "technique_notes": []
+}

@@ -5,8 +5,9 @@ import type { DesignTemplate } from "@shared/designTemplates";
 import type { Rect } from "@shared/imageMeta";
 import type { StudioPanel } from "@shared/studio";
 import type { GarmentProfile } from "@shared/types";
+import type { GenTryOn } from "@shared/generator";
 
-export type PanelTab = "design" | "elements" | "backgrounds" | "patterns" | "text" | "uploads" | "fields" | "position" | "properties" | "color" | "font" | "effects" | "pattern";
+export type PanelTab = "design" | "generate" | "elements" | "backgrounds" | "patterns" | "text" | "uploads" | "fields" | "position" | "properties" | "color" | "font" | "effects" | "pattern";
 /** `vec3` = colour 3 of a traced (vector) layer. */
 export type ColorTarget = "text" | "fill" | "fill2" | "stroke" | "background" | "shadow" | `vec${number}` | "vecAll" | "background2";
 export type Unit = "px" | "cm";
@@ -68,6 +69,8 @@ export interface Editor {
   /** Edit, delete, reset and restore templates (the panel shows these only to the template admin). */
   templateAdmin: TemplateAdminActions;
   startTextEdit: () => void;
+  /** Edit the selected shape's points and curves (the Direct Selection tool). */
+  editPoints: () => void;
   /** Crop the selected image layer on the canvas (Enter applies, Escape cancels). */
   startCrop: () => void;
   fields: EditorField[];
@@ -89,6 +92,10 @@ export interface Editor {
   ungroup: () => void;
   /** Clip the selected layers to the layer below, or release them (Ctrl+Alt+G). */
   toggleClip: () => void;
+  /** Merge the selected layers into one, or the selected layer down into the one below (Ctrl+E). */
+  merge: () => void;
+  /** Take the eraser strokes off the selected layers. */
+  clearErase: () => void;
   /** Select every layer of a group. */
   selectGroup: (groupId: string) => void;
   /** Open the right-click menu at a screen point (for the current selection). */
@@ -110,6 +117,27 @@ export interface Editor {
   addPlayerField: (kind: "name" | "number", into?: "new" | "selected") => Promise<void>;
   /** Opens "Convert to vector" for a new upload, or for the selected image layer. */
   startVectorize: (mode: "upload" | "selected") => Promise<void>;
+  /** The design generator's hooks into the canvas (Generate panel). */
+  gen: {
+    /** The garment's name ("Round-neck basketball jersey"). */
+    garment: string;
+    /** The parts a generated design goes on. */
+    sides: { front?: string; back?: string };
+    /** The design's own colours, most used first (at most 4). */
+    palette: string[];
+    /** The result kept on the garment (clicked), if any. */
+    pinned: string | null;
+    /** Show a result on the garment while pointed at (null: stop). Nothing in the design changes. */
+    hover: (t: GenTryOn | null) => void;
+    /** Keep a result on the garment so the bar above the canvas can apply it. */
+    pin: (t: GenTryOn) => void;
+    /** Take the try-on off the garment. */
+    cancel: () => void;
+    /** Put a result on the front and back (or the front only), as one undo step. */
+    apply: (t: GenTryOn, where: "both" | "front") => void;
+    /** Ask which parts a traced design goes on (the template "which parts?" dialog), then apply it there. */
+    choose: (t: GenTryOn) => void;
+  };
 }
 
 export interface EditorField {

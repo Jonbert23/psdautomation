@@ -1,0 +1,38 @@
+{
+ "id": "O053",
+ "name": "Crimson Dome Slash Rush",
+ "template": "es-crimson-dome-slash-rush",
+ "created": "2026-12-16",
+ "brief": "Recreation of the owner's reference 82 (owner rule 17, rule 31): a white kit under a red dome yoke, straight red slashes on both sides, a navy stripe and a navy lower corner whose edge carries a red band fading to white, and a short navy slash fading out. Every edge was measured at sub-pixel accuracy and fitted as Pen curves (scripts/library/recreate/fit.py); the two fades are single shapes with measured gradients.",
+ "styles": [
+  "STY-001"
+ ],
+ "techniques": [
+  "COMP-004",
+  "COMP-001",
+  "COL-001"
+ ],
+ "learned_from": [],
+ "assets": [],
+ "novelty": "The first measured recreation built only from Pen geometry and gradients.",
+ "review": {
+  "verdict": "kept",
+  "worked": [
+   "Straight edges with sharp corners after the fitter learned to keep straight runs straight (judged on the edge's core, corners left sharp).",
+   "Gradient bands placed on the measured triangle edge, fading where the reference fades."
+  ],
+  "did_not_work": [
+   "The first fit made the fades into solid strips cut off mid-way; fades need one gradient shape each, not fitted fragments."
+  ]
+ },
+ "learnings": [
+  "Fit flat colours by measurement, but build every fade as one gradient shape placed on measured points.",
+  "Blurred corners need the straight-run test on the core of the edge, or corners come out rounded."
+ ],
+ "technique_notes": [],
+ "recreates": {
+  "reference": "owner's chat image #82 (2026-12-16)",
+  "given": "Recreate with only the Pen, shapes, backgrounds and patterns",
+  "measured_with": "scripts/library/recreate/ (fit.py, lattice.py, waves.py)"
+ }
+}
