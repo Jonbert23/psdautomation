@@ -2,9 +2,9 @@ import { FormEvent, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Loader2, RefreshCw } from "lucide-react";
 import { PlanPicker } from "../components/PlanPicker";
-import { Banner, PageHeader, PageLoading, useFeedback } from "../components/kit";
+import { Banner, PageLoading, useFeedback } from "../components/kit";
 import { api } from "../lib/api";
-import { HeroBanner } from "../components/hero";
+import { SheetHeader } from "../components/SheetHeader";
 import { useLicense } from "../lib/LicenseContext";
 import type { UserProfile } from "@shared/licenseGrant";
 import type { BillingSubscription, Plan } from "@shared/plans";
@@ -86,24 +86,16 @@ export function UserProfilePage() {
 
   return (
     <>
-      <PageHeader title="Account" />
-      <HeroBanner
-        compact
-        art="account"
-        eyebrow={profile?.planName ? `${profile.planName} plan` : "Account"}
+      <SheetHeader
+        size="sm"
         title={profile?.displayName ? `Hi, ${profile.displayName}` : "Your account"}
+        description={expires ? (daysLeft !== null && daysLeft < 0 ? `Your plan ended on ${expiryLabel}.` : `Your plan runs until ${expiryLabel}.`) : "Pick a plan to keep producing after your free period."}
         actions={
-          <button
-            className="btn lg accent"
-            type="button"
-            onClick={() => document.getElementById("billing")?.scrollIntoView({ behavior: "smooth", block: "start" })}
-          >
+          <button className="btn accent" type="button" onClick={() => document.getElementById("billing")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
             Plan and billing
           </button>
         }
-      >
-        {expires ? (daysLeft !== null && daysLeft < 0 ? `Your plan ended on ${expiryLabel}.` : `Your plan runs until ${expiryLabel}.`) : "Pick a plan to keep producing after your free period."}
-      </HeroBanner>
+      />
       {error ? (
         <Banner tone="error" title="Something went wrong" onClose={() => setError("")}>
           {error}

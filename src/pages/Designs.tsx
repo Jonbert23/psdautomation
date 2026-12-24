@@ -1,74 +1,50 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Copy, Palette, Plus, Search, Trash2 } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import { ArrowUpDown, ClipboardList, LayoutGrid, List, Palette, Plus, Search, X } from "lucide-react";
 import type { Design } from "@shared/design";
-import { createId, nowIso } from "@shared/ids";
 import type { GarmentProfile, ProductionOrder } from "@shared/types";
-import { FolderCard, FolderGrid, HeroBanner } from "../components/hero";
-import { Banner, Dialog, EmptyState, PageHeader, PageLoading, useFeedback } from "../components/kit";
+import { useCreateProject } from "../components/create/CreateProject";
+import { Banner, EmptyState, PageLoading } from "../components/kit";
+import { FilterPill, SheetHeader, SheetSection } from "../components/SheetHeader";
+import { Carousel } from "../components/Carousel";
 import { usePagedList } from "../components/LoadMore";
+import { ProjectCard, ProjectRow } from "../components/projects/ProjectCard";
+import { useProjectActions } from "../components/projects/useProjectActions";
 import { api } from "../lib/api";
-import { plural, relativeTime } from "../lib/format";
-import { designBlocker, startDesign } from "../studio/startDesign";
+import { plural } from "../lib/format";
+import { filterProjects, type EditedWithin, type ProjectSort } from "../lib/projects";
 
-/** Garment-first: pick the garment, then design on its real panels. */
-export function GarmentPicker({
-  profiles,
-  onPick,
-  onClose,
-  busyId,
-}: {
-  profiles: GarmentProfile[];
-  onPick: (p: GarmentProfile) => void;
-  onClose: () => void;
-  busyId: string | null;
-}) {
-  const sorted = [...profiles].sort((a, b) => Number(Boolean(designBlocker(a))) - Number(Boolean(designBlocker(b))) || b.updatedAt.localeCompare(a.updatedAt));
-  return (
-    <Dialog title="Pick a garment to design on" onClose={onClose} size="medium">
-      <p className="hint" style={{ marginTop: 0 }}>
-        The design opens on this garment's real panels, at the pixel sizes of its PNG presets.
-      </p>
-      {sorted.length === 0 ? (
-        <p>You have no layouts yet. Create one in Layouts first.</p>
-      ) : (
-        <ul className="garment-pick">
-          {sorted.map((p) => {
-            const blocker = designBlocker(p);
-            return (
-              <li key={p.id}>
-                <button type="button" className="garment-pick-row" disabled={Boolean(blocker) || busyId !== null} onClick={() => onPick(p)}>
-                  <span>
-                    <strong>{p.name || "Untitled layout"}</strong>
-                    <small>
-                      {blocker || `${plural(p.parts.filter((x) => x.enabled).length, "part")} · ${plural(p.sizes.filter((s) => s.enabled).length, "size")} · ${plural(p.attributes.length, "field")}`}
-                    </small>
-                  </span>
-                  <span className={blocker ? "badge warn" : "badge ok"}>{busyId === p.id ? "Opening…" : blocker ? "Needs setup" : "Start design"}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </Dialog>
-  );
-}
+type Edited = EditedWithin;
+type Sort = ProjectSort;
+type View = "grid" | "list";
 
+
+/** Projects (the code calls them designs): every jersey you've made, as pictures, like Canva's Projects. */
 export function DesignsPage() {
-  const navigate = useNavigate();
-  const { confirm, toast } = useFeedback();
+  const create = useCreateProject();
   const [designs, setDesigns] = useState<Design[] | null>(null);
   const [profiles, setProfiles] = useState<GarmentProfile[]>([]);
   const [orders, setOrders] = useState<ProductionOrder[]>([]);
-  const [query, setQuery] = useState("");
+  const [params] = useSearchParams();
+  // Home's search box lands here with ?q=.
+  const [query, setQuery] = useState(() => params.get("q") ?? "");
+  // The side panel's places land here with ?layout= and ?orders=1.
+  const [layout, setLayout] = useState(() => params.get("layout") ?? "all");
+  const [edited, setEdited] = useState<Edited>("any");
+  const [withOrders, setWithOrders] = useState(() => params.get("orders") === "1");
+  useEffect(() => {
+    setLayout(params.get("layout") ?? "all");
+    setWithOrders(params.get("orders") === "1");
+    if (params.get("q") !== null) setQuery(params.get("q") ?? "");
+  }, [params]);
+  const [sort, setSort] = useState<Sort>(() => (localStorage.getItem("projects-sort") as Sort) || "edited");
+  const [view, setView] = useState<View>(() => (localStorage.getItem("projects-view") as View) || "grid");
   const [error, setError] = useState("");
-  const [picking, setPicking] = useState(false);
-  const [busyId, setBusyId] = useState<string | null>(null);
 
   async function refresh() {
     const [d, p, o] = await Promise.all([api().designs.list(), api().profiles.list(), api().orders.list()]);
-    setDesigns(d);
+    // Working copies of library templates (admin) are not projects.
+    setDesigns(d.filter((x) => !x.templateDraft));
     setProfiles(p);
     setOrders(o);
   }
@@ -76,80 +52,73 @@ export function DesignsPage() {
   useEffect(() => {
     refresh().catch((e: Error) => setError(e.message));
   }, []);
+  useEffect(() => localStorage.setItem("projects-sort", sort), [sort]);
+  useEffect(() => localStorage.setItem("projects-view", view), [view]);
 
   const list = designs ?? [];
-  const profileName = (id: string) => profiles.find((p) => p.id === id)?.name ?? "";
-  const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return list
-      .filter((d) => `${d.name} ${profileName(d.profileId)}`.toLowerCase().includes(needle))
-      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-  }, [list, query, profiles]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Long lists arrive a page at a time as they scroll into view.
-  const paged = usePagedList(filtered, 24, [query]);
+  const profileOf = (d: Design) => profiles.find((p) => p.id === d.profileId);
+  const orderCount = (d: Design) => orders.filter((o) => o.designId === d.id).length;
+  const { actions, dialogs } = useProjectActions({ designs: list, orders, refresh, onError: setError });
 
-  async function onStart(profile: GarmentProfile) {
-    setBusyId(profile.id);
-    try {
-      const d = await startDesign(profile, list);
-      navigate(`/designs/${d.id}`);
-    } catch (e) {
-      setError((e as Error).message);
-      setPicking(false);
-    } finally {
-      setBusyId(null);
-    }
+  const layoutsUsed = useMemo(() => {
+    const ids = new Set(list.map((d) => d.profileId));
+    return profiles.filter((p) => ids.has(p.id)).sort((a, b) => a.name.localeCompare(b.name));
+  }, [list, profiles]);
+
+  const filtering = Boolean(query.trim()) || layout !== "all" || edited !== "any" || withOrders;
+  const filtered = useMemo(
+    () => filterProjects(list, profiles, orders, { query, layout, edited, withOrders, sort }),
+    [list, profiles, orders, query, layout, edited, withOrders, sort],
+  );
+  const paged = usePagedList(filtered, 24, [query, layout, edited, withOrders, sort]);
+  const recent = useMemo(() => [...list].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 10), [list]);
+
+  function clearFilters() {
+    setQuery("");
+    setLayout("all");
+    setEdited("any");
+    setWithOrders(false);
   }
 
-  async function onDuplicate(d: Design) {
-    try {
-      const stamp = nowIso();
-      await api().designs.save({ ...structuredClone(d), id: createId("dsn"), name: `${d.name} copy`, createdAt: stamp, updatedAt: stamp });
-      await refresh();
-      toast(`Duplicated “${d.name}”.`);
-    } catch (e) {
-      setError((e as Error).message);
-    }
-  }
-
-  async function onDelete(d: Design) {
-    const used = orders.filter((o) => o.designId === d.id);
-    if (used.length) {
-      setError(`“${d.name}” is used by ${plural(used.length, "order")} (${used.slice(0, 3).map((o) => o.name || "Untitled").join(", ")}). Pick another design on ${used.length === 1 ? "it" : "them"} first.`);
-      return;
-    }
-    const ok = await confirm({
-      title: `Delete “${d.name}”?`,
-      body: <>The design is removed from this PC. Files you already produced with it are not touched.</>,
-      confirmLabel: "Delete design",
-      danger: true,
-    });
-    if (!ok) return;
-    try {
-      await api().designs.delete(d.id);
-      await refresh();
-      toast(`Deleted “${d.name}”.`);
-    } catch (e) {
-      setError((e as Error).message);
-    }
-  }
+  const pills = (
+    <>
+      <FilterPill
+        label="Layout"
+        value={layout}
+        all="all"
+        onChange={setLayout}
+        options={[{ value: "all", label: "Any layout" }, ...layoutsUsed.map((p) => ({ value: p.id, label: p.name || "Untitled layout" }))]}
+      />
+      <FilterPill
+        label="Date modified"
+        value={edited}
+        all="any"
+        onChange={(v) => setEdited(v as Edited)}
+        options={[
+          { value: "any", label: "Any date" },
+          { value: "7", label: "Past 7 days" },
+          { value: "30", label: "Past 30 days" },
+        ]}
+      />
+      <button type="button" className="cpill" aria-pressed={withOrders} onClick={() => setWithOrders((v) => !v)}>
+        <ClipboardList aria-hidden="true" /> Used in orders
+      </button>
+      {filtering ? (
+        <button type="button" className="cpill clear" onClick={clearFilters}>
+          <X aria-hidden="true" /> Clear all
+        </button>
+      ) : null}
+    </>
+  );
 
   return (
     <>
-      <PageHeader title="Designs" />
-      <HeroBanner
-        compact
-        art="designs"
-        eyebrow="No Photoshop needed"
-        title="Design on the garment's real panels"
-        actions={
-          <button className="btn lg accent" type="button" onClick={() => setPicking(true)}>
-            <Plus aria-hidden="true" /> New design
-          </button>
-        }
+      <SheetHeader
+        title="All projects"
+        search={list.length ? { value: query, onChange: setQuery, placeholder: "Search projects, layouts and colours", label: "Search projects" } : undefined}
       >
-        Pick a garment, place text, numbers, logos and shapes on its parts, and check every size. Orders that use a design are produced inside the app.
-      </HeroBanner>
+        {list.length ? pills : null}
+      </SheetHeader>
       {error ? (
         <Banner tone="error" title="Something went wrong" onClose={() => setError("")}>
           {error}
@@ -157,68 +126,95 @@ export function DesignsPage() {
       ) : null}
 
       {designs === null && !error ? (
-        <PageLoading label="Loading designs" />
+        <PageLoading label="Loading projects" />
       ) : list.length === 0 ? (
         <EmptyState
           icon={Palette}
-          title="Start your first design"
+          title="Start your first project"
           actions={
-            <button className="btn primary" type="button" onClick={() => setPicking(true)}>
-              <Plus aria-hidden="true" /> Pick a garment
+            <button className="btn accent" type="button" onClick={() => create.open()}>
+              <Plus aria-hidden="true" /> Create a project
             </button>
           }
         >
-          A design is made for one garment layout. Its print fields, like the player name and number, are placed for you.
+          A project is one jersey design on one of your layouts. The player name and number are placed for you.
         </EmptyState>
       ) : (
         <>
-          <div className="toolbar">
-            <div className="search-wrap">
-              <Search aria-hidden="true" />
-              <input className="search" type="search" aria-label="Search designs" placeholder="Search designs" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <div className="sheet-toolbar">
+            <label className="tb-sort" title="Sort">
+              <ArrowUpDown aria-hidden="true" />
+              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort projects">
+                <option value="edited">Last edited</option>
+                <option value="created">Newest</option>
+                <option value="name">Name</option>
+              </select>
+            </label>
+            <span className="tb-sep" aria-hidden="true" />
+            <div role="radiogroup" aria-label="View" style={{ display: "contents" }}>
+              <button type="button" role="radio" className="tb-btn" aria-checked={view === "grid"} aria-label="Grid view" title="Grid view" onClick={() => setView("grid")}>
+                <LayoutGrid aria-hidden="true" />
+              </button>
+              <button type="button" role="radio" className="tb-btn" aria-checked={view === "list"} aria-label="List view" title="List view" onClick={() => setView("list")}>
+                <List aria-hidden="true" />
+              </button>
             </div>
+            <button type="button" className="tb-btn add" aria-label="New project" title="New project" onClick={() => create.open()}>
+              <Plus aria-hidden="true" />
+            </button>
           </div>
-          {filtered.length === 0 ? (
-            <EmptyState icon={Search} title="No designs match" actions={<button className="btn" type="button" onClick={() => setQuery("")}>Clear search</button>}>
-              Try another word.
-            </EmptyState>
-          ) : (
-            <>
-              <FolderGrid label="Designs">
-                {paged.visible.map((d) => {
-                  const garment = profileName(d.profileId);
-                  const usedBy = orders.filter((o) => o.designId === d.id).length;
-                  const layers = Object.values(d.parts).reduce((n, p) => n + p.layers.length, 0);
-                  return (
-                    <FolderCard
-                      key={d.id}
-                      listItem
-                      onOpen={() => navigate(`/designs/${d.id}`)}
-                      label={garment || "Layout deleted"}
-                      badge={garment ? usedBy ? <span className="badge ok">{plural(usedBy, "order")}</span> : null : <span className="badge warn">No layout</span>}
-                      title={d.name}
-                      detail={plural(layers, "layer")}
-                      meta={`Edited ${relativeTime(d.updatedAt)}`}
-                      foot={
-                        <>
-                          <button className="btn sm ghost" type="button" onClick={() => void onDuplicate(d)}>
-                            <Copy aria-hidden="true" /> Duplicate
-                          </button>
-                          <button className="btn sm ghost icon-btn" type="button" aria-label={`Delete ${d.name}`} title="Delete design" onClick={() => void onDelete(d)}>
-                            <Trash2 aria-hidden="true" />
-                          </button>
-                        </>
-                      }
-                    />
-                  );
-                })}
-              </FolderGrid>
-              {paged.more}
-            </>
-          )}
+
+          {!filtering && list.length > 4 && view === "grid" ? (
+            <SheetSection title="Recents">
+              <Carousel label="Recent projects" width={240} arrowTop="80px">
+                {recent.map((d) => (
+                  <ProjectCard key={d.id} design={d} profile={profileOf(d)} orders={orderCount(d)} actions={actions} />
+                ))}
+              </Carousel>
+            </SheetSection>
+          ) : null}
+
+          <SheetSection title={filtering ? `${plural(filtered.length, "project")} found` : "Designs"}>
+            {filtered.length === 0 ? (
+              <EmptyState
+                icon={Search}
+                title="No projects match"
+                compact
+                actions={
+                  <button className="btn" type="button" onClick={clearFilters}>
+                    Clear filters
+                  </button>
+                }
+              >
+                Try another word or fewer filters.
+              </EmptyState>
+            ) : view === "grid" ? (
+              <div className="pj-grid" role="list">
+                {paged.visible.map((d) => (
+                  <ProjectCard key={d.id} design={d} profile={profileOf(d)} orders={orderCount(d)} actions={actions} />
+                ))}
+              </div>
+            ) : (
+              <div className="pj-table" role="table" aria-label="Projects">
+                <div className="pj-row head" role="row">
+                  <span role="columnheader">Name</span>
+                  <span role="columnheader">Layout</span>
+                  <span role="columnheader">Orders</span>
+                  <span role="columnheader">Edited</span>
+                  <span role="columnheader" className="sr-only">
+                    Actions
+                  </span>
+                </div>
+                {paged.visible.map((d) => (
+                  <ProjectRow key={d.id} design={d} profile={profileOf(d)} orders={orderCount(d)} actions={actions} />
+                ))}
+              </div>
+            )}
+            {paged.more}
+          </SheetSection>
         </>
       )}
-      {picking ? <GarmentPicker profiles={profiles} busyId={busyId} onPick={(p) => void onStart(p)} onClose={() => setPicking(false)} /> : null}
+      {dialogs}
     </>
   );
 }

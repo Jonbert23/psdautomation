@@ -41,7 +41,24 @@ describe("WorkspaceStore deleted assets", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ws-"));
     const store = new WorkspaceStore(dir);
     expect(store.setAssetsDeleted(["es-ref-001", "es-up-e-abc", "../bad id"], true)).toEqual(["es-ref-001", "es-up-e-abc"]);
+    store.flush(); // changes are written once they settle; write now before reopening the file
     expect(new WorkspaceStore(dir).getDeletedAssets()).toEqual(["es-ref-001", "es-up-e-abc"]);
     expect(store.setAssetsDeleted(["es-ref-001"], false)).toEqual(["es-up-e-abc"]);
+  });
+});
+
+describe("WorkspaceStore saving", () => {
+  it("writes a burst of changes once they settle, and flush writes at once", async () => {
+    const { WorkspaceStore } = await import("../electron/store");
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ws-"));
+    const store = new WorkspaceStore(dir);
+    store.setAssetsDeleted(["es-ref-001"], true);
+    store.setAssetsDeleted(["es-ref-002"], true);
+    expect(new WorkspaceStore(dir).getDeletedAssets()).toEqual([]);
+    await new Promise((r) => setTimeout(r, 700));
+    expect(new WorkspaceStore(dir).getDeletedAssets()).toEqual(["es-ref-001", "es-ref-002"]);
+    store.setAssetsDeleted(["es-ref-003"], true);
+    store.flush();
+    expect(new WorkspaceStore(dir).getDeletedAssets()).toEqual(["es-ref-001", "es-ref-002", "es-ref-003"]);
   });
 });

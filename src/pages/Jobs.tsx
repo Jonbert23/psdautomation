@@ -2,9 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { CheckCircle2, ChevronDown, ChevronRight, FileText, FolderOpen, History, Loader2, RefreshCw, XCircle } from "lucide-react";
 import type { AutomationJob, GarmentProfile, ProductionOrder } from "@shared/types";
-import { FilterTabs } from "../components/FilterTabs";
-import { HeroBanner } from "../components/hero";
-import { Banner, EmptyState, PageHeader, PageLoading, StatusBadge } from "../components/kit";
+import { SheetHeader } from "../components/SheetHeader";
+import { Banner, EmptyState, PageLoading, StatusBadge } from "../components/kit";
 import { usePagedList } from "../components/LoadMore";
 import { api } from "../lib/api";
 import { dateTime, duration, fileName, folderOf, plural, relativeTime } from "../lib/format";
@@ -71,25 +70,26 @@ export function JobsPage() {
 
   return (
     <>
-      <PageHeader title="Runs" />
-      <HeroBanner
-        compact
-        art="runs"
-        eyebrow="Results"
-        title="Every run, with its files"
-        actions={
+      <SheetHeader title="Runs" description="Every run with its files: see what was produced, open the output folder, or find out why a garment failed.">
+        {sorted.length ? (
           <>
-            <button className="btn lg accent" type="button" onClick={() => navigate("/orders")}>
-              Go to orders
+            <button type="button" className="cpill" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
+              All <span className="num">{sorted.length}</span>
             </button>
-            <button className="btn lg on-dark" type="button" onClick={() => void load()}>
-              <RefreshCw aria-hidden="true" /> Refresh
+            <button type="button" className="cpill" aria-pressed={filter === "failed"} onClick={() => setFilter("failed")}>
+              Failed <span className="num">{failedCount}</span>
             </button>
           </>
-        }
-      >
-        See what was produced, open the output folder, or find out why a garment failed.
-      </HeroBanner>
+        ) : null}
+      </SheetHeader>
+      <div className="sheet-toolbar">
+        <button className="tb-btn" type="button" aria-label="Refresh" title="Refresh" onClick={() => void load()}>
+          <RefreshCw aria-hidden="true" />
+        </button>
+        <button className="btn" type="button" onClick={() => navigate("/orders")}>
+          Go to orders
+        </button>
+      </div>
       {error ? (
         <Banner tone="error" title="Could not load runs" onClose={() => setError("")}>
           {error}
@@ -109,17 +109,6 @@ export function JobsPage() {
         </EmptyState>
       ) : (
         <>
-          <div className="toolbar">
-            <FilterTabs
-              label="Run status"
-              value={filter}
-              onChange={setFilter}
-              items={[
-                { id: "all", label: "All", count: sorted.length },
-                { id: "failed", label: "Failed", count: failedCount },
-              ]}
-            />
-          </div>
           {visible.length === 0 ? (
             <EmptyState icon={CheckCircle2} title="No failed runs" compact>
               Every run finished without errors.

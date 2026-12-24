@@ -456,7 +456,7 @@ export function ImportDesignsPage() {
           actions={
             <>
               <button type="button" className="btn sm" onClick={() => navigate("/designs")}>
-                Open Designs
+                Open Projects
               </button>
               <button type="button" className="btn sm ghost" onClick={() => input.current?.click()}>
                 Import another file
@@ -1539,7 +1539,7 @@ function Library() {
   async function remove(kind: "shapes" | "patterns" | "templates" | "backgrounds", id: string, name: string, what: string) {
     const ok = await confirm({
       title: `Delete “${name}”?`,
-      body: <>The {what} is removed from this computer's library. Designs that already use it keep their copy.</>,
+      body: <>The {what} is removed from this computer's library. Projects that already use it keep their copy.</>,
       confirmLabel: `Delete ${what}`,
       danger: true,
     });
@@ -1999,7 +1999,7 @@ function BatchImport({ initial, onClose }: { initial: File[]; onClose: () => voi
               <>
                 {templatesIn ? (
                   <button type="button" className="btn" onClick={() => navigate("/designs")}>
-                    Open Designs
+                    Open Projects
                   </button>
                 ) : null}
                 <button type="button" className="btn" onClick={() => navigate("/assets")}>

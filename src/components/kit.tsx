@@ -194,7 +194,7 @@ export function Dialog({
   children: ReactNode;
   footer?: ReactNode;
   onClose: () => void;
-  size?: "wide" | "medium";
+  size?: "wide" | "medium" | "xl";
   /** CSS selector inside the dialog to focus first. */
   initialFocus?: string;
   /** Hide the close button and ignore Escape (for work that cannot be interrupted). */

@@ -1,0 +1,1966 @@
+/* ============================================================
+   SHUZEE app frame and pages, after Canva's workflow and layout
+   (docs/CANVA-UI-STUDY.md). SHUZEE keeps its own name, mark and
+   burnt-orange accent. Everything here is scoped to the app area
+   (html[data-area="app"]); Studio (data-area="studio") keeps its
+   own look and is always light.
+   ============================================================ */
+
+:root {
+  --on-ink: #fff;
+  --on-accent: #fff;
+  --ink-hover: #000;
+}
+
+html[data-area="app"] {
+  --app-bg: #ece9e4;
+  --sheet: #ffffff;
+  --sheet-2: #f6f4f1;
+  --tile: #f1eeea;
+  --tile-hover: #e9e5e0;
+  --wash-1: rgba(234, 88, 12, 0.2);
+  --wash-2: rgba(251, 146, 60, 0.16);
+  --wash-3: rgba(41, 37, 36, 0.06);
+  --glow: 0 0 0 1px rgba(194, 65, 12, 0.35), 0 6px 24px -6px rgba(194, 65, 12, 0.35);
+  --rail-hover: rgba(28, 25, 23, 0.06);
+  --rail-on: rgba(28, 25, 23, 0.09);
+  --panel-on: rgba(194, 65, 12, 0.12);
+  --panel-on-ink: #9a3412;
+  --r-control: 8px;
+  --r-card: 12px;
+  --r-sheet: 16px;
+}
+
+/* Dark: the same frame in warm ink. Only outside Studio. */
+html[data-area="app"][data-theme="dark"] {
+  --canvas: #1c1816;
+  --panel: #24201d;
+  --panel-hover: #2d2825;
+  --raised: #2a2522;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.17);
+  --ink: #f2ede9;
+  --ink-2: #b9afa8;
+  --ink-3: #8a807a;
+  --ink-strong: #faf7f5;
+  --ink-hover: #ffffff;
+  --on-ink: #1c1816;
+  --accent: #f07a3c;
+  --accent-hover: #f6955f;
+  --accent-tint: rgba(240, 122, 60, 0.16);
+  --on-accent: #1f0e05;
+  --ok: #4ade80;
+  --ok-tint: rgba(74, 222, 128, 0.12);
+  --bad: #f87171;
+  --bad-tint: rgba(248, 113, 113, 0.13);
+  --warn: #fbbf24;
+  --warn-tint: rgba(251, 191, 36, 0.13);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 36px -8px rgba(0, 0, 0, 0.7);
+
+  --app-bg: #121010;
+  --sheet: #1c1816;
+  --sheet-2: #221e1b;
+  --tile: #2a2522;
+  --tile-hover: #332d29;
+  --wash-1: rgba(234, 88, 12, 0.32);
+  --wash-2: rgba(251, 146, 60, 0.14);
+  --wash-3: rgba(255, 255, 255, 0.02);
+  --glow: 0 0 0 1px rgba(240, 122, 60, 0.55), 0 6px 28px -6px rgba(240, 122, 60, 0.45);
+  --rail-hover: rgba(255, 255, 255, 0.07);
+  --rail-on: rgba(255, 255, 255, 0.12);
+  --panel-on: rgba(240, 122, 60, 0.2);
+  --panel-on-ink: #ffd4bd;
+
+  /* shadcn bridge */
+  --background: 20 11% 10%;
+  --foreground: 24 20% 93%;
+  --card: 20 10% 15%;
+  --card-foreground: 24 20% 93%;
+  --popover: 20 10% 15%;
+  --popover-foreground: 24 20% 93%;
+  --primary: 24 20% 96%;
+  --primary-foreground: 20 11% 10%;
+  --secondary: 20 9% 18%;
+  --secondary-foreground: 24 20% 93%;
+  --muted: 20 9% 18%;
+  --muted-foreground: 24 8% 70%;
+  --border: 0 0% 100% / 0.09;
+  --input: 0 0% 100% / 0.17;
+
+  color-scheme: dark;
+}
+
+html[data-area="app"] body {
+  background: var(--app-bg);
+}
+
+/* ---------- Frame: rail | panel | sheet ---------- */
+
+html[data-area="app"] .shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--app-bg);
+}
+
+.shell.immersive {
+  display: grid;
+}
+
+.rail {
+  flex: 0 0 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0 12px;
+  min-height: 0;
+}
+
+.rail[hidden] {
+  display: none;
+}
+
+.rail-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.rail-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.rail-toggle:hover {
+  background: var(--rail-hover);
+  color: var(--ink);
+}
+
+.rail-create,
+.rail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 64px;
+  padding: 4px 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  text-decoration: none;
+  font: inherit;
+}
+
+.rail-create {
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+.rail-create-dot {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 4px 14px -4px rgba(194, 65, 12, 0.6);
+  transition: transform 160ms var(--ease-out), background-color var(--t-fast) var(--ease);
+}
+
+.rail-create-dot svg {
+  width: 22px;
+  height: 22px;
+}
+
+.rail-create:hover .rail-create-dot {
+  background: var(--accent-hover);
+}
+
+.rail-create:active .rail-create-dot {
+  transform: scale(0.94);
+}
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.rail-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  border-radius: 12px;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.rail-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.rail-label {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.rail-item:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rail-item:hover .rail-icon {
+  background: var(--rail-hover);
+}
+
+.rail-item[aria-current="page"] {
+  color: var(--ink);
+}
+
+.rail-item[aria-current="page"] .rail-icon {
+  background: var(--rail-on);
+  color: var(--ink-strong);
+}
+
+.rail-item[aria-current="page"] .rail-label {
+  font-weight: 600;
+}
+
+.rail-create:focus-visible,
+.rail-item:focus-visible,
+.rail-toggle:focus-visible {
+  outline: none;
+}
+
+.rail-create:focus-visible .rail-create-dot,
+.rail-item:focus-visible .rail-icon,
+.rail-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.rail-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rail-foot .account-trigger {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.rail-foot .account-trigger::before {
+  display: none;
+}
+
+.rail-foot .account-trigger.active {
+  background: var(--rail-on);
+  box-shadow: none;
+}
+
+.rail-foot .account-trigger-text {
+  display: none;
+}
+
+.rail-foot .avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* The panel with the section's places (Canva's second column). */
+.side-panel {
+  flex: 0 0 248px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 10px 12px 2px;
+}
+
+.side-panel-head {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin-bottom: 14px;
+  padding: 0 10px;
+}
+
+.side-panel-head .brand {
+  padding: 0;
+}
+
+.side-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.side-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.side-group-label {
+  padding: 0 12px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  width: 100%;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.side-link span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--ink-2);
+}
+
+.side-link:hover {
+  background: var(--rail-hover);
+  text-decoration: none;
+}
+
+.side-link[aria-current="page"] {
+  background: var(--panel-on);
+  color: var(--panel-on-ink);
+  font-weight: 500;
+}
+
+.side-link[aria-current="page"] svg {
+  color: currentColor;
+}
+
+.side-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.side-link kbd {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+.side-empty {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.side-empty svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.side-panel-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* The page sits on a rounded sheet. */
+html[data-area="app"] .main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 8px 8px 0;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+html[data-area="app"] .shell[data-panel="closed"] .main {
+  padding-left: 0;
+}
+
+.sheet {
+  container-type: inline-size;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  border-radius: var(--r-sheet);
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+html[data-area="app"] .content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px 56px;
+}
+
+html[data-area="app"] .content.fill {
+  max-width: none;
+  height: 100%;
+  padding: 0;
+}
+
+/* Studio keeps its own frame. */
+.shell.immersive .main {
+  padding: 0;
+}
+
+.shell.immersive .sheet {
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+/* Narrow windows: the panel floats over the sheet instead of squeezing it. */
+@media (max-width: 1100px) {
+  .side-panel {
+    position: fixed;
+    z-index: 60;
+    left: 72px;
+    top: 8px;
+    bottom: 8px;
+    padding: 10px;
+    border-radius: var(--r-sheet);
+    background: var(--sheet);
+    box-shadow: var(--shadow-float);
+  }
+  html[data-area="app"] .main {
+    padding-left: 0;
+  }
+  html[data-area="app"] .content {
+    padding: 0 24px 40px;
+  }
+}
+
+/* ---------- Page header: wash, centred title, big search ---------- */
+
+.sheet-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 0 -40px 28px;
+  padding: 44px 40px 30px;
+  text-align: center;
+  isolation: isolate;
+}
+
+.sheet-head::before {
+  content: "";
+  position: absolute;
+  /* The wash runs the sheet's full width, not just the centred content column. */
+  inset: 0 min(0px, calc(50% - 50cqw)) -40px;
+  z-index: -1;
+  background:
+    radial-gradient(60% 120% at 12% -10%, var(--wash-1), transparent 70%),
+    radial-gradient(50% 110% at 92% -20%, var(--wash-2), transparent 70%),
+    linear-gradient(180deg, var(--wash-3), transparent);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
+  pointer-events: none;
+}
+
+.sheet-title {
+  font-family: var(--font);
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+  text-wrap: balance;
+}
+
+.sheet-head.lg .sheet-title {
+  font-size: 40px;
+}
+
+.sheet-head.sm {
+  padding-top: 36px;
+  padding-bottom: 20px;
+}
+
+.sheet-head.sm .sheet-title {
+  font-size: 28px;
+}
+
+.sheet-lede {
+  max-width: 60ch;
+  margin-top: -6px;
+  font-size: 14px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.sheet-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.sheet-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--sheet) 70%, transparent);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.sheet-tab svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sheet-tab:hover {
+  text-decoration: none;
+  border-color: var(--ink-3);
+}
+
+.sheet-tab[aria-current="page"] {
+  background: var(--panel-on);
+  border-color: transparent;
+  color: var(--panel-on-ink);
+}
+
+.sheet-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(760px, 100%);
+  height: 56px;
+  border-radius: 14px;
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 6px 20px -10px rgba(28, 25, 23, 0.25);
+  transition: box-shadow 160ms var(--ease);
+}
+
+.sheet-search:focus-within {
+  box-shadow: var(--glow);
+}
+
+.sheet-search > svg {
+  position: absolute;
+  left: 20px;
+  width: 19px;
+  height: 19px;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.sheet-search input {
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  padding: 0 48px 0 52px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  outline: none;
+}
+
+.sheet-search input::placeholder {
+  color: var(--ink-3);
+}
+
+.sheet-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.sheet-search-clear {
+  position: absolute;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.sheet-search-clear:hover {
+  background: var(--rail-hover);
+  color: var(--ink);
+}
+
+.sheet-search-clear svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sheet-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Filter pills: a select dressed as a round pill with a ▾. */
+.fpill,
+.cpill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.fpill:hover,
+.cpill:hover {
+  border-color: var(--ink-3);
+}
+
+.fpill select {
+  appearance: none;
+  height: 100%;
+  padding: 0 34px 0 16px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  field-sizing: content;
+  min-width: 0;
+  width: auto;
+}
+
+.fpill::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -5px;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.fpill.on,
+.cpill[aria-pressed="true"],
+.cpill[aria-current="page"],
+.cpill[aria-selected="true"] {
+  background: var(--panel-on);
+  border-color: transparent;
+  color: var(--panel-on-ink);
+}
+
+.fpill:focus-within,
+.cpill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html[data-theme="dark"] .fpill select option {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.cpill {
+  gap: 8px;
+  padding: 0 16px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cpill:hover {
+  text-decoration: none;
+}
+
+.cpill svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cpill .num {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.cpill.clear {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+/* ---------- Sections ---------- */
+
+.sheet-section {
+  margin-top: 36px;
+}
+
+.sheet-head + .sheet-section,
+.sheet-head + .sheet-toolbar + .sheet-section {
+  margin-top: 0;
+}
+
+.sheet-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.sheet-section-head h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-strong);
+}
+
+.sheet-section-head h2:focus {
+  outline: none;
+}
+
+.see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.see-all:hover {
+  background: var(--rail-hover);
+  text-decoration: none;
+}
+
+.see-all svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* A small toolbar on the right above the grid: sort, grid/list. */
+.sheet-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: -12px 0 8px;
+}
+
+.tb-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.tb-btn:hover {
+  background: var(--rail-hover);
+  color: var(--ink);
+}
+
+.tb-btn[aria-checked="true"],
+.tb-btn[aria-pressed="true"] {
+  background: var(--rail-on);
+  color: var(--ink-strong);
+}
+
+.tb-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tb-btn.add {
+  border: 1px solid var(--line-strong);
+}
+
+.tb-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 4px 0 12px;
+  border-radius: 9999px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.tb-sort:hover {
+  background: var(--rail-hover);
+}
+
+.tb-sort svg {
+  width: 17px;
+  height: 17px;
+}
+
+.tb-sort select {
+  appearance: none;
+  height: 36px;
+  padding: 0 12px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.tb-sort:focus-within {
+  outline: 2px solid var(--accent);
+}
+
+.tb-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--line-strong);
+}
+
+/* A one-row carousel with round arrow buttons on the edges (Recents, template rows). */
+.carousel {
+  position: relative;
+}
+
+.carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--cw, 220px);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding: 2px 2px 6px;
+  margin: -2px -2px -6px;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track > * {
+  scroll-snap-align: start;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: calc(var(--arrow-top, 50%) - 20px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease-out);
+}
+
+.carousel-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.carousel-arrow.next {
+  right: -14px;
+}
+
+.carousel-arrow.prev {
+  left: -14px;
+}
+
+.carousel-arrow:active {
+  transform: scale(0.94);
+}
+
+.carousel-arrow[hidden] {
+  display: none;
+}
+
+/* ---------- Empty states: a dashed rounded box ---------- */
+
+html[data-area="app"] .empty-state {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-card);
+  background: transparent;
+}
+
+/* ---------- Controls, dressed a little softer ---------- */
+
+html[data-area="app"] .btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+}
+
+html[data-area="app"] .btn.sm {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+}
+
+html[data-area="app"] .btn.accent,
+html[data-area="app"] .btn.primary {
+  font-weight: 600;
+}
+
+html[data-area="app"][data-theme="dark"] .btn:not(.accent):not(.primary):not(.ghost):not(.danger) {
+  background: var(--raised);
+}
+
+html[data-area="app"] .input,
+html[data-area="app"] .search {
+  border-radius: 10px;
+}
+
+html[data-area="app"][data-theme="dark"] .input,
+html[data-area="app"][data-theme="dark"] .search,
+html[data-area="app"][data-theme="dark"] select.input,
+html[data-area="app"][data-theme="dark"] textarea {
+  background: var(--sheet-2);
+}
+
+html[data-area="app"] .card {
+  border-radius: var(--r-card);
+}
+
+html[data-area="app"][data-theme="dark"] .card,
+html[data-area="app"][data-theme="dark"] .popover,
+html[data-area="app"][data-theme="dark"] .menu {
+  background: var(--raised);
+}
+
+/* Admin and detail pages keep their PageHeader: drawn as a quieter version of the sheet header. */
+html[data-area="app"] .page-header {
+  position: relative;
+  margin: 0 -40px 24px;
+  padding: 36px 40px 18px;
+  isolation: isolate;
+}
+
+html[data-area="app"] .page-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(55% 130% at 8% -30%, var(--wash-1), transparent 70%), radial-gradient(45% 120% at 96% -40%, var(--wash-2), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent);
+  mask-image: linear-gradient(180deg, #000 40%, transparent);
+  pointer-events: none;
+}
+
+html[data-area="app"] .page-header h1 {
+  font-family: var(--font);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+html[data-area="app"] .section-head h2 {
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+html[data-area="app"] .brand-name {
+  font-family: var(--font);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+html[data-area="app"] .brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* The old dark module banners are replaced by the sheet header; any left over drop to a soft card. */
+html[data-area="app"] .welcome-banner {
+  background: var(--sheet-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+html[data-area="app"] .welcome-banner h2 {
+  color: var(--ink-strong);
+}
+
+html[data-area="app"] .welcome-banner p {
+  color: var(--ink-2);
+}
+
+/* ---------- Dialogs ---------- */
+
+html[data-area="app"] .dialog,
+html[data-area="app"] [role="dialog"].dialog-panel {
+  border-radius: 16px;
+}
+
+html[data-area="app"][data-theme="dark"] .dialog-backdrop,
+html[data-area="app"][data-theme="dark"] .modal-backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-create-dot,
+  .carousel-arrow,
+  .sheet-search {
+    transition: none;
+  }
+}
+
+/* ---------- Cards: picture on a soft tile, name and one meta line, actions on hover ---------- */
+
+html[data-area="app"] .pj-grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 26px 20px;
+}
+
+html[data-area="app"] .pj-pic .garment-thumb {
+  background: var(--tile);
+  box-shadow: none;
+  border-radius: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-area="app"] .pj-card:hover .pj-open .garment-thumb {
+    background: var(--tile-hover);
+    box-shadow: none;
+  }
+}
+
+html[data-area="app"] .pj-open:focus-visible .garment-thumb {
+  box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--accent);
+}
+
+/* The hover pill: copy and ⋯ together in one dark capsule (top right). */
+html[data-area="app"] .pj-hover {
+  gap: 0;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(24, 20, 18, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+html[data-area="app"] .pj-hover .pj-icon {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+}
+
+html[data-area="app"] .pj-hover .pj-icon:hover,
+html[data-area="app"] .pj-hover .pj-icon[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+html[data-area="app"] .pj-hover .pj-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Clicking the picture opens it, as in Canva; Order lives in the ⋯ menu. The feature card on Home keeps its bar. */
+html[data-area="app"] .pj-card:not([data-size="feature"]) .pj-bar {
+  display: none;
+}
+
+html[data-area="app"] .pj-flag {
+  border-radius: 8px;
+  background: rgba(24, 20, 18, 0.78);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+html[data-area="app"] .pj-text {
+  gap: 3px;
+  padding: 10px 2px 0;
+}
+
+html[data-area="app"] .pj-name {
+  font-size: 14px;
+  font-weight: 600;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+html[data-area="app"] .pj-card[data-size="feature"] .pj-name {
+  font-family: var(--font);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+html[data-area="app"] .pj-foot time {
+  font-family: var(--font);
+  font-size: 12px;
+}
+
+html[data-area="app"] .pj-menu {
+  border-radius: 12px;
+  padding: 6px;
+  background: var(--raised);
+}
+
+html[data-area="app"] .pj-menu button {
+  border-radius: 8px;
+}
+
+html[data-area="app"] .pj-table {
+  border-radius: 12px;
+  background: var(--sheet);
+}
+
+html[data-area="app"] .pj-row.head {
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html[data-area="app"] .carousel .pj-card {
+  width: 100%;
+}
+
+/* ---------- Templates ---------- */
+
+.tgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 26px 20px;
+}
+
+.tcard {
+  min-width: 0;
+}
+
+.tcard-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.tcard-pic {
+  position: relative;
+  display: block;
+  margin-bottom: 7px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tile);
+  transition: transform 200ms var(--ease-out);
+}
+
+.tcard-pic .garment-thumb,
+.tcard-pic img,
+.tcard-pic .tpl-thumb {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: var(--tile);
+  box-shadow: none;
+}
+
+.tcard-pic img.tpl-pic-img {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
+.tcard-cta {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 160ms var(--ease), transform 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+.tcard-cta svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tcard-btn:hover .tcard-pic {
+    background: var(--tile-hover);
+  }
+  .tcard-btn:hover .tcard-cta {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.tcard-btn:focus-visible {
+  outline: none;
+}
+
+.tcard-btn:focus-visible .tcard-pic {
+  box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--accent);
+}
+
+.tcard-btn:focus-visible .tcard-cta,
+.tcard-btn[data-busy] .tcard-cta {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.tcard-btn:active .tcard-pic {
+  transform: scale(0.985);
+}
+
+.tcard-btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.tcard-name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.tcard-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tcard-dots {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.tcard-dots i {
+  width: 11px;
+  height: 11px;
+  margin-left: -3px;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1.5px var(--sheet);
+}
+
+.tcard-dots i:first-child {
+  margin-left: 0;
+}
+
+.tpl-toolbar {
+  margin-top: -14px;
+}
+
+/* Style cards: soft warm gradient tiles, label left, a template peeking in on the right (Explore templates). */
+.style-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.style-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 76px;
+  padding: 0 0 0 16px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  color: #2a1608;
+  text-align: left;
+  background: linear-gradient(110deg, #ffe7d6, #ffd2b5);
+  transition: transform 200ms var(--ease-out), box-shadow 160ms var(--ease);
+}
+
+.style-card[data-tone="1"] { background: linear-gradient(110deg, #fde9cf, #f8cf98); }
+.style-card[data-tone="2"] { background: linear-gradient(110deg, #f6e2dc, #ecbfb1); }
+.style-card[data-tone="3"] { background: linear-gradient(110deg, #efe9e1, #ddd0c0); }
+.style-card[data-tone="4"] { background: linear-gradient(110deg, #ffe3cc, #fbb98a); }
+.style-card[data-tone="5"] { background: linear-gradient(110deg, #f5e6d3, #e6c49c); }
+
+html[data-theme="dark"] .style-card { background: linear-gradient(110deg, #3a2418, #5a2f17); color: #ffe9dc; }
+html[data-theme="dark"] .style-card[data-tone="1"] { background: linear-gradient(110deg, #3a2c18, #5b4119); }
+html[data-theme="dark"] .style-card[data-tone="2"] { background: linear-gradient(110deg, #3a221f, #5a2f29); }
+html[data-theme="dark"] .style-card[data-tone="3"] { background: linear-gradient(110deg, #2e2924, #463d34); }
+html[data-theme="dark"] .style-card[data-tone="4"] { background: linear-gradient(110deg, #40250f, #6b3511); }
+html[data-theme="dark"] .style-card[data-tone="5"] { background: linear-gradient(110deg, #372b1e, #57422a); }
+
+.style-card-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  max-width: 58%;
+}
+
+.style-card-text strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.style-card-text span {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.style-card-pic {
+  position: absolute;
+  right: -10px;
+  top: 10px;
+  width: 112px;
+  border-radius: 8px;
+  overflow: hidden;
+  transform: rotate(-6deg);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35);
+  transition: transform 240ms var(--ease-out);
+}
+
+.style-card-pic .garment-thumb,
+.style-card-pic img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .style-card:hover .style-card-pic {
+    transform: rotate(-3deg) translateY(-3px);
+  }
+}
+
+.style-card:active {
+  transform: scale(0.98);
+}
+
+.style-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcard-pic,
+  .tcard-cta,
+  .style-card,
+  .style-card-pic {
+    transition: none;
+  }
+}
+
+/* ---------- Home: the row of things to start (Canva's coloured type tiles) ---------- */
+
+.kinds {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 4px;
+  margin-top: 14px;
+}
+
+.kinds-sep {
+  align-self: center;
+  width: 1px;
+  height: 40px;
+  margin: 0 6px 22px;
+  background: var(--line-strong);
+}
+
+.kind {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 96px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.kind-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  color: #fff;
+  transition: transform 200ms var(--ease-out);
+}
+
+.kind-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.kind-icon.tone-a { background: linear-gradient(150deg, #fb923c, #c2410c); }
+.kind-icon.tone-b { background: linear-gradient(150deg, #f59e0b, #b45309); }
+.kind-icon.tone-c { background: linear-gradient(150deg, #78716c, #292524); }
+.kind-icon.tone-d { background: var(--tile); color: var(--ink); }
+
+.kind-icon.garment {
+  width: 84px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tile);
+}
+
+.kind-icon.garment .garment-thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  box-shadow: none;
+  background: var(--tile);
+}
+
+.kind-label {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kind:hover .kind-icon {
+    transform: translateY(-2px);
+  }
+}
+
+.kind:active .kind-icon {
+  transform: scale(0.95);
+}
+
+.kind:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html[data-area="app"] .home-first.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 640px;
+  margin: 0 auto 8px;
+  padding: 20px 22px;
+  border: 1px dashed var(--line-strong);
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kind-icon {
+    transition: none;
+  }
+}
+
+html[data-area="app"] .sheet-head + .banner,
+html[data-area="app"] .sheet-head ~ .banner {
+  margin-bottom: 20px;
+}
+
+/* ---------- Settings: light / dark picker ---------- */
+
+.theme-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 180px));
+  gap: 12px;
+}
+
+.theme-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.theme-pick:hover {
+  border-color: var(--ink-3);
+}
+
+.theme-pick[aria-checked="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.theme-pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-pick-art {
+  position: relative;
+  display: block;
+  height: 64px;
+  margin-bottom: 4px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #ece9e4;
+}
+
+.theme-pick-art i {
+  position: absolute;
+  inset: 8px 8px 8px 28px;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.theme-pick-art b {
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #c2410c;
+}
+
+.theme-pick[data-look="dark"] .theme-pick-art { background: #121010; }
+.theme-pick[data-look="dark"] .theme-pick-art i { background: #2a2522; }
+.theme-pick[data-look="dark"] .theme-pick-art b { background: #f07a3c; }
+.theme-pick[data-look="system"] .theme-pick-art { background: linear-gradient(90deg, #ece9e4 50%, #121010 50%); }
+.theme-pick[data-look="system"] .theme-pick-art i { background: linear-gradient(90deg, #fff 50%, #2a2522 50%); }
+
+.theme-pick-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.theme-pick-label svg {
+  width: 15px;
+  height: 15px;
+}
+
+.theme-pick-hint {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* ---------- Create a project: Canva's "Create a design" ---------- */
+
+html[data-area="app"] .cp-rail-item {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+html[data-area="app"] .cp-rail-item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+html[data-area="app"] .cp-rail-item:hover {
+  background: var(--rail-hover);
+}
+
+html[data-area="app"] .cp-rail-item.on {
+  background: var(--panel-on);
+  color: var(--panel-on-ink);
+  box-shadow: none;
+}
+
+html[data-area="app"] .cp-search .search {
+  height: 46px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+html[data-area="app"] .cp-search:focus-within .search {
+  box-shadow: var(--glow);
+  border-color: transparent;
+}
+
+html[data-area="app"] .cp-h {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-family: var(--font);
+  text-transform: none;
+}
+
+html[data-area="app"] .cp-card .garment-thumb {
+  border-radius: 12px;
+  background: var(--tile);
+  box-shadow: none;
+}
+
+html[data-area="app"] .cp-card:hover:not(:disabled) .garment-thumb {
+  background: var(--tile-hover);
+}
+
+html[data-area="app"] .cp-name {
+  font-weight: 500;
+}
+
+html[data-area="app"][data-theme="dark"] .cp-card[data-blocked] .garment-thumb {
+  background: repeating-linear-gradient(135deg, var(--tile) 0 10px, var(--sheet-2) 10px 20px);
+}
+
+/* ---------- Folder cards (Orders, Imports) in the dark look ---------- */
+
+html[data-area="app"][data-theme="dark"] .folder-card {
+  --folder-back: #3a2a20;
+  --folder-back-edge: #4a3427;
+}
+
+html[data-area="app"][data-theme="dark"] .folder-face {
+  background: linear-gradient(to bottom, #2f2925, var(--raised));
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06) inset, 0 0 0 1px var(--line), var(--shadow-1);
+}
+
+html[data-area="app"][data-theme="dark"] .folder-paper {
+  background: #3b3430;
+  box-shadow: none;
+}
+
+html[data-area="app"][data-theme="dark"] .folder-card:hover .folder-back,
+html[data-area="app"][data-theme="dark"] .folder-card:focus-within .folder-back {
+  --folder-back: #55392a;
+  --folder-back-edge: #654333;
+}
+
+html[data-area="app"] .welcome-banner h2 {
+  font-family: var(--font);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+/* Banners and badges in the dark look: light text on a tinted field. */
+html[data-area="app"] .banner {
+  border-radius: 12px;
+}
+
+html[data-area="app"][data-theme="dark"] .banner.error { border-color: rgba(248, 113, 113, 0.35); color: #fecaca; }
+html[data-area="app"][data-theme="dark"] .banner.ok { border-color: rgba(74, 222, 128, 0.3); color: #bbf7d0; }
+html[data-area="app"][data-theme="dark"] .banner.warn { border-color: rgba(251, 191, 36, 0.32); color: #fde68a; }
+
+/* Garment pictures sit in their tile with a margin at the top and sides; the cut-off hem runs to the tile's bottom edge. */
+html[data-area="app"] .garment-thumb img,
+html[data-area="app"] .tcard-pic .garment-thumb img {
+  position: absolute;
+  inset: 9% 7% 0;
+  width: 86%;
+  height: 91%;
+  object-position: 50% 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ---------- Template pictures: a fixed tile that never collapses, a shimmer while drawing ---------- */
+.tcard-pic {
+  aspect-ratio: 5 / 3;
+}
+
+.tcard-pic > .garment-thumb,
+.tcard-pic > .tpl-pic-cloud,
+.tcard-pic > .tpl-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto;
+}
+
+.tpl-pic-cloud {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.tpl-pic-cloud .tpl-pic-img,
+.tcard-pic .tpl-pic-cloud img.tpl-pic-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+/* Hidden while it downloads (the shimmer shows), faded in once it arrives. */
+.tpl-pic-cloud:not([data-state="ready"]) > .tpl-pic-img {
+  opacity: 0;
+}
+
+.tpl-pic-cloud > .tpl-pic-img {
+  transition: opacity 200ms var(--ease);
+}
+
+html[data-area="app"] .garment-thumb[data-state="loading"],
+html[data-area="app"] .tpl-pic-cloud[data-state="loading"] {
+  background: linear-gradient(
+    90deg,
+    var(--tile) 0%,
+    color-mix(in srgb, var(--tile) 45%, var(--sheet)) 50%,
+    var(--tile) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-area="app"] .garment-thumb[data-state="loading"],
+  html[data-area="app"] .tpl-pic-cloud[data-state="loading"] {
+    animation: none;
+  }
+  .tpl-pic-cloud .tpl-pic-img {
+    transition: none;
+  }
+}
+
+/*
+ * Older Chromium (the Electron build) gives buttons `align-items: flex-start` in its own stylesheet; newer Chrome uses
+ * `normal`. Cards built as flex-column buttons then shrink their picture to nothing. Zero specificity: any class wins.
+ */
+:where(html[data-area="app"]) :where(button) {
+  align-items: normal;
+}
+
+/* The list view's ⋯ button: theme colours instead of a fixed white, so it reads in dark too. */
+html[data-area="app"] .pj-row-actions .pj-icon {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-area="app"] .pj-row-actions .pj-icon:hover {
+    background: var(--rail-hover);
+    color: var(--ink);
+  }
+}
+
+html[data-area="app"] .pj-row-actions .pj-icon[aria-expanded="true"] {
+  background: var(--rail-hover);
+  color: var(--ink);
+}
+
+/* Dark: the dialog surface is the tile colour, so tiles inside dialogs step up a shade to stay visible. */
+html[data-area="app"][data-theme="dark"] .dialog .garment-thumb {
+  background: color-mix(in srgb, var(--tile) 90%, #fff);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-area="app"][data-theme="dark"] .dialog .cp-card:hover:not(:disabled) .garment-thumb {
+    background: color-mix(in srgb, var(--tile) 82%, #fff);
+  }
+}
+
+/* ---------- Colour tiles: each project and template sits on a soft gradient of its own colours ---------- */
+html[data-area="app"] .tcard-pic,
+html[data-area="app"] .tcard-pic .garment-thumb:not([data-state="loading"]),
+html[data-area="app"] .pj-pic .garment-thumb:not([data-state="loading"]),
+html[data-area="app"] .pj-row-thumb:not([data-state="loading"]),
+html[data-area="app"] .om-project .garment-thumb:not([data-state="loading"]) {
+  background: var(--tile-bg, var(--tile));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-area="app"] .tcard-btn:hover .tcard-pic,
+  html[data-area="app"] .tcard-btn:hover .tcard-pic .garment-thumb:not([data-state="loading"]),
+  html[data-area="app"] .pj-card:hover .pj-open .garment-thumb:not([data-state="loading"]) {
+    background: var(--tile-bg, var(--tile-hover));
+  }
+}
+
+/* ---------- Choose a layout for a template ---------- */
+.tlp-lede {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.tlp-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.tlp-card .tlp-pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tile);
+}
+
+.tlp-card .tlp-pic > .garment-thumb,
+.tlp-card .tlp-pic > .tpl-pic-cloud,
+.tlp-card .tlp-pic > .tpl-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tlp-card:hover:not(:disabled) .tlp-pic {
+    background: var(--tile-hover);
+  }
+}
+
+.tlp-card:focus-visible .tlp-pic {
+  box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--accent);
+}
+
+html[data-area="app"][data-theme="dark"] .dialog .tlp-pic {
+  background: color-mix(in srgb, var(--tile) 90%, #fff);
+}
+
+/* "Photoshop was not found" reminder: a one-line alert in the top-right corner; the card opens Settings */
+html[data-area="app"] .ps-reminder {
+  position: fixed; top: 16px; right: 16px; z-index: 900; max-width: calc(100vw - 32px);
+  display: flex; align-items: center; gap: 4px; padding: 4px 6px 4px 4px;
+  background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid #d97706;
+  border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+  animation: ps-reminder-in 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+html[data-area="app"] .ps-reminder-main {
+  display: flex; align-items: center; gap: 12px; min-width: 0; padding: 8px 10px; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+html[data-area="app"] .ps-reminder-main:hover { background: var(--rail-hover); }
+html[data-area="app"] .ps-reminder-main:focus-visible { outline: 2px solid #d97706; outline-offset: 1px; }
+html[data-area="app"] .ps-reminder-icon { width: 20px; height: 20px; color: #d97706; flex: none; }
+html[data-area="app"] .ps-reminder-body { display: flex; flex-direction: column; min-width: 0; }
+html[data-area="app"] .ps-reminder-title, html[data-area="app"] .ps-reminder-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-area="app"] .ps-reminder-title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+html[data-area="app"] .ps-reminder-text { font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+html[data-area="app"] .ps-reminder .banner-close { flex: none; }
+@keyframes ps-reminder-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { html[data-area="app"] .ps-reminder { animation: none; } }

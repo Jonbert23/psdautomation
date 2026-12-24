@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { CloudOff, Download, LifeBuoy, Loader2, Play } from "lucide-react";
-import { Banner, EmptyState, PageHeader, PageLoading } from "../components/kit";
+import { Banner, EmptyState, PageLoading } from "../components/kit";
 import { api } from "../lib/api";
-import { HeroBanner } from "../components/hero";
+import { SheetHeader } from "../components/SheetHeader";
 
 interface SupportTutorial {
   id: string;
@@ -54,10 +54,7 @@ export function SupportPage() {
 
   return (
     <>
-      <PageHeader title="Tutorials" />
-      <HeroBanner compact art="help" eyebrow="Learn" title="SHUZEE in a few short videos">
-        Layouts, presets and running orders, one step at a time. Save a video to watch it without internet.
-      </HeroBanner>
+      <SheetHeader size="sm" title="Tutorials" description="Layouts, presets and running orders in a few short videos. Save a video to watch it without internet." />
       {error ? (
         <Banner tone="error" title="Tutorials could not load" onClose={() => setError("")}>
           {error}

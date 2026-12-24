@@ -1,7 +1,7 @@
 import { REF_SET_MEMBERS } from "../shared/esportsElements";
 import { describe, expect, it } from "vitest";
 import { DESIGN_FONTS, validateDesign, emptyDesign } from "../shared/design";
-import { applyTemplate, DESIGN_TEMPLATES, PLACEHOLDER_TEAM, templatePart } from "../shared/designTemplates";
+import { applyTemplate, DESIGN_TEMPLATES, templatePart } from "../shared/designTemplates";
 import { BACKGROUNDS, PATTERNS, SHAPES } from "../shared/elements";
 import { ESPORTS_PATTERNS, ESPORTS_SHAPES } from "../shared/esportsLibrary";
 import { ESPORTS_TEMPLATE_GROUPS, ESPORTS_TEMPLATES } from "../shared/esportsTemplates";
@@ -88,7 +88,9 @@ describe("esports library", () => {
       const front = templatePart(t, "front", FIELDS);
       const back = templatePart(t, "back", FIELDS);
       templatePart(t, "other", FIELDS);
-      expect(front.layers.some((l) => l.kind === "text" && (l.text === PLACEHOLDER_TEAM || l.text === "TEAM"))).toBe(true);
+      // The front carries the shop's own lettering, not the template's team name or number.
+      expect(front.layers.filter((l) => l.kind === "text").map((l) => (l.kind === "text" ? l.text : ""))).toEqual(["SHUZEE GFX", "DESIGNS"]);
+      expect(front.layers.filter((l) => l.name.endsWith("chest logo"))).toHaveLength(2);
       expect(back.layers.filter((l) => l.kind === "text").map((l) => (l.kind === "text" ? l.text : ""))).toEqual(["{name}", "{number}"]);
     }
   });

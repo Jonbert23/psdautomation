@@ -14,7 +14,7 @@ export function designBlocker(profile: GarmentProfile): string {
 export async function startDesign(profile: GarmentProfile, existing: Design[]): Promise<Design> {
   const blocker = designBlocker(profile);
   if (blocker) throw new Error(blocker);
-  const base = `${profile.name || "Garment"} design`;
+  const base = `${profile.name || "Garment"} project`;
   const taken = new Set(existing.map((d) => d.name));
   let name = base;
   for (let n = 2; taken.has(name); n++) name = `${base} ${n}`;

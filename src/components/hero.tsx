@@ -23,10 +23,10 @@ export function HeroBanner({
   compact?: boolean;
 }) {
   const id = useId();
+  void eyebrow; // Kept in the props for callers; the kit-wall banners no longer show a label above the title.
   return (
     <section className={compact ? "welcome-banner compact" : "welcome-banner"} data-art={art} aria-labelledby={id}>
       <div className="welcome-copy">
-        {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
         <h2 id={id}>{title}</h2>
         {children ? <p>{children}</p> : null}
         {actions ? <div className="welcome-actions">{actions}</div> : null}
@@ -60,6 +60,7 @@ export function FolderCard({
   detail,
   meta,
   children,
+  thumb,
   foot,
   onOpen,
   listItem = false,
@@ -71,6 +72,8 @@ export function FolderCard({
   /** Quiet line under the detail, e.g. "Edited 2 h ago". */
   meta?: ReactNode;
   children?: ReactNode;
+  /** A picture under the text, e.g. the layout's garment parts. */
+  thumb?: ReactNode;
   foot?: ReactNode;
   onOpen?: () => void;
   listItem?: boolean;
@@ -84,6 +87,7 @@ export function FolderCard({
       <span className="folder-name">{title}</span>
       {detail ? <span className="folder-detail">{detail}</span> : null}
       {meta ? <span className="folder-meta">{meta}</span> : null}
+      {thumb}
       {children}
     </>
   );

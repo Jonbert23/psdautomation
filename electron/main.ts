@@ -43,6 +43,9 @@ protocol.registerSchemesAsPrivileged([
   },
 ]);
 
+// Development runs only: lets the developer tools attach to the window (localhost only).
+if (process.env.VITE_DEV_SERVER_URL) app.commandLine.appendSwitch("remote-debugging-port", "9333");
+
 let store: WorkspaceStore;
 let imported: ImportedLibraryStore;
 let library: LibraryCloud;
@@ -442,6 +445,9 @@ app.whenReady().then(() => {
   createWindow();
   startAutoUpdate(() => mainWindow);
 });
+
+// Unsaved workspace changes are written before the app goes.
+app.on("before-quit", () => store?.flush());
 
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();

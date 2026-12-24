@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ClipboardList, Copy, Plus, Search, Trash2 } from "lucide-react";
 import { profileCategoryIds } from "@shared/defaults";
 import { createId } from "@shared/ids";
 import type { AutomationJob, Category, GarmentProfile, ProductionOrder } from "@shared/types";
 import { profileReuseReady } from "@shared/steps";
-import { FilterTabs } from "../components/FilterTabs";
-import { FolderCard, FolderGrid, HeroBanner } from "../components/hero";
-import { Banner, EmptyState, PageHeader, PageLoading, StatusBadge, useFeedback } from "../components/kit";
+import { FilterPill, SheetHeader } from "../components/SheetHeader";
+import { FolderCard, FolderGrid } from "../components/hero";
+import { Banner, EmptyState, PageLoading, StatusBadge, useFeedback } from "../components/kit";
 import { usePagedList } from "../components/LoadMore";
 import { api } from "../lib/api";
 import { plural, relativeTime } from "../lib/format";
@@ -21,12 +21,19 @@ const STATUS_TABS = [
 
 export function OrdersPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  // Orders open as a dialog over this list (see App.tsx): the list is what stays drawn underneath.
+  const background = location.pathname === "/orders" ? location : { ...location, pathname: "/orders", search: "", hash: "", state: null };
+  const openOrder = (path: string) => navigate(path, { state: { background } });
   const { confirm, toast } = useFeedback();
   const [orders, setOrders] = useState<ProductionOrder[] | null>(null);
   const [profiles, setProfiles] = useState<GarmentProfile[]>([]);
   const [jobs, setJobs] = useState<AutomationJob[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [status, setStatus] = useState("all");
+  const [params] = useSearchParams();
+  // The side panel's places land here with ?status=.
+  const [status, setStatus] = useState(() => params.get("status") ?? "all");
+  useEffect(() => setStatus(params.get("status") ?? "all"), [params]);
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
@@ -39,9 +46,10 @@ export function OrdersPage() {
     setJobs(j);
   }
 
+  // Also reloads when an order dialog over this list closes (the location changes back to the list).
   useEffect(() => {
     refresh().catch((e: Error) => setError(e.message));
-  }, []);
+  }, [location.key]);
 
   const list = orders ?? [];
   const readyLayouts = profiles.filter((p) => p.status === "active" && profileReuseReady(p));
@@ -102,7 +110,7 @@ export function OrdersPage() {
         items: o.items.map((row) => ({ ...row, id: createId("row") })),
         createdAt: new Date().toISOString(),
       });
-      navigate(`/orders/${copy.id}`);
+      openOrder(`/orders/${copy.id}`);
     } catch (e) {
       setError((e as Error).message);
     }
@@ -119,32 +127,32 @@ export function OrdersPage() {
 
   return (
     <>
-      <PageHeader title="Orders" />
-      <HeroBanner
-        compact
-        art="orders"
-        eyebrow="Produce"
-        title="Turn a list of names into finished files"
-        actions={
-          <>
-            <button
-              className="btn lg accent"
-              type="button"
-              disabled={!canCreate}
-              title={canCreate ? undefined : "Finish a layout first"}
-              onClick={() => navigate("/orders/new")}
-            >
-              <Plus aria-hidden="true" /> New order
-            </button>
-            <button className="btn lg on-dark" type="button" onClick={() => navigate("/runs")}>
-              See runs
-            </button>
-          </>
-        }
+      <SheetHeader
+        title="Orders"
+        description={canCreate ? "One order is one batch: rows of names, numbers and sizes, printed from a project or a Photoshop file." : "Finish a layout first to start an order."}
+        search={list.length ? { value: query, onChange: setQuery, placeholder: "Search by order, customer or layout", label: "Search orders" } : undefined}
       >
-        An order is one batch: rows of names, numbers and sizes, run through a layout in Photoshop.
-        {canCreate ? "" : " Finish a layout first to start one."}
-      </HeroBanner>
+        {list.length ? (
+          <>
+            {STATUS_TABS.map((t) => (
+              <button key={t.id} type="button" className="cpill" aria-pressed={status === t.id} onClick={() => setStatus(t.id)}>
+                {t.label} <span className="num">{statusCount(t.id)}</span>
+              </button>
+            ))}
+            {categories.length > 1 ? (
+              <FilterPill label="Category" value={category} all="all" onChange={setCategory} options={[{ value: "all", label: "All categories" }, ...categories.map((c) => ({ value: c.id, label: c.name }))]} />
+            ) : null}
+          </>
+        ) : null}
+      </SheetHeader>
+      <div className="sheet-toolbar">
+        <button className="btn" type="button" onClick={() => navigate("/runs")}>
+          See runs
+        </button>
+        <button className="btn accent" type="button" disabled={!canCreate} title={canCreate ? undefined : "Finish a layout first"} onClick={() => openOrder("/orders/new")}>
+          <Plus aria-hidden="true" /> New order
+        </button>
+      </div>
       {error ? (
         <Banner tone="error" title="Something went wrong" onClose={() => setError("")}>
           {error}
@@ -159,7 +167,7 @@ export function OrdersPage() {
           title={canCreate ? "No orders yet" : "Finish a layout to start ordering"}
           actions={
             canCreate ? (
-              <button className="btn primary" type="button" onClick={() => navigate("/orders/new")}>
+              <button className="btn primary" type="button" onClick={() => openOrder("/orders/new")}>
                 <Plus aria-hidden="true" /> New order
               </button>
             ) : (
@@ -170,36 +178,11 @@ export function OrdersPage() {
           }
         >
           {canCreate
-            ? "Start an order, type the names and sizes, then run it in Photoshop."
+            ? "Start an order, pick a project, type the names and sizes, then run it."
             : "Orders are built from a layout that has its parts, sizes and presets in place."}
         </EmptyState>
       ) : (
         <>
-          <div className="toolbar">
-            <div className="search-wrap">
-              <Search aria-hidden="true" />
-              <input
-                className="search"
-                type="search"
-                aria-label="Search orders"
-                placeholder="Search by order, customer or layout"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-            </div>
-            <FilterTabs label="Order status" value={status} onChange={setStatus} items={STATUS_TABS.map((t) => ({ ...t, count: statusCount(t.id) }))} />
-            <span className="spacer" />
-            {categories.length > 1 ? (
-              <select className="select" style={{ width: 180 }} aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)}>
-                <option value="all">All categories</option>
-                {categories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            ) : null}
-          </div>
           {filtered.length === 0 ? (
             <EmptyState
               icon={Search}
@@ -232,7 +215,7 @@ export function OrdersPage() {
                     <FolderCard
                       key={o.id}
                       listItem
-                      onOpen={() => navigate(`/orders/${o.id}`)}
+                      onOpen={() => openOrder(`/orders/${o.id}`)}
                       label={p ? p.name || "Untitled layout" : <span className="field-error">Layout deleted</span>}
                       badge={<StatusBadge status={o.status} />}
                       title={name}

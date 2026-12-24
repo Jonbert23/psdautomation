@@ -5,6 +5,7 @@ import { type Design, type DesignFontId, type DesignLayer, type PartDesign, type
 import { BACKGROUNDS, libraryPattern, PATTERNS, type PatternDef, SHAPES } from "./elements";
 import { ESPORTS_TEMPLATE_GROUPS, ESPORTS_TEMPLATES } from "./esportsTemplates";
 import { snapshotPart } from "./templateAdmin";
+import { brandFront } from "./frontBrand";
 import { MERGE_ABOVE, mergeByColour } from "./mergeLayers";
 
 /**
@@ -38,7 +39,7 @@ export interface DesignTemplate {
    */
   snapshot?: { front: PartDesign; back: PartDesign; other: PartDesign };
   /** From the online library: until `ready`, only its name and preview image are on this computer. */
-  cloud?: { version: number; thumbUrl: string; ready: boolean };
+  cloud?: { version: number; thumbUrl: string; ready: boolean; updatedAt?: string };
 }
 
 export interface TemplateType {
@@ -167,7 +168,10 @@ export function templatePart(
   /** The panel's width ÷ height, so the crest comes out round rather than stretched. */
   aspect = 0.8,
 ): PartDesign {
-  if (t.snapshot) return snapshotPart(t.snapshot[role], fields);
+  if (t.snapshot) {
+    const part = snapshotPart(t.snapshot[role], fields);
+    return role === "front" ? brandFront(part, t.colors[3]) : part;
+  }
   const [main, accent, , ink] = t.colors;
   const sleeve = role === "other";
   let layers: DesignLayer[] = [];
@@ -223,11 +227,13 @@ export function templatePart(
     if (name) layers.push(textLayer({ name: name.label, text: `{${name.key}}`, font: type.name, weight: type.nameWeight ?? 700, uppercase: true, letterSpacing: 0.04, x: 0.15, y: 0.11, w: 0.7, h: 0.08, color: ink, strokeWidth: 0.03, strokeColor: main }));
     if (number) layers.push(textLayer({ name: number.label, text: `{${number.key}}`, x: 0.2, y: 0.24, w: 0.6, h: 0.38, ...numberStyle }));
   }
+  // The front carries the shop's own name and logos instead of the template's lettering.
+  const finish = (part: PartDesign) => (role === "front" ? brandFront(part, ink) : part);
   if (art > ART_GROUP_MIN) {
     const groupId = "g-artwork";
-    return { background: main, layers: layers.map((l, i) => (i < art ? ({ ...l, groupId } as DesignLayer) : l)), groups: [{ id: groupId, name: "Artwork", collapsed: true }] };
+    return finish({ background: main, layers: layers.map((l, i) => (i < art ? ({ ...l, groupId } as DesignLayer) : l)), groups: [{ id: groupId, name: "Artwork", collapsed: true }] });
   }
-  return { background: main, layers };
+  return finish({ background: main, layers });
 }
 
 /** More artwork layers than this on a part go into one "Artwork" group. */

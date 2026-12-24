@@ -164,6 +164,7 @@ const profiles: GarmentProfile[] = empty
   ? []
   : [
       readyProfile(),
+      { ...readyProfile(), id: "lay_ready_2", name: "Sleeveless volleyball jersey", createdAt: ago(4000), updatedAt: ago(1500) } as GarmentProfile,
       { ...emptyProfile({ categoryId: "tshirt" }), id: "lay_draft", name: "Oversized tee", parts: readyProfile().parts.slice(0, 2), createdAt: ago(3000), updatedAt: ago(2000) } as GarmentProfile,
     ];
 

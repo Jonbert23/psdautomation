@@ -1,22 +1,24 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FileDown, LayoutTemplate, Loader2, Palette, Plus, Search, Trash2 } from "lucide-react";
+import { LayoutTemplate, Library, Plus, Search } from "lucide-react";
 import { profileCategoryIds } from "@shared/defaults";
 import type { Category, GarmentProfile, ProductionOrder } from "@shared/types";
-import { profileReuseReady, templateGuideReady } from "@shared/steps";
-import { FilterTabs } from "../components/FilterTabs";
-import { FolderCard, FolderGrid, HeroBanner } from "../components/hero";
-import { Banner, EmptyState, PageHeader, PageLoading, useFeedback } from "../components/kit";
+import { SheetHeader } from "../components/SheetHeader";
+import { LayoutCard } from "../components/layouts/LayoutCard";
+import { LayoutLibrary } from "../components/layouts/LayoutLibrary";
+import type { Design } from "@shared/design";
+import { Banner, EmptyState, PageLoading, useFeedback } from "../components/kit";
 import { usePagedList } from "../components/LoadMore";
 import { api } from "../lib/api";
-import { fileName, plural, relativeTime } from "../lib/format";
-import { designBlocker, startDesign } from "../studio/startDesign";
+import { fileName, plural } from "../lib/format";
+import { startDesign } from "../studio/startDesign";
 
 export function ProfilesPage() {
   const navigate = useNavigate();
   const { confirm, toast } = useFeedback();
   const [profiles, setProfiles] = useState<GarmentProfile[] | null>(null);
   const [orders, setOrders] = useState<ProductionOrder[]>([]);
+  const [designs, setDesigns] = useState<Design[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
@@ -25,7 +27,8 @@ export function ProfilesPage() {
   const [guideBusyId, setGuideBusyId] = useState<string | null>(null);
 
   async function refresh() {
-    const [p, c, o] = await Promise.all([api().profiles.list(), api().categories.list(), api().orders.list()]);
+    const [p, c, o, d] = await Promise.all([api().profiles.list(), api().categories.list(), api().orders.list(), api().designs.list()]);
+    setDesigns(d);
     setProfiles(p);
     setCategories(c);
     setOrders(o);
@@ -101,30 +104,48 @@ export function ProfilesPage() {
     }
   }
 
+  /** Brings the shared library (further down this page) into view. */
+  function showLibrary() {
+    const el = document.getElementById("layout-library");
+    if (!el) return;
+    el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    el.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+  }
+
+  // The side panel's "Layout library" lands here with #layout-library.
+  useEffect(() => {
+    if (window.location.hash.endsWith("#layout-library") && profiles !== null) requestAnimationFrame(showLibrary);
+  }, [profiles]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const catName = (id: string) => categories.find((c) => c.id === id)?.name ?? id;
   const counts = (id: string) => (id === "all" ? list.length : list.filter((p) => profileCategoryIds(p).includes(id)).length);
 
   return (
     <>
-      <PageHeader title="Layouts" />
-      <HeroBanner
-        compact
-        art="layouts"
-        eyebrow="Set up once"
-        title="Every garment your shop makes"
-        actions={
-          <>
-            <button className="btn lg accent" type="button" onClick={() => navigate("/layouts/new")}>
-              <Plus aria-hidden="true" /> New layout
-            </button>
-            <button className="btn lg on-dark" type="button" onClick={() => navigate("/")}>
-              Browse the library
-            </button>
-          </>
-        }
+      <SheetHeader
+        title="Your layouts"
+        description="A layout holds one garment's parts, sizes, PNG presets and print fields. You set it up once; every project and order reuses it."
+        search={list.length ? { value: query, onChange: setQuery, placeholder: "Search layouts", label: "Search layouts" } : undefined}
       >
-        A layout holds one garment's parts, sizes, PNG presets and print fields. Every order reuses it.
-      </HeroBanner>
+        {list.length
+          ? [{ id: "all", label: "All" }, ...categories.map((c) => ({ id: c.id, label: c.name }))]
+              .map((t) => ({ ...t, count: counts(t.id) }))
+              .filter((t) => t.id === "all" || t.count > 0 || t.id === category)
+              .map((t) => (
+                <button key={t.id} type="button" className="cpill" aria-pressed={category === t.id} onClick={() => setCategory(t.id)}>
+                  {t.label} <span className="num">{t.count}</span>
+                </button>
+              ))
+          : null}
+      </SheetHeader>
+      <div className="sheet-toolbar">
+        <button className="btn" type="button" onClick={showLibrary}>
+          <Library aria-hidden="true" /> Browse the library
+        </button>
+        <button className="btn accent" type="button" onClick={() => navigate("/layouts/new")}>
+          <Plus aria-hidden="true" /> New layout
+        </button>
+      </div>
       {error ? (
         <Banner tone="error" title="Something went wrong" onClose={() => setError("")}>
           {error}
@@ -158,7 +179,7 @@ export function ProfilesPage() {
               <button className="btn primary" type="button" onClick={() => navigate("/layouts/new")}>
                 <Plus aria-hidden="true" /> New layout
               </button>
-              <button className="btn" type="button" onClick={() => navigate("/")}>
+              <button className="btn" type="button" onClick={showLibrary}>
                 Browse the library
               </button>
             </>
@@ -168,26 +189,6 @@ export function ProfilesPage() {
         </EmptyState>
       ) : (
         <>
-          <div className="toolbar">
-            <div className="search-wrap">
-              <Search aria-hidden="true" />
-              <input
-                className="search"
-                type="search"
-                aria-label="Search layouts"
-                placeholder="Search layouts"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-            </div>
-            <FilterTabs
-              value={category}
-              onChange={setCategory}
-              items={[{ id: "all", label: "All" }, ...categories.map((c) => ({ id: c.id, label: c.name }))]
-                .map((t) => ({ ...t, count: counts(t.id) }))
-                .filter((t) => t.id === "all" || t.count > 0 || t.id === category)}
-            />
-          </div>
           {filtered.length === 0 ? (
             <EmptyState
               icon={Search}
@@ -209,62 +210,31 @@ export function ProfilesPage() {
             </EmptyState>
           ) : (
             <>
-              <FolderGrid label="Layouts">
-                {paged.visible.map((p) => {
-                  const ready = profileReuseReady(p);
-                  const guideOk = templateGuideReady(p);
-                  const name = p.name || "Untitled layout";
-                  return (
-                    <FolderCard
-                      key={p.id}
-                      listItem
-                      onOpen={() => navigate(`/layouts/${p.id}`)}
-                      label={profileCategoryIds(p).map(catName).join(" · ") || "No category"}
-                      badge={ready ? <span className="badge ok">Ready</span> : <span className="badge warn">Needs setup</span>}
-                      title={name}
-                      detail={`${plural(p.parts.length, "part")} · ${plural(p.sizes.filter((s) => s.enabled).length, "size")} · ${plural(p.attributes.length, "field")}${p.catalogImport ? " · From library" : ""}`}
-                      meta={`Edited ${relativeTime(p.updatedAt)}`}
-                      foot={
-                        <>
-                          <button
-                            className="btn sm"
-                            type="button"
-                            disabled={Boolean(designBlocker(p))}
-                            title={designBlocker(p) || "Design on this garment's panels in Studio, without Photoshop"}
-                            onClick={() => void onStartDesign(p)}
-                          >
-                            <Palette aria-hidden="true" /> Start design
-                          </button>
-                          <button
-                            className="btn sm ghost"
-                            type="button"
-                            disabled={guideBusyId !== null || !guideOk}
-                            title={guideOk ? "Create a PSD with a group per part and a text layer per field" : "Finish parts, sizes, presets and layout first"}
-                            onClick={() => void onTemplateGuide(p)}
-                          >
-                            {guideBusyId === p.id ? <Loader2 className="spin" aria-hidden="true" /> : <FileDown aria-hidden="true" />}
-                            Template Guide
-                          </button>
-                          <button
-                            className="btn sm ghost icon-btn"
-                            type="button"
-                            aria-label={`Delete ${name}`}
-                            title="Delete layout"
-                            onClick={() => void onDelete(p)}
-                          >
-                            <Trash2 aria-hidden="true" />
-                          </button>
-                        </>
-                      }
-                    />
-                  );
-                })}
-              </FolderGrid>
+              <div className="pj-grid lo-grid" role="list" aria-label="Layouts">
+                {paged.visible.map((p) => (
+                  <LayoutCard
+                    key={p.id}
+                    profile={p}
+                    categories={profileCategoryIds(p).map(catName)}
+                    projects={designs.filter((d) => d.profileId === p.id && !d.templateDraft).length}
+                    orders={orders.filter((o) => o.profileId === p.id).length}
+                    guideBusy={guideBusyId === p.id ? true : guideBusyId ? "other" : false}
+                    actions={{ open: (x) => navigate(`/layouts/${x.id}`), newProject: (x) => void onStartDesign(x), guide: (x) => void onTemplateGuide(x), remove: (x) => void onDelete(x) }}
+                  />
+                ))}
+              </div>
               {paged.more}
             </>
           )}
         </>
       )}
+      <LayoutLibrary
+        profiles={list}
+        onAdded={(saved) => {
+          setProfiles((l) => [saved, ...(l ?? [])]);
+          toast(`“${saved.name}” was added to your layouts.`, { label: "Open", run: () => navigate(`/layouts/${saved.id}`) });
+        }}
+      />
     </>
   );
 }

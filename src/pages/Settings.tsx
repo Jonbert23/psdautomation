@@ -4,8 +4,9 @@ import { CheckCircle2, Download, Pencil, Plus, Trash2, Upload, XCircle } from "l
 import type { AppSettings, Category, GarmentProfile } from "@shared/types";
 import { profileCategoryIds } from "@shared/defaults";
 import { api } from "../lib/api";
-import { HeroBanner } from "../components/hero";
-import { Banner, PageHeader, PageLoading, useFeedback } from "../components/kit";
+import { SheetHeader } from "../components/SheetHeader";
+import { AppearanceCard } from "../components/AppearanceCard";
+import { Banner, PageLoading, useFeedback } from "../components/kit";
 import { fileName, plural } from "../lib/format";
 
 export function SettingsPage() {
@@ -141,10 +142,7 @@ export function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="Settings" />
-      <HeroBanner compact art="settings" eyebrow="This PC" title="Set up SHUZEE on this computer">
-        Photoshop location, notifications, garment categories and backups. These settings apply to this PC only.
-      </HeroBanner>
+      <SheetHeader size="sm" title="Settings" description="Look, Photoshop location, notifications, garment categories and backups. These settings apply to this PC only." />
       {error ? (
         <Banner tone="error" title="That did not work" onClose={() => setError("")}>
           {error}
@@ -152,12 +150,14 @@ export function SettingsPage() {
       ) : null}
       <div className="settings-layout">
         <nav className="settings-nav" aria-label="Settings sections">
+          <a href="#/settings#appearance" onClick={(e) => { e.preventDefault(); document.getElementById("appearance")?.scrollIntoView(); }}>Look</a>
           <a href="#/settings#photoshop" onClick={(e) => { e.preventDefault(); document.getElementById("photoshop")?.scrollIntoView(); }}>Photoshop</a>
           <a href="#/settings#notifications" onClick={(e) => { e.preventDefault(); document.getElementById("notifications")?.scrollIntoView(); }}>Notifications</a>
           <a href="#/settings#categories" onClick={(e) => { e.preventDefault(); document.getElementById("categories")?.scrollIntoView(); }}>Categories</a>
           <a href="#/settings#backup" onClick={(e) => { e.preventDefault(); document.getElementById("backup")?.scrollIntoView(); }}>Backup and restore</a>
         </nav>
         <div>
+          <AppearanceCard />
           <section className="card" id="photoshop">
             <div className="card-head">
               <div>

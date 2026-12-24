@@ -22,7 +22,7 @@ describe("test designs built from the updated library", () => {
       }
       const front = templatePart(t, "front", fields).layers;
       const sets = t.layers.filter((l) => l.shape?.startsWith("es-set-")).length;
-      expect(front.filter((l) => l.kind === "vector")).toHaveLength(sets);
+      expect(front.filter((l) => l.kind === "vector" && !l.name.endsWith("chest logo"))).toHaveLength(sets);
       // The back is the front seen from behind: its art is mirrored.
       const back = templatePart(t, "back", fields).layers.filter((l): l is VectorLayer => l.kind === "vector");
       expect(back).toHaveLength(sets);

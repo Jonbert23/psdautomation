@@ -11,6 +11,8 @@ import type { DesignTemplate } from "../shared/designTemplates";
 import { emptyTemplateEdits, type TemplateEdits } from "../shared/templateAdmin";
 
 const DB_NAME = "workspace.json";
+/** How long changes settle before the workspace file is written. */
+const PERSIST_DELAY_MS = 400;
 
 export class WorkspaceStore {
   readonly filePath: string;
@@ -62,12 +64,64 @@ export class WorkspaceStore {
   }
 
   private write(data: AppDatabase): void {
+    this.generation++;
     const tmp = `${this.filePath}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(data, null, 2), "utf8");
     fs.renameSync(tmp, this.filePath);
   }
 
+  /**
+   * Changes are written once they settle: the file is the whole workspace (tens of MB), and turning it into
+   * text blocks the app for a moment, so a burst of edits (Studio autosaves every pause) costs one write, not
+   * one per change. The write itself does not hold the app up. `flush()` writes now (on quit, before a backup).
+   */
   private persist(): void {
+    this.dirty = true;
+    if (this.timer) return;
+    this.timer = setTimeout(() => {
+      this.timer = null;
+      void this.writeSoon();
+    }, PERSIST_DELAY_MS);
+  }
+
+  private dirty = false;
+  /** Bumped by every synchronous write, so a slower background write that started earlier never lands after it. */
+  private generation = 0;
+  private timer: ReturnType<typeof setTimeout> | null = null;
+  private writing: Promise<void> | null = null;
+
+  private async writeSoon(): Promise<void> {
+    if (this.writing) {
+      // One write at a time; the latest data goes out right after the current one.
+      await this.writing;
+      if (!this.dirty) return;
+    }
+    if (!this.dirty) return;
+    this.dirty = false;
+    const text = JSON.stringify(this.data, null, 2);
+    const tmp = `${this.filePath}.bg.tmp`;
+    const started = this.generation;
+    this.writing = fs.promises
+      .writeFile(tmp, text, "utf8")
+      .then(() => (started === this.generation ? fs.promises.rename(tmp, this.filePath) : fs.promises.unlink(tmp)))
+      .catch((e) => {
+        this.dirty = true;
+        console.error("Saving the workspace failed", e);
+      })
+      .finally(() => {
+        this.writing = null;
+      });
+    await this.writing;
+  }
+
+  /** Writes any unsaved changes now, synchronously (app quit, backups). */
+  flush(): void {
+    if (this.timer) {
+      clearTimeout(this.timer);
+      this.timer = null;
+    }
+    if (!this.dirty && !this.writing) return;
+    this.dirty = false;
     this.write(this.data);
   }
 
@@ -389,7 +443,7 @@ export class WorkspaceStore {
   }
 
   backupTo(targetPath: string) {
-    this.persist();
+    this.flush();
     fs.copyFileSync(this.filePath, targetPath);
     this.log("system", `Backup written to ${targetPath}`);
     this.persist();

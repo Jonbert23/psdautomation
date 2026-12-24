@@ -46,7 +46,7 @@ export function setCloudTemplates(list: readonly CloudTemplate[], bodies: Readon
     .filter((c) => !builtIn.has(c.id) && (c.status === "live" || bodies.has(c.id)))
     .map((c) => {
       const body = bodies.get(c.id);
-      const meta = { version: c.version, thumbUrl: c.thumbUrl, ready: !!body };
+      const meta = { version: c.version, thumbUrl: c.thumbUrl, ready: !!body, updatedAt: c.updatedAt };
       if (body) return { ...body, id: c.id, name: c.name, group: c.group, cloud: meta };
       const colors = [...c.colors, "#1c1917", "#c2410c", "#44403c", "#ffffff"].slice(0, 4) as DesignTemplate["colors"];
       return { id: c.id, name: c.name, group: c.group, colors, layers: [], cloud: meta };
