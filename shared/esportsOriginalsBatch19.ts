@@ -50,7 +50,7 @@ export const ORIGINALS_BATCH_19: OriginalDesign[] = [
   {
     id: "O056",
     name: "Emerald Arc Strike",
-    group: "Original designs",
+    group: "Blades & claws",
     colors: [DEEP, GOLD, EMERALD, WHITE],
     type: "condensed",
     layers: emeraldArcStrike(),

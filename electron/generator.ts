@@ -35,6 +35,8 @@ export interface GeneratorDeps {
   /** Whether the signed-in account is the site admin (who may generate while the generator is off). */
   isAdmin?: () => Promise<boolean>;
   now?: () => Date;
+  /** Told about every generation kept with a design (the Review page turns vector ones into review items). */
+  onKept?: (entries: GenHistoryEntry[]) => void;
 }
 
 /**
@@ -181,6 +183,11 @@ export class Generator {
     if (added.length) {
       const ids = new Set(added.map((e) => e.id));
       this.writeIndex(designId, [...added, ...this.readIndex(designId).filter((e) => !ids.has(e.id))]);
+      try {
+        this.deps.onKept?.(added);
+      } catch {
+        // Keeping the design must not fail because of the review queue.
+      }
     }
     return added;
   }

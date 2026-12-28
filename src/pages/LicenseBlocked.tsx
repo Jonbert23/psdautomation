@@ -33,6 +33,34 @@ export function LicenseBlockedPage() {
     }
   }
 
+  if (status?.code === "suspended") {
+    return (
+      <div className="auth-card">
+        <Brand />
+        <h1 id="auth-overlay-title">This account is paused</h1>
+        <p>
+          {status.message || "Contact SHUZEE support to turn it back on."}
+          {status.email ? (
+            <>
+              {" "}
+              Signed in as <strong>{status.email}</strong>.
+            </>
+          ) : null}
+        </p>
+        <button className="btn" type="button" onClick={() => void check()} disabled={checking}>
+          {checking ? <Loader2 className="spin" aria-hidden="true" /> : <RefreshCw aria-hidden="true" />}
+          {checking ? "Checking…" : "Check again"}
+        </button>
+        <div className="auth-foot">
+          <span style={{ flex: 1 }}>Using another account?</span>
+          <button className="link-btn" type="button" onClick={() => void logout()}>
+            Sign out
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="auth-card wide">
       <Brand />

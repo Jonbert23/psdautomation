@@ -2,7 +2,7 @@
  * DEV ONLY. A fake desktop bridge so the renderer can be opened in a normal browser
  * (http://localhost:5173) for UI review. Loaded by main.tsx only when import.meta.env.DEV
  * is true AND window.api is missing, so it never runs inside Electron or in a build.
- * URL switches: ?auth=login | ?auth=blocked | ?auth=checking, ?empty=1 (no data), ?admin=0 (can't manage templates),
+ * URL switches: ?auth=login | ?auth=blocked | ?auth=paused | ?auth=checking, ?empty=1 (no data), ?admin=0 (can't manage templates),
  * ?gen=nocredits|limit|disabled|error|ratelimit|signedout|slow (design generator, see mockGenerator.ts).
  */
 import type { DesktopApi } from "../vite-env";
@@ -15,7 +15,7 @@ import { applyImported, checkAdditions, emptyImportedLibrary, normalizeImported,
 import { mockOutputs, mockPanels, mockRunDesign } from "./mockStudio";
 import { mockGenerator } from "./mockGenerator";
 import reviewSample from "./reviewSample.json";
-import { checkBatch, cleanDecisions, sortBatches, type ReviewBatch, type ReviewBatchState, type ReviewDecisions } from "@shared/review";
+import { checkBatch, cleanDecisions, lightItem, sortBatches, type ReviewBatch, type ReviewBatchState, type ReviewDecisions } from "@shared/review";
 import { assetColors, assetMeta, emptyCatalog, itemKey, mergeCatalog, type CloudAsset, type CloudCatalog, type CloudItem, type CloudItemType, type LibrarySnapshot } from "@shared/libraryCloud";
 
 const params = new URLSearchParams(window.location.search);
@@ -38,6 +38,8 @@ const readDeleted = (): string[] => {
 /** The sample batch (from the Magnific trial; ?review=none hides it), plus batches made by batch imports. */
 const reviewBatch = checkBatch(reviewSample);
 const BATCHES_KEY = "shuzee-mock-review-batches";
+/** Card previews made by the Review page (kept for this session). */
+const mockPreviews = new Map<string, string>();
 const madeBatches: ReviewBatch[] = (() => {
   try {
     const v = JSON.parse(localStorage.getItem(BATCHES_KEY) ?? "[]");
@@ -267,8 +269,8 @@ const status = {
   email: "operator@example.com",
   planName: "Trial",
   expiresAt: new Date(now + 5 * 86400000).toISOString(),
-  message: authMode === "blocked" ? "Your 30-day trial ended on 3 December." : "",
-  code: "",
+  message: authMode === "blocked" ? "Your 30-day trial ended on 3 December." : authMode === "paused" ? "This account is paused. Contact SHUZEE support to turn it back on. Reason: Payment under review." : "",
+  code: authMode === "paused" ? "suspended" : "",
 } as never;
 
 function partSvg(label: string, w: number, h: number) {
@@ -481,8 +483,23 @@ export const mockApi: DesktopApi = {
   review: {
     list: () => {
       const ids = [...(new URLSearchParams(location.search).get("review") === "none" ? [] : [reviewBatch.id]), ...madeBatches.map((b) => b.id)];
-      return wait({ batches: sortBatches(ids.map(reviewState)), skipped: [] }, 60);
+      // As the app does: no artwork in lists, previews for the first three items.
+      const light = (s: ReviewBatchState): ReviewBatchState => ({ ...s, batch: { ...s.batch, items: s.batch.items.map((it, i) => lightItem(it, i < 3 ? mockPreviews.get(`${s.batch.id}/${it.id}`) : undefined)) } });
+      return wait({ batches: sortBatches(ids.map(reviewState).map(light)), skipped: [] }, 60);
     },
+    listFull: () => wait([...(new URLSearchParams(location.search).get("review") === "none" ? [] : [reviewBatch.id]), ...madeBatches.map((b) => b.id)].map(reviewState), 60),
+    batch: (batchId) => {
+      const s = reviewState(batchId);
+      return wait({ ...s, batch: { ...s.batch, items: s.batch.items.map((it) => ({ ...it, ...(mockPreviews.has(`${batchId}/${it.id}`) ? { preview: mockPreviews.get(`${batchId}/${it.id}`) } : {}) })) } }, 80);
+    },
+    previews: (batchId) => wait(Object.fromEntries([...mockPreviews].filter(([k]) => k.startsWith(`${batchId}/`)).map(([k, v]) => [k.slice(batchId.length + 1), v])), 20),
+    setPreview: (batchId, itemId, dataUrl) => {
+      mockPreviews.set(`${batchId}/${itemId}`, dataUrl);
+      return wait(true, 10);
+    },
+    takeGenerated: () => wait([], 20),
+    pullShared: () => wait(0, 20),
+    clearGenerated: () => wait(undefined, 10),
     decide: async (batchId, changes) => {
       needAdmin();
       const d = { ...reviewState(batchId).decisions };

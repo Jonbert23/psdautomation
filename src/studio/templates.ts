@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { categoryOf, RETIRED_CATEGORIES } from "@shared/templateCategories";
 import { DESIGN_TEMPLATES, TEMPLATE_GROUPS, type DesignTemplate } from "@shared/designTemplates";
 import { mergeTemplates, type TemplateEdits } from "@shared/templateAdmin";
 import { api } from "../lib/api";
@@ -20,7 +21,17 @@ let state: State = { edits: null, list: [...DESIGN_TEMPLATES], canManage: false 
 let imported: DesignTemplate[] = [];
 /** Templates from the online library (after the built-in ones; a built-in id keeps the built-in copy). */
 let cloud: DesignTemplate[] = [];
-const library = () => [...imported, ...DESIGN_TEMPLATES, ...cloud];
+const library = () => [...imported, ...DESIGN_TEMPLATES, ...cloud].map(filed);
+
+/**
+ * Never show a retired category ("Original designs", "Test designs", "Generated designs"): an online or older copy
+ * that still carries one is filed where the built-in design of the same name now is, else under Geometric.
+ */
+function filed(t: DesignTemplate): DesignTemplate {
+  if (!RETIRED_CATEGORIES.includes(t.group)) return t;
+  const same = DESIGN_TEMPLATES.find((b) => b.id === t.id || b.name === t.name);
+  return { ...t, group: categoryOf(same?.group) };
+}
 const listeners = new Set<() => void>();
 let loading: Promise<void> | null = null;
 
@@ -34,7 +45,7 @@ function set(next: Partial<State>) {
 export function setImportedTemplates(list: DesignTemplate[]) {
   imported = list;
   // Their groups lead the Templates panel's chips.
-  for (const g of [...new Set(list.map((t) => t.group))].reverse()) if (!TEMPLATE_GROUPS.includes(g)) TEMPLATE_GROUPS.unshift(g);
+  for (const g of [...new Set(list.map((t) => filed(t).group))].reverse()) if (!TEMPLATE_GROUPS.includes(g)) TEMPLATE_GROUPS.unshift(g);
   state = { ...state, list: mergeTemplates(library(), state.edits) };
   for (const l of listeners) l();
 }
@@ -51,7 +62,7 @@ export function setCloudTemplates(list: readonly CloudTemplate[], bodies: Readon
       const colors = [...c.colors, "#1c1917", "#c2410c", "#44403c", "#ffffff"].slice(0, 4) as DesignTemplate["colors"];
       return { id: c.id, name: c.name, group: c.group, colors, layers: [], cloud: meta };
     });
-  for (const g of cloud.map((t) => t.group)) if (!TEMPLATE_GROUPS.includes(g)) TEMPLATE_GROUPS.push(g);
+  for (const g of cloud.map((t) => filed(t).group)) if (!TEMPLATE_GROUPS.includes(g)) TEMPLATE_GROUPS.push(g);
   state = { ...state, list: mergeTemplates(library(), state.edits) };
   for (const l of listeners) l();
 }

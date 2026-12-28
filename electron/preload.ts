@@ -49,6 +49,13 @@ contextBridge.exposeInMainWorld("api", {
   },
   review: {
     list: () => ipcRenderer.invoke("review:list"),
+    listFull: () => ipcRenderer.invoke("review:listFull"),
+    batch: (batchId: string) => ipcRenderer.invoke("review:batch", batchId),
+    previews: (batchId: string) => ipcRenderer.invoke("review:previews", batchId),
+    setPreview: (batchId: string, itemId: string, dataUrl: string) => ipcRenderer.invoke("review:setPreview", batchId, itemId, dataUrl),
+    takeGenerated: () => ipcRenderer.invoke("review:takeGenerated"),
+    pullShared: () => ipcRenderer.invoke("review:pullShared"),
+    clearGenerated: (ids: string[]) => ipcRenderer.invoke("review:clearGenerated", ids),
     decide: (batchId: string, changes: unknown) => ipcRenderer.invoke("review:decide", batchId, changes),
     markAdded: (batchId: string, ids: unknown) => ipcRenderer.invoke("review:markAdded", batchId, ids),
     create: (batch: unknown) => ipcRenderer.invoke("review:create", batch),

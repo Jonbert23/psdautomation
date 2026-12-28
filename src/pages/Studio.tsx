@@ -32,7 +32,7 @@ import {
 import { rotationFromPointer, snapBox, snapTargets, type SnapGuide } from "@shared/snap";
 import { type Design, type DesignLayer, type EraseStroke, type FieldValues, type PartDesign, type TextLayer, type VectorLayer, fontFamily, fontWeight, imageLayer, layerIsShown, sampleFieldValues, textLayer, validateDesign, vectorLayer } from "@shared/design";
 import { applyTemplate, documentColors, mainParts } from "@shared/designTemplates";
-import { applyGenerated, applyToParts, generatedLayer, paletteOf, type GenTryOn } from "@shared/generator";
+import { applyGenerated, applyToParts, generatedLayer, mirroredParts, paletteOf, type GenTryOn } from "@shared/generator";
 import { prepareTemplate, startCloudLibrary } from "../studio/cloudLibrary";
 import { templateFromDraft } from "@shared/templateAdmin";
 import { templateActions, templateById } from "../studio/templates";
@@ -365,12 +365,14 @@ export function StudioPage() {
   const genPalette = useMemo(() => (design ? paletteOf(documentColors(design)) : []), [design]);
   /** Every part of the garment, in layout order: a traced design is tried on all of them, like a template. */
   const genParts = useMemo(() => (profile ? enabledPartsSorted(profile.parts).map((p) => p.id) : []), [profile]);
+  /** The back and the left side get the design mirrored, as templates do. */
+  const genMirrored = useMemo(() => (profile ? mirroredParts(profile, genSides.back) : new Set<string>()), [profile, genSides]);
   const genPreview = useMemo(() => {
     if (!genShown || !design) return null;
-    if (genShown.everyPart) return applyToParts(design, genParts, genShown.art, GEN_DESIGN_NAME);
+    if (genShown.everyPart) return applyToParts(design, genParts, genShown.art, GEN_DESIGN_NAME, genMirrored);
     const ids = [genSides.front, genSides.back].filter((x): x is string => !!x);
-    return applyGenerated(design, ids, () => generatedLayer(genShown.art, `Generated design (${genShown.label})`));
-  }, [genShown, design, genSides, genParts]);
+    return applyGenerated(design, ids, (id) => generatedLayer(genShown.art, `Generated design (${genShown.label})`, genMirrored.has(id)));
+  }, [genShown, design, genSides, genParts, genMirrored]);
   /** A traced design waiting for "which parts?" (the template dialog). */
   const [askGen, setAskGen] = useState<GenTryOn | null>(null);
   const genCancel = useCallback(() => {
@@ -464,7 +466,7 @@ export function StudioPage() {
   const templatePreview = useMemo(() => (askTemplate && design && profile ? applyTemplate(design, profile, askTemplate, undefined, panelAspects) : null), [askTemplate, design, profile, panelAspects]);
   /** One part drawn small, the way the canvas draws it: preset shape, artwork, clipped to the shape. */
   /** The traced design on every part, for the previews in its "which parts?". */
-  const askGenPreview = useMemo(() => (askGen && design ? applyToParts(design, genParts, askGen.art, GEN_DESIGN_NAME) : null), [askGen, design, genParts]);
+  const askGenPreview = useMemo(() => (askGen && design ? applyToParts(design, genParts, askGen.art, GEN_DESIGN_NAME, genMirrored) : null), [askGen, design, genParts, genMirrored]);
   const drawPart = useCallback(
     (canvas: HTMLCanvasElement, partId: string, from: Design | null) => {
       const pl = placed.find((p) => p.panel.partId === partId);
@@ -1507,7 +1509,7 @@ export function StudioPage() {
     if (!ids.length) return;
     let firstId = "";
     const next = applyGenerated(design, ids, (partId) => {
-      const layer = generatedLayer(t.art, "Generated design");
+      const layer = generatedLayer(t.art, "Generated design", genMirrored.has(partId));
       if (partId === ids[0]) firstId = layer.id;
       return layer;
     });
@@ -1525,7 +1527,7 @@ export function StudioPage() {
   /** A traced design on the chosen parts as colour layers under the lettering, fitted like a template (one undo step). */
   function applyGenParts(t: GenTryOn, ids: string[]) {
     if (!design || !ids.length) return;
-    h.commit(tightenDesign(applyToParts(design, ids, t.art, GEN_DESIGN_NAME), refAspects));
+    h.commit(tightenDesign(applyToParts(design, ids, t.art, GEN_DESIGN_NAME, genMirrored), refAspects));
     genCancel();
     setAskGen(null);
     setSel({ partId: ids[0], layerId: null });

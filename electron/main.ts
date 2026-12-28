@@ -26,6 +26,7 @@ import type { GarmentProfile, ProductionOrder, PublicCatalogProfile } from "../s
 import { ProfileSync } from "./profileSync";
 import { SupportVideos } from "./supportVideos";
 import { LibraryCloud } from "./libraryCloud";
+import { GeneratedShare } from "./generatedShare";
 import { ReviewStore } from "./review";
 import type { CloudCatalog, CloudItemType, PublishAssetInput, PublishTemplateInput } from "../shared/libraryCloud";
 import { installUpdate, startAutoUpdate } from "./updates";
@@ -50,6 +51,7 @@ let store: WorkspaceStore;
 let imported: ImportedLibraryStore;
 let library: LibraryCloud;
 let review: ReviewStore;
+let shared: GeneratedShare;
 let license: LicenseService;
 let profileSync: ProfileSync;
 let supportVideos: SupportVideos;
@@ -237,6 +239,17 @@ function registerIpc() {
   ipcMain.handle("library:outbox", () => library.outbox());
   ipcMain.handle("library:clearOutbox", (_e, done: { type: CloudItemType; id: string }[]) => (templateAdmin(), library.clearOutbox(done)));
   ipcMain.handle("review:list", () => (templateAdmin(), review.list()));
+  ipcMain.handle("review:listFull", () => (templateAdmin(), review.listFull()));
+  ipcMain.handle("review:batch", (_e, batchId: string) => (templateAdmin(), review.batch(String(batchId))));
+  ipcMain.handle("review:previews", (_e, batchId: string) => (templateAdmin(), review.previewsOf(String(batchId))));
+  ipcMain.handle("review:setPreview", (_e, batchId: string, itemId: string, dataUrl: string) => (templateAdmin(), review.setPreview(String(batchId), String(itemId), String(dataUrl))));
+  ipcMain.handle("review:takeGenerated", () => (templateAdmin(), review.takeGenerated()));
+  // Designs other accounts generated, waiting on the website: into this computer's review queue first.
+  ipcMain.handle("review:pullShared", async () => {
+    templateAdmin();
+    return shared.pull((entries) => review.queueGenerated(entries)).catch(() => 0);
+  });
+  ipcMain.handle("review:clearGenerated", (_e, ids: unknown) => (templateAdmin(), review.clearGenerated(Array.isArray(ids) ? ids.filter((x): x is string => typeof x === "string").slice(0, 200) : [])));
   ipcMain.handle("review:decide", (_e, batchId: string, changes: Parameters<ReviewStore["decide"]>[1]) => (templateAdmin(), review.decide(String(batchId), Array.isArray(changes) ? changes.slice(0, 500) : [])));
   ipcMain.handle("review:create", (_e, batch: unknown) => {
     templateAdmin();
@@ -393,6 +406,9 @@ app.whenReady().then(() => {
   imported = new ImportedLibraryStore(userData);
   review = new ReviewStore(userData);
   license = new LicenseService(new LicenseStore(userData));
+  // Counts only (projects, orders, runs, garment profiles), for the admin console.
+  license.usage = () => store.usage();
+  shared = new GeneratedShare(userData, (name, data, timeoutMs) => license.callFunction(name, data, timeoutMs));
   profileSync = new ProfileSync(store, license, userData);
   supportVideos = new SupportVideos(userData, license);
   library = new LibraryCloud(userData, {
@@ -433,11 +449,22 @@ app.whenReady().then(() => {
     openExternal: (url) => shell.openExternal(url),
     userData,
     isAdmin: async () => (await license.profile()).role === "admin",
+    // The template admin's vector designs wait for Asset review, so good ones can go into the library.
+    onKept: (entries) => {
+      const s = license.status();
+      if (!s.signedIn) return;
+      const designs = entries.filter((e) => e.format === "svg").map((e) => ({ id: e.id, at: e.at, path: e.path, mode: e.mode, ...(e.prompt ? { prompt: e.prompt } : {}) }));
+      // The admin's own designs go straight to this computer's Asset review; everyone else's are sent to it.
+      if (canManageTemplates({ email: s.email })) review.queueGenerated(designs);
+      else shared.send(designs);
+    },
   });
   registerIpc();
   void profileSync.syncPending();
+  void shared.flush();
   setInterval(() => {
     void profileSync.syncPending();
+    void shared.flush();
   }, 60_000);
   void license.refresh()
     .then((status) => notifyLicenseExpiry(status))

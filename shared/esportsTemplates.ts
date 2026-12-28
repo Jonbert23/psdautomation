@@ -4,7 +4,8 @@ import type { DesignTemplate, RecipeLayer, TemplateType } from "./designTemplate
 import { REF_DESIGNS, REF_SHAPES } from "./esportsElements";
 import { ESPORTS_PATTERNS } from "./esportsLibrary";
 import { ORIGINAL_DESIGNS } from "./esportsOriginals";
-import { TEST_DESIGNS, TEST_DESIGNS_GROUP } from "./esportsTestDesigns";
+import { TEST_DESIGNS } from "./esportsTestDesigns";
+import { categoryOf, TEMPLATE_CATEGORIES } from "./templateCategories";
 
 /**
  * Esports & gaming templates: one per design drawn in scripts/art (its hero piece plus its own extra pieces, in its
@@ -160,7 +161,6 @@ function studied(): Entry[] {
   });
 }
 
-const ORIGINALS = "Original designs";
 
 /**
  * Designs composed from the Design Knowledge Library: their own colours, no automatic background texture. Each sits in
@@ -171,19 +171,19 @@ function originals(): Entry[] {
     OWN_COLORS.set(o.name, o.colors);
     OWN_TEXTURE.set(o.name, [["none", 0, 0]]);
     if (o.madeFor?.length) OWN_MADE_FOR.set(o.name, o.madeFor);
-    return [o.name, o.group || ORIGINALS, o.type, () => o.layers] as Entry;
+    return [o.name, categoryOf(o.group), o.type, () => o.layers] as Entry;
   });
 }
 
 /** Style categories used by originals beyond the built-in ones, in first-use order. */
-const ORIGINAL_CATEGORIES = [...new Set(ORIGINAL_DESIGNS.map((o) => o.group || ORIGINALS))];
+const ORIGINAL_CATEGORIES = [...new Set(ORIGINAL_DESIGNS.map((o) => categoryOf(o.group)))];
 
 /** Test designs: last, so the templates before them keep their palettes and textures. */
 function tests(): Entry[] {
   return TEST_DESIGNS.map((o) => {
     OWN_COLORS.set(o.name, o.colors);
     OWN_TEXTURE.set(o.name, [["none", 0, 0]]);
-    return [o.name, TEST_DESIGNS_GROUP, o.type, () => o.layers] as Entry;
+    return [o.name, categoryOf(o.group), o.type, () => o.layers] as Entry;
   });
 }
 
@@ -277,8 +277,7 @@ function build(): DesignTemplate[] {
 }
 
 export const ESPORTS_TEMPLATE_GROUPS = [
-  ...new Set([...(ORIGINAL_CATEGORIES.includes(ORIGINALS) ? [ORIGINALS] : []), BLADES, YOKES, SASHES, TECH, ...ORIGINAL_CATEGORIES]),
-  ...(TEST_DESIGNS.length ? [TEST_DESIGNS_GROUP] : []),
+  ...new Set([BLADES, YOKES, SASHES, TECH, ...TEMPLATE_CATEGORIES.filter((c) => ORIGINAL_CATEGORIES.includes(c) || TEST_DESIGNS.some((t) => t.group === c)), ...ORIGINAL_CATEGORIES]),
 ];
 
 export const ESPORTS_TEMPLATES: DesignTemplate[] = build();

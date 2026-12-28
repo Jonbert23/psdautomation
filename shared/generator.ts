@@ -563,15 +563,25 @@ export function splitByColour(art: { vw: number; vh: number; groups: VectorLayer
  * The layers a result becomes on one part, like a template's artwork: vector art split into colour layers (each
  * covering the whole part, cut at its edge), or the picture as one layer.
  */
-export function generatedLayers(art: GenArt, name: string): DesignLayer[] {
-  if (art.kind !== "vector") return [generatedLayer(art, name)];
+export function generatedLayers(art: GenArt, name: string, mirrored = false): DesignLayer[] {
+  if (art.kind !== "vector") return [generatedLayer(art, name, mirrored)];
   const { source } = art;
-  return splitByColour(art.art).map((piece) => vectorLayer(piece.art, { ...WHOLE_PANEL, name: piece.name, fit: "cover", cropped: true, ...(source ? { source } : {}) }));
+  return splitByColour(art.art).map((piece) =>
+    vectorLayer(piece.art, { ...WHOLE_PANEL, name: piece.name, fit: "cover", cropped: true, ...(mirrored ? { flipX: true } : {}), ...(source ? { source } : {}) }),
+  );
 }
 
 /** A result on each chosen part as colour layers under the lettering; the other parts keep their design (one undo step). */
-export function applyToParts(design: Design, partIds: string[], art: GenArt, name: string): Design {
-  return applyGenerated(design, partIds, () => generatedLayers(art, name));
+export function applyToParts(design: Design, partIds: string[], art: GenArt, name: string, mirrored: ReadonlySet<string> = new Set()): Design {
+  return applyGenerated(design, partIds, (id) => generatedLayers(art, name, mirrored.has(id)));
+}
+
+/**
+ * The parts a generated design goes on mirrored, as design templates do: the back (seen from behind) and the left
+ * side (a left sleeve or left panel), so the design reads the same way round the garment.
+ */
+export function mirroredParts(profile: { parts: { id: string; name: string }[] }, back?: string): Set<string> {
+  return new Set([...(back ? [back] : []), ...profile.parts.filter((p) => /\bleft\b/i.test(p.name)).map((p) => p.id)]);
 }
 
 /**
@@ -590,9 +600,10 @@ export function vectorArtOf(art: { vw: number; vh: number; groups: { color: stri
 }
 
 /** The layer a result becomes: the whole part, edge to edge, cut at the part's edge. */
-export function generatedLayer(art: GenArt, name: string): DesignLayer {
-  if (art.kind === "image") return imageLayer(art.src, { ...WHOLE_PANEL, name, fit: "cover" });
-  return vectorLayer(art.art, { ...WHOLE_PANEL, name, fit: "cover", cropped: true, ...(art.source ? { source: art.source } : {}) });
+export function generatedLayer(art: GenArt, name: string, mirrored = false): DesignLayer {
+  const flip = mirrored ? { flipX: true } : {};
+  if (art.kind === "image") return imageLayer(art.src, { ...WHOLE_PANEL, name, fit: "cover", ...flip });
+  return vectorLayer(art.art, { ...WHOLE_PANEL, name, fit: "cover", cropped: true, ...flip, ...(art.source ? { source: art.source } : {}) });
 }
 
 /* ───────── shop styles kept on this computer ───────── */

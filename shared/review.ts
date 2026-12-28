@@ -49,6 +49,12 @@ export interface ReviewItem {
   /** Patterns from an import: the repeat's size (share of the shorter side) and direction, as it was in the design. */
   scale?: number;
   angle?: number;
+  /**
+   * Filled by the app, never in batch.json: a small picture of the item for the cards (made once, kept beside the
+   * batch), and in batch lists the artwork's colours (the artwork itself is left out of lists; see `lightItem`).
+   */
+  preview?: string;
+  colors?: string[];
 }
 
 export interface ReviewBatch {
@@ -78,6 +84,36 @@ export interface ReviewBatchState {
   batch: ReviewBatch;
   decisions: ReviewDecisions;
 }
+
+/**
+ * An item without its artwork, for lists: imported templates can be tens of megabytes each, and the batch list only
+ * needs names, verdicts, colours and the small preview. The whole item comes from the batch when it is opened.
+ */
+export function lightItem(it: ReviewItem, preview?: string): ReviewItem {
+  const { art, tile, template, sketch, ...rest } = it;
+  void tile;
+  void sketch;
+  const colors = template ? [...template.colors] : art ? [...new Set(art.groups.map((g) => g.color.toLowerCase()))].slice(0, 12) : undefined;
+  return { ...rest, ...(colors ? { colors } : {}), ...(preview ? { preview } : {}) };
+}
+
+/** Batches made from the design generator's results (by the Review page, from the generated queue). */
+export const GENERATED_BATCH_PREFIX = "gen-";
+
+/** A design the generator made on this computer, waiting to become a review item. */
+export interface GeneratedQueued {
+  id: string;
+  at: number;
+  path: string;
+  mode: string;
+  prompt?: string;
+  /** Who generated it, when another account sent it (their email). */
+  by?: string;
+}
+
+/** A small preview picture as it may be stored (WebP, PNG or JPEG data URL, at most 200 kB). */
+export const PREVIEW_URL = /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/;
+export const MAX_PREVIEW_CHARS = 200_000;
 
 export const SAFE_REVIEW_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const COLOR = /^#[0-9a-f]{6}$/i;

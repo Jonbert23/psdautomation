@@ -33,6 +33,7 @@ import { CreateProjectProvider, useCreateProject } from "../components/create/Cr
 import { AccountMenu } from "../components/AccountMenu";
 import { UpdateBanner } from "../components/UpdateBanner";
 import { PhotoshopReminder } from "../components/PhotoshopReminder";
+import { useLicense } from "../lib/LicenseContext";
 import { Brand } from "../components/BrandMark";
 import { useGuardedNavigate } from "../lib/unsaved";
 import { useCanManage } from "../lib/adminAccess";
@@ -95,6 +96,8 @@ interface PanelLink {
 function Shell() {
   const create = useCreateProject();
   const location = useLocation();
+  // No Photoshop alert over the sign-in or plan screen.
+  const licenseUsable = Boolean(useLicense().status?.usable);
   const { pathname, search, hash } = location;
   const guarded = useGuardedNavigate();
   const canManage = useCanManage();
@@ -322,7 +325,7 @@ function Shell() {
         <div className="sheet">
           <div className={fill ? "content fill" : "content"}>
             {fill ? null : <UpdateBanner />}
-            <PhotoshopReminder paused={immersive || pathname.startsWith("/settings")} />
+            <PhotoshopReminder paused={!licenseUsable || immersive || pathname.startsWith("/settings")} />
             {/* key: a page that is still loading never holds the previous page on screen. */}
             <Suspense key={pathname.split("/")[1]} fallback={<PageLoading label="Loading page" />}>
               <Outlet />

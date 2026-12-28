@@ -3,13 +3,12 @@ import { mirrored, type OriginalDesign } from "./esportsOriginals";
 /**
  * Test designs (2026-12-14): originals made from the Design Knowledge Library (docs/design-library/originals O005-O007)
  * the same way as O001-O004, each with one of the new combined elements (`es-set-…`, a whole motif as one element) as
- * its hero, to check that templates generate from them. They sit in their own "Test designs" group.
+ * its hero, to check that templates generate from them. They are filed by style like every other template.
  *
  * Layers bottom to top, drawn on the front; the back is the front seen from behind. The chest stays calm where the app
  * sets the lettering (front name y 0.13-0.23, number 0.30-0.52, x 0.2-0.8; back number to y 0.62), and side pieces sit
  * inside x 0.14-0.86, the part of the panel that shows below the armholes.
  */
-export const TEST_DESIGNS_GROUP = "Test designs";
 
 export const TEST_DESIGNS: OriginalDesign[] = [
   {
@@ -17,7 +16,7 @@ export const TEST_DESIGNS: OriginalDesign[] = [
     // counterweight in the opposite top corner (COMP-007), a navy that falls darker to the hem (COL-007).
     id: "O005",
     name: "Cobalt Needle Rush",
-    group: TEST_DESIGNS_GROUP,
+    group: "Sashes & splits",
     colors: ["#0b1424", "#2f6fd6", "#060b15", "#ffffff"],
     type: "wide",
     layers: [
@@ -33,7 +32,7 @@ export const TEST_DESIGNS: OriginalDesign[] = [
     // a gold hex halftone drops from the collar (COMP-016), a low gold glow rises at the hem (COL-008).
     id: "O006",
     name: "Gold Pinstripe Crown",
-    group: TEST_DESIGNS_GROUP,
+    group: "Art deco & lines",
     colors: ["#0c0c0d", "#d9a441", "#1c1c1e", "#ffffff"],
     type: "classic",
     layers: [
@@ -48,7 +47,7 @@ export const TEST_DESIGNS: OriginalDesign[] = [
     // collar (COMP-016), a charcoal chevron lane rising at the hem (COMP-004), one accent plus charcoal (COL-001).
     id: "O007",
     name: "Teal Chevron Lane",
-    group: TEST_DESIGNS_GROUP,
+    group: "Blades & claws",
     colors: ["#f3f5f5", "#0f8f8a", "#1d2426", "#1d2426"],
     type: "angular",
     layers: [

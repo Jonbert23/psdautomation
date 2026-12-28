@@ -282,7 +282,10 @@ export function applyTemplate(design: Design, profile: GarmentProfile, t: Design
   const parts: Record<string, PartDesign> = chosen ? { ...design.parts } : {};
   for (const p of enabledPartsSorted(profile.parts)) {
     if (chosen && !chosen.has(p.id)) continue;
-    parts[p.id] = templatePart(t, p.id === front ? "front" : p.id === back ? "back" : "other", fields, aspects?.[p.id]);
+    const part = templatePart(t, p.id === front ? "front" : p.id === back ? "back" : "other", fields, aspects?.[p.id]);
+    // Generated designs are one flat artwork: on the left side (sleeve or panel) it is mirrored, as on the back.
+    const leftSide = t.id.startsWith("itpl_gen-") && p.id !== front && p.id !== back && /\bleft\b/i.test(p.name);
+    parts[p.id] = leftSide ? { ...part, layers: part.layers.map((l) => (l.kind === "vector" || l.kind === "image" ? { ...l, flipX: !l.flipX } : l)) } : part;
   }
   return { ...design, parts };
 }

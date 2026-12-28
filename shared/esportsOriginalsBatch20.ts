@@ -48,7 +48,7 @@ export const ORIGINALS_BATCH_20: OriginalDesign[] = [
   {
     id: "O057",
     name: "Violet Ember Arc",
-    group: "Original designs",
+    group: "Blades & claws",
     colors: [ICE, EMBER, PURPLE, CHARCOAL],
     type: "condensed",
     layers: violetEmberArc(),

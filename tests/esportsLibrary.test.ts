@@ -1,5 +1,6 @@
 import { REF_SET_MEMBERS } from "../shared/esportsElements";
 import { describe, expect, it } from "vitest";
+import { RETIRED_CATEGORIES, TEMPLATE_CATEGORIES } from "../shared/templateCategories";
 import { DESIGN_FONTS, validateDesign, emptyDesign } from "../shared/design";
 import { applyTemplate, DESIGN_TEMPLATES, templatePart } from "../shared/designTemplates";
 import { BACKGROUNDS, PATTERNS, SHAPES } from "../shared/elements";
@@ -23,8 +24,10 @@ describe("esports library", () => {
     expect(new Set(ESPORTS_PATTERNS.map((p) => p.id)).size).toBe(ESPORTS_PATTERNS.length);
   });
 
-  it("templates stay in the four template groups, plus Original designs, originals' style categories and Test designs", () => {
-    const groups = ESPORTS_TEMPLATE_GROUPS.filter((g) => g !== "Original designs" && g !== "Test designs");
+  it("templates stay in the style categories; never Original, Test or Generated designs", () => {
+    const groups = ESPORTS_TEMPLATE_GROUPS;
+    for (const g of groups) expect(RETIRED_CATEGORIES, g).not.toContain(g);
+    for (const g of groups) expect(TEMPLATE_CATEGORIES as readonly string[], g).toContain(g);
     expect(groups.slice(0, 4)).toEqual(["Blades & claws", "Yokes & armour", "Sashes & splits", "Tech & HUD"]);
     expect(new Set(ESPORTS_TEMPLATE_GROUPS).size).toBe(ESPORTS_TEMPLATE_GROUPS.length);
     // A category beyond the four exists only because an original sits in it.

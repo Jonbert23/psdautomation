@@ -39,7 +39,7 @@ export const ORIGINALS_BATCH_4: OriginalDesign[] = [
     // everywhere (PAT-013); three gold stars at each shoulder.
     id: "O020",
     name: "Champagne Bolt Throne",
-    group: "Original designs",
+    group: "Art deco & lines",
     colors: ["#0d0d0e", "#e6c98f", "#6b4c24", "#f4ead2"],
     type: "classic",
     layers: [
@@ -66,7 +66,7 @@ export const ORIGINALS_BATCH_4: OriginalDesign[] = [
     // plus grid and faint hex mesh everywhere (PAT-001); chevron marks at the hem. One ice blue on navy (COL-001).
     id: "O021",
     name: "Ice Bracket Scope",
-    group: "Original designs",
+    group: "Tech & HUD",
     colors: ["#0a1220", "#9fdcff", "#1b2a40", "#ffffff"],
     type: "tech",
     layers: [
@@ -98,7 +98,7 @@ export const ORIGINALS_BATCH_4: OriginalDesign[] = [
     // pinstripes everywhere (PAT-001); warm neutral ground with one muted accent (COL-022).
     id: "O022",
     name: "Emerald Deco Gate",
-    group: "Original designs",
+    group: "Art deco & lines",
     colors: ["#efe9dc", "#0f5e46", "#b08d4a", "#13241e"],
     type: "classic",
     layers: [
@@ -127,7 +127,7 @@ export const ORIGINALS_BATCH_4: OriginalDesign[] = [
     // share one full-panel box so the tiles line up (PAT-009, COL-015).
     id: "O023",
     name: "Coral Arch Weave",
-    group: "Original designs",
+    group: "Geometric",
     colors: ["#1c2230", "#ff7a5c", "#2a3345", "#ffffff"],
     type: "wide",
     layers: [

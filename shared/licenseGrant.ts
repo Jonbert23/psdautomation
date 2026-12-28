@@ -68,6 +68,8 @@ export function licenseMessage(code: string | undefined | null, fallback?: strin
       return "Your subscription has expired. Pay for a plan to extend it.";
     case "session_replaced":
       return "This account signed in on another device.";
+    case "suspended":
+      return "This account is paused. Contact SHUZEE support to turn it back on.";
     case "revoked":
       return "License has been revoked.";
     case "unauthorized":

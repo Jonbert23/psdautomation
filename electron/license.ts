@@ -63,6 +63,9 @@ function appVersion(): string {
 }
 
 export class LicenseService {
+  /** The app's usage counts, sent with each check-in for the admin console (set by main). */
+  usage: (() => unknown) | null = null;
+
   constructor(private readonly store: LicenseStore) {}
 
   status(): AuthStatus {
@@ -325,6 +328,15 @@ export class LicenseService {
     return client;
   }
 
+  private usageReport(): { usage?: unknown } {
+    try {
+      const usage = this.usage?.();
+      return usage ? { usage } : {};
+    } catch {
+      return {};
+    }
+  }
+
   private async activate(options: { requireGrant: boolean; claim?: boolean }): Promise<void> {
     const token = this.store.getToken();
     if (!token) return;
@@ -351,6 +363,7 @@ export class LicenseService {
         appVersion: appVersion(),
         sessionId,
         claim: Boolean(options.claim),
+        ...this.usageReport(),
       });
     } catch (error) {
       if (options.requireGrant) {
@@ -398,7 +411,7 @@ export class LicenseService {
 
     this.store.saveSession({
       token,
-      grant: options.requireGrant ? null : isGrantUsable(existing) && code !== "expired" ? existing : null,
+      grant: options.requireGrant ? null : isGrantUsable(existing) && code !== "expired" && code !== "suspended" ? existing : null,
       lastCode: code || "error",
       lastMessage: message,
     });

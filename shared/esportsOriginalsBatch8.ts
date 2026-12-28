@@ -88,7 +88,7 @@ export const ORIGINALS_BATCH_8: OriginalDesign[] = [
     // base with a cool metal accent.
     id: "O030",
     name: "Platinum Skyline Dawn",
-    group: "Original designs",
+    group: "Art deco & lines",
     colors: [C_PLUM, C_PLAT, C_AMET, "#ffffff"],
     type: "classic",
     layers: [

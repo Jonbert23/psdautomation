@@ -12,7 +12,7 @@ export const ORIGINALS_BATCH_5: OriginalDesign[] = [
     // mint hairline chevrons rising from the hem over a mint halftone (COMP-001, PAT-001, COL-002, UNQ-009).
     id: "O024",
     name: "Mint Claw Ascent",
-    group: "Original designs",
+    group: "Blades & claws",
     colors: ["#0c1113", "#3fe0c0", "#14463f", "#ffffff"],
     type: "angular",
     layers: [
@@ -48,7 +48,7 @@ export const ORIGINALS_BATCH_5: OriginalDesign[] = [
     // speed lines, side-seam piping, three hem V echoes, halftone at collar and hem (COMP-001, COMP-006, COL-021, PAT-001).
     id: "O025",
     name: "Navy Blade Redline",
-    group: "Original designs",
+    group: "Blades & claws",
     colors: ["#f4f5f7", "#14244a", "#d3202e", "#14244a"],
     type: "condensed",
     layers: [
@@ -86,7 +86,7 @@ export const ORIGINALS_BATCH_5: OriginalDesign[] = [
     // faint grunge over hex (COMP-007, COL-002, PAT-001, PAT-014).
     id: "O026",
     name: "Blaze Arc Drift",
-    group: "Original designs",
+    group: "Sashes & splits",
     colors: ["#f6f4f1", "#ff5a1f", "#8a2a0c", "#1a1a1a"],
     type: "wide",
     layers: [
@@ -110,7 +110,7 @@ export const ORIGINALS_BATCH_5: OriginalDesign[] = [
     // grunge all over, plum sparkles (COMP-004, COL-001, PAT-008, UNQ-006).
     id: "O027",
     name: "Magenta Drip Cascade",
-    group: "Original designs",
+    group: "Waves & flow",
     colors: ["#ffffff", "#e0198a", "#7a0a4a", "#1a1020"],
     type: "brush",
     layers: [

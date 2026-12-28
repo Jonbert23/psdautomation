@@ -58,7 +58,7 @@ export const ORIGINALS_BATCH_22: OriginalDesign[] = [
   {
     id: "O059",
     name: "Royal Crest Chevron",
-    group: "Original designs",
+    group: "Blades & claws",
     colors: [WHITE, ROYAL, GOLD, NAVY],
     type: "classic",
     layers: royalCrestChevron(),

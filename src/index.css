@@ -12740,3 +12740,10 @@ li:first-child > .support-item {
 .lib-foot { display: flex; align-items: center; margin-top: 6px; }
 .lib-added { display: inline-flex; align-items: center; gap: 5px; color: var(--ok); font-size: 12px; font-weight: 600; }
 .lib-added svg { width: 14px; height: 14px; }
+
+/* Review cards show a small saved picture of each item (drawn once), not live SVG. */
+.rv-pic { display: block; width: 100%; height: 100%; object-fit: contain; min-width: 0; min-height: 0; }
+.rv-pic.white { filter: brightness(0) invert(1); }
+.rv-pic-wait { display: block; width: 100%; height: 100%; border-radius: 8px; background: linear-gradient(100deg, rgba(0,0,0,0.04) 30%, rgba(0,0,0,0.09) 50%, rgba(0,0,0,0.04) 70%); background-size: 200% 100%; animation: rv-wait 1.2s linear infinite; }
+@keyframes rv-wait { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .rv-pic-wait { animation: none; } }

@@ -1790,7 +1790,7 @@ function BatchImport({ initial, onClose }: { initial: File[]; onClose: () => voi
     setRunning(true);
     setNotice("");
     try {
-      const known = knownAssets((await api().review.list().catch(() => ({ batches: [] }))).batches);
+      const known = knownAssets(await api().review.listFull().catch(() => []));
       const taken = importedLibrary().templates.map((t) => t.name);
       const at = new Date();
       const todo = files.filter((f) => f.status === "waiting" || f.status === "failed");
@@ -1810,7 +1810,8 @@ function BatchImport({ initial, onClose }: { initial: File[]; onClose: () => voi
             // Auto-approve: the same verdict the admin would give in Review, so the record there is complete.
             state = await api().review.decide(batch.id, batch.items.map((it) => ({ itemId: it.id, status: "approved" as const })));
             if (after === "library") {
-              const { additions, ids } = toAdditions(state);
+              // Review answers without artwork; the artwork is the batch made here.
+              const { additions, ids } = toAdditions({ batch, decisions: state.decisions });
               await api().imports.add(additions);
               await api().review.markAdded(batch.id, ids);
               addedAny = true;

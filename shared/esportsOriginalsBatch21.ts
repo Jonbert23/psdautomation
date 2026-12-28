@@ -55,7 +55,7 @@ export const ORIGINALS_BATCH_21: OriginalDesign[] = [
   {
     id: "O058",
     name: "Crimson Shard Rise",
-    group: "Original designs",
+    group: "Shards & bursts",
     colors: [WHITE, CRIMSON, CHARCOAL, CHARCOAL],
     type: "condensed",
     layers: crimsonShardRise(),

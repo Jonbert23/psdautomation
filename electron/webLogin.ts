@@ -17,6 +17,7 @@ const READ_STORED_TOKEN = `(() => {
 })()`;
 
 let loginWindow: BrowserWindow | null = null;
+let loginCount = 0;
 let loginInFlight: Promise<AuthStatus> | null = null;
 
 function allowedOrigin(): string {
@@ -35,6 +36,10 @@ export function startWebLoginWindow(options: {
 
   loginInFlight = new Promise((resolve) => {
     const origin = allowedOrigin();
+    // A fresh, in-memory session for every sign-in: no saved site token and no Google cookies from an earlier
+    // account, so the person picks (or types) whichever Google account they want instead of being signed straight
+    // back in as the last one. Nothing from it is kept after the window closes.
+    const loginSession = session.fromPartition(`login-${Date.now()}-${++loginCount}`, { cache: false });
     const win = new BrowserWindow({
       parent: options.parent ?? undefined,
       modal: Boolean(options.parent),
@@ -48,6 +53,7 @@ export function startWebLoginWindow(options: {
         contextIsolation: true,
         nodeIntegration: false,
         sandbox: true,
+        session: loginSession,
       },
     });
     loginWindow = win;
@@ -110,6 +116,7 @@ export function startWebLoginWindow(options: {
 
     win.on("closed", () => {
       loginWindow = null;
+      void loginSession.clearStorageData().catch(() => undefined);
       void pendingAuth.finally(() => {
         loginInFlight = null;
         finish();

@@ -10,7 +10,12 @@ import { loadImportedLibrary } from "../studio/importedLibrary";
 import { SHAPE_GROUPS, BACKGROUND_GROUPS, PATTERN_GROUPS } from "@shared/elements";
 import { TEMPLATE_GROUPS, type DesignTemplate } from "@shared/designTemplates";
 import { templateFrontSvg } from "@shared/vectorImport/svgOut";
-import { batchStage, tally, toAdditions, type ReviewBatchState, type ReviewItem, type ReviewStatus } from "@shared/review";
+import { batchStage, GENERATED_BATCH_PREFIX, libraryId, tally, toAdditions, type ReviewBatch, type ReviewBatchState, type ReviewItem, type ReviewStatus } from "@shared/review";
+import { reviewPreview } from "../lib/reviewPreview";
+import { backgroundGroupFor, generatedName, generatedTemplate, guessCategory, isPlaceholderName } from "@shared/generatedTemplate";
+import { categoryOf } from "@shared/templateCategories";
+import { vectorArtOf } from "@shared/generator";
+import { readDesignInBackground } from "../studio/vectorImportClient";
 
 /**
  * Template admin: look over new assets before they join the library: those a batch import pulled out of design
@@ -102,9 +107,13 @@ function groundColor(id: ViewOpts["ground"]) {
   return GROUNDS.find((g) => g.id === id)!.color;
 }
 
+/** The artwork's colours: from the artwork, or from the list's light copy of the item. */
+const colorsOf = (item: ReviewItem): string[] => item.art?.groups.map((g) => g.color) ?? item.colors ?? [];
+
 /** Inks that would vanish on the chosen ground get the paper ground instead, so a thumbnail is never blank. */
 function cardOpts(item: ReviewItem): ViewOpts {
-  return { ink: "original", ground: "paper", outline: false, mirror: false, grid: false, ...(item.art?.groups.every((g) => isNearWhite(g.color)) ? { ground: "dark" as const } : {}) };
+  const colors = colorsOf(item);
+  return { ink: "original", ground: "paper", outline: false, mirror: false, grid: false, ...(item.kind !== "template" && colors.length && colors.every(isNearWhite) ? { ground: "dark" as const } : {}) };
 }
 
 /** Artwork that would vanish on paper: white, cream, pale grey. */
@@ -120,7 +129,8 @@ const isDarkInk = (c: string) => {
 
 /** A new background; dark artwork in its own colours switches to white ink on a dark jersey (and back), so it stays visible. */
 function pickGround(o: ViewOpts, ground: ViewOpts["ground"], item: ReviewItem): ViewOpts {
-  const darkArt = item.kind === "pattern" || !!item.art?.groups.every((g) => isDarkInk(g.color));
+  const colors = colorsOf(item);
+  const darkArt = item.kind === "pattern" || (item.kind !== "template" && colors.length > 0 && colors.every(isDarkInk));
   if (ground !== "paper" && darkArt && (o.ink === "original" || isDarkInk(o.ink))) return { ...o, ground, ink: "#ffffff" };
   if (ground === "paper" && o.ink === "#ffffff") return { ...o, ground, ink: "original" };
   return { ...o, ground };
@@ -146,7 +156,42 @@ function ProgressMeter({ state }: { state: ReviewBatchState }) {
 }
 
 /** Where a batch came from: a batch import of a design file, or Claude (scripts/library/review.py). */
-const fromImport = (b: ReviewBatchState["batch"]) => b.id.startsWith("imp-") || b.items.some((i) => !!i.source);
+const fromImport = (b: ReviewBatchState["batch"]) => b.id.startsWith("imp-") || b.id.startsWith(GENERATED_BATCH_PREFIX) || b.items.some((i) => !!i.source);
+const fromGenerator = (b: ReviewBatchState["batch"]) => b.id.startsWith(GENERATED_BATCH_PREFIX);
+
+/** True once the element has come near the screen (and stays true). */
+function useNear<T extends Element>(): [(el: T | null) => void, boolean] {
+  const [el, setEl] = useState<T | null>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!el || near) return;
+    if (typeof IntersectionObserver === "undefined") return setNear(true);
+    const io = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && setNear(true), { rootMargin: "400px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [el, near]);
+  return [setEl, near];
+}
+
+/**
+ * A card's picture: the item's small saved preview. Missing, it is drawn once from the whole item (when the batch
+ * has loaded and the card is near the screen) and kept. Dark artwork on a dark ground shows in white, as the
+ * inspector does.
+ */
+function CardPicture({ item, full, preview, opts, cacheKey, onMade }: { item: ReviewItem; full?: ReviewItem; preview?: string; opts: ViewOpts; cacheKey?: string; onMade?: (id: string, url: string) => void }) {
+  const [ref, near] = useNear<HTMLSpanElement>();
+  useEffect(() => {
+    if (preview || !full || !near || !onMade || !cacheKey) return;
+    let alive = true;
+    void reviewPreview(cacheKey, full).then((url) => alive && url && onMade(item.id, url));
+    return () => {
+      alive = false;
+    };
+  }, [preview, full, near, item.id, cacheKey, onMade]);
+  if (!preview) return <span ref={ref} className="rv-pic-wait" aria-hidden="true" />;
+  const white = item.kind !== "template" && opts.ink === "#ffffff";
+  return <img className={white ? "rv-pic white" : "rv-pic"} src={preview} alt={item.kind === "template" ? `${item.label}, design template` : item.label} decoding="async" draggable={false} />;
+}
 
 type RailFilter = "waiting" | "to-add" | "done" | "all";
 const RAIL_FILTERS: { id: RailFilter; label: string }[] = [
@@ -164,11 +209,11 @@ function viewOn(item: ReviewItem, ground: ViewOpts["ground"]): ViewOpts {
   return ground === "paper" ? base : pickGround(base, ground, item);
 }
 
-function BatchRow({ state, on, onPick }: { state: ReviewBatchState; on: boolean; onPick: () => void }) {
+function BatchRow({ state, on, onPick, pic }: { state: ReviewBatchState; on: boolean; onPick: () => void; pic: (it: ReviewItem) => string | undefined }) {
   const t = tally(state);
   const st = batchStage(t);
   const imp = fromImport(state.batch);
-  const source = imp ? (state.batch.items.find((i) => i.source)?.source ?? "Imported file") : "Made by Claude";
+  const source = fromGenerator(state.batch) ? "Design generator" : imp ? (state.batch.items.find((i) => i.source)?.source ?? "Imported file") : "Made by Claude";
   return (
     <li>
       <button type="button" className={on ? "rv-row on" : "rv-row"} aria-current={on ? "true" : undefined} onClick={onPick}>
@@ -177,7 +222,7 @@ function BatchRow({ state, on, onPick }: { state: ReviewBatchState; on: boolean;
             const o = viewOn(it, "paper");
             return (
               <span key={it.id} style={{ background: groundColor(o.ground) }}>
-                <ArtView item={it} opts={o} />
+                <CardPicture item={it} preview={pic(it)} opts={o} />
               </span>
             );
           })}
@@ -185,7 +230,7 @@ function BatchRow({ state, on, onPick }: { state: ReviewBatchState; on: boolean;
         <span className="rv-row-text">
           <span className="rv-row-title">{state.batch.title}</span>
           <span className="rv-row-meta">
-            {imp ? <FileUp aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
+            {imp && !fromGenerator(state.batch) ? <FileUp aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
             <span className="rv-row-source">{source}</span>
           </span>
         </span>
@@ -199,7 +244,10 @@ function BatchRow({ state, on, onPick }: { state: ReviewBatchState; on: boolean;
 }
 
 export function AssetReviewPage() {
-  const { canManage } = useTemplates();
+  const { canManage, list: templateList } = useTemplates();
+  // Names already used by templates, so generated designs get names of their own.
+  const templateNames = useRef(new Set<string>());
+  templateNames.current = new Set(templateList.map((t) => t.name));
   const { toast } = useFeedback();
   const navigate = useNavigate();
   const [batches, setBatches] = useState<ReviewBatchState[] | null>(null);
@@ -217,10 +265,74 @@ export function AssetReviewPage() {
   const [error, setError] = useState("");
   const [adding, setAdding] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
+  /** The open batch in full (artwork included), loaded after the list; cards show previews until then. */
+  const [full, setFull] = useState<ReviewBatch | null>(null);
+  /** Previews drawn on this visit ("batch/item"), on top of the saved ones. */
+  const [made, setMade] = useState<Record<string, string>>({});
+  const turning = useRef(false);
+
+  /** Designs the generator kept since the last visit become one review batch of backgrounds. */
+  const takeGenerated = useCallback(async (): Promise<boolean> => {
+    if (turning.current) return false;
+    turning.current = true;
+    try {
+      // The whole queue, a few designs at a time (each comes with its SVG).
+      // Designs other accounts generated arrive from the website first.
+      await api().review.pullShared().catch(() => 0);
+      const queued: Awaited<ReturnType<ReturnType<typeof api>["review"]["takeGenerated"]>> = [];
+      for (let round = 0; round < 50; round++) {
+        const seen = new Set(queued.map((q) => q.id));
+        const more = (await api().review.takeGenerated()).filter((q) => !seen.has(q.id));
+        if (!more.length) break;
+        queued.push(...more);
+        // Take the next few: the ones read so far stay queued until the batch is made.
+        await api().review.clearGenerated(more.map((q) => q.id));
+      }
+      if (!queued.length) return false;
+      const items: ReviewItem[] = [];
+      for (const [i, q] of queued.entries()) {
+        try {
+          const ex = await readDesignInBackground(new File([q.svg], `${q.id}.svg`, { type: "image/svg+xml" }));
+          // The same reading Studio gives a generated design.
+          const art = vectorArtOf({ ...ex.design, groups: ex.design.groups.filter((g) => /^#[0-9a-f]{6}$/i.test(g.color) && g.d.trim()) });
+          if (!art.groups.length) continue;
+          const words = (q.prompt ?? "").replace(/\s+/g, " ").trim();
+          // Its template category, by look (the background group follows from it when it is added), and a name
+          // in the templates' own style; the prompt, when there was one, goes in the note.
+          const group = guessCategory(art);
+          const label = generatedName(art, group, new Set([...templateNames.current, ...items.map((x) => x.label)]), q.id);
+          items.push({
+            id: `g${i + 1}`,
+            kind: "background",
+            label,
+            group,
+            art,
+            source: "Design generator",
+            note: `${q.by ? `Generated by ${q.by}. ` : ""}${words ? `Prompt: "${words.slice(0, 200)}". ` : ""}Made with the design generator${q.mode === "extract" ? " from a photo" : ""} on ${new Date(q.at).toLocaleString()}.`,
+          });
+        } catch {
+          // A design that can't be read is left out.
+        }
+      }
+      if (items.length) {
+        const at = new Date();
+        const p = (v: number) => String(v).padStart(2, "0");
+        const id = `${GENERATED_BATCH_PREFIX}${at.getFullYear()}${p(at.getMonth() + 1)}${p(at.getDate())}-${p(at.getHours())}${p(at.getMinutes())}${p(at.getSeconds())}`;
+        await api().review.create({ id, title: `Generated designs, ${at.toLocaleDateString(undefined, { day: "numeric", month: "short" })}`, createdAt: at.toISOString(), summary: "Designs made with the design generator. Approve the ones to reuse; they join the library as backgrounds.", items });
+      }
+      await api().review.clearGenerated(queued.map((q) => q.id));
+      return items.length > 0;
+    } catch {
+      return false;
+    } finally {
+      turning.current = false;
+    }
+  }, []);
 
   const load = useCallback(async () => {
     setError("");
     try {
+      if (await takeGenerated().catch(() => false)) toast("New designs from the generator are waiting for review.");
       const r = await api().review.list();
       setBatches(r.batches);
       setSkipped(r.skipped);
@@ -229,7 +341,7 @@ export function AssetReviewPage() {
       setError((e as Error).message);
       setBatches([]);
     }
-  }, []);
+  }, [takeGenerated]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (canManage) void load();
   }, [canManage, load]);
@@ -246,6 +358,44 @@ export function AssetReviewPage() {
   }, [current, filter]);
 
   const state = batches?.find((b) => b.batch.id === current) ?? null;
+  // The open batch's saved previews first (small); the whole batch (artwork, can be 100 MB) only when a card still
+  // needs drawing or the inspector opens.
+  const [saved, setSaved] = useState<{ id: string; previews: Record<string, string> } | null>(null);
+  useEffect(() => {
+    setFull(null);
+    setSaved(null);
+    if (!current) return;
+    let alive = true;
+    api()
+      .review.previews(current)
+      .then((p) => alive && setSaved({ id: current, previews: p }))
+      .catch(() => alive && setSaved({ id: current, previews: {} }));
+    return () => {
+      alive = false;
+    };
+  }, [current]);
+  const needFull = !!state && saved?.id === state.batch.id && (!!open || state.batch.items.some((it) => !made[`${state.batch.id}/${it.id}`] && !saved.previews[it.id]));
+  useEffect(() => {
+    if (!current || !needFull || (full && full.id === current)) return;
+    let alive = true;
+    api()
+      .review.batch(current)
+      .then((s) => alive && setFull(s.batch))
+      .catch((e: Error) => alive && setError(e.message));
+    return () => {
+      alive = false;
+    };
+  }, [current, needFull, full]);
+  const fullItems = useMemo(() => new Map((full && full.id === current ? full.items : []).map((i) => [i.id, i])), [full, current]);
+  const previewOf = (batchId: string, it: ReviewItem) => made[`${batchId}/${it.id}`] ?? (saved?.id === batchId ? saved.previews[it.id] : undefined) ?? it.preview ?? fullItems.get(it.id)?.preview;
+  const onMade = useCallback(
+    (itemId: string, url: string) => {
+      if (!current) return;
+      setMade((m) => ({ ...m, [`${current}/${itemId}`]: url }));
+      void api().review.setPreview(current, itemId, url).catch(() => undefined);
+    },
+    [current],
+  );
   const items = useMemo(() => {
     if (!state) return [];
     return state.batch.items.filter((it) => {
@@ -273,7 +423,65 @@ export function AssetReviewPage() {
   const ready = useMemo(() => (batches ?? []).filter((b) => tally(b).toAdd), [batches]);
   const toAddAll = ready.length > 1 ? ready.reduce((n, b) => n + tally(b).toAdd, 0) : 0;
 
-  const replace = (next: ReviewBatchState) => setBatches((list) => (list ?? []).map((b) => (b.batch.id === next.batch.id ? next : b)));
+  // Verdicts come back without artwork or previews: only the decisions are taken.
+  const replace = (next: ReviewBatchState) => setBatches((list) => (list ?? []).map((b) => (b.batch.id === next.batch.id ? { ...b, decisions: next.decisions } : b)));
+  // Generated templates added before they had layers (one art layer): rebuilt once with a layer per colour.
+  const relayered = useRef(false);
+  useEffect(() => {
+    if (!batches || relayered.current) return;
+    relayered.current = true;
+    void (async () => {
+      const lib = await api().imports.library();
+      const flat = (t: DesignTemplate) => (t.snapshot?.front.layers.filter((l) => l.kind === "vector").length ?? 0) === 1;
+      const old = lib.templates.filter((t) => t.id.startsWith(`itpl_${GENERATED_BATCH_PREFIX}`) && (flat(t) || categoryOf(t.group, "Geometric") !== t.group || isPlaceholderName(t.name)));
+      if (!old.length) return;
+      const rebuilt: DesignTemplate[] = [];
+      const renamed: { batchId: string; itemId: string; label: string }[] = [];
+      const taken = new Set([...templateNames.current].filter((n) => !isPlaceholderName(n)));
+      for (const b of batches.filter((x) => fromGenerator(x.batch))) {
+        const mine = old.filter((t) => t.id.startsWith(`itpl_${b.batch.id}_`));
+        if (!mine.length) continue;
+        const whole = (await api().review.batch(b.batch.id)).batch;
+        for (const t of mine) {
+          const it = whole.items.find((i) => t.id === libraryId("template", whole.id, i.id));
+          if (!it) continue;
+          const group = b.decisions[it.id]?.group ?? it.group;
+          // A placeholder name ("Generated design 2") becomes a proper one, in the templates' own style.
+          let name = t.name;
+          if (isPlaceholderName(name)) {
+            name = generatedName(it.art!, categoryOf(group, guessCategory(it.art!)), taken, `${whole.id}/${it.id}`);
+            renamed.push({ batchId: whole.id, itemId: it.id, label: name });
+          }
+          taken.add(name);
+          const next = generatedTemplate(it, { id: t.id, name, group });
+          if (next && (next.group !== t.group || next.name !== t.name || !flat(next))) rebuilt.push({ ...next, ...(t.madeFor ? { madeFor: t.madeFor } : {}) });
+        }
+      }
+      if (!rebuilt.length) return;
+      // Their backgrounds move to the matching library group too.
+      const backgrounds = (lib.backgrounds ?? []).flatMap((bg) => {
+        const t = rebuilt.find((r) => r.id === bg.id.replace(/^ibg_/, "itpl_"));
+        return t ? [{ ...bg, group: backgroundGroupFor(t.group), label: t.name }] : [];
+      });
+      await api().imports.add({ shapes: [], patterns: [], backgrounds, templates: rebuilt });
+      await loadImportedLibrary(true);
+      // The review keeps the new names too.
+      for (const r of renamed) {
+        const d = batches.find((x) => x.batch.id === r.batchId)?.decisions[r.itemId];
+        if (d?.status) await api().review.decide(r.batchId, [{ itemId: r.itemId, status: d.status, label: r.label }]).then(replace).catch(() => undefined);
+      }
+      toast(renamed.length ? `${plural(renamed.length, "generated design")} named, filed by style, with a layer per colour.` : `${plural(rebuilt.length, "generated template")} filed by style, with a layer per colour.`);
+    })().catch(() => undefined);
+  }, [batches]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Approved generated designs join the library (and Templates) at once, without "Add to library".
+  const autoAdding = useRef(false);
+  useEffect(() => {
+    if (!batches || adding || autoAdding.current) return;
+    const pending = batches.filter((b) => fromGenerator(b.batch) && b.batch.items.some((it) => b.decisions[it.id]?.status === "approved" && !b.decisions[it.id]?.added));
+    if (!pending.length) return;
+    autoAdding.current = true;
+    void addToLibrary(pending, true).finally(() => (autoAdding.current = false));
+  }, [batches, adding]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function decide(itemId: string, status: ReviewStatus | null, extra: { note?: string; label?: string; group?: string } = {}, quiet = false) {
     if (!state) return;
@@ -282,6 +490,8 @@ export function AssetReviewPage() {
       replace(await api().review.decide(state.batch.id, [{ itemId, status, ...extra }]));
       const item = state.batch.items.find((i) => i.id === itemId)!;
       if (quiet) toast("Saved.");
+      // Approved generated designs go straight into the library and Templates (see the effect below): no Undo.
+      else if (status === "approved" && fromGenerator(state.batch)) toast(`${item.label}: approved. Adding it to Templates…`);
       else if (status)
         toast(`${item.label}: ${VERDICT[status].short.toLowerCase()}.`, {
           label: "Undo",
@@ -317,20 +527,44 @@ export function AssetReviewPage() {
   }
 
   /** Approved items into the library: this batch, or every batch with some waiting. */
-  async function addToLibrary(which: ReviewBatchState[]) {
+  async function addToLibrary(which: ReviewBatchState[], auto = false) {
     let n = 0;
     setAdding(true);
     setError("");
     try {
       for (const s of which) {
-        const { additions, ids } = toAdditions(s);
+        // The artwork comes from the whole batch.
+        const whole = full && full.id === s.batch.id ? full : (await api().review.batch(s.batch.id)).batch;
+        const { additions, ids } = toAdditions({ batch: whole, decisions: s.decisions });
         if (!Object.keys(ids).length) continue;
+        // Generated designs also become design templates (same name), so they show in Templates.
+        if (fromGenerator(whole)) {
+          const made = whole.items.flatMap((it) => {
+            if (!ids[it.id]) return [];
+            const given = s.decisions[it.id]?.label ?? it.label;
+            const group = s.decisions[it.id]?.group ?? it.group;
+            const name = isPlaceholderName(given) ? generatedName(it.art!, categoryOf(group, guessCategory(it.art!)), templateNames.current, `${whole.id}/${it.id}`) : given;
+            templateNames.current.add(name);
+            const t = generatedTemplate(it, { id: libraryId("template", whole.id, it.id), name, group });
+            return t ? [t] : [];
+          });
+          if (made.length) additions.templates = [...(additions.templates ?? []), ...made];
+          // The background goes in the library group that matches the design's template category.
+          for (const bg of additions.backgrounds ?? []) {
+            const t = made.find((m) => m.id === bg.id.replace(/^ibg_/, "itpl_"));
+            if (t) {
+              bg.group = backgroundGroupFor(t.group);
+              bg.label = t.name;
+            }
+          }
+        }
         await api().imports.add(additions);
         replace(await api().review.markAdded(s.batch.id, ids));
         n += Object.keys(ids).length;
       }
       await loadImportedLibrary(true);
-      if (n) toast(`${plural(n, "asset")} added to the library. They are on this computer; publish them to put them online.`, { label: "Open Library", run: () => navigate("/publish") });
+      if (n && auto) toast(`${plural(n, "generated design")} added to Templates, under Generated designs, and to the library as backgrounds.`, { label: "Open Templates", run: () => navigate("/templates") });
+      else if (n) toast(`${plural(n, "asset")} added to the library${which.some((w) => fromGenerator(w.batch)) ? " (generated designs also as design templates)" : ""}. They are on this computer; publish them to put them online.`, { label: "Open Library", run: () => navigate("/publish") });
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -457,7 +691,7 @@ export function AssetReviewPage() {
             {shownBatches.length ? (
               <ul>
                 {shownBatches.map((b) => (
-                  <BatchRow key={b.batch.id} state={b} on={b.batch.id === current} onPick={() => setCurrent(b.batch.id)} />
+                  <BatchRow key={b.batch.id} state={b} on={b.batch.id === current} onPick={() => setCurrent(b.batch.id)} pic={(it) => made[`${b.batch.id}/${it.id}`] ?? it.preview} />
                 ))}
               </ul>
             ) : (
@@ -470,13 +704,13 @@ export function AssetReviewPage() {
               <header className="rv-head">
                 <div className="rv-head-text">
                   <p className="rv-origin">
-                    {imported ? <FileUp aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
-                    {imported ? <>Imported from <strong>{sourceFile ?? "a design file"}</strong></> : "Made by Claude"}
+                    {imported && !fromGenerator(state.batch) ? <FileUp aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
+                    {fromGenerator(state.batch) ? "Made with the design generator" : imported ? <>Imported from <strong>{sourceFile ?? "a design file"}</strong></> : "Made by Claude"}
                     <span aria-hidden="true">·</span>
                     {new Date(state.batch.createdAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
                   </p>
                   <h2 id="rv-title">{state.batch.title}</h2>
-                  {state.batch.summary && !imported ? <p className="rv-summary">{state.batch.summary}</p> : null}
+                  {state.batch.summary && (!imported || fromGenerator(state.batch)) ? <p className="rv-summary">{state.batch.summary}</p> : null}
                 </div>
                 <div className="rv-head-actions">
                   {counts.open ? (
@@ -581,7 +815,7 @@ export function AssetReviewPage() {
                       <article key={it.id} className={["rv-card", d ? d.status : "open", d?.added ? "added" : "", isSel ? "sel" : ""].filter(Boolean).join(" ")} data-card={it.id}>
                         <div className="rv-card-stage" style={{ background: groundColor(opts.ground) }}>
                           <button type="button" className="rv-card-open" onClick={() => setOpen(it.id)} aria-label={`Inspect ${name}`}>
-                            <ArtView item={it} opts={opts} />
+                            <CardPicture item={it} full={fullItems.get(it.id)} preview={previewOf(state.batch.id, it)} opts={opts} cacheKey={`${state.batch.id}/${it.id}`} onMade={onMade} />
                           </button>
                           {mixed ? <span className="rv-kind">{KIND_LABEL[it.kind]}</span> : null}
                           {d?.added ? null : (
@@ -651,9 +885,9 @@ export function AssetReviewPage() {
         </div>
       )}
 
-      {state && open ? (
+      {state && open && full && full.id === state.batch.id ? (
         <Inspector
-          state={state}
+          state={{ batch: full, decisions: state.decisions }}
           itemId={open}
           imported={imported}
           order={items.length ? items.map((i) => i.id) : state.batch.items.map((i) => i.id)}
@@ -717,7 +951,7 @@ function Inspector({
   const at = order.indexOf(itemId);
   const prev = order[(at - 1 + order.length) % order.length];
   const next = order[(at + 1) % order.length];
-  const groups = item.kind === "template" ? TEMPLATE_GROUPS : item.kind === "pattern" ? PATTERN_GROUPS : item.kind === "background" ? BACKGROUND_GROUPS : SHAPE_GROUPS;
+  const groups = item.kind === "template" || (item.source === "Design generator" && item.kind === "background") ? TEMPLATE_GROUPS : item.kind === "pattern" ? PATTERN_GROUPS : item.kind === "background" ? BACKGROUND_GROUPS : SHAPE_GROUPS;
 
   async function verdict(status: ReviewStatus) {
     if (added) return;

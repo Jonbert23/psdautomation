@@ -131,7 +131,7 @@ export const ORIGINALS_BATCH_18: OriginalDesign[] = [
   {
     id: "O053",
     name: "Crimson Dome Slash Rush",
-    group: "Original designs",
+    group: "Blades & claws",
     colors: ["#ffffff", "#ac0b01", "#012754", "#012754"],
     type: "condensed",
     layers: crimsonDomeSlash(),
@@ -140,7 +140,7 @@ export const ORIGINALS_BATCH_18: OriginalDesign[] = [
   {
     id: "O054",
     name: "Navy Star Ribbon Sweep",
-    group: "Original designs",
+    group: "Blades & claws",
     colors: ["#ffffff", "#fe0000", "#002c45", "#002c45"],
     type: "classic",
     layers: navyStarRibbon(),
@@ -149,7 +149,7 @@ export const ORIGINALS_BATCH_18: OriginalDesign[] = [
   {
     id: "O055",
     name: "Azure Wave Volt",
-    group: "Original designs",
+    group: "Blades & claws",
     colors: ["#0aa0ed", "#fff100", "#fdfdfd", "#0b2a4a"],
     type: "wide",
     layers: azureWaveVolt(),

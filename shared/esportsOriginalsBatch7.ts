@@ -61,7 +61,7 @@ export const ORIGINALS_BATCH_7: OriginalDesign[] = [
     // lattice and grunge (COMP-004, PAT-007, PAT-008, COL-020, UNQ-003).
     id: "O029",
     name: "Terracotta Gul Rampart",
-    group: "Original designs",
+    group: "Tribal & ornament",
     colors: [IVORY, TERRA, SAFFRON, UMBER],
     type: "college",
     layers: [

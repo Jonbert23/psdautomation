@@ -1,21 +1,27 @@
 import { describe, expect, it } from "vitest";
 import { recipeLayer, templatePart } from "../shared/designTemplates";
 import { ESPORTS_TEMPLATE_GROUPS, ESPORTS_TEMPLATES } from "../shared/esportsTemplates";
-import { TEST_DESIGNS, TEST_DESIGNS_GROUP } from "../shared/esportsTestDesigns";
+import { TEST_DESIGNS } from "../shared/esportsTestDesigns";
+import { RETIRED_CATEGORIES } from "../shared/templateCategories";
+
+const isTest = (t: { name: string }) => TEST_DESIGNS.some((d) => d.name === t.name);
 import type { VectorLayer } from "../shared/design";
 
 const fields = { name: { key: "name", label: "Name" }, number: { key: "number", label: "Number" } };
 
 describe("test designs built from the updated library", () => {
-  it("are templates in their own group, after every other template", () => {
-    const tests = ESPORTS_TEMPLATES.filter((t) => t.group === TEST_DESIGNS_GROUP);
+  it("are templates filed by style, after every other template", () => {
+    const tests = ESPORTS_TEMPLATES.filter(isTest);
     expect(tests.map((t) => t.name)).toEqual(TEST_DESIGNS.map((d) => d.name));
     expect(ESPORTS_TEMPLATES.slice(-tests.length)).toEqual(tests);
-    expect(ESPORTS_TEMPLATE_GROUPS).toContain(TEST_DESIGNS_GROUP);
+    for (const t of tests) {
+      expect(RETIRED_CATEGORIES).not.toContain(t.group);
+      expect(ESPORTS_TEMPLATE_GROUPS).toContain(t.group);
+    }
   });
 
   it("generate every part, with the combined elements as one vector layer each", () => {
-    for (const t of ESPORTS_TEMPLATES.filter((x) => x.group === TEST_DESIGNS_GROUP)) {
+    for (const t of ESPORTS_TEMPLATES.filter(isTest)) {
       for (const role of ["front", "back", "other"] as const) {
         const part = templatePart(t, role, fields);
         expect(part.layers.length).toBeGreaterThan(0);

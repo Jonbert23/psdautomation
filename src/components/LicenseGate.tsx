@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useLicense } from "../lib/LicenseContext";
 import { LicenseBlockedPage } from "../pages/LicenseBlocked";
 import { LoginPage } from "../pages/Login";
-import { HalftoneBackground } from "./HalftoneBackground";
+import { JerseyWall } from "./JerseyWall";
 import { Brand } from "./BrandMark";
 import { Skeleton } from "./kit";
 
@@ -32,11 +32,10 @@ export function LicenseGate({ children }: { children: ReactNode }) {
           aria-labelledby="auth-overlay-title"
         >
           <div className="auth-art">
-            <HalftoneBackground />
+            <JerseyWall />
             <div className="auth-art-copy">
-              <p className="eyebrow">Garment production for Photoshop</p>
-              <h2>Set up a garment once. Produce every order from it.</h2>
-              <p>Build a layout with its parts, sizes and print fields, then let Photoshop place every name and number for you.</p>
+              <h2>Jerseys, from first idea to every order.</h2>
+              <p>Start from a template, make it your team's in the Studio, then let Photoshop place every name and number.</p>
             </div>
           </div>
           <div className="auth-side">

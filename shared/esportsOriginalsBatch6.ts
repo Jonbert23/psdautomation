@@ -13,7 +13,7 @@ export const ORIGINALS_BATCH_6: OriginalDesign[] = [
     // (COMP-004, COL-005, PAT-013, PAT-003, UNQ-006).
     id: "O028",
     name: "Onyx Citadel Ascent",
-    group: "Original designs",
+    group: "Geometric",
     colors: ["#0a0a0a", "#d9d9d9", "#4d4d4d", "#ffffff"],
     type: "military",
     layers: [

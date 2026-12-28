@@ -35,7 +35,7 @@ export function LoginPage() {
     <div className="auth-card">
       <Brand />
       <h1 id="auth-overlay-title">Sign in to SHUZEE</h1>
-      <p>Use the Google account your shop's plan is linked to. Your browser opens to finish signing in, then you come back here.</p>
+      <p>Use the Google account your shop's plan is linked to. A sign-in window opens where you choose the account.</p>
       {message && !dismissed ? (
         <Banner
           tone={replaced ? "warn" : "error"}
@@ -47,9 +47,9 @@ export function LoginPage() {
       ) : null}
       <button className="btn google" type="button" onClick={() => void onGoogle()} disabled={busy}>
         {busy ? <Loader2 className="spin" aria-hidden="true" /> : <GoogleIcon />}
-        {busy ? "Waiting for your browser…" : "Continue with Google"}
+        {busy ? "Waiting for the sign-in window…" : "Continue with Google"}
       </button>
-      {busy ? <p className="hint">Finish signing in in the browser window that just opened. This screen updates by itself.</p> : null}
+      {busy ? <p className="hint">Finish in the sign-in window. This screen updates by itself.</p> : <p className="hint">Another Google account? Choose it in the sign-in window.</p>}
       <div className="auth-foot">
         <span>A new account includes 30 days to try SHUZEE.</span>
       </div>

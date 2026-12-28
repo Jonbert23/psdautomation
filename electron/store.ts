@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { usageStats, type UsageStats } from "../shared/usageStats";
 import path from "node:path";
 import type { AppDatabase, ActivityEvent, AutomationJob, GarmentProfile, ProductionOrder } from "../shared/types";
 import { SCHEMA_VERSION } from "../shared/types";
@@ -134,6 +135,11 @@ export class WorkspaceStore {
       entityId,
     };
     this.data.activity = [event, ...this.data.activity].slice(0, 200);
+  }
+
+  /** Counts for the admin console; read in place (no copy), since it runs every minute. */
+  usage(): UsageStats {
+    return usageStats(this.data);
   }
 
   snapshot(): AppDatabase {

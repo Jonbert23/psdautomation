@@ -10,7 +10,7 @@ import type { DesignTemplate } from "@shared/designTemplates";
 import type { TemplateEdits } from "@shared/templateAdmin";
 import type { ImportedAdditions, ImportedLibrary, ImportedRemovals } from "@shared/importedLibrary";
 import type { StudioPanel } from "@shared/studio";
-import type { ReviewBatch, ReviewBatchState, ReviewStatus } from "@shared/review";
+import type { GeneratedQueued, ReviewBatch, ReviewBatchState, ReviewStatus } from "@shared/review";
 import type { GenAccountResponse, GenBuyResponse, GenRequest, GenResponse, GenStyleResponse, GenHistoryEntry } from "@shared/generator";
 import type { CloudAsset, CloudAssetKind, CloudItem, CloudItemType, LibrarySnapshot, PublishAssetInput, PublishTemplateInput } from "@shared/libraryCloud";
 
@@ -90,7 +90,21 @@ export interface DesktopApi {
   };
   /** Asset review batches from scripts/library/review.py (template admin only). */
   review: {
+    /** Every batch without its artwork (items carry colours and, for the first three, a preview). */
     list: () => Promise<{ batches: ReviewBatchState[]; skipped: { folder: string; reason: string }[] }>;
+    /** Every batch in full, artwork included (slow; batch imports use it to skip known assets). */
+    listFull: () => Promise<ReviewBatchState[]>;
+    /** One batch in full, with its previews. */
+    batch: (batchId: string) => Promise<ReviewBatchState>;
+    /** One batch's saved previews, by item. */
+    previews: (batchId: string) => Promise<Record<string, string>>;
+    /** Keep a card's small picture (a WebP/PNG data URL). */
+    setPreview: (batchId: string, itemId: string, dataUrl: string) => Promise<boolean>;
+    /** Vector designs the generator kept, waiting to become a review batch (with their SVG). */
+    takeGenerated: () => Promise<(GeneratedQueued & { svg: string })[]>;
+    /** Designs other accounts generated, from the website into the review queue; how many arrived. */
+    pullShared: () => Promise<number>;
+    clearGenerated: (ids: string[]) => Promise<void>;
     /** Set the verdict on items (status null clears it). */
     decide: (batchId: string, changes: { itemId: string; status: ReviewStatus | null; note?: string; label?: string; group?: string }[]) => Promise<ReviewBatchState>;
     markAdded: (batchId: string, ids: Record<string, string>) => Promise<ReviewBatchState>;
