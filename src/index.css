@@ -12747,3 +12747,265 @@ li:first-child > .support-item {
 .rv-pic-wait { display: block; width: 100%; height: 100%; border-radius: 8px; background: linear-gradient(100deg, rgba(0,0,0,0.04) 30%, rgba(0,0,0,0.09) 50%, rgba(0,0,0,0.04) 70%); background-size: 200% 100%; animation: rv-wait 1.2s linear infinite; }
 @keyframes rv-wait { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) { .rv-pic-wait { animation: none; } }
+
+/* Studio: live 3D preview, a floating card beside the canvas (above the dock bar). */
+.m3d-panel {
+  position: absolute;
+  right: 14px;
+  bottom: 68px;
+  z-index: 21;
+  width: 372px;
+  height: min(480px, calc(100% - 96px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+.m3d-panel.big {
+  width: min(600px, calc(100% - 28px));
+  height: calc(100% - 96px);
+}
+.m3d-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 6px 2px 14px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.m3d-head {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.m3d-panel.dragging,
+.m3d-panel.dragging .m3d-head {
+  cursor: grabbing;
+  user-select: none;
+}
+/* Invisible resize strips on every edge and corner. */
+.m3d-edge {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+.m3d-edge-n, .m3d-edge-s { left: 10px; right: 10px; height: 6px; cursor: ns-resize; }
+.m3d-edge-e, .m3d-edge-w { top: 10px; bottom: 10px; width: 6px; cursor: ew-resize; }
+.m3d-edge-n { top: 0; }
+.m3d-edge-s { bottom: 0; }
+.m3d-edge-e { right: 0; }
+.m3d-edge-w { left: 0; }
+.m3d-edge-ne, .m3d-edge-nw, .m3d-edge-se, .m3d-edge-sw { width: 12px; height: 12px; }
+.m3d-edge-ne { top: 0; right: 0; cursor: nesw-resize; }
+.m3d-edge-sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.m3d-edge-nw { top: 0; left: 0; cursor: nwse-resize; }
+.m3d-edge-se { bottom: 0; right: 0; cursor: nwse-resize; }
+/* The visible grip: bottom-left, the corner that faces the canvas when the card sits on the right. */
+.m3d-grip {
+  position: absolute;
+  z-index: 3;
+  left: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background:
+    linear-gradient(45deg, transparent 0 40%, var(--ink-3, #a8a29e) 40% 48%, transparent 48% 60%, var(--ink-3, #a8a29e) 60% 68%, transparent 68%);
+  opacity: 0.7;
+  cursor: nesw-resize;
+  touch-action: none;
+}
+.m3d-grip:hover { opacity: 1; }
+.m3d-grip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  opacity: 1;
+}
+.m3d-head strong {
+  font-weight: 600;
+}
+.m3d-head-tools {
+  display: flex;
+  gap: 2px;
+}
+.m3d-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.m3d-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.m3d-icon:hover,
+.m3d-icon.on {
+  background: var(--panel);
+  color: var(--ink);
+}
+.m3d-icon.on {
+  color: var(--accent);
+}
+.m3d-icon:focus-visible,
+.m3d-views button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+/* Stage with the model picker down its left side. */
+.m3d-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.m3d-models {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 68px;
+  flex: none;
+  padding: 2px 0 2px 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.m3d-model {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  padding: 4px 2px 3px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 10.5px;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.m3d-model img,
+.m3d-model-fallback {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  pointer-events: none;
+}
+.m3d-model-fallback {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: 15px;
+  font-weight: 600;
+}
+.m3d-model:hover {
+  background: var(--panel);
+  color: var(--ink);
+}
+.m3d-model.on {
+  border-color: var(--accent);
+  background: var(--panel);
+  color: var(--ink);
+}
+.m3d-model:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.m3d-model:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.m3d-model:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--ink-2);
+}
+.m3d-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  /* A soft floor light under the shirt, so white fabric reads against the card. */
+  background: radial-gradient(ellipse 70% 55% at 50% 62%, var(--panel) 0%, transparent 75%);
+  cursor: grab;
+}
+.m3d-stage:active {
+  cursor: grabbing;
+}
+.m3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.m3d-msg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.m3d-msg.bad {
+  color: var(--bad);
+}
+.m3d-msg small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+.m3d-views {
+  display: flex;
+  gap: 2px;
+  margin: 4px 8px 8px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--panel);
+}
+.m3d-views button {
+  flex: 1;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.m3d-views button.on {
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.12);
+}
+.m3d-note {
+  margin: -2px 12px 10px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .m3d-icon,
+  .m3d-model {
+    transition: none;
+  }
+}

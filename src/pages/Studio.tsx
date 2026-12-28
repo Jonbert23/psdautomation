@@ -1,6 +1,6 @@
 import { tightenDesign, tightenLayer } from "@shared/vectorImport/tighten";
 import { shapeAsVector, vectorCropPatch, vectorCropPicture, vectorCropStart } from "@shared/vectorImport/vectorCrop";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   AlertTriangle,
@@ -28,6 +28,7 @@ import {
   Trash2,
   Undo2,
   Eraser,
+  Rotate3d,
 } from "lucide-react";
 import { rotationFromPointer, snapBox, snapTargets, type SnapGuide } from "@shared/snap";
 import { type Design, type DesignLayer, type EraseStroke, type FieldValues, type PartDesign, type TextLayer, type VectorLayer, fontFamily, fontWeight, imageLayer, layerIsShown, sampleFieldValues, textLayer, validateDesign, vectorLayer } from "@shared/design";
@@ -67,6 +68,9 @@ import type { ShapeLayer } from "@shared/design";
 import { STUDIO_DRAG, takeDragged } from "../studio/editor/dnd";
 import type { Arrange, ColorTarget, Editor, PanelTab, Selection, Unit } from "../studio/editor/types";
 import "../studio/fonts";
+import { meshForPart } from "../studio/mockup3d/models";
+// The 3D preview (three.js) loads only when it is first opened.
+const Mockup3D = lazy(() => import("../studio/mockup3d/Mockup3D"));
 
 /** Copied layer, shared across designs while the app is open (Ctrl+C / Ctrl+V). */
 /** The smallest box holding every pixel that shows (alpha over 2 of 255), or null when nothing does. */
@@ -514,6 +518,42 @@ export function StudioPage() {
     (canvas: HTMLCanvasElement, partId: string, withDesign: boolean) => drawPart(canvas, partId, withDesign ? askGenPreview : null),
     [drawPart, askGenPreview],
   );
+
+  /* ---------- 3D preview ---------- */
+  const [show3d, setShow3d] = useState(() => localStorage.getItem("studio-3d-open") === "1");
+  useEffect(() => localStorage.setItem("studio-3d-open", show3d ? "1" : "0"), [show3d]);
+  const mockupParts = useMemo(() => (profile ? enabledPartsSorted(profile.parts).filter((p) => meshForPart(p.name)).map((p) => ({ id: p.id, name: p.name })) : []), [profile]);
+  const mockupCache = useRef<LayerCache | null>(null);
+  mockupCache.current ??= new LayerCache();
+  useEffect(() => () => mockupCache.current?.clear(), []);
+  /** A part's artwork edge to edge on white fabric, ~1.5k px on its long side: one texture of the 3D shirt. */
+  const drawMockupTexture = useCallback(
+    (canvas: HTMLCanvasElement, partId: string) => {
+      const pl = placed.find((p) => p.panel.partId === partId);
+      const from = genPreview ?? design;
+      if (!pl || !from) return false;
+      const { panel } = pl;
+      const b = panel.bounds;
+      const k = 1536 / Math.max(b.w, b.h);
+      const w = Math.max(1, Math.round(b.w * k));
+      const hh = Math.max(1, Math.round(b.h * k));
+      if (canvas.width !== w || canvas.height !== hh) {
+        canvas.width = w;
+        canvas.height = hh;
+      }
+      const ctx = canvas.getContext("2d")!;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.imageSmoothingQuality = "high";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, hh);
+      ctx.scale(k, k);
+      renderArtwork(ctx, from.parts[partId], { w: b.w, h: b.h }, { w: panel.refBounds.w, h: panel.refBounds.h }, values, imageFor, mockupCache.current!);
+      return true;
+    },
+    [placed, design, genPreview, values, imageFor],
+  );
+  const mockupVersion = useMemo(() => ({}), [design, genPreview, values, imageTick, placed]); // eslint-disable-line react-hooks/exhaustive-deps
+  const mockupTrim = (genSides.front && (genPreview ?? design)?.parts[genSides.front]?.background) || "#ffffff";
 
   // Selecting something else leaves crop mode without changing the picture.
   useEffect(() => {
@@ -2335,7 +2375,27 @@ export function StudioPage() {
             <button type="button" className="cv-tool" aria-label="Fit to window" title="Fit to window (Ctrl+0)" onClick={() => setZoom(1)}>
               <Maximize aria-hidden="true" />
             </button>
+            {mockupParts.length ? (
+              <>
+                <span className="cv-dock-sep" />
+                <button
+                  type="button"
+                  className={show3d ? "cv-tool on" : "cv-tool"}
+                  aria-pressed={show3d}
+                  title={show3d ? "Hide the 3D preview" : "See the design on a 3D T-shirt"}
+                  onClick={() => setShow3d((v) => !v)}
+                >
+                  <Rotate3d aria-hidden="true" />
+                  <span>3D</span>
+                </button>
+              </>
+            ) : null}
           </div>
+          {show3d && mockupParts.length && placed.length ? (
+            <Suspense fallback={null}>
+              <Mockup3D parts={mockupParts} version={mockupVersion} draw={drawMockupTexture} trim={mockupTrim} layoutName={profile.name} onClose={() => setShow3d(false)} />
+            </Suspense>
+          ) : null}
         </main>
         {layersOpen ? (
         <div className="cv-right">

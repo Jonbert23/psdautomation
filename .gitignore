@@ -12,3 +12,8 @@ Thumbs.db
 !.env.example
 __pycache__/
 *.pyc
+
+# node_modules lives in node_modules.nosync (kept out of iCloud), linked as node_modules
+node_modules
+node_modules.nosync/
+node_modules.old-icloud/

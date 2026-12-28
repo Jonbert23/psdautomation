@@ -419,6 +419,12 @@ app.whenReady().then(() => {
   protocol.handle("app-library", async (request) => {
     try {
       const u = new URL(request.url);
+      if (u.hostname === "model") {
+        // The Studio's 3D shirt models (dist/models): the built page is a file:// page, where fetch() can't read files.
+        const name = decodeURIComponent(u.pathname.replace(/^\/+/, ""));
+        if (!/^(?:[a-z0-9-]+\.glb|thumbs\/[a-z0-9-]+\.png)$/.test(name)) return new Response("Not found", { status: 404 });
+        return net.fetch(pathToFileURL(path.join(__dirname, "../dist/models", name)).href);
+      }
       const [type, id] = u.pathname.replace(/^\/+/, "").split("/").map(decodeURIComponent);
       if (u.hostname !== "thumb" || (type !== "asset" && type !== "template")) return new Response("Not found", { status: 404 });
       const img = await library.thumb(type, id);
