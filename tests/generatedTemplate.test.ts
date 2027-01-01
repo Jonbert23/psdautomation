@@ -64,4 +64,14 @@ describe("generated designs on the garment", () => {
     const flip = (id: string) => out.parts[id].layers.every((l) => (l as { flipX?: boolean }).flipX === true);
     expect([flip("f"), flip("b"), flip("l"), flip("r")]).toEqual([false, true, true, false]);
   });
+
+  it("stay the right way round on the back alone, so their words read", async () => {
+    const { mirroredFor } = await import("../shared/generator");
+    const all = new Set(["b", "l"]);
+    const sides = { front: "f", back: "b" };
+    expect([...mirroredFor(["b"], all, sides)]).toEqual([]);
+    expect([...mirroredFor(["l"], all, sides)]).toEqual([]);
+    expect([...mirroredFor(["b", "l", "r"], all, sides)]).toEqual(["l"]);
+    expect([...mirroredFor(["f", "b", "l"], all, sides)]).toEqual(["b", "l"]);
+  });
 });

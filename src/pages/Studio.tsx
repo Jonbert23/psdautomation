@@ -33,7 +33,7 @@ import {
 import { rotationFromPointer, snapBox, snapTargets, type SnapGuide } from "@shared/snap";
 import { type Design, type DesignLayer, type EraseStroke, type FieldValues, type PartDesign, type TextLayer, type VectorLayer, fontFamily, fontWeight, imageLayer, layerIsShown, sampleFieldValues, textLayer, validateDesign, vectorLayer } from "@shared/design";
 import { applyTemplate, documentColors, mainParts } from "@shared/designTemplates";
-import { applyGenerated, applyToParts, generatedLayer, mirroredParts, paletteOf, type GenTryOn } from "@shared/generator";
+import { applyGenerated, applyToParts, generatedLayer, mirroredFor, mirroredParts, paletteOf, type GenTryOn } from "@shared/generator";
 import { prepareTemplate, startCloudLibrary } from "../studio/cloudLibrary";
 import { templateFromDraft } from "@shared/templateAdmin";
 import { templateActions, templateById } from "../studio/templates";
@@ -470,7 +470,6 @@ export function StudioPage() {
   const templatePreview = useMemo(() => (askTemplate && design && profile ? applyTemplate(design, profile, askTemplate, undefined, panelAspects) : null), [askTemplate, design, profile, panelAspects]);
   /** One part drawn small, the way the canvas draws it: preset shape, artwork, clipped to the shape. */
   /** The traced design on every part, for the previews in its "which parts?". */
-  const askGenPreview = useMemo(() => (askGen && design ? applyToParts(design, genParts, askGen.art, GEN_DESIGN_NAME, genMirrored) : null), [askGen, design, genParts, genMirrored]);
   const drawPart = useCallback(
     (canvas: HTMLCanvasElement, partId: string, from: Design | null) => {
       const pl = placed.find((p) => p.panel.partId === partId);
@@ -515,8 +514,9 @@ export function StudioPage() {
     [drawPart, templatePreview],
   );
   const drawGenPreview = useCallback(
-    (canvas: HTMLCanvasElement, partId: string, withDesign: boolean) => drawPart(canvas, partId, withDesign ? askGenPreview : null),
-    [drawPart, askGenPreview],
+    (canvas: HTMLCanvasElement, partId: string, withDesign: boolean, picked: string[]) =>
+      drawPart(canvas, partId, withDesign && askGen && design ? applyToParts(design, [partId], askGen.art, GEN_DESIGN_NAME, mirroredFor(picked, genMirrored, genSides)) : null),
+    [drawPart, askGen, design, genMirrored, genSides],
   );
 
   /* ---------- 3D preview ---------- */
@@ -552,8 +552,10 @@ export function StudioPage() {
     },
     [placed, design, genPreview, values, imageFor],
   );
-  const mockupVersion = useMemo(() => ({}), [design, genPreview, values, imageTick, placed]); // eslint-disable-line react-hooks/exhaustive-deps
-  const mockupTrim = (genSides.front && (genPreview ?? design)?.parts[genSides.front]?.background) || "#ffffff";
+  const mockupVersion = useMemo(() => ({}), [design?.parts, genPreview, values, imageTick, placed]); // eslint-disable-line react-hooks/exhaustive-deps
+  const mockupFrontColor = (genSides.front && (genPreview ?? design)?.parts[genSides.front]?.background) || "#ffffff";
+
+  const mockupColors = useMemo(() => (design && show3d ? documentColors(design) : []), [design?.parts, show3d]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Selecting something else leaves crop mode without changing the picture.
   useEffect(() => {
@@ -1567,11 +1569,21 @@ export function StudioPage() {
   /** A traced design on the chosen parts as colour layers under the lettering, fitted like a template (one undo step). */
   function applyGenParts(t: GenTryOn, ids: string[]) {
     if (!design || !ids.length) return;
-    h.commit(tightenDesign(applyToParts(design, ids, t.art, GEN_DESIGN_NAME, genMirrored), refAspects));
+    h.commit(tightenDesign(applyToParts(design, ids, t.art, GEN_DESIGN_NAME, mirroredFor(ids, genMirrored, genSides)), refAspects));
     genCancel();
     setAskGen(null);
     setSel({ partId: ids[0], layerId: null });
     setNotice({ text: `“${GEN_DESIGN_NAME}” applied to ${ids.length} part${ids.length === 1 ? "" : "s"}.`, undo: true });
+  }
+
+  /** The 3D preview's collar: its colours and the design in its panel. undefined = follow the front (or no design) again. */
+  function setTrim(patch: Pick<Design, "collarColor" | "collarAccent" | "collarPanel">, mode: "commit" | "live" = "commit") {
+    if (!design || (Object.keys(patch) as (keyof typeof patch)[]).every((k) => design[k] === patch[k])) return;
+    const next: Design = { ...design, ...patch };
+    if (mode === "live") {
+      liveBase.mark();
+      h.live(next);
+    } else h.commit(next);
   }
 
   const ed: Editor = {
@@ -2393,7 +2405,15 @@ export function StudioPage() {
           </div>
           {show3d && mockupParts.length && placed.length ? (
             <Suspense fallback={null}>
-              <Mockup3D parts={mockupParts} version={mockupVersion} draw={drawMockupTexture} trim={mockupTrim} layoutName={profile.name} onClose={() => setShow3d(false)} />
+              <Mockup3D parts={mockupParts} version={mockupVersion} draw={drawMockupTexture} collarColor={design.collarColor} frontColor={mockupFrontColor} docColors={mockupColors} onCollarColor={(c, mode) => setTrim({ collarColor: c }, mode)} onCollarSettle={ed.settle}
+                accentColor={design.collarAccent}
+                onAccentColor={(c, mode) => setTrim({ collarAccent: c, collarPanel: design.collarPanel?.kind === "front" ? undefined : design.collarPanel }, mode)}
+                panelArt={design.collarPanel}
+                onPanelArt={(art, mode) => setTrim({ collarPanel: art }, mode)}
+                pictures={designImages(design)}
+                imageFor={imageFor}
+                onPickImage={pickImage}
+                layoutName={profile.name} onClose={() => setShow3d(false)} />
             </Suspense>
           ) : null}
         </main>

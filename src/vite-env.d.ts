@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 
+import type { PhotoArt, PhotoView } from "@shared/reelDesign";
+import type { Reel, ReelBrief, ReelCaption, ReelHealth, ReelIdea, ReelPost, ReelSettings, ReelsPatch, ReelsState, SignInPlatform, SocialAccount, SocialPlatform } from "@shared/reels";
 import type { AppUpdateStatus } from "@shared/appVersion";
 import type { DashboardStats, ActivityEvent, Category, GarmentProfile, ProductionOrder, AutomationJob, AppSettings, PublicCatalogProfile } from "@shared/types";
 import type { TemplateSkip } from "@shared/templateSpec";
@@ -87,6 +89,46 @@ export interface DesktopApi {
     deleted: () => Promise<string[]>;
     /** Delete (true) or bring back (false); returns every deleted id. Template admin only. */
     setDeleted: (ids: string[], deleted: boolean) => Promise<string[]>;
+  };
+  /** Reels studio (template admin only): vertical videos of SHUZEE, made on this computer and posted to social accounts. */
+  reels: {
+    state: () => Promise<ReelsState>;
+    create: (title: string, brief?: ReelBrief) => Promise<Reel>;
+    duplicate: (id: string) => Promise<Reel>;
+    update: (id: string, patch: { title?: string; brief?: ReelBrief; captions?: ReelCaption[] }) => Promise<Reel>;
+    remove: (id: string) => Promise<void>;
+    addLogo: (id: string, side: "left" | "right") => Promise<Reel>;
+    /** Back to the logo every reel starts with. */
+    resetLogo: (id: string, side: "left" | "right") => Promise<Reel>;
+    /** One of the reel's pictures as a data URL, so the page can measure it. */
+    picture: (id: string, file: string) => Promise<string>;
+    addPhoto: (id: string, photo: { dataUrl: string; name: string; w: number; h: number }) => Promise<Reel>;
+    /** Claude (this computer's sign-in) finds the panels, texts and logos in the photo. */
+    pickFonts: (jpeg: string, blocks: { words: string; count: number }[]) => Promise<number[][]>;
+    readPhoto: (id: string, jpeg: string, w: number, h: number) => Promise<Reel>;
+    saveArt: (id: string, view: PhotoView, dataUrl: string, about: Pick<PhotoArt, "colours" | "style">) => Promise<Reel>;
+    make: (id: string, template: DesignTemplate | null, assets?: Partial<ImportedLibrary> | null) => Promise<Reel>;
+    cancel: (id: string) => Promise<void>;
+    move: (id: string, by: number) => Promise<void>;
+    ideas: (o: { count: number; note: string; templates: { id: string; name: string; group: string }[] }) => Promise<ReelIdea[]>;
+    writeLines: (id: string) => Promise<Reel>;
+    writeCaptions: (id: string, platforms: SocialPlatform[]) => Promise<Reel>;
+    accounts: () => Promise<SocialAccount[]>;
+    /** An empty secret keeps the saved one. */
+    saveApp: (platform: SignInPlatform, id: string, secret: string, config?: string) => Promise<void>;
+    /** Copies the account setup from ShortReels Studio (macOS asks the owner first). */
+    importShortReels: () => Promise<{ ready: SignInPlatform[]; connect: SignInPlatform[] }>;
+    connect: (platform: SignInPlatform) => Promise<string>;
+    cancelConnect: () => Promise<void>;
+    disconnect: (platform: SignInPlatform, channel?: string) => Promise<void>;
+    schedule: (id: string, posts: (ReelCaption & { targetId?: string | null; privacy?: ReelPost["privacy"] })[], at: string | null) => Promise<ReelPost[]>;
+    postAction: (postId: string, action: "cancel" | "retry") => Promise<void>;
+    saveSettings: (patch: ReelsPatch) => Promise<ReelSettings>;
+    health: () => Promise<ReelHealth[]>;
+    saveVideo: (id: string) => Promise<string | null>;
+    openLink: (url: string) => Promise<void>;
+    showFolder: (id: string) => Promise<string>;
+    onChanged: (cb: (state: ReelsState) => void) => () => void;
   };
   /** Asset review batches from scripts/library/review.py (template admin only). */
   review: {

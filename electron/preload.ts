@@ -47,6 +47,46 @@ contextBridge.exposeInMainWorld("api", {
     add: (additions: unknown) => ipcRenderer.invoke("imports:add", additions),
     remove: (removals: unknown) => ipcRenderer.invoke("imports:remove", removals),
   },
+  reels: {
+    state: (...args: unknown[]) => ipcRenderer.invoke("reels:state", ...args),
+    create: (...args: unknown[]) => ipcRenderer.invoke("reels:create", ...args),
+    duplicate: (...args: unknown[]) => ipcRenderer.invoke("reels:duplicate", ...args),
+    update: (...args: unknown[]) => ipcRenderer.invoke("reels:update", ...args),
+    remove: (...args: unknown[]) => ipcRenderer.invoke("reels:remove", ...args),
+    addLogo: (...args: unknown[]) => ipcRenderer.invoke("reels:addLogo", ...args),
+    resetLogo: (...args: unknown[]) => ipcRenderer.invoke("reels:resetLogo", ...args),
+    picture: (...args: unknown[]) => ipcRenderer.invoke("reels:picture", ...args),
+    addPhoto: (...args: unknown[]) => ipcRenderer.invoke("reels:addPhoto", ...args),
+    pickFonts: (...args: unknown[]) => ipcRenderer.invoke("reels:pickFonts", ...args),
+    readPhoto: (...args: unknown[]) => ipcRenderer.invoke("reels:readPhoto", ...args),
+    saveArt: (...args: unknown[]) => ipcRenderer.invoke("reels:saveArt", ...args),
+    make: (...args: unknown[]) => ipcRenderer.invoke("reels:make", ...args),
+    cancel: (...args: unknown[]) => ipcRenderer.invoke("reels:cancel", ...args),
+    move: (...args: unknown[]) => ipcRenderer.invoke("reels:move", ...args),
+    ideas: (...args: unknown[]) => ipcRenderer.invoke("reels:ideas", ...args),
+    writeLines: (...args: unknown[]) => ipcRenderer.invoke("reels:writeLines", ...args),
+    writeCaptions: (...args: unknown[]) => ipcRenderer.invoke("reels:writeCaptions", ...args),
+    accounts: (...args: unknown[]) => ipcRenderer.invoke("reels:accounts", ...args),
+    saveApp: (...args: unknown[]) => ipcRenderer.invoke("reels:saveApp", ...args),
+    importShortReels: () => ipcRenderer.invoke("reels:importShortReels"),
+    connect: (...args: unknown[]) => ipcRenderer.invoke("reels:connect", ...args),
+    cancelConnect: (...args: unknown[]) => ipcRenderer.invoke("reels:cancelConnect", ...args),
+    disconnect: (...args: unknown[]) => ipcRenderer.invoke("reels:disconnect", ...args),
+    schedule: (...args: unknown[]) => ipcRenderer.invoke("reels:schedule", ...args),
+    postAction: (...args: unknown[]) => ipcRenderer.invoke("reels:postAction", ...args),
+    saveSettings: (...args: unknown[]) => ipcRenderer.invoke("reels:saveSettings", ...args),
+    health: (...args: unknown[]) => ipcRenderer.invoke("reels:health", ...args),
+    saveVideo: (...args: unknown[]) => ipcRenderer.invoke("reels:saveVideo", ...args),
+    openLink: (...args: unknown[]) => ipcRenderer.invoke("reels:openLink", ...args),
+    showFolder: (...args: unknown[]) => ipcRenderer.invoke("reels:showFolder", ...args),
+    onChanged: (cb: (state: unknown) => void) => {
+      const listener = (_e: unknown, state: unknown) => cb(state);
+      ipcRenderer.on("reels:changed", listener);
+      return () => {
+        ipcRenderer.removeListener("reels:changed", listener);
+      };
+    },
+  },
   review: {
     list: () => ipcRenderer.invoke("review:list"),
     listFull: () => ipcRenderer.invoke("review:listFull"),

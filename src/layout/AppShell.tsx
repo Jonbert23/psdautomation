@@ -4,6 +4,7 @@ import {
   BookOpen,
   CircleAlert,
   CircleCheck,
+  Clapperboard,
   ClipboardCheck,
   ClipboardList,
   Clock,
@@ -223,6 +224,7 @@ function Shell() {
                     { to: "/review", label: "Review", icon: ClipboardCheck },
                     { to: "/assets", label: "Assets", icon: Shapes },
                     { to: "/publish", label: "Online library", icon: CloudUpload },
+                    { to: "/reels", label: "Reels studio", icon: Clapperboard },
                   ],
                 }
               : { links: [] },

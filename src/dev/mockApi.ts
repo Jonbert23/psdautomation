@@ -14,6 +14,7 @@ import { emptyTemplateEdits, type TemplateEdits } from "@shared/templateAdmin";
 import { applyImported, checkAdditions, emptyImportedLibrary, normalizeImported, type ImportedLibrary } from "@shared/importedLibrary";
 import { mockOutputs, mockPanels, mockRunDesign } from "./mockStudio";
 import { mockGenerator } from "./mockGenerator";
+import { mockReels } from "./mockReels";
 import reviewSample from "./reviewSample.json";
 import { checkBatch, cleanDecisions, lightItem, sortBatches, type ReviewBatch, type ReviewBatchState, type ReviewDecisions } from "@shared/review";
 import { assetColors, assetMeta, emptyCatalog, itemKey, mergeCatalog, type CloudAsset, type CloudCatalog, type CloudItem, type CloudItemType, type LibrarySnapshot } from "@shared/libraryCloud";
@@ -480,6 +481,7 @@ export const mockApi: DesktopApi = {
       return wait([...set], 40);
     },
   },
+  reels: mockReels(needAdmin, empty),
   review: {
     list: () => {
       const ids = [...(new URLSearchParams(location.search).get("review") === "none" ? [] : [reviewBatch.id]), ...madeBatches.map((b) => b.id)];

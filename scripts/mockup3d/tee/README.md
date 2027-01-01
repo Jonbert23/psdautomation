@@ -102,3 +102,15 @@ easing into the cap at the armhole. `SLEEVE_V=frac` restores the old map.
 u = 0 and the originals u = 1 (`phi[cp] = 0; phi[og] = 2π`). With the two swapped, every face along the seam
 stretched across the whole sleeve pattern: a squeezed streak down the underarm and inside the cuff (≈140–200
 faces per sleeve). Check after any sleeve change: no sleeve face (outside or lining) may have a u-span over 0.5.
+
+
+## Straight print map and clean seams (2027-01-01, the installed build)
+
+`straight_uv.py` replaces the map of the built GLB, without any Tripo inputs. Run it on the model as first built, never on its own output:
+
+    git show 8196c93:./public/models/crew-neck-tee.glb > old.glb
+    $PY straight_uv.py old.glb <preset png dir> public/models/crew-neck-tee.glb
+
+Rows are level heights on the body and cuts parallel to the cuff on the sleeves; logos keep their shape in the middle of
+every panel; stripes meet at the side and shoulder seams; the small teeth along the seams are gone. Check with
+`../shot.mjs` (designs stripe, grid, flat). Known limit: vertical lines still bend a little where a deep fold crosses them.

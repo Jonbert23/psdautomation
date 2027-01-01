@@ -89,6 +89,13 @@ async function naturalSize(src: string): Promise<{ w: number; h: number }> {
 /** The traced colours, each named after the nearest colour Sol named ("Unnamed colour" when none is close). */
 function namedPalette(hexes: string[], named: { name: string; hex: string }[] = []): { name: string; hex: string }[] {
   const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const used = new Set<string>();
+  // Two tones of one named colour (a pattern printed on its ground): the second says so.
+  const once = (name: string) => {
+    const out = used.has(name) ? `${name} (tone)` : name;
+    used.add(name);
+    return out;
+  };
   return hexes.map((hex) => {
     const a = rgb(hex);
     let best: { name: string; d: number } | null = null;
@@ -97,7 +104,7 @@ function namedPalette(hexes: string[], named: { name: string; hex: string }[] = 
       const d = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
       if (!best || d < best.d) best = { name: n.name, d };
     }
-    return { name: best && best.d < 90 ? best.name : "Unnamed colour", hex };
+    return { name: once(best && best.d < 90 ? best.name : "Unnamed colour"), hex };
   });
 }
 
@@ -433,6 +440,36 @@ export function GeneratePanel({ ed }: { ed: Editor }) {
     }
   }
 
+  /**
+   * Draws a photo design's layers again from the flat picture already on this computer. Nothing is sent and no credit
+   * is used, so a design made before the shapes got better can catch up. The first version stays in the list.
+   */
+  async function redraw(r: Result) {
+    if (busy || !r.item.rasterPath) return;
+    setErr(null);
+    const started = Date.now();
+    const stage = (text: string) => setBusy((b) => (b ? { ...b, stage: text } : b));
+    setBusy({ n: 1, started, stage: "Opening the flat picture…" });
+    ed.gen.cancel();
+    try {
+      const named = (r as Kept).palette ?? m.run?.palette;
+      const picture = await api().studio.image(r.item.rasterPath);
+      const size = await naturalSize(picture);
+      const out = await cleanRedraw({ redraw: picture, mask: new Uint8Array(0), width: size.w, height: size.h, palette: named?.map((c) => c.hex) }, (s) =>
+        stage(s === "colours" ? "Merging colour families…" : "Drawing clean shapes…"),
+      );
+      const palette = namedPalette(out.palette, named);
+      const item: GenItem = { ...r.item, id: `${r.item.id.replace(/-again$/, "")}-again`, format: "svg", svg: out.svg, dataUrl: undefined, rasterDataUrl: undefined };
+      const result: Result = { ...(await toResult(item)), traced: true };
+      set({ tab: "photo", run: { results: [result], requested: 1, seconds: Math.round((Date.now() - started) / 1000), palette } });
+      void keepResults([result], "extract", { palette });
+    } catch {
+      setErr({ code: "bad_request", message: "The layers couldn't be drawn again. The flat picture may have been moved or deleted." });
+    } finally {
+      setBusy(null);
+    }
+  }
+
   /* ---------- preparing the crop (what is sent) ---------- */
   const inFlight = useRef(new Map<string, Promise<Prep>>());
   const latest = useRef(m);
@@ -675,6 +712,7 @@ export function GeneratePanel({ ed }: { ed: Editor }) {
                   onApply={() => void apply(r, i)}
                   onSimilar={() => void similar(r)}
                   canSimilar={!blocked && !r.traced}
+                  onRedraw={r.traced && r.item.rasterPath ? () => void redraw(r) : undefined}
                   onFlat={r.item.rasterPath ? () => void api().system.openPath(r.item.rasterPath!) : undefined}
                 />
               ))}
@@ -724,6 +762,7 @@ export function GeneratePanel({ ed }: { ed: Editor }) {
                     onApply={() => void apply(r, i)}
                     onSimilar={() => void similar(r)}
                     canSimilar={!blocked && !r.traced && !busy}
+                    onRedraw={r.traced && r.item.rasterPath && !busy ? () => void redraw(r) : undefined}
                     onForget={() => forget(r)}
                     when={r.at}
                   />
@@ -903,6 +942,7 @@ function ResultCard({
   onApply,
   onSimilar,
   canSimilar,
+  onRedraw,
   onFlat,
   onForget,
   when,
@@ -916,6 +956,8 @@ function ResultCard({
   onApply: () => void;
   onSimilar: () => void;
   canSimilar: boolean;
+  /** From a photo: draws the layers again from the picture already here (no credits). */
+  onRedraw?: () => void;
   /** Extract results: opens the flat artwork picture saved next to the SVG. */
   onFlat?: () => void;
   /** Earlier generations: takes it off the design's list. */
@@ -963,6 +1005,11 @@ function ResultCard({
         <button type="button" className="primary" onClick={onApply} aria-haspopup={r.traced ? "dialog" : undefined}>
           {r.traced ? "Apply…" : "Apply"}
         </button>
+        {onRedraw ? (
+          <button type="button" onClick={onRedraw} title="Draw the layers again from the same picture. Uses no credits.">
+            Redo free
+          </button>
+        ) : null}
         {r.traced ? null : (
           <button type="button" onClick={onSimilar} disabled={!canSimilar} title="Make more like this one">
             Similar

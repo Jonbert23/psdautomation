@@ -91,6 +91,10 @@ export interface TextLayer extends LayerBase, PatternFill {
   strokeColor: string;
   /** Shrink long names so they stay inside the box. */
   shrinkToFit: boolean;
+  /** Letters lean to the right by this much of their height (none = upright). */
+  slant?: number;
+  /** Letters are this much of their normal width (none = 1). */
+  squeeze?: number;
 }
 
 export interface ImageLayer extends LayerBase {
@@ -232,6 +236,11 @@ export interface PartDesign {
   groups?: LayerGroup[];
 }
 
+/** The front's artwork running on into the collar's panel, or a picture of its own (sizes are fractions of the panel). */
+export type CollarPanelArt =
+  | { kind: "front" }
+  | { kind: "image"; /** As ImageLayer.src. */ src: string; /** Width, as a fraction of the panel's. */ size: number; /** Middle, from the panel's top (0) to its point (1). */ y: number };
+
 export interface Design {
   id: string;
   name: string;
@@ -239,6 +248,12 @@ export interface Design {
   /** Size the designer worked at; "keep proportions" layers are measured against it. */
   referenceSizeId: string;
   parts: Record<string, PartDesign>;
+  /** Collar colour on the 3D preview (#rrggbb). Unset: the collar follows the front's background. Never printed. */
+  collarColor?: string;
+  /** Second colour of a two-colour collar (piping, insert, panel) on the 3D preview. Unset: follows the front. Never printed. */
+  collarAccent?: string;
+  /** What the angular collars show in the panel between their ends, over `collarAccent`. Unset: just the colour. Never printed. */
+  collarPanel?: CollarPanelArt;
   createdAt: string;
   updatedAt: string;
   /** Set on a working copy an admin opened to edit a design template; "Save template" writes it back. */

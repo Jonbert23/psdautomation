@@ -1,6 +1,6 @@
 """Picker thumbnail for a Studio 3D model: a plain, softly lit front view on a transparent background.
 
-    python -I thumb.py public/models/<id>.glb public/models/thumbs/<id>.png [--size 160] [--yaw 0]
+    python -I thumb.py public/models/<id>.glb public/models/thumbs/<id>.png [--size 160] [--yaw 0] [--body public/models/shirt-body.glb]
 
 Reads the GLBs our build scripts write (plain float32 accessors, no compression). Point-splat renderer with a
 z-buffer at 4x size, then downsampled, so it needs only numpy and Pillow.
@@ -38,10 +38,10 @@ def read_glb(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("glb"); ap.add_argument("out")
+    ap.add_argument("glb"); ap.add_argument("out"); ap.add_argument("--body", help="the shared shirt body, for a file that is only a collar")
     ap.add_argument("--size", type=int, default=160); ap.add_argument("--yaw", type=float, default=0.0)
     a = ap.parse_args()
-    meshes = read_glb(a.glb)
+    meshes = read_glb(a.glb) + (read_glb(a.body) if a.body else [])
     Ps, Ns, Ts = [], [], []
     for name, p, F in meshes:                                # smooth (vertex) normals, sampled at vertices + faces
         fn = np.cross(p[F[:, 1]] - p[F[:, 0]], p[F[:, 2]] - p[F[:, 0]])

@@ -1,5 +1,8 @@
 # Polo shirt (Tripo, part split) -> `public/models/polo.glb`
 
+> Replaced on 2027-01-01: the app's file is now a collar on the shared body, built by `../collars` (see its README).
+> Running the steps below would overwrite it with the old full shirt.
+
 Layout: **Men R-Neck T-Shirt** (front / back / left_sleeve / right_sleeve pattern PNGs). Same pipeline as
 `../tee/build_tee.py` (v2 path); this README lists only what is polo-specific.
 
@@ -59,3 +62,27 @@ the neck area instead of being clamped to the edge.
 
 Env flags: `PLACKET_FIX=0`, `PLACKET_HIDE=0`, `STOP=labels|fb|collar DUMP=x.npz` (stop and dump labels),
 `DUMPF=x.npz` (dump everything before writing), the inset/sleeve flags above, plus the tee's `UV_FIT`, `ARM_SMOOTH`, `ARM_FIT_TOL`, `SLEEVE_V`.
+
+
+## Straight print map and clean seams (2027-01-01, the installed build)
+
+`../tee/straight_uv.py` replaces the map of the built GLB, without any Tripo inputs. Run it on the model as first built, never on its own output:
+
+    git show 8196c93:./public/models/polo.glb > old.glb
+    $PY open_collar.py old.glb open.glb                      # the open collar, see below
+    $PY ../tee/straight_uv.py open.glb <preset png dir> public/models/polo.glb lip
+    $PY -I ../thumb.py public/models/polo.glb public/models/thumbs/polo.png
+
+Rows are level heights on the body and cuts parallel to the cuff on the sleeves; logos keep their shape in the middle of
+every panel; stripes meet at the side and shoulder seams; the small teeth along the seams are gone. Check with
+`../shot.mjs` (designs stripe, grid, flat). Known limit: vertical lines still bend a little where a deep fold crosses them.
+
+## Open collar (2027-01-01, from the owner's photo)
+
+`open_collar.py` cuts the closed collar and placket out of the built GLB and lays new smooth pieces on the shirt: stand,
+fold and leaves as one surface over three curves (neck seam, fold, leaf edge), and two placket strips that fall apart in
+a V. These are in `collar`, so they take the collar colour. The two buttons and the stitching are in a sixth mesh,
+`buttons`, which no layout part paints, so it stays white. All sizes are the constants at the top of the script.
+
+The joint (owner: the collar tip must land on the strip's inner top corner, no strip edge showing between them): the stand runs behind the strip, the fold closes over the strip's top edge and the leaf comes down in front of it (`GRIP`). The
+cloth stays closed under the strips up to `SLIT`, so nothing shows through from behind. Zoom in on it from TopBack too.

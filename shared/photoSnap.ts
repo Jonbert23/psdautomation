@@ -21,6 +21,14 @@ import { rgbToLab } from "./flatten";
 export const SNAP_L_WEIGHT = 0.6;
 const MERGE = 13;
 const MIN_SHARE = 0.012;
+/** splitTones: only families over this share of the picture (grounds and big shapes, not lettering). */
+const TONE_FAMILY = 0.15;
+/** splitTones: the smaller tone's least share of its family, the least lightness between the two, how full the gap may be. */
+const TONE_SHARE = 0.04;
+const TONE_GAP = 3.5;
+/** splitTones: pixels further than this (Lab) from the family's colour are something else, not a tone of it. */
+const TONE_REACH = 20;
+const TONE_VALLEY = 0.5;
 
 export interface LabPlanes {
   L: Float32Array;
@@ -773,8 +781,11 @@ export function dropThin(L: Uint8Array, w: number, h: number, pal: Float64Array)
   return { L: out, pal: sub, stats };
 }
 
-/** Regions under `minPx` pixels take the colour around them (up to three passes). */
-export function despeck(L: Uint8Array, w: number, h: number, K: number, minPx: number): number {
+/**
+ * Regions under `minPx` pixels take the colour around them (up to three passes). With `crisp`, a region that stands
+ * out strongly from what's around it (a small letter, not noise) is kept down to `crisp.minPx`.
+ */
+export function despeck(L: Uint8Array, w: number, h: number, K: number, minPx: number, crisp?: { minPx: number; pal: ArrayLike<number>; contrast: number }): number {
   let changed = 0;
   const mark = new Int32Array(w * h).fill(-1);
   let id = 0;
@@ -785,6 +796,7 @@ export function despeck(L: Uint8Array, w: number, h: number, K: number, minPx: n
         if (size >= minPx) return;
         const c = ringColour(L, w, h, px, K, mark, id++);
         if (c < 0) return;
+        if (crisp && size >= crisp.minPx && Math.hypot(crisp.pal[k * 3] - crisp.pal[c * 3], crisp.pal[k * 3 + 1] - crisp.pal[c * 3 + 1], crisp.pal[k * 3 + 2] - crisp.pal[c * 3 + 2]) >= crisp.contrast) return;
         for (let i = 0; i < size; i++) L[px[i]] = c;
         ch = true;
         changed++;
@@ -898,7 +910,8 @@ export interface SnapInput {
   palette?: string[];
   /**
    * The picture is already flat artwork (an AI redraw with no photo behind it): no folds or shadows to take out, no
-   * text mask, nothing "invented" to check against a photo. Only the colour families are merged, and small details
+   * text mask, nothing "invented" to check against a photo. Only the colour families are merged (a tone-on-tone
+   * pattern keeps its own tone: splitTones), and small details
    * (spots, eyes, thin accents) are kept: only specks under 0.004 % of the picture are cleaned up.
    */
   flat?: boolean;
@@ -929,6 +942,103 @@ export function commonColours(L: Uint8Array, K: number, minShare: number): numbe
   for (let p = 0; p < L.length; p++) cnt[L[p]]++;
   const order = Array.from({ length: K }, (_, k) => k).sort((a, b) => cnt[b] - cnt[a]);
   return order.filter((k, i) => i < 2 || cnt[k] / L.length >= minShare).sort((a, b) => a - b);
+}
+
+/**
+ * A tone-on-tone pattern (charcoal scrolls on black, dark red camo on red) is one colour family to a reader, and its
+ * two tones are too close to survive the family merge, so it used to vanish. Here each big family is looked at again:
+ * when the lightness well inside its shapes falls into two clear groups with a gap between them, the family becomes
+ * two colours. One smooth hump (noise, a soft gradient) is left as one colour.
+ */
+export function splitTones(P: LabPlanes, L: Uint8Array, w: number, h: number, pal: Float64Array): { L: Uint8Array; pal: Float64Array } {
+  const n = w * h;
+  const K = pal.length / 3;
+  const inner = innerMask(L, w, h, 3);
+  const soft = smallBlur(P.L, w, h, 0.8);
+  // Well inside a shape and near its family's colour.
+  for (let p = 0; p < n; p++) if (inner[p] && Math.hypot(soft[p] - pal[L[p] * 3], P.a[p] - pal[L[p] * 3 + 1], P.b[p] - pal[L[p] * 3 + 2]) > TONE_REACH) inner[p] = 0;
+  const out = new Uint8Array(L);
+  const colours = Array.from({ length: K }, (_, k) => Array.from(pal.subarray(k * 3, k * 3 + 3)));
+  const STEP = 4; // histogram bins per unit of lightness
+  for (let k = 0; k < K; k++) {
+    let family = 0;
+    let total = 0;
+    const hist = new Float64Array(100 * STEP + 1);
+    for (let p = 0; p < n; p++) {
+      if (L[p] !== k) continue;
+      family++;
+      if (!inner[p]) continue;
+      hist[Math.min(hist.length - 1, Math.max(0, Math.round(soft[p] * STEP)))]++;
+      total++;
+    }
+    if (family < n * TONE_FAMILY || total < n * TONE_FAMILY * 0.5) continue;
+    // Otsu's split: the lightness that separates the two groups best.
+    let sum = 0;
+    for (let i = 0; i < hist.length; i++) sum += i * hist[i];
+    let c0 = 0;
+    let s0 = 0;
+    let cut = -1;
+    let best = 0;
+    for (let i = 0; i < hist.length - 1; i++) {
+      c0 += hist[i];
+      s0 += i * hist[i];
+      if (!c0 || c0 === total) continue;
+      const between = c0 * (total - c0) * (s0 / c0 - (sum - s0) / (total - c0)) ** 2;
+      if (between > best) [best, cut] = [between, i];
+    }
+    if (cut < 0) continue;
+    // The two peaks, and how empty the gap between them is (on a lightly smoothed histogram).
+    const sm = hist.map((_, i) => (hist[Math.max(0, i - 1)] + hist[i] + hist[Math.min(hist.length - 1, i + 1)]) / 3);
+    let lo = 0;
+    let hi = cut + 1;
+    let dark = 0;
+    for (let i = 0; i <= cut; i++) {
+      dark += hist[i];
+      if (sm[i] > sm[lo]) lo = i;
+    }
+    for (let i = cut + 1; i < sm.length; i++) if (sm[i] > sm[hi]) hi = i;
+    let gap = lo;
+    for (let i = lo; i <= hi; i++) if (sm[i] < sm[gap]) gap = i;
+    if (Math.min(dark, total - dark) < total * TONE_SHARE || hi - lo < TONE_GAP * STEP) continue;
+    if (sm[gap] > Math.min(sm[lo], sm[hi]) * TONE_VALLEY) continue;
+    // Pixels well inside go by their own lightness. Those beside another colour are blended with it, so they follow
+    // the nearest sure pixel instead (else every white letter on black would get a grey rim).
+    const at = (lo + hi) / 2 / STEP;
+    const tone = new Int8Array(n).fill(-1);
+    const queue = new Int32Array(family);
+    let tail = 0;
+    for (let p = 0; p < n; p++)
+      if (L[p] === k && inner[p]) {
+        tone[p] = soft[p] > at ? 1 : 0;
+        queue[tail++] = p;
+      }
+    for (let head = 0; head < tail; head++) {
+      const p = queue[head];
+      const x = p % w;
+      const visit = (q: number) => {
+        if (L[q] !== k || tone[q] >= 0) return;
+        tone[q] = tone[p];
+        queue[tail++] = q;
+      };
+      if (x > 0) visit(p - 1);
+      if (x < w - 1) visit(p + 1);
+      if (p >= w) visit(p - w);
+      if (p < n - w) visit(p + w);
+    }
+    // The bigger tone keeps the family's place; the other joins as a new colour. Slivers too thin to be sure of stay.
+    const main = dark * 2 >= total ? 0 : 1;
+    const extra = colours.length;
+    const grp = new Int8Array(n).fill(-1);
+    for (let p = 0; p < n; p++) {
+      if (L[p] !== k) continue;
+      if (tone[p] === 1 - main) out[p] = extra;
+      if (inner[p]) grp[p] = tone[p];
+    }
+    const { colour } = litMedians(grp, 2, P, 10, 90);
+    colours[k] = colour[main] ?? colours[k];
+    colours.push(colour[1 - main] ?? colours[k]);
+  }
+  return colours.length === K ? { L, pal } : { L: out, pal: Float64Array.from(colours.flat()) };
 }
 
 /**
@@ -964,7 +1074,12 @@ function snapFlat(input: SnapInput, P: LabPlanes, pal0: Float64Array): SnapResul
     pal = thin.pal;
     K = pal.length / 3;
   }
-  despeck(L, w, h, K, Math.max(4, Math.floor(w * h * 0.00004)));
+  const tones = splitTones(P, L, w, h, pal);
+  L = tones.L;
+  pal = tones.pal;
+  K = pal.length / 3;
+  const speck = Math.max(4, Math.floor(w * h * 0.00004));
+  despeck(L, w, h, K, speck, { minPx: Math.max(4, speck >> 1), pal, contrast: 30 });
   const labels = smooth2x(L, w, h, K);
   const counts = new Float64Array(K);
   for (let p = 0; p < labels.length; p++) counts[labels[p]]++;

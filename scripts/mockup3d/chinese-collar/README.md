@@ -1,5 +1,8 @@
 # Chinese collar (mandarin stand collar, short front zip)
 
+> Replaced on 2027-01-01: the app's file is now a collar on the shared body, built by `../collars` (see its README).
+> Running the steps below would overwrite it with the old full shirt.
+
 `build_chinese_collar.py` turns the Tripo part-split model into `public/models/chinese-collar.glb`, using the "Men R-Neck T-Shirt" layout. It reuses `../tee/glb.py` and `../tee/load.py`.
 
 ```
@@ -55,3 +58,15 @@ Env knobs: `COLLAR_SEAM`, `COLLAR_K`, `COLLAR_FRONT_GAP`, `HEM_K`, `SH_BLEND`, `
   - Each is a median 0.1–0.2 of a typical face in size.
 - **Body linings** use nearest-outside copy plus fit3d, as the tee does. 2.8% / 1.1% of their faces are turned over, and up to 14 px are moved onto the piece. They are only seen through the neck and hem.
 - **Underarm convergence:** the print converges mildly where the side edges meet the short underarm seam. Tripo's geometry has no real underarm there.
+
+
+## Straight print map and clean seams (2027-01-01, the installed build)
+
+`../tee/straight_uv.py` replaces the map of the built GLB, without any Tripo inputs. Run it on the model as first built, never on its own output:
+
+    git show 8196c93:./public/models/chinese-collar.glb > old.glb
+    $PY ../tee/straight_uv.py old.glb <preset png dir> public/models/chinese-collar.glb
+
+Rows are level heights on the body and cuts parallel to the cuff on the sleeves; logos keep their shape in the middle of
+every panel; stripes meet at the side and shoulder seams; the small teeth along the seams are gone. Check with
+`../shot.mjs` (designs stripe, grid, flat). Known limit: vertical lines still bend a little where a deep fold crosses them.

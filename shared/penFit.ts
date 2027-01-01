@@ -366,8 +366,13 @@ function rdp(seg: Pt[], tol: number): number[] {
   return [...l.slice(0, -1), ...r.map((k) => i + k)];
 }
 
-/** Where the two edges meeting at corner i really meet (each edge's line fitted a few px away, then intersected). */
-function sharpCorner(r: Pt[], i: number, near = 3, far = 13, reach = 30): Pt {
+/**
+ * Where the two edges meeting at corner i really meet (each edge's line fitted a few px away, then intersected).
+ * `before` and `after` are the samples to the corners either side: on small lettering an edge is shorter than the
+ * usual 13 samples, and measuring past its end bent the line (spiky letters, a thin "I" gone).
+ */
+function sharpCorner(r: Pt[], i: number, before = Infinity, after = Infinity, near = 3, far = 13): Pt {
+  const reach = Math.min(30, before, after);
   const n = r.length;
   const line = (q: Pt[]): [Pt, Pt] => {
     let mx = 0;
@@ -397,10 +402,9 @@ function sharpCorner(r: Pt[], i: number, near = 3, far = 13, reach = 30): Pt {
   };
   const a: Pt[] = [];
   const b: Pt[] = [];
-  for (let k = near; k < far; k++) {
-    a.push(r[(((i - k) % n) + n) % n]);
-    b.push(r[(i + k) % n]);
-  }
+  for (let k = near; k < Math.min(far, before - 2); k++) a.push(r[(((i - k) % n) + n) % n]);
+  for (let k = near; k < Math.min(far, after - 2); k++) b.push(r[(i + k) % n]);
+  if (a.length < 3 || b.length < 3) return r[i];
   const [ca, ua] = line(a);
   const [cb, ub] = line(b);
   const den = ua[0] * ub[1] - ua[1] * ub[0];
@@ -644,14 +648,22 @@ export function fitMask(m0: Uint8Array, w: number, h: number, opts: FitOptions =
     });
     const r = resample(c);
     // Small organic shapes (spots, eyes, claw tips) are round: only a really sharp turn is a corner there, or they
-    // come out as little polygons. Geometric artwork keeps every corner.
-    let cn = corners(r, 9, !straight && areas[i] < 4000 ? Math.max(turn, 65) : turn);
+    // come out as little polygons. Geometric artwork keeps more of its corners.
+    const small = areas[i] < 4000;
+    // Small lettering is thinner than the usual 9 samples each way: two corners of an "I" would count as one.
+    const thick = (2 * areas[i]) / r.length;
+    let cn = corners(r, small ? Math.min(9, Math.max(4, Math.round(thick * 0.5))) : 9, small ? Math.max(turn, straight ? 50 : 65) : turn);
     let smoothLoop = false;
     if (!cn.length) {
       cn = [0];
       smoothLoop = true;
     }
-    const sharp = new Map<number, Pt>(cn.map((k) => [k, sharpCorner(r, k)]));
+    const sharp = new Map<number, Pt>(
+      cn.map((k, j) => {
+        const gap = (a: number, b: number) => (cn.length < 2 ? Infinity : (b - a + r.length) % r.length);
+        return [k, sharpCorner(r, k, gap(cn[(j - 1 + cn.length) % cn.length], k), gap(k, cn[(j + 1) % cn.length]))];
+      }),
+    );
     const bez: PenPoint[] = [];
     cn.forEach((s, k) => {
       const e = cn[(k + 1) % cn.length];

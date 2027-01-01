@@ -300,6 +300,53 @@ describe("flat AI redraw with Sol's analysis", () => {
     expect(snap.palette.some((hx) => hx.startsWith("#0") && hx.slice(3, 5) === "ff")).toBe(false);
   });
 
+  it("keeps a faint tone-on-tone pattern as its own colour, without rims around the lettering", () => {
+    // Charcoal rings on black, with white lettering softened at its edge as the image model draws it.
+    const tonal = picture(W, H, (x, y) => {
+      const n = noise(x, y) / 2;
+      const d = Math.min(Math.abs(x - 80) - 30, 0) === 0 ? 99 : Math.abs(y - 60) - 8;
+      if (d < 0) return [243, 235, 219];
+      if (d < 2) return [30, 29, 28];
+      const ring = Math.hypot((x % 40) - 20, (y % 40) - 20);
+      return ring > 9 && ring < 15 ? [28 + n, 28 + n, 28 + n] : [11 + n, 11 + n, 11 + n];
+    });
+    const snap = snapColours({ w: W, h: H, photo: tonal, shapes: tonal, flat: true, palette: ["#0c0c0c", "#f3ebdb"] });
+    expect(snap.palette).toHaveLength(3);
+    const tone = snap.palette.findIndex((hx) => { const v = parseInt(hx.slice(1, 3), 16); return v > 20 && v < 40; });
+    expect(tone).toBeGreaterThanOrEqual(0);
+    expect(snap.shares[tone]).toBeGreaterThan(0.12);
+  });
+
+  it("leaves a plain ground and a soft gradient as one colour", () => {
+    for (const shade of [() => 12, (y: number) => 12 + y / 12]) {
+      const plain = picture(W, H, (x, y) => (Math.abs(x - 80) < 20 ? [146, 8, 35] : Array(3).fill(shade(y) + noise(x, y)) as [number, number, number]));
+      expect(snapColours({ w: W, h: H, photo: plain, shapes: plain, flat: true, palette: ["#101010", "#920823"] }).palette).toHaveLength(2);
+    }
+  });
+
+  it("keeps a thin small letter (an I) as a full bar", () => {
+    const letter = picture(W, H, (x, y) => (x >= 78 && x < 83 && y >= 100 && y < 116 ? [12, 12, 12] : [146, 8, 35]));
+    const snap = snapColours({ w: W, h: H, photo: letter, shapes: letter, flat: true, palette: ["#920823", "#0c0c0c"] });
+    const fit = fitLabels(snap.labels, snap.w, snap.h, snap.rgb, { median: 3, tol: 1.5, turn: 30, minArea: 40 });
+    const bar = fit.regions.flat().filter((r) => r.area < 1000);
+    expect(bar.length).toBeGreaterThan(0);
+    for (const r of bar) {
+      // The drawn outline (curves sampled) covers what was measured: it used to collapse to a sliver.
+      const pts = r.bez.flatMap((q, i) => {
+        const e = r.bez[(i + 1) % r.bez.length];
+        const [c1x, c1y, c2x, c2y] = q.length === 6 ? q.slice(2) : [q[0], q[1], e[0], e[1]];
+        return Array.from({ length: 20 }, (_, k) => {
+          const t = k / 20;
+          const m = 1 - t;
+          const at = (a: number, b: number, c: number, d: number) => m ** 3 * a + 3 * m * m * t * b + 3 * m * t * t * c + t ** 3 * d;
+          return [at(q[0], c1x, c2x, e[0]), at(q[1], c1y, c2y, e[1])];
+        });
+      });
+      const area = Math.abs(pts.reduce((a, q, i) => a + q[0] * pts[(i + 1) % pts.length][1] - pts[(i + 1) % pts.length][0] * q[1], 0) / 2);
+      expect(area).toBeGreaterThan(r.area * 0.85);
+    }
+  });
+
   it("fits geometric artwork with straight lines", () => {
     const snap = snapColours({ w: W, h: H, photo: art, shapes: art, flat: true, palette: ["#0a2050", "#f0b030", "#900020"] });
     const curvy = fitToSvg(fitLabels(snap.labels, snap.w, snap.h, snap.rgb, { median: 3, tol: 1.5, turn: 30, minArea: 120 }), snap.palette);

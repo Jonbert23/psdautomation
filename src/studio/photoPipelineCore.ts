@@ -42,7 +42,8 @@ export function runPhotoPipeline(job: PipelineJob, step?: (s: PipelineStep) => v
   step?.("colours");
   const snap = snapColours({ w: job.w, h: job.h, photo: new Uint8ClampedArray(job.photo), shapes: new Uint8ClampedArray(job.shapes), mask: new Uint8Array(job.mask), palette: job.palette, flat: job.flat });
   step?.("shapes");
-  const fit = fitLabels(snap.labels, snap.w, snap.h, snap.rgb, { ...FIT, straight: job.style === "geometric" });
+  // Flat artwork was already cleaned of specks, so what's left is real: a thin "I" in small lettering stays.
+  const fit = fitLabels(snap.labels, snap.w, snap.h, snap.rgb, { ...FIT, ...(job.flat ? { minArea: 40 } : {}), straight: job.style === "geometric" });
   const out = fitToSvg(fit, snap.palette);
   return { svg: out.svg, palette: snap.palette, shapes: out.shapes, points: out.points, ms: Date.now() - t };
 }

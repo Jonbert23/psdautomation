@@ -91,6 +91,15 @@ export function layerText(layer: Extract<DesignLayer, { kind: "text" }>, values:
 }
 
 function drawText(ctx: Ctx, layer: Extract<DesignLayer, { kind: "text" }>, w: number, h: number, values: FieldValues) {
+  if (layer.slant || (layer.squeeze && layer.squeeze !== 1)) {
+    // Set upright and at its normal width in a box of the matching size, then leaned and narrowed as a whole.
+    const { slant = 0, squeeze = 1, ...plain } = layer;
+    ctx.save();
+    ctx.transform(squeeze, 0, -slant, 1, (slant * h) / 2, 0);
+    drawText(ctx, plain, w / squeeze, h, values);
+    ctx.restore();
+    return;
+  }
   const text = layerText(layer, values);
   if (!text.trim()) return;
   const family = fontFamily(layer.font);

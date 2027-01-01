@@ -498,6 +498,8 @@ export interface GenTryOn {
 export const MAX_COLOUR_LAYERS = 12;
 /** Colours closer than this (Lab distance) go in one layer. */
 const LAYER_COLOUR_DISTANCE = 12;
+/** In a clean trace (few pieces, one per colour) only this near counts as the same: a tone-on-tone pattern keeps its own layer. */
+const CLEAN_COLOUR_DISTANCE = 3;
 
 function hexLab(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1, 7), 16);
@@ -518,7 +520,7 @@ function hexLab(hex: string): [number, number, number] {
  * layers are ordered as the pieces were drawn (each layer sits where its first piece was), and the most used
  * colour names each layer ("Teal", "White 2"). Nothing changes on screen: every piece keeps its own colour and shape.
  */
-export function splitByColour(art: { vw: number; vh: number; groups: VectorLayer["groups"] }, max = MAX_COLOUR_LAYERS): { name: string; art: { vw: number; vh: number; groups: VectorLayer["groups"] } }[] {
+export function splitByColour(art: { vw: number; vh: number; groups: VectorLayer["groups"] }, max = MAX_COLOUR_LAYERS, near = LAYER_COLOUR_DISTANCE): { name: string; art: { vw: number; vh: number; groups: VectorLayer["groups"] } }[] {
   const key = (c: string) => (/^#[0-9a-f]{6}/i.test(c) ? c.slice(0, 7).toLowerCase() : "#000000");
   const count = new Map<string, number>();
   for (const g of art.groups) count.set(key(g.color), (count.get(key(g.color)) ?? 0) + 1);
@@ -530,7 +532,7 @@ export function splitByColour(art: { vw: number; vh: number; groups: VectorLayer
     let bj = -1;
     let bd = Infinity;
     for (let i = 0; i < clusters.length; i++) for (let j = i + 1; j < clusters.length; j++) if (d2(clusters[i], clusters[j]) < bd) [bd, bi, bj] = [d2(clusters[i], clusters[j]), i, j];
-    if (bi < 0 || (bd >= LAYER_COLOUR_DISTANCE ** 2 && clusters.length <= max)) break;
+    if (bi < 0 || (bd >= near ** 2 && clusters.length <= max)) break;
     const [a, b] = [clusters[bi], clusters[bj]];
     const t = a.n + b.n;
     clusters[bi] = { lab: [0, 1, 2].map((k) => (a.lab[k] * a.n + b.lab[k] * b.n) / t) as [number, number, number], n: t, colours: [...a.colours, ...b.colours] };
@@ -566,7 +568,8 @@ export function splitByColour(art: { vw: number; vh: number; groups: VectorLayer
 export function generatedLayers(art: GenArt, name: string, mirrored = false): DesignLayer[] {
   if (art.kind !== "vector") return [generatedLayer(art, name, mirrored)];
   const { source } = art;
-  return splitByColour(art.art).map((piece) =>
+  const clean = art.art.groups.length <= MAX_COLOUR_LAYERS;
+  return splitByColour(art.art, MAX_COLOUR_LAYERS, clean ? CLEAN_COLOUR_DISTANCE : LAYER_COLOUR_DISTANCE).map((piece) =>
     vectorLayer(piece.art, { ...WHOLE_PANEL, name: piece.name, fit: "cover", cropped: true, ...(mirrored ? { flipX: true } : {}), ...(source ? { source } : {}) }),
   );
 }
@@ -582,6 +585,16 @@ export function applyToParts(design: Design, partIds: string[], art: GenArt, nam
  */
 export function mirroredParts(profile: { parts: { id: string; name: string }[] }, back?: string): Set<string> {
   return new Set([...(back ? [back] : []), ...profile.parts.filter((p) => /\bleft\b/i.test(p.name)).map((p) => p.id)]);
+}
+
+/**
+ * Of those, the ones to mirror for the parts actually chosen. Mirroring only makes a design run on around the garment,
+ * so it needs its other half: a design on one part alone, or on the back without the front, stays as it was drawn
+ * (a back design's words would read backwards).
+ */
+export function mirroredFor(ids: string[], mirrored: ReadonlySet<string>, sides: { front?: string; back?: string }): Set<string> {
+  if (ids.length < 2) return new Set();
+  return new Set(ids.filter((id) => mirrored.has(id) && (id !== sides.back || (!!sides.front && ids.includes(sides.front)))));
 }
 
 /**

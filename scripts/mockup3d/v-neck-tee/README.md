@@ -75,3 +75,15 @@ Parts are recognised by where they sit (size, centroid, normal direction), not b
   sleeve side edges are squeezed into the armpit. Outside it reads cleanly; looking up inside the sleeve, the lining
   shows a small compressed patch (about 1 cm) where the underarm seam meets the cuff fold.
 - Face count is 429k (slightly over the ~400k guide) because the seam re-cuts split faces; file 12.5 MB.
+
+
+## Straight print map and clean seams (2027-01-01, the installed build)
+
+`../tee/straight_uv.py` replaces the map of the built GLB, without any Tripo inputs. Run it on the model as first built, never on its own output:
+
+    git show 8196c93:./public/models/v-neck-tee.glb > old.glb
+    $PY ../tee/straight_uv.py old.glb <preset png dir> public/models/v-neck-tee.glb
+
+Rows are level heights on the body and cuts parallel to the cuff on the sleeves; logos keep their shape in the middle of
+every panel; stripes meet at the side and shoulder seams; the small teeth along the seams are gone. Check with
+`../shot.mjs` (designs stripe, grid, flat). Known limit: vertical lines still bend a little where a deep fold crosses them.

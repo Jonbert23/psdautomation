@@ -40,6 +40,8 @@ const ManageAssetsPage = page(
   () => import("./pages/ManageAssets"),
   "ManageAssetsPage",
 );
+const ReelsPage = page(() => import("./pages/Reels"), "ReelsPage");
+const ReelEditorPage = page(() => import("./pages/ReelEditor"), "ReelEditorPage");
 const StudioPage = page(() => import("./pages/Studio"), "StudioPage");
 const OrderEditorPage = page(
   () => import("./pages/OrderEditor"),
@@ -109,6 +111,8 @@ function AppRoutes() {
           <Route path="/import" element={<ImportDesignsPage />} />
           <Route path="/review" element={<AssetReviewPage />} />
           <Route path="/assets" element={<ManageAssetsPage />} />
+          <Route path="/reels" element={<ReelsPage />} />
+          <Route path="/reels/:id" element={<ReelEditorPage />} />
           <Route path="/publish" element={<PublishLibraryPage />} />
           <Route path="/profiles" element={<LegacyLayout />} />
           <Route path="/profiles/:id" element={<LegacyLayout />} />

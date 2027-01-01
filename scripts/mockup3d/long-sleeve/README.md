@@ -37,3 +37,23 @@ A build takes about 12-15 minutes (SLIM solves for 4 panels).
 Env switches (debug): DEBUG_SIDES, DEBUG_LABELS, COLLAR_DBG, SOLVER=harmonic (old linear map), SLIM_IT (default 150),
 DUMP=<dir> (save each panel's solver input; DUMP_ONLY=1 stops after dumping), INSET, CUFF_ROWS=0, CUFF_G0/G1,
 RELTRIG / RELEASE / RELMAX (uvsolve release pass).
+
+## Straight print map (2026-12-31, the installed build)
+
+The solved map above bent straight lines: the V neckline was forced onto the round neck (a peak on the chest), and the
+blended cuff rows were ragged. `straight_uv.py` replaces the UVs of the built GLB, without any Tripo inputs:
+
+    git show 8196c93:public/models/long-sleeve.glb > /tmp/first.glb     # the model as first built
+    $PY straight_uv.py /tmp/first.glb <preset dir> desktop/public/models/long-sleeve.glb
+
+- Rows are level heights on the body and rings round the arm; columns are distances round the smoothed body. Nothing
+  depends on the mesh or its folds. It also gives stray faces back to their part, fills pinholes and smooths the seams.
+- Check with stripes, a grid and one flat colour per part in the app's own 3D panel, from all four sides.
+
+## Last step: smooth folds and sewn hems (2027-01-01, the installed build)
+
+The model before this step is kept as `../sources/long-sleeve.glb`. Always start from that file, never from the installed one:
+
+    cd ../collars && $PY neck.py whole ../sources/long-sleeve.glb ../../../public/models/long-sleeve.glb
+
+The side panel stitch lines on the front are smoothed away with the folds. What it does is in `../collars/README.md` ("Shirts with their own collar").

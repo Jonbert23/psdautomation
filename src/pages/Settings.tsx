@@ -5,12 +5,15 @@ import type { AppSettings, Category, GarmentProfile } from "@shared/types";
 import { profileCategoryIds } from "@shared/defaults";
 import { api } from "../lib/api";
 import { SheetHeader } from "../components/SheetHeader";
+import { ReelsSettings } from "../components/reels/ReelsSettings";
+import { useCanManage } from "../lib/adminAccess";
 import { AppearanceCard } from "../components/AppearanceCard";
 import { Banner, PageLoading, useFeedback } from "../components/kit";
 import { fileName, plural } from "../lib/format";
 
 export function SettingsPage() {
   const { hash } = useLocation();
+  const admin = useCanManage();
   const { confirm, toast } = useFeedback();
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [psPath, setPsPath] = useState("");
@@ -37,7 +40,7 @@ export function SettingsPage() {
   useEffect(() => {
     if (!settings || !hash) return;
     requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" }));
-  }, [settings, hash]);
+  }, [settings, hash, admin]);
 
   async function savePhotoshop(path: string) {
     try {
@@ -155,6 +158,13 @@ export function SettingsPage() {
           <a href="#/settings#notifications" onClick={(e) => { e.preventDefault(); document.getElementById("notifications")?.scrollIntoView(); }}>Notifications</a>
           <a href="#/settings#categories" onClick={(e) => { e.preventDefault(); document.getElementById("categories")?.scrollIntoView(); }}>Categories</a>
           <a href="#/settings#backup" onClick={(e) => { e.preventDefault(); document.getElementById("backup")?.scrollIntoView(); }}>Backup and restore</a>
+          {admin ? (
+            <>
+              {[["social", "Social accounts"], ["reel-posting", "Posting reels"], ["reel-defaults", "New reels"], ["reel-tools", "Reel maker"]].map(([id, label]) => (
+                <a key={id} href={`#/settings#${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView(); }}>{label}</a>
+              ))}
+            </>
+          ) : null}
         </nav>
         <div>
           <AppearanceCard />
@@ -353,6 +363,7 @@ export function SettingsPage() {
               </button>
             </div>
           </section>
+          {admin ? <ReelsSettings /> : null}
         </div>
       </div>
     </>

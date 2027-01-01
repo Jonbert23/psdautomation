@@ -26,8 +26,8 @@ export function TemplatePartsDialog({
   pickedLabel?: string;
   parts: TemplatePartOption[];
   initial: string[];
-  /** Draws one part into a canvas: with the artwork, or as it is now. */
-  drawPreview: (canvas: HTMLCanvasElement, partId: string, withTemplate: boolean) => void;
+  /** Draws one part into a canvas: with the artwork, or as it is now (`picked`: every part chosen so far). */
+  drawPreview: (canvas: HTMLCanvasElement, partId: string, withTemplate: boolean, picked: string[]) => void;
   onApply: (partIds: string[]) => void;
   onClose: () => void;
 }) {
@@ -66,7 +66,7 @@ export function TemplatePartsDialog({
             const on = picked.has(p.id);
             return (
               <button key={p.id} type="button" role="checkbox" aria-checked={on} className={on ? "tpp-tile on" : "tpp-tile"} onClick={() => toggle(p.id)}>
-                <PartPreview partId={p.id} withTemplate={on} draw={drawPreview} />
+                <PartPreview partId={p.id} withTemplate={on} picked={ids.join("|")} draw={drawPreview} />
                 <span className="tpp-name">
                   <span className="tpp-check" aria-hidden="true">
                     {on ? <Check /> : null}
@@ -101,10 +101,10 @@ export function TemplatePartsDialog({
   );
 }
 
-function PartPreview({ partId, withTemplate, draw }: { partId: string; withTemplate: boolean; draw: (c: HTMLCanvasElement, id: string, t: boolean) => void }) {
+function PartPreview({ partId, withTemplate, picked, draw }: { partId: string; withTemplate: boolean; picked: string; draw: (c: HTMLCanvasElement, id: string, t: boolean, picked: string[]) => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    if (ref.current) draw(ref.current, partId, withTemplate);
-  }, [partId, withTemplate, draw]);
+    if (ref.current) draw(ref.current, partId, withTemplate, picked ? picked.split("|") : []);
+  }, [partId, withTemplate, picked, draw]);
   return <canvas ref={ref} className="tpp-preview" aria-hidden="true" />;
 }

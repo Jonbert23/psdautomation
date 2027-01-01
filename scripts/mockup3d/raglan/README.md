@@ -39,3 +39,29 @@ Known limits: Tripo's mesh has small tunnels through the cloth (welded shell gen
 in the panels and most of the remaining turned faces (bodies 0.62 % front / 1.90 % back, at the underarm raglans;
 sleeves 0.30 / 0.76 %). The hem band's UV is mirrored on purpose. ~414k faces, 11.9 MB.
 Panel topology (euler, holes, handles): front -5/4/1, back -5/2/2, -X sleeve -4/3/1, +X sleeve -11/6/3.
+
+## Round 4 (2027-01-01): clean seams and straight lines
+
+`straight_uv.py` works on the finished model, so it needs no Tripo export. Run it on the round 3 file, never on its own output:
+
+    git show <commit with the round 3 model>:./public/models/raglan-tee.glb > old.glb
+    $PY straight_uv.py old.glb <preset png dir> public/models/raglan-tee.glb
+
+It splits triangles exactly along smooth curves, so seams have no steps:
+- Raglan seams: one curve per side, measured across the cloth; in the armpit the seam runs in the crease. The old seam's ridge and the shoulder folds under the front seam are evened out (up to 6 mm).
+- Collar: cut on its own crease, so no collar colour is left on the sleeves or the front.
+- Map: level rows on the body and planar cuts round the sleeves, as in `../long-sleeve/straight_uv.py`.
+
+Check with `shot.mjs` (designs `stripe`, `grid`, `flat`). Known limits: front and back stripes at the same canvas height
+meet 1.5 to 3 cm apart at the side seam, because the back pattern piece is taller; vertical lines stretch where the
+front turns in beside the armpit.
+
+The map stays 0.2% inside the canvas on every side: the outermost canvas pixels are half empty and drew a light hairline along the side seam on dark designs.
+
+## Last step: smooth folds and sewn hems (2027-01-01, the installed build)
+
+The model before this step is kept as `../sources/raglan-tee.glb`. Always start from that file, never from the installed one:
+
+    cd ../collars && $PY neck.py whole ../sources/raglan-tee.glb ../../../public/models/raglan-tee.glb
+
+The armpit seam comes down to 4 mm above the cuff here, so the sleeve is continued inside (`hems.gusset`) and the body joined to the new cuff (`hems.join_armpit`). What it does is in `../collars/README.md` ("Shirts with their own collar").

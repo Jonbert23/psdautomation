@@ -32,6 +32,7 @@ import type { CloudCatalog, CloudItemType, PublishAssetInput, PublishTemplateInp
 import { installUpdate, startAutoUpdate } from "./updates";
 import type { AuthStatus } from "../shared/licenseGrant";
 import { Generator } from "./generator";
+import { ReelsService } from "./reels/service";
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -41,6 +42,10 @@ protocol.registerSchemesAsPrivileged([
   {
     scheme: "app-library",
     privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true },
+  },
+  {
+    scheme: "app-reel",
+    privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true },
   },
 ]);
 
@@ -56,6 +61,7 @@ let license: LicenseService;
 let profileSync: ProfileSync;
 let supportVideos: SupportVideos;
 let generator: Generator;
+let reels: ReelsService;
 let mainWindow: BrowserWindow | null = null;
 
 function notifyAuthChanged(status: AuthStatus) {
@@ -258,6 +264,42 @@ function registerIpc() {
     return review.create(batch);
   });
   ipcMain.handle("review:markAdded", (_e, batchId: string, ids: Record<string, string>) => (templateAdmin(), review.markAdded(String(batchId), ids && typeof ids === "object" ? ids : {})));
+  // Reels studio: every call is for the template admin only.
+  const reel = (name: string, run: (...args: any[]) => unknown) => ipcMain.handle(`reels:${name}`, (_e, ...args) => (templateAdmin(), run(...args)));
+  reel("state", () => reels.state());
+  reel("create", (title, brief) => reels.create(title, brief));
+  reel("duplicate", (id) => reels.duplicate(id));
+  reel("update", (id, patch) => reels.update(id, patch));
+  reel("remove", (id) => reels.remove(id));
+  reel("addLogo", (id, side) => reels.addLogo(id, side === "right" ? "right" : "left"));
+  reel("resetLogo", (id, side) => reels.resetLogo(id, side === "right" ? "right" : "left"));
+  reel("picture", (id, name) => reels.picture(id, String(name ?? "")));
+  reel("addPhoto", (id, photo) => reels.addPhoto(id, photo));
+  reel("pickFonts", (jpeg, blocks) => reels.pickFonts(jpeg, blocks));
+  reel("readPhoto", (id, jpeg, w, h) => reels.readPhoto(id, jpeg, Number(w), Number(h)));
+  reel("saveArt", (id, view, dataUrl, about) => reels.saveArt(id, view, dataUrl, about ?? {}));
+  reel("make", (id, template, assets) => reels.make(id, template ?? null, assets));
+  reel("cancel", (id) => reels.cancel(id));
+  reel("move", (id, by) => reels.move(id, Number(by)));
+  reel("ideas", (o) => reels.ideas(o));
+  reel("writeLines", (id) => reels.writeLines(id));
+  reel("writeCaptions", (id, platforms) => reels.writeCaptions(id, Array.isArray(platforms) ? platforms : []));
+  reel("accounts", () => reels.listAccounts());
+  reel("saveApp", (platform, id, secret, config) => reels.accounts.saveApp(platform, String(id ?? ""), String(secret ?? ""), String(config ?? "")));
+  reel("importShortReels", () => reels.importShortReels());
+  reel("connect", (platform) => reels.accounts.connect(platform));
+  reel("cancelConnect", () => reels.accounts.cancelSignIn());
+  reel("disconnect", (platform, channel) => reels.accounts.disconnect(platform, channel));
+  reel("schedule", (id, posts, at) => reels.schedule(id, Array.isArray(posts) ? posts : [], at ?? null));
+  reel("postAction", (id, action) => reels.postAction(id, action));
+  reel("saveSettings", (patch) => reels.saveSettings(patch));
+  reel("health", () => reels.health());
+  reel("saveVideo", (id) => reels.saveVideo(id));
+  reel("openLink", (url) => {
+    if (!/^https:\/\//.test(String(url))) throw new Error("Only web links can be opened.");
+    return shell.openExternal(String(url));
+  });
+  reel("showFolder", (id) => shell.openPath(reels.folder(id)));
   ipcMain.handle("imports:add", (_e, additions: ImportedAdditions) => (templateAdmin(), imported.add(additions)));
   ipcMain.handle("imports:remove", (_e, removals: ImportedRemovals) => (templateAdmin(), imported.remove(removals)));
   ipcMain.handle("studio:panels", (_e, profile: GarmentProfile, sizeId: string, referenceSizeId: string) =>
@@ -422,7 +464,7 @@ app.whenReady().then(() => {
       if (u.hostname === "model") {
         // The Studio's 3D shirt models (dist/models): the built page is a file:// page, where fetch() can't read files.
         const name = decodeURIComponent(u.pathname.replace(/^\/+/, ""));
-        if (!/^(?:[a-z0-9-]+\.glb|thumbs\/[a-z0-9-]+\.png)$/.test(name)) return new Response("Not found", { status: 404 });
+        if (!/^(?:(?:necks\/[a-z0-9-]+\/)?[a-z0-9-]+\.glb|thumbs\/[a-z0-9-]+\.png)$/.test(name)) return new Response("Not found", { status: 404 });
         return net.fetch(pathToFileURL(path.join(__dirname, "../dist/models", name)).href);
       }
       const [type, id] = u.pathname.replace(/^\/+/, "").split("/").map(decodeURIComponent);
@@ -465,6 +507,16 @@ app.whenReady().then(() => {
       else shared.send(designs);
     },
   });
+  reels = new ReelsService({
+    dir: path.join(userData, "reels"),
+    sources: { library: () => imported.get(), edits: () => store.getTemplateEdits(), deletedAssets: () => store.getDeletedAssets(), profiles: () => store.listProfiles(), categories: () => store.listCategories() },
+    isAdmin: () => { const s = license.status(); return s.signedIn && canManageTemplates({ email: s.email }); },
+    window: () => mainWindow,
+    changed: (state) => { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send("reels:changed", state); },
+    notify: (title, body) => { if (store.getSettings().notifyOnJobFinished && Notification.isSupported()) new Notification({ title, body }).show(); },
+  });
+  protocol.handle("app-reel", (request) => { try { return reels.serve(request); } catch { return new Response("Not found", { status: 404 }); } });
+  reels.start();
   registerIpc();
   void profileSync.syncPending();
   void shared.flush();
@@ -480,7 +532,10 @@ app.whenReady().then(() => {
 });
 
 // Unsaved workspace changes are written before the app goes.
-app.on("before-quit", () => store?.flush());
+app.on("before-quit", () => {
+  store?.flush();
+  reels?.stop();
+});
 
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
